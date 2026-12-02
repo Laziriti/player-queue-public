@@ -2,7 +2,17 @@ import { PixiBackgroundQuad } from './background/pixi-background-quad.js';
 
 const operations = ['saturate', 'brightness', 'contrast', 'sepia', 'hue-rotate', 'grayscale'];
 const maxOperations = 8;
-const distortions = { wave: [14, 0.012, 0.008, 3], dream: [8, 0.007, 0.005, 2], eldritch: [18, 0.025, 0.020, 4] };
+const distortions = { dream: [8, 0.007, 0.005, 2], eldritch: [18, 0.025, 0.020, 4] };
+
+// Shadow gain, highlight gain, bounce light in the shadows, and halo around bright details.
+const lighting = {
+    warm:     [0.99, 0.96, 0.98, 1.13, 1.05, 0.88, 0.054, 0.029, 0.015, 0.39, 0.19, 0.069],
+    carnival: [1.03, 0.94, 1.08, 1.09, 1.035, 0.96, 0.036, 0.021, 0.043, 0.24, 0.13, 0.057],
+    dawn:     [0.99, 0.94, 1.08, 1.08, 1.005, 0.96, 0.112, 0.074, 0.10, 0, 0, 0],
+    day:      [0.98, 1.03, 1.08, 1.015, 1.02, 1.0, 0.039, 0.065, 0.080, 0, 0, 0],
+    sunset:   [0.93, 0.80, 1.04, 1.21, 1.015, 0.76, 0.041, 0.020, 0.055, 0.31, 0.13, 0.061],
+    dusk:     [0.84, 0.91, 1.17, 0.99, 0.92, 1.07, 0.026, 0.029, 0.080, 0, 0, 0]
+};
 
 const fragment = `#version 300 es
     in vec2 vPoint;
@@ -15,6 +25,10 @@ const fragment = `#version 300 es
     uniform float uHeatTime;
     uniform float uFireRoom;
     uniform float uSnowDepth;
+    uniform float uUnderwaterTime;
+    uniform float uFeyTime;
+    uniform float uRelight;
+    uniform vec3 uLightColors[4];
     uniform vec2 uColorGrade[${maxOperations}];
     out vec4 color;
 
@@ -70,6 +84,39 @@ const fragment = `#version 300 es
         return vec2(0.68 * swell + 0.22 * ripple + 0.10 * current, lift * 0.26) * edge * strength;
     }
     vec4 photo(vec2 p) { return texture(uTexture, (p - uCover.xy) * uCover.zw); }
+
+    float luma(vec3 rgb) { return dot(rgb, vec3(0.2126, 0.7152, 0.0722)); }
+
+    float brightDetail(vec2 p) {
+        return smoothstep(0.49, 0.84, luma(photo(clamp(p, vec2(0.0), uSize)).rgb));
+    }
+
+    vec3 sceneLighting(vec3 rgb) {
+        float tone = luma(rgb);
+        rgb *= mix(uLightColors[0], uLightColors[1], smoothstep(0.13, 0.77, tone));
+        rgb = clamp(rgb, 0.0, 1.0);
+        vec3 light = uLightColors[2] * (1.0 - smoothstep(0.05, 0.71, tone));
+        if (uLightColors[3].r > 0.0) {
+            // A few widely spaced taps soften the bright edges without blurring the backdrop.
+            vec2 d = vec2(clamp(min(uSize.x, uSize.y) * 0.018, 4.0, 22.0), 0.0);
+            float halo = (brightDetail(vPoint + d.xy) + brightDetail(vPoint - d.xy)
+                + brightDetail(vPoint + d.yx) + brightDetail(vPoint - d.yx)) * 0.25;
+            light += uLightColors[3] * halo;
+        }
+        return rgb + light * (1.0 - rgb);
+    }
+
+    vec2 underwaterRefraction(vec2 p) {
+        vec2 q = p / uSize.y;
+        float swell = sin(q.y * 18.0 + q.x * 9.0 + uUnderwaterTime * 0.82);
+        float crossWave = sin(q.x * 23.0 - q.y * 13.0 - uUnderwaterTime * 0.56);
+        float wave = sin(q.y * 39.0 - q.x * 15.0 + uUnderwaterTime * 1.18);
+        vec2 edge = min(p, uSize - p) / uSize;
+        float inset = smoothstep(0.0, 0.036, min(edge.x, edge.y));
+        return vec2(0.76 * swell + 0.24 * wave, 0.55 * crossWave - 0.22 * swell)
+            * min(0.006 * uSize.y, 7.0) * inset;
+    }
+
     vec4 snowdrifts() {
         vec2 uv = vPoint / uSize;
         float rise = smoothstep(0.0, 0.18, uSnowDepth);
@@ -87,11 +134,22 @@ const fragment = `#version 300 es
     void main() {
         vec2 p = vPoint;
         if (uHeatTime >= 0.0) p += heatRefraction(p, uHeatTime);
+        if (uUnderwaterTime >= 0.0) p += underwaterRefraction(p);
         if (uDistortion.x > 0.0) {
             vec2 n = (p - uDrift) * uDistortion.yz;
             p += (vec2(turbulence(n), turbulence(n + vec2(42.2, 15.8))) - 0.5) * uDistortion.x;
         }
         vec4 source = photo(p);
+        if (uFeyTime >= 0.0) {
+            vec2 uv = vPoint / uSize;
+            vec2 radial = (uv - vec2(0.49, 0.43)) * vec2(1.42, 1.0);
+            float radius = length(radial);
+            float wavering = noise(uv * vec2(8.0, 5.0) + vec2(uFeyTime * 0.09, 0.0));
+            float prism = smoothstep(0.38, 0.79, radius) * mix(0.32, 1.0, wavering);
+            vec2 shift = radial * prism * min(0.027 * uSize.y, 16.0);
+            source.r = photo(clamp(p + shift, vec2(0.0), uSize)).r;
+            source.b = photo(clamp(p - shift, vec2(0.0), uSize)).b;
+        }
         if (uBlur > 0.0) {
             vec2 d = vec2(uBlur * 1.41421356, 0.0);
             source = source * 0.25 + (photo(p + d.xy) + photo(p - d.xy) + photo(p + d.yx) + photo(p - d.yx)) * 0.125
@@ -109,6 +167,7 @@ const fragment = `#version 300 es
             else rgb = mix(rgb, vec3(dot(rgb, vec3(0.2126, 0.7152, 0.0722))), op.y);
             rgb = clamp(rgb, 0.0, 1.0);
         }
+        if (uRelight > 0.0) rgb = sceneLighting(rgb);
         color = vec4(rgb * source.a, source.a);
         if (uSnowDepth > 0.0) {
             vec4 snow = snowdrifts();
@@ -150,7 +209,11 @@ export class ColorGradePixiMesh extends PixiBackgroundQuad {
                 uBlur: { value: 0, type: 'f32' },
                 uHeatTime: { value: -1, type: 'f32' },
                 uFireRoom: { value: 0, type: 'f32' },
-                uSnowDepth: { value: 0, type: 'f32' }
+                uSnowDepth: { value: 0, type: 'f32' },
+                uUnderwaterTime: { value: -1, type: 'f32' },
+                uFeyTime: { value: -1, type: 'f32' },
+                uRelight: { value: 0, type: 'f32' },
+                uLightColors: { value: new Float32Array(12), type: 'vec3<f32>', size: 4 }
             }
         });
     }
@@ -166,8 +229,12 @@ export class ColorGradePixiMesh extends PixiBackgroundQuad {
         this.uniforms.uBlur = grade.blur;
         this.uniforms.uHeatTime = grade.heat ? time : -1;
         this.uniforms.uFireRoom = grade.heat === 'room' ? 1 : 0;
+        this.uniforms.uUnderwaterTime = grade.underwater ? time : -1;
+        this.uniforms.uFeyTime = grade.fey ? time : -1;
+        const palette = lighting[grade.lighting];
+        this.uniforms.uRelight = palette ? 1 : 0;
+        if (palette) this.uniforms.uLightColors.set(palette);
         const drift = this.uniforms.uDrift;
-        if (grade.distortion === 'wave') drift.set([256 * triangle(time / 10), 128 * triangle(time / 14)]);
         if (grade.distortion === 'dream') drift.set([150 * triangle(time / 16), 80 * triangle(time / 22)]);
         if (grade.distortion === 'eldritch') drift.set([time * 512 / 22, time * 256 / 30]);
         super.render();

@@ -6,13 +6,11 @@ export { resolveVisualAngle } from '../scene/vn-scene-contract.js';
 // Source coordinates in the original composition. All effects share the same perimeter geometry.
 const LIGHT_SOURCES = {
     dawn: [25, 90], sunset: [96, 60], moonlight: [70, 10], windowlight: [6, 2],
-    divine: [50, -10], 'divine:cathedral': [22, 0], 'sacred:lunar': [78, 7],
+    divine: [50, -10], 'divine:cathedral': [22, 0], 'sacred:lunar': [78, 7], flashlight: [50, 0],
 };
-const lightSource = effect => {
-    const key = resolveVisualStyleEffect(String(effect || '')).replace(/:all$/, '');
-    return Object.hasOwn(LIGHT_SOURCES, key) ? LIGHT_SOURCES[key] : undefined;
-};
-export function supportsVisualAngle(effect) { return !!lightSource(effect); }
+const FLASHLIGHT_PROPS = ['--vn-flashlight-x', '--vn-flashlight-y', '--vn-flashlight-direction'];
+const lightSource = styleEffect => Object.hasOwn(LIGHT_SOURCES, styleEffect) ? LIGHT_SOURCES[styleEffect] : undefined;
+export function supportsVisualAngle(effect) { return !!lightSource(resolveVisualStyleEffect(effect)); }
 
 /** Move around an inset rectangle, then aim the original light towards the centre from its new side. */
 export function placeLightSource(source, angle) {
@@ -27,12 +25,34 @@ export function placeLightSource(source, angle) {
 
 export function visualAngleControl(value, effect) {
     const angle = resolveVisualAngle(value);
-    return `<div class="vn-visual-angle-control" title="${game.i18n.localize('vn.atmosphere.visualAngleHint')}"${supportsVisualAngle(effect) ? '' : ' hidden'}>
-        <label><i class="fas fa-compass"></i><span>${game.i18n.localize('vn.atmosphere.visualAngle')}</span>
+    const { label, hint } = visualAngleText(effect);
+    return `<div class="vn-visual-angle-control" title="${hint}"${supportsVisualAngle(effect) ? '' : ' hidden'}>
+        <label><i class="fas fa-compass" aria-hidden="true"></i><span class="vn-visual-angle-label">${label}</span>
             <input class="vn-visual-angle" type="range" min="0" max="360" step="1" value="${angle}">
             <output class="vn-visual-angle-value">${angle}°</output></label>
         <button type="button" class="vn-visual-angle-reset" title="${game.i18n.localize('vn.atmosphere.visualAngleReset')}" aria-label="${game.i18n.localize('vn.atmosphere.visualAngleReset')}"><i class="fas fa-rotate-left"></i></button>
     </div>`;
+}
+
+function visualAngleText(effect) {
+    if (resolveVisualStyleEffect(effect) === 'flashlight') return {
+        label: game.i18n.localize('vn.atmosphere.flashlightSource'),
+        hint: game.i18n.localize('vn.atmosphere.flashlightSourceHint'),
+    };
+    return {
+        label: game.i18n.localize('vn.atmosphere.visualAngle'),
+        hint: game.i18n.localize('vn.atmosphere.visualAngleHint'),
+    };
+}
+
+export function syncVisualAngleControl(root, effect) {
+    const control = root.querySelector('.vn-visual-angle-control');
+    if (!control) return;
+    control.hidden = !supportsVisualAngle(effect);
+    if (control.hidden) return;
+    const { label, hint } = visualAngleText(effect);
+    control.querySelector('.vn-visual-angle-label').textContent = label;
+    control.title = hint;
 }
 
 // Place sources along the screen edges and orient their light towards the frame.
@@ -41,19 +61,20 @@ export class VNLightAngle {
     _entries = [];
 
     set(overlay, effect, angle) {
-        if (this._overlay !== overlay || this._effect !== effect) {
+        const styleEffect = resolveVisualStyleEffect(effect);
+        if (this._overlay !== overlay || this._effect !== styleEffect) {
             this.destroy();
             this._overlay = overlay;
-            this._effect = effect;
+            this._effect = styleEffect;
         }
         this._angle = resolveVisualAngle(angle) % 360;
-        this._source = lightSource(effect);
-        const [styleType] = resolveVisualStyleEffect(effect).split(':');
-        if (!overlay || !supportsVisualAngle(effect) || !this._angle) {
+        this._source = lightSource(styleEffect);
+        if (!overlay || !this._source || (!this._angle && styleEffect !== 'flashlight')) {
             this._clear();
             return;
         }
-        if (!this._entries.length) {
+        if (styleEffect !== 'flashlight' && !this._entries.length) {
+            const [styleType] = styleEffect.split(':');
             readSourcePaint(overlay, () => {
                 for (const el of overlay.querySelectorAll('.vn-fx-tint, .vn-fx-rays, .vn-fx-edges, .vn-ambient-light, .vn-vignette, .vn-fx-bloom')) {
                     const cs = getComputedStyle(el);
@@ -67,6 +88,8 @@ export class VNLightAngle {
                     this._entries.push(entry);
                 }
             });
+        }
+        if (!this._resize) {
             this._resize = new ResizeObserver(() => this._apply());
             this._resize.observe(overlay);
         }
@@ -91,11 +114,15 @@ export class VNLightAngle {
 
     _apply() {
         if (!this._overlay?.isConnected) return;
+        const placement = placeLightSource(this._source, this._angle);
+        if (this._effect === 'flashlight') {
+            this._aimFlashlight(placement);
+            return;
+        }
         for (const entry of this._entries) {
             const { el, background, mask } = entry;
             const w = el.offsetWidth, h = el.offsetHeight;
             if (!w || !h) continue;
-            const placement = placeLightSource(this._source, this._angle);
             if (background !== 'none') {
                 el.style.setProperty('--vn-fx-angled-background', this._gradient(background, w, h, placement));
                 el.classList.add('vn-fx-angle-paint');
@@ -121,9 +148,22 @@ export class VNLightAngle {
         }
     }
 
+    _aimFlashlight({ x, y }) {
+        const { offsetWidth: w, offsetHeight: h, style } = this._overlay;
+        if (!w || !h) return;
+        // CSS angles start upwards and turn clockwise. Aim at the visual centre on any aspect ratio.
+        const direction = Math.atan2((50 - x) * w, (y - 50) * h) * 180 / Math.PI;
+        style.setProperty('--vn-flashlight-x', `${x.toFixed(4)}%`);
+        style.setProperty('--vn-flashlight-y', `${y.toFixed(4)}%`);
+        style.setProperty('--vn-flashlight-direction', `${direction.toFixed(4)}deg`);
+    }
+
     _clear() {
         this._resize?.disconnect();
         this._resize = null;
+        if (this._effect === 'flashlight') {
+            for (const key of FLASHLIGHT_PROPS) this._overlay?.style.removeProperty(key);
+        }
         for (const { el, original } of this._entries) {
             el.classList.remove('vn-fx-angle-paint');
             for (const [key, value, priority] of original) {

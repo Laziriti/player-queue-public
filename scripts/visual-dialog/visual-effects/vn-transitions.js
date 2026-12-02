@@ -3,11 +3,13 @@
 // ============================================================
 
 import { VNPreloader } from '../media/vn-preload.js';
-import { createBackgroundVideo, releaseVideo } from '../media/vn-media-utils.js';
+import { createBackgroundVideo, releaseVideo, waitForVideoFrame } from '../media/vn-media-utils.js';
 import { cssUrl } from '../../utils/paths.js';
 import { VNStageTransition } from './vn-stage-transition.js';
-import { startPortraitMotion, stopPortraitMotion } from './character-fx/portrait-effects.js';
-import { ENTER_TYPES, DEFAULT_ENTRANCE, TRANSITION_TYPES, TRANSITION_SPEEDS } from './vn-transition-config.js';
+import { ensurePortraitLayer, preparePortraitMotion, startPortraitMotion, stopPortraitMotion } from './character-fx/portrait-effects.js';
+import { waitForAnimationAssets } from './animation-readiness.js';
+import { ENTER_TYPES, DEFAULT_ENTRANCE, PORTRAIT_EXITS, TRANSITION_TYPES, TRANSITION_SPEEDS,
+    PIXI_ENTRANCE_DURATIONS, isPixiEntrance } from './vn-transition-config.js';
 
 class VNTransitions {
 
@@ -63,6 +65,7 @@ class VNTransitions {
      */
     static COVER_TYPES = ['flash', 'black', 'sweep'];
     static STAGE_TYPES = ['orbit', 'teleport'];
+    static LOOK_TYPES = ['dissolve', 'zoom', 'blur'];
 
     /** Доля общей длительности, которую занавес закрывается (остальное — открывается). */
     static COVER_SPLIT = { black: 0.4, flash: 0.18, sweep: 0.5 };
@@ -72,7 +75,7 @@ class VNTransitions {
     static STEP_STAGGER_MS = 70;
 
     /** Spec `{ type, speed }` (it also arrives over the socket) → concrete durations; anything missing or invalid falls back to dissolve / normal. */
-    static timing(spec) {
+    static timing(spec, entrance) {
         if (!spec || typeof spec !== 'object') spec = {};
         const type = this.TRANSITION_TYPES.includes(spec.type) ? spec.type : 'dissolve';
         const k = this.SPEEDS[spec.speed] ?? 1;
@@ -82,7 +85,7 @@ class VNTransitions {
             cover: this.COVER_TYPES.includes(type),
             bg: type === 'cut' ? 0 : Math.round(this.BG_DURATIONS[type] * k),
             exit: Math.round(this.STEP_EXIT_MS * k),
-            enter: Math.round(this.STEP_ENTER_MS * k),
+            enter: Math.round((isPixiEntrance(entrance) ? PIXI_ENTRANCE_DURATIONS[entrance] : this.STEP_ENTER_MS) * k),
             stagger: Math.round(this.STEP_STAGGER_MS * k),
         };
     }
@@ -91,14 +94,18 @@ class VNTransitions {
     // Вход персонажа
     // ═══════════════════════════════════════════
 
-    static enterCharacter(charEl, type = this.DEFAULT_ENTRANCE, duration = null) {
+    static async enterCharacter(charEl, type = this.DEFAULT_ENTRANCE, duration = null) {
         if (!charEl) return Promise.resolve();
         type = this.resolveEntrance(type);
         this._cleanAnimClasses(charEl);
-        const img = charEl.querySelector('.vn-character-img');
-        charEl.style.visibility = '';
+        const img = charEl.querySelector('img.vn-character-img');
         if (img) img.style.opacity = '';
-        if (type === 'none' || duration === 0) return Promise.resolve();
+        const pixiEntrance = isPixiEntrance(type);
+        if (type === 'none' || duration === 0
+            || (pixiEntrance && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            charEl.style.visibility = '';
+            return;
+        }
 
         if (type === 'auto') {
             const side = charEl.closest('.vn-side');
@@ -109,44 +116,110 @@ class VNTransitions {
         }
 
         const timed = Number.isFinite(duration);
-        if (timed) this._applyTimed(charEl, duration);
+        const ms = timed ? duration : (PIXI_ENTRANCE_DURATIONS[type] ?? this.ENTER_DURATIONS[type] ?? 800);
+        let motionReady = false;
+        if (img?.getAttribute('src') && charEl.isConnected) {
+            charEl.dataset.entrancePending = '';
+            charEl.style.visibility = 'hidden';
+            img.loading = 'eager';
+            const abort = new AbortController();
+            const run = { finish: () => abort.abort() };
+            this._characterRuns.set(charEl, run);
+            const prepared = preparePortraitMotion(charEl).catch(() => false);
+            const decoded = await waitForAnimationAssets(img.decode().then(() => true), { signal: abort.signal });
+            if (decoded) motionReady = await waitForAnimationAssets(prepared, { signal: abort.signal, timeout: 1500 });
+            if (this._characterRuns.get(charEl) !== run) return;
+            this._characterRuns.delete(charEl);
+            delete charEl.dataset.entrancePending;
+            charEl.style.visibility = '';
+            if (!motionReady) stopPortraitMotion(charEl);
+            if (!decoded) return;
+        }
+        charEl.style.visibility = '';
+        if (!charEl.isConnected) return;
+        if (pixiEntrance && !motionReady) type = 'fade';
+        if (timed || pixiEntrance) this._applyTimed(charEl, ms);
         charEl.classList.add('vn-entering', `vn-entering-${type}`);
 
-        const ms = timed ? duration : (this.ENTER_DURATIONS[type] || 800);
-
-        startPortraitMotion(charEl, type, ms);
-        return this._waitCharacter(charEl, ms + 50, true);
+        const finished = this._waitCharacter(charEl, ms + 50, true);
+        if (motionReady) {
+            const run = this._characterRuns.get(charEl);
+            run.isRendering = startPortraitMotion(charEl, type, ms, run.complete);
+        }
+        return finished;
     }
 
     // ═══════════════════════════════════════════
     // Выход персонажа
     // ═══════════════════════════════════════════
 
-    static exitCharacter(charEl, duration = null) {
+    static exitCharacter(charEl, duration = null, type = null) {
         if (!charEl) return Promise.resolve();
+        if (duration === 0) {
+            this._cleanAnimClasses(charEl);
+            return Promise.resolve();
+        }
 
+        const cue = Object.hasOwn(PORTRAIT_EXITS, type) ? PORTRAIT_EXITS[type] : null;
+        const ms = cue?.duration ?? (Number.isFinite(duration) ? duration : 600);
+        const useCss = charEl.closest('.vn-lite') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const style = useCss ? 'fade' : cue ? type : null;
+        const motion = useCss ? null : cue ? cue.motion : 'exit';
+        const key = cue ? type : 'exit';
+        const previous = this._characterRuns.get(charEl);
+        if (previous?.type === key) return previous.promise;
         this._cleanAnimClasses(charEl);
-        const timed = Number.isFinite(duration);
-        if (timed) this._applyTimed(charEl, duration);
-        charEl.classList.add('vn-exiting');
+        if (!motion) return this._playExit(charEl, style, null, key, useCss && cue ? PORTRAIT_EXITS.fade.duration : ms);
 
-        if (duration !== 0) startPortraitMotion(charEl, 'exit', timed ? duration : 600);
-        return this._waitCharacter(charEl, timed ? duration : 650, false);
+        const abort = new AbortController();
+        charEl.dataset.exitPending = '';
+        const promise = waitForAnimationAssets(preparePortraitMotion(charEl), { signal: abort.signal, timeout: 1500 })
+            .then(ready => {
+                if (abort.signal.aborted || !charEl.isConnected) return;
+                delete charEl.dataset.exitPending;
+                if (!ready) stopPortraitMotion(charEl);
+                return this._playExit(charEl, style ?? (ready ? null : 'fade'), ready ? motion : null, key, ms);
+            });
+        this._characterRuns.set(charEl, { type: key, promise, finish: () => abort.abort() });
+        return promise;
     }
 
-    static _waitCharacter(el, ms, entering) {
-        return new Promise(resolve => {
-            const finish = () => {
+    static _playExit(el, style, motion, type, ms) {
+        ensurePortraitLayer(el);
+        this._applyTimed(el, ms);
+        el.classList.add('vn-exiting');
+        if (style) el.classList.add(`vn-exiting-${style}`);
+        el.style.visibility = '';
+        const finished = this._waitCharacter(el, ms + 32, false, type);
+        if (motion) {
+            const run = this._characterRuns.get(el);
+            run.isRendering = startPortraitMotion(el, motion, ms, run.complete);
+        }
+        return finished;
+    }
+
+    static _waitCharacter(el, ms, entering, type = null) {
+        const run = { type };
+        run.promise = new Promise(resolve => {
+            let timer;
+            run.finish = () => {
                 clearTimeout(timer);
-                this._characterRuns.delete(el);
                 resolve();
             };
-            const timer = setTimeout(() => {
-                finish();
+            run.complete = () => {
+                run.finish();
+                // Keep a completed cue reusable until the layout actually removes its portrait.
                 if (entering) this._cleanAnimClasses(el);
-            }, ms);
-            this._characterRuns.set(el, finish);
+                else if (!type) this._characterRuns.delete(el);
+            };
+            const check = () => {
+                if (run.isRendering?.()) timer = setTimeout(check, 250);
+                else run.complete();
+            };
+            timer = setTimeout(check, ms);
         });
+        this._characterRuns.set(el, run);
+        return run.promise;
     }
 
     // ═══════════════════════════════════════════
@@ -163,16 +236,18 @@ class VNTransitions {
         videos.forEach(releaseVideo);
     }
 
-    static async switchBackground(overlayEl, newImageUrl, type = 'dissolve', duration = null, isCurrent = () => true) {
+    static async switchBackground(overlayEl, newImageUrl, type = 'dissolve', duration = null, isCurrent = () => true,
+        { start } = {}) {
         if (!overlayEl || !newImageUrl) return;
 
         const run = this._start(overlayEl);
         const { signal } = run;
         let video;
-        let promote;
+        let revealed = false;
         try {
             // Load video off-screen; the outgoing background stays visible until the incoming media is ready.
-            video = VNPreloader.isVideo(newImageUrl) ? await this._loadVideo(newImageUrl, signal) : null;
+            if (VNPreloader.isVideo(newImageUrl)) video = await this._loadVideo(newImageUrl, signal);
+            else await VNPreloader.ready(newImageUrl, null, signal);
             const oldBg = overlayEl.querySelector('.vn-bg-layer');
             if (signal.aborted || !isCurrent() || !oldBg) return;
             duration = duration || this.BG_DURATIONS[type] || 1000;
@@ -181,49 +256,57 @@ class VNTransitions {
             newBg.className = 'vn-bg-layer vn-bg-transitioning';
             newBg.style.visibility = 'hidden';
             newBg.style.transform = oldBg.style.transform;
-            if (video) {
-                newBg.style.inset = '-15px';
-                newBg.appendChild(video);
-            } else newBg.style.backgroundImage = cssUrl(newImageUrl);
+            if (video) newBg.appendChild(video);
+            else newBg.style.backgroundImage = cssUrl(newImageUrl);
             oldBg.insertAdjacentElement('afterend', newBg);
 
-            promote = () => {
+            const promote = () => {
                 newBg.className = 'vn-bg-layer';
                 newBg.style.visibility = '';
                 if (oldBg.parentNode) { this.releaseVideos(oldBg); oldBg.remove(); }
             };
-            signal.addEventListener('abort', promote, { once: true });
+            const reveal = () => {
+                if (revealed) return;
+                revealed = true;
+                start?.();
+            };
+            signal.addEventListener('abort', () => {
+                if (revealed) promote();
+                else newBg.remove();
+            }, { once: true });
             try {
                 const { playPixiBackground } = await import('./vn-pixi-transitions.js');
-                if (!signal.aborted) await playPixiBackground(newBg, newImageUrl, video, type, duration, signal);
+                if (!signal.aborted) await playPixiBackground(newBg, newImageUrl, video, type, duration, signal, reveal);
             } catch (error) {
                 if (!signal.aborted) console.error('VN: Pixi background transition failed', error);
             }
+            if (!revealed && !signal.aborted && isCurrent()) {
+                // Keep native playback for animated images and use a fade when Pixi fails to start.
+                const fade = newBg.animate([{ opacity: 0 }, { opacity: 1 }], { duration, fill: 'both' });
+                newBg.style.visibility = '';
+                reveal();
+                await waitForAnimationAssets(fade.finished, { signal });
+                fade.cancel();
+            }
+            if (!signal.aborted && isCurrent()) {
+                promote();
+                reveal();
+            } else if (!signal.aborted) {
+                newBg.remove();
+            }
         } finally {
-            if (!signal.aborted) promote?.();
             if (video && !video.isConnected) this.releaseVideos(video);
             this._finish(overlayEl, run);
         }
     }
 
-    /** Same element VNSceneBackground.applyBackground builds for a video background; resolves once data is loaded (max 2.5 s). */
-    static prepareVideo(url) { return this._loadVideo(url); }
+    /** Prepare the video element used by the live scene before starting its transition. */
+    static prepareVideo(url, signal) { return this._loadVideo(url, signal); }
 
     static async _loadVideo(url, signal) {
         const video = createBackgroundVideo(url);
         video.preload = 'auto';
-        if (!signal?.aborted) await new Promise(resolve => {
-            const listeners = new AbortController();
-            const finish = () => {
-                clearTimeout(timer);
-                listeners.abort();
-                resolve();
-            };
-            const timer = setTimeout(finish, 2500);
-            video.addEventListener('loadeddata', finish, { signal: listeners.signal });
-            video.addEventListener('error', finish, { signal: listeners.signal });
-            signal?.addEventListener('abort', finish, { signal: listeners.signal });
-        });
+        await waitForVideoFrame(video, { signal, timeoutMs: signal ? undefined : 2500 }).catch(() => {});
         if (!signal?.aborted) video.play().catch(() => {});
         return video;
     }
@@ -252,8 +335,13 @@ class VNTransitions {
         } finally { this._finish(overlayEl, run); }
     }
 
-    static async stage(overlay, timing, swap, media) {
+    static async stage(overlay, timing, swap) {
         if (timing.type === 'orbit') return VNStageTransition.run(overlay, timing, swap);
+        if (this.LOOK_TYPES.includes(timing.type)) {
+            if (overlay?.classList.contains('minimized') || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+            if (!document.startViewTransition) return this.cover(overlay, { ...timing, type: 'black' }, swap);
+            return VNStageTransition.run(overlay, timing, swap);
+        }
         if (!overlay?.isConnected) return;
         if (overlay.classList.contains('minimized') || matchMedia('(prefers-reduced-motion: reduce)').matches
             || !document.startViewTransition || !CSS.supports('view-transition-class: vn-teleport-cast')) return swap();
@@ -266,7 +354,7 @@ class VNTransitions {
         };
         try {
             const { playPixiTeleport } = await import('./vn-pixi-transitions.js');
-            if (!run.signal.aborted) await playPixiTeleport(overlay, timing, media, commit, run.signal);
+            if (!run.signal.aborted) await playPixiTeleport(overlay, timing, commit, run.signal);
         } catch (error) {
             if (swapping) throw error;
             if (!run.signal.aborted) console.warn('VN: Pixi teleport skipped:', error.message);
@@ -295,13 +383,20 @@ class VNTransitions {
 
     static _cleanAnimClasses(el) {
         if (!el) return;
-        this._characterRuns.get(el)?.();
+        this._characterRuns.get(el)?.finish();
+        this._characterRuns.delete(el);
+        delete el.dataset.exitPending;
+        if (Object.hasOwn(el.dataset, 'entrancePending')) {
+            delete el.dataset.entrancePending;
+            el.style.visibility = '';
+        }
         stopPortraitMotion(el);
         el.style.removeProperty('--vn-tr-ms');
         el.classList.remove(
             'vn-tr-timed',
             'vn-entering', 'vn-exiting',
-            ...this.ENTER_TYPES.map(type => `vn-entering-${type}`)
+            ...this.ENTER_TYPES.map(type => `vn-entering-${type}`),
+            ...Object.keys(PORTRAIT_EXITS).map(type => `vn-exiting-${type}`)
         );
     }
 }

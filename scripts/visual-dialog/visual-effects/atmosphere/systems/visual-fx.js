@@ -10,11 +10,18 @@ import { PixiDrunkEffect } from './effects/drunk-pixi.js';
 import { PixiRainGlassEffect } from './effects/rain-glass-pixi.js';
 import { PixiAdjustableLook, PixiCinematicLook } from './effects/cinematic-look-pixi.js';
 import { PixiStainedGlassEffect } from './effects/stained-glass-pixi.js';
+import { PixiGravityCollapseEffect } from './effects/gravity-collapse-pixi.js';
 import { COLOR_GRADE_EFFECTS, PixiColorGradeEffect } from './effects/color-grade-pixi.js';
 import { sceneTintFilter } from '../../vn-tint-filter.js';
+import { colorCorrectionFilters, temperatureFilter } from '../../vn-color-correction.js';
 import { CosmicEntity } from './effects/cosmic-entity.js';
+import { PixiCosmicHorrorEffect } from './effects/cosmic-horror/cosmic-horror-pixi.js';
+import { PixiHeavenlyPathEffect } from './effects/heavenly-path/heavenly-path-pixi.js';
+import { PixiSpaceRuptureEffect } from './effects/space-rupture/space-rupture-pixi.js';
+import { PixiBacklightEffect } from './effects/backlight-pixi.js';
+import { PixiPlanesEffect } from './effects/planes-pixi.js';
 import { VISUAL_EFFECT_SETTINGS } from '../config/visual-effect-settings.js';
-import { normalizeVisualEffect, resolveVisualStyleEffect } from '../config/visual-types.js';
+import { normalizeVisualEffect, resolveVisualStyleEffect, supportsVisualForeground } from '../config/visual-types.js';
 
 const FX_LAYERS = ['vn-fx-tint', 'vn-fx-rays', 'vn-fx-edges', 'vn-fx-flash', 'vn-fx-scan'];
 const PAINT_LAYERS = [...FX_LAYERS, 'vn-fx-bloom', 'vn-vignette', 'vn-ground-fog', 'vn-ambient-light', 'vn-fx-grain'];
@@ -26,11 +33,16 @@ const BACKGROUND_EFFECTS = new Map([
     ['vhs', PixiVhsEffect], ['drunk', PixiDrunkEffect],
     ['rain_glass', PixiRainGlassEffect], ['mirror_world', PixiCinematicLook], ['eclipse', PixiCinematicLook],
     ['paper_map', PixiCinematicLook], ['stained_glass', PixiStainedGlassEffect],
-    ['glass_shatter:background', PixiGlassBackgroundEffect]
+    ['glass_shatter:background', PixiGlassBackgroundEffect], ['gravity_collapse', PixiGravityCollapseEffect]
 ]);
 const SCENE_EFFECTS = new Map([
     ['glass_shatter', PixiGlassEffect], ['earthquake', PixiEarthquakeEffect], ['void_breach', PixiVoidBreachEffect],
     ['cosmic_horror:eye', CosmicEntity],
+    ['cosmic_horror', PixiCosmicHorrorEffect],
+    ['heavenly_path', PixiHeavenlyPathEffect],
+    ['space_rupture', PixiSpaceRuptureEffect],
+    ['backlight', PixiBacklightEffect],
+    ['planes', PixiPlanesEffect],
 ]);
 const COLOR_GRADES = new Set(COLOR_GRADE_EFFECTS);
 
@@ -70,6 +82,7 @@ export class VisualFXSystem {
 
         this._syncMonochrome(settings);
         this._syncHologramScan(settings);
+        this._syncFlashlight(settings);
         this.setLayerAppearance(settings);
         this.setBackgroundEnabled(settings.visualBackground !== false);
         const Effect = SCENE_EFFECTS.get(styleEffect) ?? (BACKGROUND_EFFECTS.has(styleEffect) ? null : SCENE_EFFECTS.get(styleType));
@@ -86,6 +99,7 @@ export class VisualFXSystem {
         this._syncForeground(settings);
         this._syncMonochrome(settings);
         this._syncHologramScan(settings);
+        this._syncFlashlight(settings);
         this._effect?.setSettings?.(settings);
         this._backgroundEffect?.setSettings?.(settings);
         this._grade?.setSettings(settings);
@@ -93,7 +107,7 @@ export class VisualFXSystem {
 
     _syncForeground({ visualForeground = false } = {}) {
         const active = this._visual !== 'none' && !this._overlayEl?.classList.contains('vn-lite');
-        this._overlayEl?.classList.toggle('vn-visual-fg', active && visualForeground === true);
+        this._overlayEl?.classList.toggle('vn-visual-fg', active && visualForeground === true && supportsVisualForeground(this._visual));
     }
 
     _syncMonochrome({ monochromeAmount = 100 }) {
@@ -112,10 +126,25 @@ export class VisualFXSystem {
         else style.removeProperty('--vn-hologram-scan-color');
     }
 
-    setLayerAppearance({ visualLayerStrength: strength = 100, visualTintColor: color = '#ffffff', visualTintStrength: amount = 0 }) {
+    _syncFlashlight({
+        flashlightTilt = VISUAL_EFFECT_SETTINGS.flashlightTilt.initial,
+        flashlightWidth = VISUAL_EFFECT_SETTINGS.flashlightWidth.initial,
+    }) {
+        if (this._visual !== 'flashlight') return;
+        const { style } = this._overlayEl;
+        style.setProperty('--vn-flashlight-tilt', `${flashlightTilt}deg`);
+        style.setProperty('--vn-flashlight-width', flashlightWidth / 100);
+    }
+
+    setLayerAppearance({
+        visualLayerStrength: strength = 100, visualTintColor: color = '#ffffff', visualTintStrength: amount = 0,
+        visualBrightness: brightness, visualContrast: contrast, visualSaturation: saturation, visualTemperature: temperature,
+    }) {
         const overlay = this._overlayEl;
         if (!overlay || this._visual === 'none') return;
         overlay.style.setProperty('--vn-visual-layer-tint', sceneTintFilter(color, amount));
+        const grade = colorCorrectionFilters({ brightness, contrast, saturation }, temperatureFilter(temperature));
+        overlay.style.setProperty('--vn-visual-layer-grade', grade.join(' '));
         if (strength === 100) {
             this._clearStrength();
             return;
@@ -184,8 +213,11 @@ export class VisualFXSystem {
         this._stopBackgroundEffects();
         this._clearStrength();
         this._overlayEl?.style.removeProperty('--vn-visual-layer-tint');
+        this._overlayEl?.style.removeProperty('--vn-visual-layer-grade');
         this._overlayEl?.style.removeProperty('--vn-monochrome-filter');
         this._overlayEl?.style.removeProperty('--vn-hologram-scan-color');
+        this._overlayEl?.style.removeProperty('--vn-flashlight-tilt');
+        this._overlayEl?.style.removeProperty('--vn-flashlight-width');
         this._overlayEl?.classList.remove('vn-visual-fg');
         this._cues.stop();
 
@@ -217,24 +249,25 @@ export class VisualFXSystem {
     _setSceneLayers(overlay) {
         if (overlay && this._scenePaint?.overlay === overlay) return;
         this._scenePaint?.renderer?.stop();
-        this._scenePaint?.overlay.classList.remove('vn-fx-pixi');
         this._scenePaint = null;
         if (!overlay) return;
 
-        overlay.classList.add('vn-fx-pixi');
         const paint = this._scenePaint = { overlay };
         void import('./effects/scene-layers/pixi-scene-layers.js').then(async ({ PixiSceneLayers }) => {
             if (this._scenePaint !== paint) return;
             paint.renderer = new PixiSceneLayers();
             await paint.renderer.start(overlay);
         }).catch(error => {
-            if (this._scenePaint === paint) console.error('VN: Pixi scene layers failed to start', error);
+            if (this._scenePaint !== paint) return;
+            paint.renderer?.stop();
+            console.error('VN: Pixi scene layers failed to start', error);
         });
     }
 
     _ensureFXLayers(overlayEl) {
         const bgLayer = overlayEl.querySelector('.vn-bg-layer');
-        const insertRef = bgLayer?.nextSibling || null;
+        const background = bgLayer?.closest('.vn-orbit-stage, .vn-frame-media') ?? bgLayer;
+        const insertRef = background?.parentElement === overlayEl ? background.nextSibling : null;
 
         for (const cls of FX_LAYERS) {
             if (!overlayEl.querySelector(`.${cls}`)) {

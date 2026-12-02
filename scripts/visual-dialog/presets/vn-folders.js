@@ -55,6 +55,48 @@ export class VNFolders {
         return folder;
     }
 
+    /** Resolve the source tree in one store write. Stable IDs let subsequent imports reuse it. */
+    static async importTree(folders) {
+        const source = new Map();
+        for (const folder of folders) {
+            if (typeof folder?.id === 'string' && folder.id && typeof folder.name === 'string') {
+                const { id, name, parentId } = folder;
+                source.set(id, { id, name, parentId });
+            }
+        }
+        const ids = new Map([...source.keys()].map(id => {
+            const safe = /^[A-Za-z0-9_-]{1,64}$/.test(id) && !Object.hasOwn(Object.prototype, id) && id !== 'prototype';
+            return [id, safe ? id : foundry.utils.randomID()];
+        }));
+        if (!ids.size) return ids;
+
+        const now = Date.now();
+        await VNStore.mutate(this.SETTING_KEY, draft => {
+            const pending = new Map([...source].filter(([id]) => !Object.hasOwn(draft, ids.get(id))));
+            if (!pending.size) return VNStore.SKIP;
+            for (const id of pending.keys()) {
+                // Walk toward an existing ancestor, then create the chain from parent to child.
+                // Removing visited entries also breaks cycles in malformed source trees.
+                const chain = [];
+                let ancestor = id;
+                while (pending.has(ancestor)) {
+                    const folder = pending.get(ancestor);
+                    pending.delete(ancestor);
+                    chain.push(folder);
+                    ancestor = folder.parentId;
+                }
+                const mapped = ids.get(ancestor) ?? ancestor;
+                let parentId = typeof mapped === 'string' && Object.hasOwn(draft, mapped) ? mapped : null;
+                for (const folder of chain.reverse()) {
+                    const localId = ids.get(folder.id);
+                    draft[localId] = { id: localId, name: folder.name, parentId, createdAt: now, updatedAt: now };
+                    parentId = localId;
+                }
+            }
+        });
+        return ids;
+    }
+
     static async rename(id, name) {
         await VNStore.mutate(this.SETTING_KEY, draft => {
             if (!draft[id]) return VNStore.SKIP;

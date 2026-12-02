@@ -34,6 +34,8 @@ export class PixiSceneLayers {
             return;
         }
         this.renderer = renderer;
+        this.maxBitmapEdge = Math.min(context.getParameter(context.MAX_TEXTURE_SIZE),
+            context.getParameter(context.MAX_RENDERBUFFER_SIZE), ...context.getParameter(context.MAX_VIEWPORT_DIMS));
         canvas.addEventListener('webglcontextlost', () => {
             console.error('VN: Pixi scene layers WebGL context lost');
             this.stop();
@@ -86,7 +88,10 @@ export class PixiSceneLayers {
             }
             const resolution = window.devicePixelRatio;
             const key = material && JSON.stringify([material.definition, resolution]);
-            if (entry.key === key && entry.track === material?.track) continue;
+            if (entry.key === key && entry.track === material?.track) {
+                this.#syncMotion(entry);
+                continue;
+            }
             entry.key = key;
             entry.track = material?.track;
             if (material) void this.#load(entry, material, resolution);
@@ -95,8 +100,14 @@ export class PixiSceneLayers {
     }
 
     async #load(entry, material, resolution) {
-        const request = entry.request = {};
         const { definition: { width, height, paint, label, padding, patterns }, track } = material;
+        const largestEdge = Math.max(width + 2 * padding, height + 2 * padding,
+            ...patterns.map(pattern => Math.max(pattern.width, pattern.height)));
+        if (Math.ceil(largestEdge * resolution) > this.maxBitmapEdge) {
+            this.#release(entry);
+            return;
+        }
+        const request = entry.request = {};
         try {
             const [base, ...images] = await Promise.all([
                 bakeSceneMaterial(width, height, paint, label, resolution, padding),
@@ -122,13 +133,8 @@ export class PixiSceneLayers {
                     motion.appendChild(canvas);
                     const animation = new Animation(new KeyframeEffect(canvas, pattern.frames, track.effect.getTiming()), track.timeline);
                     entry.animations.push(animation);
-                    animation.startTime = track.startTime;
-                    if (track.startTime === null) {
-                        animation.currentTime = track.currentTime;
-                        if (track.playState === 'paused') animation.pause();
-                        else animation.play();
-                    }
                 }
+                this.#syncMotion(entry);
             }
             entry.element.prepend(...children);
             entry.element.classList.add(paintedClass);
@@ -136,6 +142,24 @@ export class PixiSceneLayers {
             if (entry.request !== request) return;
             console.error('VN: Pixi scene material failed', error);
             this.#release(entry);
+        }
+    }
+
+    #syncMotion(entry) {
+        if (!entry.animations) return;
+        const { track } = entry;
+        const paused = track.playState === 'paused';
+        if (entry.paused === paused) return;
+        entry.paused = paused;
+        for (const animation of entry.animations) {
+            if (paused) {
+                animation.pause();
+                animation.currentTime = track.currentTime ?? 0;
+            } else if (track.startTime !== null) animation.startTime = track.startTime;
+            else {
+                animation.currentTime = track.currentTime;
+                animation.play();
+            }
         }
     }
 
@@ -176,6 +200,7 @@ export class PixiSceneLayers {
         entry.motion?.remove();
         for (const animation of entry.animations ?? []) animation.cancel();
         entry.canvas = entry.motion = entry.animations = null;
+        entry.paused = undefined;
         entry.element.classList.remove(paintedClass);
     }
 
@@ -189,5 +214,6 @@ export class PixiSceneLayers {
         this.#entries.clear();
         this.renderer?.destroy();
         this.renderer = null;
+        this.surface = null;
     }
 }

@@ -1,31 +1,57 @@
 import { VISUAL_SETTINGS_DEFAULTS, resolveVisualAngle } from '../scene/vn-scene-contract.js';
-import { visualAngleControl, supportsVisualAngle } from '../visual-effects/vn-light-angle.js';
-import { VISUAL_EFFECT_SETTINGS } from '../visual-effects/atmosphere/config/visual-effect-settings.js';
+import { visualAngleControl, supportsVisualAngle, syncVisualAngleControl } from '../visual-effects/vn-light-angle.js';
+import { matchesVisualEffectSetting, VISUAL_EFFECT_SETTINGS } from '../visual-effects/atmosphere/config/visual-effect-settings.js';
+import { VISUAL_COLOR_CONTROLS } from '../visual-effects/atmosphere/config/visual-color-controls.js';
+import { supportsVisualForeground } from '../visual-effects/atmosphere/config/visual-types.js';
 import { escapeHtml } from '../../utils/text.js';
 
+function renderVisualColorControls(state, loc) {
+    return `<fieldset class="vn-frame-group">
+        <legend>${loc('vn.bg.visualColor')}</legend>
+        ${Object.entries(VISUAL_COLOR_CONTROLS).map(([key, { min, max, unit, label }]) => {
+            const value = escapeHtml(state[key] ?? VISUAL_SETTINGS_DEFAULTS[key]);
+            return `<label class="vn-frame-control">
+                <span>${loc(label)}</span>
+                <span class="vn-frame-range">
+                    <input type="range" min="${min}" max="${max}" value="${value}" data-visual-setting="${key}">
+                    <output>${value}${unit}</output>
+                </span>
+            </label>`;
+        }).join('')}
+    </fieldset>`;
+}
+
 function renderEffectControl(key, definition, state, loc) {
-    const { effect, control, initial, label, icon, choices } = definition;
+    const { control, initial, label, icon, choices, min = 0, max = 100, unit = '%' } = definition;
     const value = escapeHtml(state[key] ?? initial);
     const attributes = `data-visual-setting="${key}"`;
-    const row = `data-visual-effect="${effect}"${effect === state.visualEffect ? '' : ' hidden'}`;
+    const visibility = matchesVisualEffectSetting(definition, state.visualEffect) ? '' : ' hidden';
+    if (control === 'toggle') {
+        const checked = state[key] ?? initial;
+        return `<label class="vn-overlay-toggle vn-fxset-toggle vn-visual-effect-control"${visibility}>
+            <i class="fas ${icon}" aria-hidden="true"></i><span>${loc(label)}</span>
+            <input type="checkbox" ${attributes}${checked ? ' checked' : ''}>
+            <span class="vn-toggle-track"></span>
+        </label>`;
+    }
     if (control === 'select') {
         const options = Object.entries(choices).map(([id, choice]) =>
             `<option value="${id}"${id === value ? ' selected' : ''}>${escapeHtml(loc(choice))}</option>`).join('');
-        return `<label class="vn-effect-option vn-visual-effect-control" ${row}>
+        return `<label class="vn-effect-option vn-visual-effect-control"${visibility}>
             <span><i class="fas ${icon}" aria-hidden="true"></i> ${loc(label)}</span>
             <select ${attributes}>${options}</select>
         </label>`;
     }
     const field = control === 'color'
         ? `<input type="color" value="${value}" ${attributes}>`
-        : `<input type="range" min="0" max="100" step="1" value="${value}" ${attributes}><output>${value}%</output>`;
-    return `<label class="vn-visual-strength vn-visual-effect-control" ${row}>
+        : `<input type="range" min="${min}" max="${max}" step="1" value="${value}" ${attributes}><output>${value}${unit}</output>`;
+    return `<label class="vn-visual-strength vn-visual-effect-control"${visibility}>
         <i class="fas ${icon}" aria-hidden="true"></i><span>${loc(label)}</span>${field}
     </label>`;
 }
 
 function hasSpecificVisualSettings(effect) {
-    return supportsVisualAngle(effect) || Object.values(VISUAL_EFFECT_SETTINGS).some(definition => definition.effect === effect);
+    return supportsVisualAngle(effect) || Object.values(VISUAL_EFFECT_SETTINGS).some(definition => matchesVisualEffectSetting(definition, effect));
 }
 
 export function renderVisualSettings(state = {}, { scope = 'editor' } = {}) {
@@ -66,11 +92,12 @@ export function renderVisualSettings(state = {}, { scope = 'editor' } = {}) {
                 <input class="vn-visual-background" data-visual-setting="visualBackground" type="checkbox"${state.visualBackground !== false ? ' checked' : ''}>
                 <span class="vn-toggle-track"></span>
             </label>
-            <label class="vn-overlay-toggle vn-fxset-toggle" title="${loc('vn.bg.visualForegroundHint')}">
+            <label class="vn-overlay-toggle vn-fxset-toggle vn-visual-foreground-control" title="${loc('vn.bg.visualForegroundHint')}"${supportsVisualForeground(state.visualEffect) ? '' : ' hidden'}>
                 <i class="fas fa-layer-group" aria-hidden="true"></i><span>${loc('vn.bg.visualForeground')}</span>
                 <input class="vn-visual-foreground" data-visual-setting="visualForeground" type="checkbox"${state.visualForeground === true ? ' checked' : ''}>
                 <span class="vn-toggle-track"></span>
             </label>
+            ${renderVisualColorControls(state, loc)}
         </div>
         <div class="vn-visual-settings-page vn-visual-settings-effect" id="${effectPanelId}" data-visual-scope="effect" hidden>
             ${visualAngleControl(state.visualAngle, state.visualEffect)}
@@ -82,8 +109,9 @@ export function renderVisualSettings(state = {}, { scope = 'editor' } = {}) {
 }
 
 export function updateVisualRange(input) {
-    input.parentElement.querySelector('output').value = input.matches('.vn-visual-angle')
-        ? `${input.valueAsNumber}°` : `${input.valueAsNumber}%`;
+    const key = input.dataset.visualSetting;
+    const unit = input.matches('.vn-visual-angle') ? '°' : (VISUAL_COLOR_CONTROLS[key] ?? VISUAL_EFFECT_SETTINGS[key])?.unit ?? '%';
+    input.parentElement.querySelector('output').value = `${input.valueAsNumber}${unit}`;
 }
 
 export function visualTintColorPatch(input) {
@@ -122,10 +150,12 @@ export function syncVisualSettings(root, state) {
 }
 
 export function syncVisualControlVisibility(root, visualEffect) {
-    const angle = root.querySelector('.vn-visual-angle-control');
-    if (angle) angle.hidden = !supportsVisualAngle(visualEffect);
-    for (const control of root.querySelectorAll('.vn-visual-effect-control')) {
-        control.hidden = control.dataset.visualEffect !== visualEffect;
+    syncVisualAngleControl(root, visualEffect);
+    const foreground = root.querySelector('.vn-visual-foreground-control');
+    if (foreground) foreground.hidden = !supportsVisualForeground(visualEffect);
+    for (const input of root.querySelectorAll('.vn-visual-effect-control [data-visual-setting]')) {
+        const definition = VISUAL_EFFECT_SETTINGS[input.dataset.visualSetting];
+        input.closest('.vn-visual-effect-control').hidden = !matchesVisualEffectSetting(definition, visualEffect);
     }
     syncVisualSettingsScope(root, visualEffect);
 }

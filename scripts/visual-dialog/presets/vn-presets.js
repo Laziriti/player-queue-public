@@ -116,6 +116,7 @@ export class VNPresets {
         const state = new VNSceneState();
         state.fromPayload(source);
         const payload = state.toPayload();
+        if (source.inheritActors === true && source.portraitNameplates == null) delete payload.portraitNameplates;
         let thumbnailData = source.thumbnailData ?? null;
         if (generateThumbnail && !thumbnailData && payload.background && payload.background !== 'none') {
             try { thumbnailData = await this._makeThumbnail(payload.background); } catch {}
@@ -374,21 +375,23 @@ export class VNPresets {
     /**
      * Adds imported presets in one write. `replace` clears the library inside that same write, and only after the
      * incoming data has been validated, so a bad file can never leave the library empty.
+     * `overwriteIds` permits overwrites for specific IDs confirmed by the GM.
      * `transform(p)` adjusts each entry (folder mapping); migrations always run.
      */
-    static async importMany(entries, { overwrite = false, replace = false, transform = null } = {}) {
+    static async importMany(entries, { overwrite = false, overwriteIds = [], replace = false, transform = null } = {}) {
         const clean = this.sanitizeImport(entries);
         if (replace && !clean.length) throw new Error('no valid presets in the data');
+        const confirmed = new Set(overwriteIds);
         const { result } = await VNStore.mutate(this.SETTING_KEY, draft => {
             if (replace) for (const key of Object.keys(draft)) delete draft[key];
             let added = 0;
             for (const p of clean) {
-                if (draft[p.id] && !overwrite) continue;
+                if (Object.hasOwn(draft, p.id) && !overwrite && !confirmed.has(p.id)) continue;
                 const migrated = applyMigrations(p);
                 draft[p.id] = transform ? transform(migrated) : migrated;
                 added++;
             }
-            return added;
+            return added || VNStore.SKIP;
         });
         return result ?? 0;
     }

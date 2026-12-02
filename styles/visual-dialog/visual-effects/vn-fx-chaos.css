@@ -402,7 +402,7 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   VOID BREACH — Разрыв в Пустоту (v3)
+   VOID BREACH — Разрыв в Пустоту
 
    Общие FX-слои — только атмосфера (тинт, края, туман).
    ══════════════════════════════════════════════════════════ */
@@ -414,7 +414,6 @@
         rgba(5, 0, 16, 0.18) 50%,
         rgba(0, 0, 6, 0.38) 100%
     );
-    /* opacity управляется JS через inline style */
     opacity: 0.78;
 }
 
@@ -539,8 +538,7 @@
     100% { opacity: 0.82; }
 }
 
-/* Варианты «Чёрные разрывы», «Прямые разломы» и «Планы стихий» (VISUAL_VARIANTS.void_breach): та же сцена, но почти без фиолетового
-   свечения — сами разрывы (CRACK_DARK в visual-fx.js) тёмные, поэтому и вокруг них меньше цвета */
+/* Less violet ambient light around the dark, straight and elemental openings. */
 :is(.vn-vfx-void_breach-dark, .vn-vfx-void_breach-fissure, .vn-vfx-void_breach-planes) .vn-fx-rays {
     opacity: 0.4;
 }
@@ -561,49 +559,13 @@
 }
 
 
-/* ══════════════════════════════════════════════════════════
-   COSMIC HORROR — Космический Ужас (v2)
-
-   Фикс: никакого scale на контейнере. Глаз выраженнее.
-   Спираль видимее. Концентрические круги расходятся.
-   Всё плавно.
-   ══════════════════════════════════════════════════════════ */
-
-.vn-vfx-cosmic_horror .vn-fx-tint {
-    opacity: 0.8;
-    background:
-        /* Зрачок — чёткий, тёмный */
-            radial-gradient(
-                    circle at 50% 35%,
-                    rgba(0, 0, 0, 1) 0%,
-                    rgba(0, 0, 0, 0.98) 2.5%,
-                    rgba(15, 0, 30, 0.9) 4%,
-                    rgba(40, 0, 60, 0.6) 6%,
-                    transparent 9%
-            ),
-                /* Радужка — цветное кольцо */
-            radial-gradient(
-                    circle at 50% 35%,
-                    transparent 4%,
-                    rgba(80, 0, 140, 0.3) 6%,
-                    rgba(120, 20, 180, 0.4) 8%,
-                    rgba(100, 0, 160, 0.35) 10%,
-                    rgba(60, 0, 100, 0.2) 13%,
-                    rgba(40, 0, 70, 0.1) 16%,
-                    transparent 20%
-            ),
-                /* Внешнее свечение глаза */
-            radial-gradient(
-                    circle at 50% 35%,
-                    transparent 15%,
-                    rgba(60, 0, 100, 0.06) 20%,
-                    rgba(30, 0, 50, 0.03) 30%,
-                    transparent 40%
-            );
-    animation: vnCosmicEyePulse 12s ease-in-out infinite;
-    transition: opacity 2s ease;
+/* Cosmic horror uses a cold background grade under the Pixi atmosphere. */
+.vn-vfx-cosmic_horror:not(.vn-vfx-cosmic_entity) .vn-bg-layer {
+    --vn-bg-color-grade: saturate(0.35) brightness(0.69) contrast(1.08);
+    filter: var(--vn-bg-color-grade);
 }
 
+/* The cosmic entity has its own grade, portrait light and fallback. */
 @keyframes vnCosmicEyePulse {
     0%, 100% { opacity: 0.6; }
     30%      { opacity: 0.8; }
@@ -611,7 +573,7 @@
     85%      { opacity: 0.9; }
 }
 
-.vn-vfx-cosmic_horror .vn-bg-layer {
+.vn-vfx-cosmic_entity .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.2) brightness(0.5) contrast(1.3);
     /* НЕ scale — только filter */
     animation: vnCosmicBgWarp 30s ease-in-out infinite !important;
@@ -623,111 +585,7 @@
     66%      { filter: saturate(0.15) brightness(0.55) contrast(1.25) hue-rotate(-3deg); }
 }
 
-/* ── Спираль — более видимая, с glow ── */
-.vn-vfx-cosmic_horror .vn-fx-rays {
-    opacity: 0.6;
-    background:
-            conic-gradient(
-                    from 0deg at 50% 35%,
-                    transparent 0deg,
-                    rgba(100, 20, 180, 0.15) 10deg,
-                    transparent 20deg,
-                    transparent 45deg,
-                    rgba(80, 0, 160, 0.12) 55deg,
-                    transparent 65deg,
-                    transparent 90deg,
-                    rgba(120, 40, 200, 0.18) 100deg,
-                    transparent 110deg,
-                    transparent 135deg,
-                    rgba(90, 10, 170, 0.1) 145deg,
-                    transparent 155deg,
-                    transparent 180deg,
-                    rgba(110, 30, 190, 0.14) 190deg,
-                    transparent 200deg,
-                    transparent 225deg,
-                    rgba(80, 0, 160, 0.12) 235deg,
-                    transparent 245deg,
-                    transparent 270deg,
-                    rgba(120, 40, 200, 0.16) 280deg,
-                    transparent 290deg,
-                    transparent 315deg,
-                    rgba(90, 10, 170, 0.1) 325deg,
-                    transparent 335deg,
-                    transparent 360deg
-            );
-    animation: vnCosmicSpiralRotate 80s linear infinite;
-    filter: blur(4px);
-    transform-origin: 50% 35%;
-}
-
-@keyframes vnCosmicSpiralRotate {
-    from { transform: rotate(0deg) scale(2.5); }
-    to   { transform: rotate(360deg) scale(2.5); }
-}
-
-/* ── Вторая спираль — противоположная, другой оттенок ── */
-.vn-vfx-cosmic_horror .vn-fx-edges {
-    opacity: 0.35;
-    background:
-            conic-gradient(
-                    from 180deg at 50% 35%,
-                    transparent 0deg,
-                    rgba(40, 80, 140, 0.1) 15deg,
-                    transparent 30deg,
-                    transparent 60deg,
-                    rgba(30, 60, 120, 0.08) 75deg,
-                    transparent 90deg,
-                    transparent 120deg,
-                    rgba(50, 90, 150, 0.1) 135deg,
-                    transparent 150deg,
-                    transparent 180deg,
-                    rgba(35, 70, 130, 0.08) 195deg,
-                    transparent 210deg,
-                    transparent 240deg,
-                    rgba(45, 85, 140, 0.1) 255deg,
-                    transparent 270deg,
-                    transparent 300deg,
-                    rgba(40, 80, 140, 0.08) 315deg,
-                    transparent 330deg,
-                    transparent 360deg
-            );
-    animation: vnCosmicSpiralCounter 110s linear infinite;
-    filter: blur(8px);
-    transform-origin: 50% 35%;
-}
-
-@keyframes vnCosmicSpiralCounter {
-    from { transform: rotate(360deg) scale(3); }
-    to   { transform: rotate(0deg) scale(3); }
-}
-
-/* ── Концентрические круги — расходятся от центра ── */
-.vn-vfx-cosmic_horror .vn-fx-scan {
-    opacity: 0.15;
-    background:
-            repeating-radial-gradient(
-                    circle at 50% 35%,
-                    transparent 0px,
-                    transparent 50px,
-                    rgba(100, 0, 180, 0.06) 51px,
-                    rgba(100, 0, 180, 0.06) 53px,
-                    transparent 54px
-            );
-    animation: vnCosmicRippleExpand 12s linear infinite;
-}
-
-@keyframes vnCosmicRippleExpand {
-    from {
-        background-size: 100% 100%;
-        opacity: 0.15;
-    }
-    to {
-        background-size: 200% 200%;
-        opacity: 0.05;
-    }
-}
-
-.vn-vfx-cosmic_horror .vn-vignette {
+.vn-vfx-cosmic_entity .vn-vignette {
     background: radial-gradient(
             ellipse at center,
             transparent 15%,
@@ -749,16 +607,6 @@
     100% { opacity: 0.7; filter: none; }
 }
 
-.vn-gravity-wave .vn-fx-scan {
-    animation: vnGravityWaveRipple 3s ease-in-out forwards !important;
-}
-
-@keyframes vnGravityWaveRipple {
-    0%   { opacity: 0.15; transform: scale(1); }
-    40%  { opacity: 0.35; transform: scale(1.1); }
-    100% { opacity: 0.15; transform: scale(1); }
-}
-
 .vn-gravity-wave .vn-vignette {
     animation: vnGravityWaveVignette 3s ease-in-out forwards !important;
 }
@@ -769,7 +617,7 @@
     100% { opacity: 1; }
 }
 
-.vn-vfx-cosmic_horror .vn-ambient-light {
+.vn-vfx-cosmic_entity .vn-ambient-light {
     background:
             radial-gradient(circle at 50% 35%, rgba(100, 0, 180, 0.2) 0%, transparent 25%),
             radial-gradient(ellipse at 20% 70%, rgba(60, 0, 120, 0.1) 0%, transparent 30%),
@@ -782,14 +630,14 @@
     100% { opacity: 0.18; }
 }
 
-.vn-vfx-cosmic_horror .vn-character.active .vn-character-img {
+.vn-vfx-cosmic_entity .vn-character.active .vn-character-img {
     filter: brightness(0.75) contrast(1.3) saturate(0.4)
     drop-shadow(0 0 25px rgba(100, 0, 180, 0.4))
     drop-shadow(0 0 60px rgba(60, 0, 120, 0.25))
     drop-shadow(0 5px 20px rgba(0, 0, 0, 0.9)) !important;
 }
 
-.vn-vfx-cosmic_horror .vn-character-glow {
+.vn-vfx-cosmic_entity .vn-character-glow {
     background: radial-gradient(
             ellipse at center,
             rgba(100, 0, 180, 0.35) 0%,
@@ -804,7 +652,7 @@
     100% { opacity: 0.7; }
 }
 
-.vn-vfx-cosmic_horror .vn-ground-fog {
+.vn-vfx-cosmic_entity .vn-ground-fog {
     background: linear-gradient(
             to top,
             rgba(0, 0, 0, 0.6) 0%,
@@ -843,7 +691,7 @@
 
 .vn-vfx-void_breach   .vn-fx-grain,
 .vn-vfx-blood_moon    .vn-fx-grain,
-.vn-vfx-cosmic_horror .vn-fx-grain { opacity: 0.14; }
+.vn-vfx-cosmic_entity .vn-fx-grain { opacity: 0.14; }
 
 .vn-vfx-apocalypse    .vn-fx-grain { opacity: 0.11; }
 
@@ -972,10 +820,7 @@
 }
 
 
-/* ── COSMIC HORROR · Глаз и спираль ──
-   Базовый вид (all) — оба мотива сразу. «Глаз» оставляет только зрачок: он моргает и водит взглядом.
-   «Спираль» убирает глаз: остаются закрученные рукава и расходящиеся круги, но заметнее, чем вместе с глазом. */
-
+/* Cosmic entity and CSS fallback. */
 .vn-vfx-cosmic_horror-eye .vn-fx-rays,
 .vn-vfx-cosmic_horror-eye .vn-fx-edges,
 .vn-vfx-cosmic_horror-eye .vn-fx-scan {
@@ -1007,6 +852,26 @@
     animation: vnCosmicEyeBlink 11s ease-in-out infinite;
 }
 
+.vn-vfx-cosmic_entity:not(.vn-cosmic-entity-fallback) .vn-fx-tint {
+    background: none;
+}
+
+.vn-vfx-cosmic_entity:not(.vn-cosmic-entity-fallback) .vn-fx-tint > .vn-fx-before {
+    visibility: hidden;
+}
+
+.vn-pixi-background.vn-cosmic-entity-pixi { z-index: 2; }
+
+.vn-vfx-cosmic-entity-void_eye .vn-bg-layer {
+    --vn-bg-color-grade: saturate(0.32) brightness(0.35) contrast(1.12);
+    filter: var(--vn-bg-color-grade);
+    animation: none !important;
+}
+
+.vn-vfx-cosmic-entity-void_eye .vn-character-glow {
+    background: radial-gradient(ellipse at center, rgba(81, 139, 242, 0.24), rgba(56, 51, 154, 0.13) 41%, transparent 67%) !important;
+}
+
 @keyframes vnCosmicEyeBlink {
     0%, 41%, 46%, 82%, 85%, 100% { clip-path: polygon(0.0% 50.0%, 7.1% 36.7%, 14.3% 25.5%, 21.4% 16.3%, 28.6% 9.2%, 35.7% 4.1%, 42.9% 1.0%, 50.0% 0.0%, 57.1% 1.0%, 64.3% 4.1%, 71.4% 9.2%, 78.6% 16.3%, 85.7% 25.5%, 92.9% 36.7%, 100.0% 50.0%, 92.9% 63.3%, 85.7% 74.5%, 78.6% 83.7%, 71.4% 90.8%, 64.3% 95.9%, 57.1% 99.0%, 50.0% 100.0%, 42.9% 99.0%, 35.7% 95.9%, 28.6% 90.8%, 21.4% 83.7%, 14.3% 74.5%, 7.1% 63.3%); }
     43.5%, 83.5%                  { clip-path: polygon(0.0% 50.0%, 7.1% 49.7%, 14.3% 49.4%, 21.4% 49.2%, 28.6% 49.0%, 35.7% 48.9%, 42.9% 48.8%, 50.0% 48.8%, 57.1% 48.8%, 64.3% 48.9%, 71.4% 49.0%, 78.6% 49.2%, 85.7% 49.4%, 92.9% 49.7%, 100.0% 50.0%, 92.9% 50.3%, 85.7% 50.6%, 78.6% 50.8%, 71.4% 51.0%, 64.3% 51.1%, 57.1% 51.2%, 50.0% 51.2%, 42.9% 51.2%, 35.7% 51.1%, 28.6% 51.0%, 21.4% 50.8%, 14.3% 50.6%, 7.1% 50.3%); }
@@ -1019,61 +884,28 @@
     70%      { translate: 2.6% 1%; }
 }
 
-.vn-vfx-cosmic-entity-mouth .vn-fx-tint {
+.vn-vfx-cosmic-entity-void_mouth .vn-bg-layer {
+    --vn-bg-color-grade: saturate(0.29) brightness(0.32) contrast(1.08);
+    filter: var(--vn-bg-color-grade);
+    animation: none !important;
+}
+
+.vn-vfx-cosmic-entity-mouth { --vn-maw-rim: #4f243c; }
+.vn-vfx-cosmic-entity-void_mouth { --vn-maw-rim: #7551b5; }
+
+.vn-cosmic-entity-fallback:is(.vn-vfx-cosmic-entity-mouth, .vn-vfx-cosmic-entity-void_mouth) .vn-fx-tint {
     background: none;
-    animation: vnCosmicEyePulse 12s ease-in-out infinite;
+    animation: none;
 }
 
-.vn-vfx-cosmic-entity-mouth .vn-fx-tint > .vn-fx-before {
-    display: none;
-}
-
-.vn-vfx-cosmic-entity-eye_mouth .vn-fx-tint {
-    background: radial-gradient(ellipse 24vw 11vw at 50% 27%, rgba(120, 20, 200, 0.28) 0%, rgba(60, 0, 110, 0.09) 55%, transparent 80%);
-}
-
-.vn-cosmic-mouth {
-    position: absolute;
-    z-index: 1;
+.vn-cosmic-entity-fallback:is(.vn-vfx-cosmic-entity-mouth, .vn-vfx-cosmic-entity-void_mouth) .vn-fx-tint > .vn-fx-before {
     left: 50%;
-    top: 53%;
-    width: min(66vw, 100vh);
-    height: auto;
+    top: 37%;
+    width: min(72vw, 125vh);
+    height: min(37vw, 54vh);
     translate: -50% -50%;
-    filter: var(--vn-visual-layer-tint, none);
-    animation: vnCosmicJaw 9s ease-in-out infinite;
-}
-
-.vn-vfx-cosmic-entity-eye_mouth .vn-cosmic-mouth {
-    top: 66%;
-    width: min(60vw, 88vh);
-}
-
-@keyframes vnCosmicJaw {
-    0%, 100% { transform: scale(1, 0.48); }
-    24% { transform: scale(1.015, 0.88); }
-    50% { transform: scale(1.025, 1.48); }
-    74% { transform: scale(1.01, 0.94); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .vn-cosmic-mouth { animation: none; }
-}
-
-.vn-vfx-cosmic_horror-spiral .vn-fx-tint {
-    background: radial-gradient(circle at 50% 35%, rgba(90, 10, 160, 0.3) 0%, rgba(40, 0, 80, 0.12) 22%, transparent 42%);
-}
-
-/* Без глаза спираль единственный мотив: слои с тем же градиентом (background: inherit) складываются и усиливают её */
-.vn-vfx-cosmic_horror-spiral .vn-fx-rays  { opacity: 0.95; }
-.vn-vfx-cosmic_horror-spiral .vn-fx-edges { opacity: 0.8; }
-.vn-vfx-cosmic_horror-spiral .vn-fx-scan  { opacity: 0.4; }
-
-.vn-vfx-cosmic_horror-spiral .vn-fx-rays > .vn-fx-before,
-.vn-vfx-cosmic_horror-spiral .vn-fx-rays > .vn-fx-after,
-.vn-vfx-cosmic_horror-spiral .vn-fx-edges > .vn-fx-before {
-    display: block;
-    position: absolute;
-    inset: 0;
-    background: inherit;
+    background: radial-gradient(ellipse at 50% 48%, #050209 24%, #10071c 48%, var(--vn-maw-rim) 73%, #140c1d 94%);
+    clip-path: polygon(0 43%, 9% 28%, 24% 14%, 33% 17%, 43% 6%, 56% 14%, 67% 9%, 79% 20%, 90% 30%, 100% 47%,
+        93% 59%, 85% 73%, 72% 85%, 60% 89%, 54% 98%, 43% 91%, 37% 96%, 23% 85%, 13% 68%);
+    animation: none;
 }

@@ -8,7 +8,7 @@
     display: block;
     width: 100%;
     transform-origin: bottom center;
-    filter: var(--vn-monochrome-filter, none);
+    filter: var(--vn-portrait-plane-filter, var(--vn-portrait-backlight-filter, var(--vn-monochrome-filter, none)));
     transition: filter var(--vn-tr-fx, 0.8s) ease;
 }
 
@@ -16,7 +16,7 @@
     filter: saturate(0.85) brightness(1.1) contrast(1.05)
             drop-shadow(0 0 2px rgba(200, 235, 255, 0.85))
             drop-shadow(0 0 calc(8px * var(--glass-glow)) rgba(150, 210, 255, calc(0.5 * var(--glass-glow))))
-            var(--vn-monochrome-filter,);
+            var(--vn-portrait-plane-filter, var(--vn-portrait-backlight-filter, var(--vn-monochrome-filter,)));
 }
 
 .vn-character:not(.vn-character-hidden) > .vn-character-fx[data-portrait-ready] > img {

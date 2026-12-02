@@ -4,7 +4,7 @@
 
 import { VNSceneState } from '../../scene/vn-scene-state.js';
 import { VNPresets } from '../../presets/vn-presets.js';
-import { hasActors, sameCast, clearStage, resolveStep, inheritedMusic } from '../../presets/vn-sequence-model.js';
+import { hasActors, retainInheritedStage, resolveStep, inheritedMusic } from '../../presets/vn-sequence-model.js';
 import { VNTransitions } from '../../visual-effects/vn-transitions.js';
 import { buildActorPipsHtml } from './vn-preset-card-html.js';
 import { escapeHtml } from '../../../utils/text.js';
@@ -276,11 +276,7 @@ export class VNSequenceEditor {
             thumbnailData: payload.background === step.background ? step.thumbnailData : undefined,
         });
         updated.id = step.id;
-        // A step that inherits the previous cast keeps doing so unless the cast was actually changed in the form
-        if (step.inheritActors && !hasActors(step)
-            && sameCast(updated, resolveStep(steps, index))) {
-            clearStage(updated);
-        }
+        retainInheritedStage(steps, index, updated);
         steps[index] = updated;
         this._normalizeMusic(updated, steps, index);
         this._loadedStepId = updated.id;

@@ -1,6 +1,7 @@
 import { PixiBackgroundEffect } from './background/pixi-background-effect.js';
 import { EffectProgress } from './effect-progress.js';
 import { VISUAL_EFFECT_SETTINGS } from '../../config/visual-effect-settings.js';
+import { sceneIntroClock } from '../../../scene-intro.js';
 
 const { floodColor, floodLevel, eclipsePhase, mirrorWorldColor } = VISUAL_EFFECT_SETTINGS;
 
@@ -24,6 +25,7 @@ export class PixiAdjustableLook {
             canvasClass: 'vn-grade-pixi vn-adjustable-look-pixi',
             animate: (mesh, now) => mesh.renderAdjustable(this.flood, this.progress.at(now),
                 this.progress.reducedMotion.matches ? 0 : now / 1000, this.tint),
+            isAnimating: () => this.progress.active,
             continuous: false
         });
         this.effect.start(overlay);
@@ -56,23 +58,12 @@ export class PixiCinematicLook {
         const eclipse = type === 'eclipse';
         const sun = eclipse && variant === 'sun';
         const paper = type === 'paper_map';
-        const duration = eclipse ? (sun ? 7400 : 6100) : paper ? 3500 : 2500;
+        const duration = eclipse ? (sun ? 7.4 : 6.1) : paper ? 3.5 : 2.5;
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
         // One clock for both layers of a dissolve. Replacing or resizing the media keeps the look.
-        let started;
+        const elapsed = sceneIntroClock(overlay);
+        let painted = false;
         let settled = reducedMotion;
-        const settleAfter = () => {
-            clearTimeout(this.settle);
-            this.settle = setTimeout(() => {
-                settled = true;
-                overlay.classList.add(settledClass);
-            }, duration);
-        };
-        const play = () => {
-            started = performance.now();
-            this.effect.drawFor(duration + 100);
-            settleAfter();
-        };
         this.overlay = overlay;
         this.type = type;
         this.setSettings(settings);
@@ -82,23 +73,21 @@ export class PixiCinematicLook {
                 : (await import('./cinematic-look-pixi-mesh.js')).CinematicLookPixiMesh,
             canvasClass: paper ? 'vn-grade-pixi vn-paper-map-pixi' : 'vn-grade-pixi vn-cinematic-pixi',
             animate: (mesh, now) => {
-                const elapsed = now - (started ?? now);
-                const phase = settled ? 1 : Math.min(1, Math.max(0, elapsed / duration));
+                const phase = settled ? 1 : painted ? Math.min(1, elapsed(now) / duration) : 0;
                 mesh.render(phase, eclipse, sun, this.mirrorTint);
+                if (!settled && phase === 1) {
+                    settled = true;
+                    overlay.classList.add(settledClass);
+                    this.effect.continuous = false;
+                }
             },
             mount: (canvas, layer) => {
                 layer.appendChild(canvas);
-                if (started === undefined && !settled) play();
+                painted = true;
             },
-            continuous: false
+            continuous: !reducedMotion
         });
-        if (reducedMotion) {
-            overlay.classList.add(settledClass);
-        } else if (eclipse || paper) {
-            settleAfter();
-        } else {
-            play();
-        }
+        if (reducedMotion) overlay.classList.add(settledClass);
         this.effect.start(overlay);
     }
 
@@ -111,7 +100,6 @@ export class PixiCinematicLook {
     }
 
     stop() {
-        clearTimeout(this.settle);
         this.overlay?.classList.remove(settledClass);
         this.effect?.stop();
     }

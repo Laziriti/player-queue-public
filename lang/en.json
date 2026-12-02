@@ -189,6 +189,27 @@
     "randomizePortraitFxPhase": {
       "name": "Vary portrait effect phases",
       "hint": "Each character starts at a different point in the effect loop. Turn this off to start matching effects at the same phase."
+    },
+    "rememberNameplatesAll": {
+      "name": "Remember for all actors",
+      "hint": "Save frame, font, and color changes for any actor."
+    },
+    "rememberNameplatesLinked": {
+      "name": "Remember for linked tokens",
+      "hint": "Save changes for tokens linked to their actors. Actor cards use the prototype token."
+    },
+    "rememberNameplatesPlayers": {
+      "name": "Remember for player characters",
+      "hint": "Save changes for actors assigned as characters to non-GM users."
+    },
+    "editSceneDefaults": {
+      "name": "Personal defaults",
+      "hint": "Characters, background, framing, effects, and music.",
+      "label": "Configure"
+    },
+    "overridePresetsWithSceneDefaults": {
+      "name": "Apply to presets",
+      "hint": "Apply personal defaults when loading and launching presets, including sequence steps. Save a preset explicitly to write the changes to it."
     }
   },
   "fxFilters": {
@@ -240,9 +261,7 @@
       "sizeDecrease": "Smaller",
       "sizeReset": "Reset",
       "sizeIncrease": "Larger",
-      "sizeSettings": "Settings",
-      "fxSettings": "Frame settings",
-      "fxSettingsHeader": "Frame"
+      "sizeSettings": "Settings"
     },
     "help": {
       "btnTitle": "Scene controls help",
@@ -379,8 +398,6 @@
         "graveyard": "Graveyard",
         "fadingLights": "Fading lights",
         "shadowWhispers": "Whispering shadows",
-        "eyeSpiral": "Eye and spiral",
-        "spiral": "Spiral",
         "drunk": "Drunk",
         "tipsy": "Tipsy",
         "wasted": "Wasted",
@@ -396,7 +413,21 @@
         "entity": "Entity",
         "glassCrack": "Crack",
         "glassShards": "Shattered glass",
-        "glassBackground": "Shattered background"
+        "glassBackground": "Shattered background",
+        "heavenlyAngels": "Angelic Gates",
+        "heavenlyPortal": "Astral Portal",
+        "heavenlyAscension": "Celestial Ascension",
+        "ruptureMaw": "The Black Maw",
+        "ruptureFracture": "Reality Fracture",
+        "ruptureJade": "Heaven-Severing Cut",
+        "cosmicHorizon": "Silent Horizon",
+        "cosmicDepth": "Impossible Depth",
+        "cosmicExtinction": "Dying Light",
+        "etherealPlane": "Ethereal Plane",
+        "astralPlane": "Astral Plane",
+        "shadowPlane": "Shadow Plane",
+        "feyPlane": "Fey Plane",
+        "deepEtherealPlane": "Deep Ethereal"
       },
       "groups": {
         "basic": "Basic",
@@ -449,7 +480,6 @@
         "divine": "✨ Divine",
         "sacred": "🕊️ Sacred",
         "dream": "💫 Dream",
-        "ethereal": "🔮 Ethereal plane",
         "eldritch": "🐙 Eldritch",
         "dark": "🌑 Dark ritual",
         "corruption": "💀 Corruption",
@@ -499,7 +529,14 @@
         "eldritchFamily": "🐙 Eldritch depths",
         "catastropheFamily": "🌋 Catastrophes",
         "warmthFamily": "🎉 Warmth and celebration",
-        "monochrome": "◐ Monochrome"
+        "monochrome": "◐ Monochrome",
+        "flashlight": "Flashlight Beam",
+        "fluorescent": "Fluorescent Light",
+        "gravityCollapse": "Gravitational Collapse",
+        "heavenlyPath": "Heavenly Path",
+        "spaceRupture": "Space Rupture",
+        "backlight": "Backlight Burst",
+        "planes": "Planes"
       },
       "searchPlaceholder": "Search effects…",
       "visualAngle": "Effect angle",
@@ -522,9 +559,8 @@
         "snowDepth": "Snowdrift height",
         "floodColor": "Water color",
         "cosmicEntity": "Entity type",
-        "entityEye": "Eye",
+        "entityEye": "Living Eye",
         "entityMouth": "Mouth",
-        "entityEyeMouth": "Eye and mouth",
         "monochromeAmount": "Desaturation",
         "glassCrackSize": "Crack reach",
         "glassShardSize": "Shard size",
@@ -532,12 +568,28 @@
         "glassShardMedium": "Medium",
         "glassShardLarge": "Large",
         "mirrorWorldColor": "Wave and reflection color",
-        "hologramScanColor": "Scanline color"
+        "hologramScanColor": "Scanline color",
+        "flashlightTilt": "Beam tilt",
+        "gravitySize": "Black Hole Size",
+        "gravityRefraction": "Lensing Strength",
+        "gravityRingColor": "Ring Color",
+        "entityVoidEye": "Eye of the Void",
+        "entityVoidMouth": "Maw of the Void",
+        "ruptureLength": "Rupture Span",
+        "ruptureAperture": "Opening Width",
+        "ruptureRefraction": "Background Displacement",
+        "cosmicHorizonOffset": "Horizon Offset",
+        "cosmicLightRemaining": "Remaining Star Field",
+        "voidBreachLimit": "Max. open breaches",
+        "astralParallax": "Mouse parallax",
+        "flashlightWidth": "Beam width"
       },
       "visualSettingsScope": {
         "general": "General",
         "effect": "For this effect"
-      }
+      },
+      "flashlightSource": "Flashlight position",
+      "flashlightSourceHint": "Moves the flashlight along the edge of the screen. 0° is top centre and 45° is top right."
     },
     "sounds": {
       "header": "Sounds",
@@ -586,7 +638,6 @@
       "particleWind": "Wind",
       "windCalm": "calm",
       "particleGusts": "Wind gusts",
-      "look": "Background look",
       "otherSource": "Other source",
       "emptyFolder": "No backgrounds in this folder yet",
       "emptyFolderHint": "Put images or videos here or pick another folder.",
@@ -607,7 +658,8 @@
       "particleSolidTexture": "Solid texture",
       "particleSolidTextureHint": "Makes the texture solid. Layer opacity and particle fades still apply.",
       "visualForeground": "Over portraits and particles",
-      "visualForegroundHint": "Places scene effect layers over portraits and particles so light and textures blend over them."
+      "visualForegroundHint": "Places scene effect layers over portraits and particles so light and textures blend over them.",
+      "visualColor": "Effect color"
     },
     "io": {
       "loadError": "Failed to load presets from {moduleId}: {msg}",
@@ -660,7 +712,8 @@
         "floating": "Floating",
         "mana": "Mana",
         "elements": "Elements",
-        "void": "Void"
+        "void": "Void",
+        "rune_circle": "Rune Circle"
       },
       "groups": {
         "stylization": "Stylization",
@@ -672,7 +725,9 @@
       "psionic": "Psionic",
       "reality_rift": "Reality Rift",
       "marionette": "Marionette",
-      "living_engraving": "Living Engraving"
+      "living_engraving": "Living Engraving",
+      "astral_orbits": "Astral Orbits",
+      "binding_seal": "Binding Seal"
     },
     "dialog": {
       "charFxTitle": "Portrait effect: {name}",
@@ -1091,7 +1146,9 @@
         "drop": "From above",
         "pop": "Scale up",
         "dramatic": "Dramatic",
-        "shadow": "From the shadows"
+        "shadow": "From the shadows",
+        "teleport": "Teleportation",
+        "rift": "From a spatial rift"
       }
     },
     "captionStyle": {
@@ -1117,6 +1174,86 @@
         "bottom": "Bottom",
         "top": "Top, below controls"
       }
+    },
+    "nameplates": {
+      "themes": {
+        "fantasy": "Fantasy",
+        "gothic": "Gothic",
+        "retro": "Retro & Investigations",
+        "other": "Other Nameplates"
+      },
+      "labels": {
+        "heraldry": "Heraldic Shields",
+        "forest": "Woodland Crown",
+        "sands": "Gold of the Dunes",
+        "frost": "Ice Spikes",
+        "rainbow": "Rainbow Ponies",
+        "tides": "Sea Lanterns",
+        "amethyst": "Amethyst Dragons",
+        "thorns": "Crimson Thorns",
+        "bloodRubies": "Blood Rubies",
+        "detective": "Detective ID",
+        "fbi": "FBI Clearance",
+        "hospital": "Patient Chart",
+        "passport": "Passport",
+        "neon": "Neon Palms"
+      },
+      "edit": "Nameplate style",
+      "editTitle": "Nameplate style — {name}",
+      "inherit": "Inherit",
+      "world": "World setting",
+      "frame": "Frame",
+      "font": "Font",
+      "color": "Color",
+      "autoColor": "Frame default",
+      "customColor": "Custom color",
+      "preview": "Nameplate preview",
+      "previewHidden": "Name hidden",
+      "rememberHint": "Changes will be remembered for this actor.",
+      "apply": "Apply",
+      "saveError": "Could not save this actor’s nameplate preferences."
+    },
+    "portraitExit": {
+      "button": "Remove from scene",
+      "title": "Remove from scene · {name}",
+      "types": {
+        "fade": "Fade out",
+        "teleport": "Teleport",
+        "burn": "Incinerate"
+      }
+    },
+    "frame": {
+      "title": "Frame",
+      "color": "Background color",
+      "framing": "Framing",
+      "camera": "Camera movement",
+      "focus": "Focus",
+      "brightness": "Brightness",
+      "contrast": "Contrast",
+      "saturation": "Saturation",
+      "temperature": "Temperature",
+      "fit": "Background fit",
+      "cover": "Fill",
+      "contain": "Fit entire image",
+      "scale": "Background scale",
+      "x": "Horizontal offset",
+      "y": "Vertical offset",
+      "matte": "Matte color",
+      "bars": "Bar height",
+      "zoom": "Slow zoom",
+      "drift": "Slow drift",
+      "inherit": "Use client setting",
+      "off": "Off",
+      "on": "On",
+      "left": "Left",
+      "right": "Right",
+      "shake": "Continuous shake",
+      "blur": "Background blur",
+      "shakeNow": "Shake now",
+      "reset": "Reset frame settings",
+      "resetFraming": "Reset framing",
+      "tintColor": "Tint color",
+      "tintStrength": "Tint strength"
     }
   },
   "settingsApp": {
@@ -1141,6 +1278,10 @@
       "perf": {
         "title": "Performance",
         "desc": "Lighten dialog scenes on a weak computer. This computer only"
+      },
+      "sceneDefaults": {
+        "title": "New scenes",
+        "desc": "Set the defaults for new dialogue scenes in this world."
       }
     },
     "groups": {
@@ -1151,7 +1292,8 @@
       "plate": "Names on the scene",
       "characters": "Characters",
       "files": "Files",
-      "sceneEditor": "Scene editor"
+      "sceneEditor": "Scene editor",
+      "nameplateMemory": "Remember nameplate styles"
     },
     "autosave": "Changes are saved immediately",
     "saved": "Saved",
@@ -1167,6 +1309,10 @@
     "plateDefault": "Default",
     "plateNone": "No plate",
     "fontDefault": "Foundry's own",
-    "nameSample": "Аэлвин Aa"
+    "nameSample": "Аэлвин Aa",
+    "sceneDefaultsReset": "Restore defaults",
+    "sceneDefaultsResetConfirm": "Restore the built-in values for new scenes and turn off applying defaults to presets?",
+    "sceneDefaultsSave": "Save defaults",
+    "sceneDefaultsSaved": "Defaults for new scenes saved."
   }
 }

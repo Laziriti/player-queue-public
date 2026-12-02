@@ -9,21 +9,27 @@ export const COLOR_GRADE_EFFECTS = [
     'moonlight', 'sandstorm', 'frost', 'fog', 'dark', 'abyss',
     'noir', 'memory', 'neon', 'carnival', 'blood_moon', 'sacred:lunar',
     'fire', 'apocalypse', 'hologram', 'storm', 'dream', 'underwater', 'eldritch',
-    'ethereal', 'corruption', 'shadow_intrigue', 'cosmic_horror', 'ghosts',
+    'planes', 'corruption', 'shadow_intrigue', 'cosmic_horror', 'ghosts',
     'void_breach', 'earthquake'
 ];
 
-const gradeAnimations = new Set(['vnCosmicBgWarp', 'vnCorruptionDistort', 'vnIntrigueBgBreath', 'vnEtherealBg',
+const gradeAnimations = new Set(['vnCosmicBgWarp', 'vnCorruptionDistort', 'vnIntrigueBgBreath',
     'vnGhostsBgBreath', 'vnGhostsShadowsBg', 'vnVoidBgSlow']);
-const usesTime = new Set(['heat', 'dream', 'underwater', 'eldritch', 'ethereal', 'corruption', 'shadow_intrigue',
-    'cosmic_horror', 'ghosts', 'void_breach']);
+const usesTime = new Set(['heat', 'dream', 'eldritch', 'corruption', 'shadow_intrigue',
+    'ghosts', 'void_breach']);
 const easeInOut = [0.42, 0, 0.58, 1];
 
 export class PixiColorGradeEffect {
     start(overlay, variant, type, { snowDepth = VISUAL_EFFECT_SETTINGS.snowDepth.initial } = {}) {
         this.snowDepth = type === 'frost' && variant === 'blizzard' ? new EffectProgress(snowDepth) : null;
         const heat = type === 'heat' ? 'ground' : type === 'fire' && variant === 'room' ? 'room' : null;
-        const continuous = usesTime.has(type) || heat === 'room';
+        const underwater = type === 'underwater';
+        const fey = type === 'planes' && variant === 'fey';
+        const sceneMotion = underwater || fey;
+        const motion = sceneMotion ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+        const sceneStart = performance.now();
+        const animatedGrade = usesTime.has(type) || heat === 'room' || (type === 'cosmic_horror' && variant === 'eye');
+        const continuous = motion ? !motion.matches : animatedGrade;
         const flash = overlay.querySelector('.vn-fx-flash');
         const storm = type === 'storm';
         let describeGrade;
@@ -37,14 +43,15 @@ export class PixiColorGradeEffect {
             prepare: (_layout, layer) => ({ layer }),
             animate: (mesh, now, start, state) => {
                 if (this.snowDepth) mesh.uniforms.uSnowDepth = this.snowDepth.at(now);
-                const time = Math.max(0, now - start) / 1000;
+                // Incoming and outgoing backgrounds share the same motion phase during a dissolve.
+                const time = motion?.matches ? 0 : Math.max(0, now - (sceneMotion ? sceneStart : start)) / 1000;
                 const { layer } = state;
                 if (!state.grade || type === 'eldritch') {
                     const style = getComputedStyle(layer);
                     const css = style.getPropertyValue('--vn-bg-color-grade').trim();
                     const distortion = style.getPropertyValue('--vn-bg-distortion').trim();
                     if (css !== state.css || distortion !== state.distortion) {
-                        state.grade = { ...describeGrade(css), distortion, heat };
+                        state.grade = { ...describeGrade(css), distortion, heat, underwater, fey, lighting: type };
                         state.css = css;
                         state.distortion = distortion;
                     }
@@ -55,7 +62,7 @@ export class PixiColorGradeEffect {
                     return;
                 }
                 const current = state.animation?.playState;
-                if (current !== 'running' && current !== 'paused' && continuous && !heat && now >= (state.findAfter ?? 0)) {
+                if (current !== 'running' && current !== 'paused' && animatedGrade && !heat && now >= (state.findAfter ?? 0)) {
                     state.findAfter = now + 200;
                     state.animation = layer.getAnimations().find(a => gradeAnimations.has(a.animationName));
                     state.keys = state.animation?.effect.getKeyframes().map(({ computedOffset, filter }) =>
@@ -68,8 +75,13 @@ export class PixiColorGradeEffect {
                     mesh.render(time, a.grade, b.grade, cubicBezier(easeInOut, (phase - a.at) / (b.at - a.at)));
                 } else mesh.render(time, state.grade);
             },
-            continuous
+            continuous,
+            isAnimating: () => this.snowDepth?.active
         });
+        motion?.addEventListener('change', () => {
+            this.effect.continuous = !motion.matches;
+            this.effect.drawFor(40);
+        }, { signal: this.effect.signal });
         if (storm && flash) {
             this.observer = new MutationObserver(() => this.effect.drawFor(40));
             this.observer.observe(flash, { attributes: true, attributeFilter: ['class'] });

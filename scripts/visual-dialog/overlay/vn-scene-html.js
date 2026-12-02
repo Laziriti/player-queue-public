@@ -11,6 +11,8 @@ import { VNCharFx } from '../visual-effects/character-fx/vn-character-fx.js';
 import { renderVisualSettings } from '../effect-controls/vn-visual-settings-ui.js';
 import { FALLBACK_AVATAR } from '../scene/vn-id-utils.js';
 import { escapeHtml } from '../../utils/text.js';
+import { renderFrameControls } from '../scene/vn-frame-controls.js';
+import { renderFrameLayers } from '../scene/vn-scene-frame.js';
 
 const esc = escapeHtml;
 
@@ -88,12 +90,14 @@ class VNSceneHTML {
         // VNScenePortraits keeps accessible names and titles in sync with visibility after render.
         const known = visibility === 'visible';
         const imgHTML = `<img class="vn-character-img" src="${esc(imgSrc)}" alt="${known ? esc(token.name) : ''}" loading="lazy" style="--flip-x: ${flipX}">`;
+        const removeLabel = game.user.isGM ? esc(game.i18n.localize('vn.portraitExit.button')) : '';
 
-        return `<div class="vn-character ${priorityClass} ${rowClass} ${hiddenClass}" data-token-id="${esc(tokenId)}" data-name="${esc(token.name)}"${known ? ` title="${esc(token.name)}"` : ''} style="${charStyle}">
+        return `<div class="vn-character ${priorityClass} ${rowClass} ${hiddenClass}" data-token-id="${esc(tokenId)}" data-actor-id="${esc(token.actor.id)}" data-name="${esc(token.name)}"${known ? ` title="${esc(token.name)}"` : ''} style="${charStyle}">
             <div class="vn-speaking-indicator"><span></span><span></span><span></span></div>
             ${VNCharFx.wrapHTML(imgHTML)}
             <div class="vn-character-nameplate"><span class="vn-nameplate-text">${esc(displayName)}</span></div>
-            <div class="vn-character-glow"></div>${this.queueMark(pd?.priority)}</div>`;
+            <div class="vn-character-glow"></div>${this.queueMark(pd?.priority)}
+            ${removeLabel ? `<button type="button" class="vn-portrait-remove" aria-haspopup="dialog" title="${removeLabel}" aria-label="${removeLabel}"><i class="fas fa-person-walking-arrow-right" aria-hidden="true"></i></button>` : ''}</div>`;
     }
 
     /** Exclamation badge (request0..2.webp) over the portrait of a character whose player is in the queue. */
@@ -199,16 +203,11 @@ class VNSceneHTML {
         const btn = (cls, icon, title) => `<button type="button" class="vn-toolbar-btn ${cls}" title="${title}"><i class="fas ${icon}"></i></button>`;
 
         const loc = key => game.i18n.localize(key);
-        const toggle = (cls, checked, label, icon) => `<label class="vn-overlay-toggle vn-fxset-toggle"><i class="fas ${icon}"></i><span>${label}</span><input type="checkbox" class="${cls}"${checked ? ' checked' : ''}><span class="vn-toggle-track"></span></label>`;
-        const fxSettings = `<div class="vn-atmo-wrap">
-                    ${btn('vn-fxset-btn', 'fa-sliders', loc('vn.toolbar.fxSettings'))}
-                    <div class="vn-atmosphere-picker vn-fxset-picker" hidden>
-                        <div class="vn-atmosphere-picker-header"><i class="fas fa-sliders"></i> ${loc('vn.toolbar.fxSettingsHeader')}</div>
-                        <div class="vn-fxset-body">
-                            ${toggle('vn-fxset-dimming', state.backgroundOverlay !== false, loc('vn.bg.overlay'), 'fa-circle-half-stroke')}
-                            ${toggle('vn-fxset-vignette', state.vignette !== false, loc('vn.bg.vignette'), 'fa-bullseye')}
-                            ${toggle('vn-fxset-fog', state.groundFog !== false, loc('vn.bg.groundFog'), 'fa-smog')}
-                        </div>
+        const frameSettings = `<div class="vn-atmo-wrap vn-frame-wrap">
+                    ${btn('vn-frame-btn', 'fa-film', loc('vn.frame.title'))}
+                    <div class="vn-atmosphere-picker vn-frame-picker" hidden>
+                        <div class="vn-atmosphere-picker-header"><i class="fas fa-film"></i> ${loc('vn.frame.title')}</div>
+                        ${renderFrameControls(state)}
                     </div>
                 </div>`;
 
@@ -239,7 +238,8 @@ class VNSceneHTML {
                 ${picker('visual', btn('vn-visual-cycle-btn', VNAtmosphere.VISUAL_ICONS[visualType],
                     game.i18n.format('vn.atmosphere.visualButtonTitle', { effect: loc(VNAtmosphere.VISUAL_LABELS[visualType]) })),
                     'fa-wand-sparkles', 'vn.atmosphere.visualHeader', visualPickerItems, 'vn.bg.visualSettings', renderVisualSettings(state, { scope: 'live' }))}
-                ${fxSettings}
+                ${frameSettings}
+                ${btn('vn-frame-shake-now', 'fa-wave-square', loc('vn.frame.shakeNow'))}
                 ${this._scene._generateSoundsWrapHTML()}
                 ${btn('vn-minimize-all-button', 'fa-window-minimize', game.i18n.localize('vn.toolbar.minimizeAll'))}
                 ${btn('vn-minimize-self-button', 'fa-eye-slash', game.i18n.localize('vn.toolbar.minimizeSelf'))}
@@ -265,7 +265,7 @@ class VNSceneHTML {
             state.particlesLayer === 'front' && 'vn-particles-fg',
         ].filter(Boolean).join(' ');
         return `<div id="vn-scene-overlay"${overlayClasses ? ` class="${overlayClasses}"` : ''}>
-            <div class="vn-bg-layer"></div><div class="vn-background-overlay"></div>
+            ${renderFrameLayers()}<div class="vn-background-overlay"></div>
             <div class="vn-fx-tint"></div><div class="vn-fx-rays"></div><div class="vn-fx-edges"></div><div class="vn-fx-scan"></div><div class="vn-fx-flash"></div>
             <div class="vn-vignette"></div><div class="vn-ambient-light"></div><div class="vn-particles"></div><div class="vn-particles vn-particles-upper"></div><div class="vn-ground-fog"></div>
             <div class="vn-fx-bloom"></div>

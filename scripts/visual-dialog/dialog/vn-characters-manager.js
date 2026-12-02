@@ -3,6 +3,9 @@ import { VNSceneState } from '../scene/vn-scene-state.js';
 import { stripDupSuffix, parseActorId, FALLBACK_AVATAR } from '../scene/vn-id-utils.js';
 import { escapeHtml } from '../../utils/text.js';
 import { CHAR_FX, CHAR_FX_GROUPS, CHAR_FX_ICONS, CHAR_FX_VARIANTS, charFxBase, charFxLabelKey, VNCharFx } from '../visual-effects/character-fx/vn-character-fx.js';
+import { cardNameplate, collectCharacterForm, setCardNameplate } from './vn-character-form.js';
+import { promptNameplate } from './vn-nameplate-dialog.js';
+import { nameplatePreferences, rememberedNameplate, remembersNameplate, rememberNameplate } from '../scene/vn-nameplate-preferences.js';
 
 const VIS_ICON  = { visible: 'fa-eye', hidden: 'fa-eye-slash', 'name-hidden': 'fa-user-secret' };
 const VIS_TITLE = { visible: 'vn.dialog.vis.visible', hidden: 'vn.dialog.vis.hidden', 'name-hidden': 'vn.dialog.vis.nameHidden' };
@@ -11,6 +14,11 @@ const CHAR_FX_GROUP_ICONS = { stylization: 'fa-palette', signal: 'fa-wave-square
 
 function charFxButton() {
     return `<button type="button" class="vn-token-fx-btn" title="${game.i18n.format('vn.dialog.charFxTitle', { name: game.i18n.localize('vn.charFx.none') })}" draggable="false"><i class="fas ${CHAR_FX_ICONS.none}"></i></button>`;
+}
+
+function nameplateButton() {
+    const label = escapeHtml(game.i18n.localize('vn.nameplates.edit'));
+    return `<button type="button" class="vn-token-nameplate-btn" title="${label}" aria-label="${label}" draggable="false"><i class="fas fa-id-badge" aria-hidden="true"></i></button>`;
 }
 
 export class VNCharactersManager {
@@ -31,7 +39,7 @@ export class VNCharactersManager {
         this._tokenSearchQuery = '';
     }
 
-    attachListeners(root) {
+    attachListeners(root, { saveNameplatePreferences = true } = {}) {
         this._root = root;
         this._setupDragAndDrop(root);
         this._setupFavoriteHandlers(root);
@@ -39,6 +47,7 @@ export class VNCharactersManager {
         this._setupPoolTabs(root);
         this._setupHideButtons(root);
         this._setupCharFxMenu(root);
+        this._setupNameplateButtons(root, saveNameplatePreferences);
         this._attachCharacterControlListeners(root);
     }
 
@@ -116,6 +125,7 @@ export class VNCharactersManager {
         }
         root.querySelectorAll('.vn-token-option').forEach(el => this._applyCharFxIcon(el, 'none'));
         this._restoreCharFx(root, preset.charFx);
+        this._restoreNameplates(root, preset.portraitNameplates);
     }
 
     applyDefaults(root, state) {
@@ -128,6 +138,7 @@ export class VNCharactersManager {
             this._applyVisIcon(el, vis);
         }
         this._restoreCharFx(root, state.charFx);
+        this._restoreNameplates(root, state.portraitNameplates);
     }
 
     generateTab(tokens, sceneState, entrancesHTML) {
@@ -139,6 +150,7 @@ export class VNCharactersManager {
         const tokensHTML = tokens.map(t => `<div class="vn-token-option" draggable="true" title="${escapeHtml(t.name)}" data-token-id="${escapeHtml(t.id)}" data-actor-id="${escapeHtml(t.actor.id)}" data-type="token" data-visibility="visible" data-name="${escapeHtml(t.name.toLowerCase())}">
             <button type="button" class="vn-token-hide-btn" title="${game.i18n.localize(VIS_TITLE.visible)}" draggable="false"><i class="fas fa-eye"></i></button>
             ${charFxButton()}
+            ${nameplateButton()}
             <div class="vn-token-preview"><img src="${escapeHtml(t.actor.img || t.document.texture.src)}" alt="${escapeHtml(t.name)}" loading="lazy"><div class="vn-token-name">${escapeHtml(t.name)}</div></div></div>`).join('');
 
         const participantTokensHtml = (sceneState?.presetActors || []).map(id => {
@@ -254,6 +266,42 @@ export class VNCharactersManager {
         if (!btn) return;
         btn.querySelector('i').className = `fas ${CHAR_FX_ICONS[id] ?? CHAR_FX_ICONS[charFxBase(id)]}`;
         btn.title = game.i18n.format('vn.dialog.charFxTitle', { name: game.i18n.localize(charFxLabelKey(id)) });
+    }
+
+    _setupNameplateButtons(root, saveNameplatePreferences) {
+        const signal = this._signal;
+        let editing = false;
+        root.addEventListener('click', async event => {
+            const button = event.target.closest('.vn-token-nameplate-btn');
+            const card = button?.closest('.vn-token-option');
+            if (!card?.closest('.vn-token-selector') || editing) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const { actorId, tokenId } = card.dataset;
+            const token = tokenId ? canvas?.tokens?.get(tokenId) : null;
+            const linked = (token?.document?.actorLink ?? game.actors.get(actorId)?.prototypeToken?.actorLink) === true;
+            const preferences = nameplatePreferences();
+            const authored = cardNameplate.get(card) ?? {};
+            editing = true;
+            try {
+                const style = await promptNameplate({
+                    name: card.title,
+                    authored,
+                    personal: rememberedNameplate(preferences, actorId),
+                    remembers: saveNameplatePreferences && remembersNameplate(preferences, actorId, linked),
+                    signal,
+                });
+                if (!style || signal?.aborted || !root.contains(card)) return;
+                setCardNameplate(card, style);
+                if (saveNameplatePreferences) await rememberNameplate(actorId, linked, authored, style);
+            } catch (error) {
+                console.error('VN: Failed to edit a nameplate:', error);
+                ui.notifications.error(game.i18n.localize('vn.nameplates.saveError'));
+            } finally {
+                editing = false;
+                if (button.isConnected) button.focus();
+            }
+        }, { signal });
     }
 
     // One top-layer popover serves every card without being clipped by the dialog's scroll containers.
@@ -607,6 +655,15 @@ export class VNCharactersManager {
         }
     }
 
+    _restoreNameplates(root, styles = {}) {
+        root.querySelectorAll('[data-nameplate-override]').forEach(card => setCardNameplate(card, {}));
+        const { records, remap } = collectCharacterForm(root, { backgroundOnly: true });
+        const mapped = remap(styles);
+        for (const { element, instanceId } of records) if (Object.hasOwn(mapped, instanceId)) {
+            setCardNameplate(element, mapped[instanceId]);
+        }
+    }
+
     _positionSection(position, title, icon, orderInfo = '') {
         return `<div class="vn-position-slot">
             <div class="vn-position-header"><i class="fas ${icon}"></i><span>${title}</span>${orderInfo ? `<span class="vn-order-info">${orderInfo}</span>` : ''}</div>
@@ -620,6 +677,7 @@ export class VNCharactersManager {
         return `<div class="vn-token-option" draggable="true" title="${escapeHtml(actor.name)}" data-actor-id="${escapeHtml(id)}" data-token-id="" data-type="actor" data-visibility="visible" data-name="${escapeHtml(actor.name.toLowerCase())}">
             <button type="button" class="vn-token-hide-btn" title="${game.i18n.localize(VIS_TITLE.visible)}" draggable="false"><i class="fas fa-eye"></i></button>
             ${charFxButton()}
+            ${nameplateButton()}
             <div class="vn-token-preview"><img src="${escapeHtml(img)}" alt="${escapeHtml(actor.name)}" loading="lazy"><div class="vn-token-name">${escapeHtml(actor.name)}</div></div></div>`;
     }
 }

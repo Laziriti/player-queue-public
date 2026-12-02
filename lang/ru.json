@@ -189,6 +189,27 @@
     "randomizePortraitFxPhase": {
       "name": "Разные фазы эффектов портретов",
       "hint": "У каждого персонажа своя точка старта в цикле эффекта. Выключите, чтобы персонажи с одинаковым эффектом начинали цикл с одной фазы."
+    },
+    "rememberNameplatesAll": {
+      "name": "Запоминать для всех актёров",
+      "hint": "Сохраняет изменения рамки, шрифта и цвета для любого актёра."
+    },
+    "rememberNameplatesLinked": {
+      "name": "Запоминать для привязанных токенов",
+      "hint": "Сохраняет изменения, когда токен связан с актёром. Для карточки актёра используется его прототип токена."
+    },
+    "rememberNameplatesPlayers": {
+      "name": "Запоминать для персонажей игроков",
+      "hint": "Сохраняет изменения для актёров, назначенных персонажами пользователей без роли ведущего."
+    },
+    "editSceneDefaults": {
+      "name": "Личные значения по умолчанию",
+      "hint": "Персонажи, фон, кадр, эффекты и музыка.",
+      "label": "Настроить"
+    },
+    "overridePresetsWithSceneDefaults": {
+      "name": "Применять поверх пресетов",
+      "hint": "Подставлять личные значения при загрузке и запуске пресетов, включая шаги кат-сцен. Для записи в пресет сохраните его вручную."
     }
   },
   "fxFilters": {
@@ -240,9 +261,7 @@
       "sizeDecrease": "Уменьшить",
       "sizeReset": "Сброс",
       "sizeIncrease": "Увеличить",
-      "sizeSettings": "Настройка",
-      "fxSettings": "Настройки кадра",
-      "fxSettingsHeader": "Кадр"
+      "sizeSettings": "Настройка"
     },
     "help": {
       "btnTitle": "Подсказка по управлению",
@@ -379,8 +398,6 @@
         "graveyard": "Кладбище",
         "fadingLights": "Гаснущие огни",
         "shadowWhispers": "Шёпот теней",
-        "eyeSpiral": "Глаз и спираль",
-        "spiral": "Спираль",
         "drunk": "Пьяный",
         "tipsy": "Навеселе",
         "wasted": "В стельку",
@@ -396,7 +413,21 @@
         "entity": "Сущность",
         "glassCrack": "Трещина",
         "glassShards": "Разбитое стекло",
-        "glassBackground": "Разбитый фон"
+        "glassBackground": "Разбитый фон",
+        "heavenlyAngels": "Ангельские врата",
+        "heavenlyPortal": "Звёздный портал",
+        "heavenlyAscension": "Небесное вознесение",
+        "ruptureMaw": "Чёрный зев",
+        "ruptureFracture": "Трещина реальности",
+        "ruptureJade": "Рассечение небес",
+        "cosmicHorizon": "Немой горизонт",
+        "cosmicDepth": "Невозможная глубина",
+        "cosmicExtinction": "Угасающий свет",
+        "etherealPlane": "Эфирный план",
+        "astralPlane": "Астральный план",
+        "shadowPlane": "Теневой план",
+        "feyPlane": "Фейский план",
+        "deepEtherealPlane": "Глубокий эфир"
       },
       "groups": {
         "basic": "Базовые",
@@ -449,7 +480,6 @@
         "divine": "✨ Божественное",
         "sacred": "🕊️ Священное",
         "dream": "💫 Сон",
-        "ethereal": "🔮 Эфирный план",
         "eldritch": "🐙 Элдритч",
         "dark": "🌑 Тёмный ритуал",
         "corruption": "💀 Порча",
@@ -499,7 +529,14 @@
         "eldritchFamily": "🐙 Элдритч и бездна",
         "catastropheFamily": "🌋 Катастрофы",
         "warmthFamily": "🎉 Тепло и праздник",
-        "monochrome": "◐ Монохром"
+        "monochrome": "◐ Монохром",
+        "flashlight": "Луч фонаря",
+        "fluorescent": "Люминесцентный свет",
+        "gravityCollapse": "Гравитационный коллапс",
+        "heavenlyPath": "Путь в небеса",
+        "spaceRupture": "Разрыв пространства",
+        "backlight": "Контровая вспышка",
+        "planes": "Планы"
       },
       "searchPlaceholder": "Поиск эффекта…",
       "visualAngle": "Угол эффекта",
@@ -522,9 +559,8 @@
         "snowDepth": "Высота сугробов",
         "floodColor": "Цвет воды",
         "cosmicEntity": "Подтип сущности",
-        "entityEye": "Глаз",
+        "entityEye": "Живой глаз",
         "entityMouth": "Пасть",
-        "entityEyeMouth": "Глаз и пасть",
         "monochromeAmount": "Обесцвечивание",
         "glassCrackSize": "Длина трещин",
         "glassShardSize": "Размер осколков",
@@ -532,12 +568,28 @@
         "glassShardMedium": "Средние",
         "glassShardLarge": "Крупные",
         "mirrorWorldColor": "Цвет волны и отражения",
-        "hologramScanColor": "Цвет полос развёртки"
+        "hologramScanColor": "Цвет полос развёртки",
+        "flashlightTilt": "Наклон луча",
+        "gravitySize": "Размер чёрной дыры",
+        "gravityRefraction": "Сила преломления",
+        "gravityRingColor": "Цвет кольца",
+        "entityVoidEye": "Око пустоты",
+        "entityVoidMouth": "Пасть пустоты",
+        "ruptureLength": "Размах разрыва",
+        "ruptureAperture": "Ширина раскрытия",
+        "ruptureRefraction": "Смещение фона",
+        "cosmicHorizonOffset": "Смещение горизонта",
+        "cosmicLightRemaining": "Остаток звёздного поля",
+        "voidBreachLimit": "Макс. открытых разломов",
+        "astralParallax": "Параллакс от курсора",
+        "flashlightWidth": "Ширина луча"
       },
       "visualSettingsScope": {
         "general": "Общие",
         "effect": "Для эффекта"
-      }
+      },
+      "flashlightSource": "Положение фонаря",
+      "flashlightSourceHint": "Перемещает фонарь по краю экрана. 0° — сверху по центру, 45° — в правом верхнем углу."
     },
     "sounds": {
       "header": "Звуки",
@@ -586,7 +638,6 @@
       "particleWind": "Ветер",
       "windCalm": "штиль",
       "particleGusts": "Порывы ветра",
-      "look": "Оформление фона",
       "otherSource": "Другой источник",
       "emptyFolder": "В этой папке пока нет фонов",
       "emptyFolderHint": "Положите сюда изображения или видео либо выберите другую папку.",
@@ -607,7 +658,8 @@
       "particleSolidTexture": "Плотная текстура",
       "particleSolidTextureHint": "Убирает просвечивание внутри текстуры. Общая непрозрачность и плавное появление частиц действуют отдельно.",
       "visualForeground": "Поверх портретов и частиц",
-      "visualForegroundHint": "Поднимает слои визуального эффекта над портретами и частицами, чтобы свет и текстуры смешивались с их изображением."
+      "visualForegroundHint": "Поднимает слои визуального эффекта над портретами и частицами, чтобы свет и текстуры смешивались с их изображением.",
+      "visualColor": "Цвет эффекта"
     },
     "io": {
       "loadError": "Ошибка загрузки пресетов из {moduleId}: {msg}",
@@ -660,7 +712,8 @@
         "floating": "Парящие",
         "mana": "Мана",
         "elements": "Стихии",
-        "void": "Пустота"
+        "void": "Пустота",
+        "rune_circle": "Рунный круг"
       },
       "groups": {
         "stylization": "Стилизация",
@@ -672,7 +725,9 @@
       "psionic": "Псионик",
       "reality_rift": "Разлом реальности",
       "marionette": "Марионетка",
-      "living_engraving": "Живая гравюра"
+      "living_engraving": "Живая гравюра",
+      "astral_orbits": "Астральные орбиты",
+      "binding_seal": "Печать заточения"
     },
     "dialog": {
       "charFxTitle": "Эффект портрета: {name}",
@@ -1091,7 +1146,9 @@
         "drop": "Сверху",
         "pop": "С увеличением",
         "dramatic": "Драматичное",
-        "shadow": "Из тени"
+        "shadow": "Из тени",
+        "teleport": "Телепортация",
+        "rift": "Из разлома пространства"
       }
     },
     "captionStyle": {
@@ -1117,6 +1174,86 @@
         "bottom": "Снизу",
         "top": "Сверху, под панелями"
       }
+    },
+    "nameplates": {
+      "themes": {
+        "fantasy": "Фэнтези",
+        "gothic": "Готика",
+        "retro": "Ретро и расследования",
+        "other": "Другие плашки"
+      },
+      "labels": {
+        "heraldry": "Гербовые щиты",
+        "forest": "Лесной венец",
+        "sands": "Золото барханов",
+        "frost": "Ледяные шипы",
+        "rainbow": "Радужные пони",
+        "tides": "Морские фонари",
+        "amethyst": "Аметистовые драконы",
+        "thorns": "Багровые шипы",
+        "bloodRubies": "Кровавые рубины",
+        "detective": "Удостоверение детектива",
+        "fbi": "Пропуск ФБР",
+        "hospital": "Карта пациента",
+        "passport": "Паспорт",
+        "neon": "Неоновые пальмы"
+      },
+      "edit": "Оформление имени",
+      "editTitle": "Оформление имени — {name}",
+      "inherit": "Унаследовать",
+      "world": "Настройка мира",
+      "frame": "Рамка",
+      "font": "Шрифт",
+      "color": "Цвет",
+      "autoColor": "Цвет рамки",
+      "customColor": "Свой цвет",
+      "preview": "Предпросмотр имени",
+      "previewHidden": "Имя скрыто",
+      "rememberHint": "Изменённые значения запомнятся для этого актёра.",
+      "apply": "Применить",
+      "saveError": "Не удалось запомнить оформление для актёра."
+    },
+    "portraitExit": {
+      "button": "Убрать со сцены",
+      "title": "Убрать со сцены · {name}",
+      "types": {
+        "fade": "Затухание",
+        "teleport": "Телепортация",
+        "burn": "Испепеление"
+      }
+    },
+    "frame": {
+      "title": "Кадр",
+      "color": "Цвет фона",
+      "framing": "Кадрирование",
+      "camera": "Движение камеры",
+      "focus": "Фокус",
+      "brightness": "Яркость",
+      "contrast": "Контраст",
+      "saturation": "Насыщенность",
+      "temperature": "Температура",
+      "fit": "Вписывание фона",
+      "cover": "Заполнить",
+      "contain": "Показать целиком",
+      "scale": "Масштаб фона",
+      "x": "Сдвиг по горизонтали",
+      "y": "Сдвиг по вертикали",
+      "matte": "Цвет подложки",
+      "bars": "Высота полос",
+      "zoom": "Медленное приближение",
+      "drift": "Плавный дрейф",
+      "inherit": "Как у игрока",
+      "off": "Выкл.",
+      "on": "Вкл.",
+      "left": "Влево",
+      "right": "Вправо",
+      "shake": "Фоновая тряска",
+      "blur": "Размытие фона",
+      "shakeNow": "Встряхнуть сейчас",
+      "reset": "Сбросить настройки кадра",
+      "resetFraming": "Сбросить кадрирование",
+      "tintColor": "Цвет наложения",
+      "tintStrength": "Сила наложения"
     }
   },
   "settingsApp": {
@@ -1141,6 +1278,10 @@
       "perf": {
         "title": "Производительность",
         "desc": "Облегчить диалоговые сцены на слабом компьютере. Только на вашем компьютере"
+      },
+      "sceneDefaults": {
+        "title": "Новые сцены",
+        "desc": "Задайте значения по умолчанию для новых диалоговых сцен в этом мире."
       }
     },
     "groups": {
@@ -1151,7 +1292,8 @@
       "plate": "Имена на сцене",
       "characters": "Персонажи",
       "files": "Файлы",
-      "sceneEditor": "Редактор сцены"
+      "sceneEditor": "Редактор сцены",
+      "nameplateMemory": "Запоминание оформления имён"
     },
     "autosave": "Изменения сохраняются сразу",
     "saved": "Сохранено",
@@ -1167,6 +1309,10 @@
     "plateDefault": "Стандартная",
     "plateNone": "Без плашки",
     "fontDefault": "Как в Foundry",
-    "nameSample": "Аэлвин Aa"
+    "nameSample": "Аэлвин Aa",
+    "sceneDefaultsReset": "Вернуть исходные",
+    "sceneDefaultsResetConfirm": "Вернуть встроенные значения для новых сцен и выключить их применение поверх пресетов?",
+    "sceneDefaultsSave": "Сохранить значения",
+    "sceneDefaultsSaved": "Значения по умолчанию для новых сцен сохранены."
   }
 }

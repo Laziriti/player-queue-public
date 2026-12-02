@@ -593,22 +593,13 @@ export class VNAdventureIOManager {
 
             if (!choice || choice === 'cancel') return;
 
-            const folderOpts = await this._promptFolderImportChoice(folders);
-            if (folderOpts === null) return;
-
-            let added = 0;
             if (choice === 'replace') {
-                // The library is cleared inside the same write that adds the new presets: nothing is lost if the data is bad
-                added = await VNAdventureIO.mergeImport(presets, true, folderOpts, { replace: true });
+                await this._commitImport(root, presets, folders, { overwrite: true, replace: true });
             } else if (choice === 'overwrite') {
-                added = await VNAdventureIO.mergeImport(fresh, false, folderOpts);
-                added += await VNAdventureIO.mergeImport(dupes, true, folderOpts);
+                await this._commitImport(root, [...fresh, ...dupes], folders, { overwriteIds: dupes.map(p => p.id) });
             } else {
-                added = await VNAdventureIO.mergeImport(fresh, false, folderOpts);
+                await this._commitImport(root, fresh, folders);
             }
-            ui.notifications.info(game.i18n.format('vn.dialog.importedPresets', {count: added}));
-            this._hooks.onImported?.(root);
-            this.refreshExportList(root);
         } catch (err) {
             ui.notifications.error(game.i18n.format('vn.dialog.fileReadError', {msg: err.message}));
         }
@@ -643,14 +634,18 @@ export class VNAdventureIOManager {
             if (!choice || choice === 'cancel') return;
         }
 
-        const folderOpts = await this._promptFolderImportChoice(this.moduleFolders);
-        if (folderOpts === null) return;
-
         const presetsToImport = choice === 'new-only' ? fresh : toImport;
         const tags = root.querySelector('#vn-io-import-tags')?.checked ? this._importTags() : [];
-        const added = await VNAdventureIO.mergeImport(presetsToImport, choice === 'overwrite', folderOpts, { tags });
+        await this._commitImport(root, presetsToImport, this.moduleFolders, { overwrite: choice === 'overwrite', tags });
+    }
+
+    async _commitImport(root, presets, folders, { overwrite = false, ...options } = {}) {
+        const folderOpts = await this._promptFolderImportChoice(folders);
+        if (folderOpts === null) return;
+        const added = await VNAdventureIO.mergeImport(presets, overwrite, folderOpts, options);
         ui.notifications.info(game.i18n.format('vn.dialog.importedPresets', {count: added}));
         this._hooks.onImported?.(root);
+        this.refreshExportList(root);
     }
 
     _scanModules(root) {

@@ -1,6 +1,6 @@
 // ============================================================
 // crack-geometry.js — геометрия трещин (чистые функции, без DOM)
-// Общий источник для «Разрыва пустоты», «Землетрясения» (visual-fx.js) и «Треснувшего камня» (vn-character-fx.js).
+// Используется эффектом «Треснувший камень» на портретах.
 //
 // Трещина — не ломаная одной толщины, а дерево разломов: ствол растёт с «инерцией» направления, от него
 // отходят ветки (вероятность падает с глубиной), у веток — тонкие волосяные трещинки. Каждая ветка — гладкая
@@ -126,18 +126,6 @@ export function outlineOf(branch, rnd) {
         area += p.x * q.y - q.x * p.y;
     }
     return area < 0 ? poly.reverse() : poly;
-}
-
-/** Габариты по всем точкам, с запасом под свечение. */
-export function bboxOf(points, margin = 0) {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const p of points) {
-        if (p.x < x0) x0 = p.x;
-        if (p.y < y0) y0 = p.y;
-        if (p.x > x1) x1 = p.x;
-        if (p.y > y1) y1 = p.y;
-    }
-    return { x: Math.floor(x0 - margin), y: Math.floor(y0 - margin), w: Math.ceil(x1 - x0 + margin * 2), h: Math.ceil(y1 - y0 + margin * 2) };
 }
 
 /** «M x y L … Z» для замкнутого многоугольника или «M x y L …» для линии; координаты сдвигаются на (-ox, -oy). */

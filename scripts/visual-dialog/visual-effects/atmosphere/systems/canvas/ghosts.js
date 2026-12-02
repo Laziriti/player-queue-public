@@ -88,7 +88,7 @@ export class GhostSprites {
         }, 570, 105, 24, 1);
         this.heads = [];
         this.abort = new AbortController();
-        imageUrls.forEach(async (url, i) => {
+        this.ready = Promise.all(imageUrls.map(async (url, i) => {
             try {
                 const response = await fetch(url, { signal: this.abort.signal });
                 if (!response.ok) return;
@@ -98,13 +98,15 @@ export class GhostSprites {
             } catch {
                 // The trail still renders if a head fails to load.
             }
-        });
+        }));
     }
 
     destroy() {
-        this.abort.abort();
+        this.stopLoading();
         for (const bitmap of this.heads) bitmap?.close();
     }
+
+    stopLoading() { this.abort.abort(); }
 }
 
 class GhostTrack {

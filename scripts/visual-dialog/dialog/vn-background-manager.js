@@ -301,18 +301,11 @@ export class VNBackgroundManager {
 
     applyState(root, state) {
         this.select(root, state.background);
-        for (const [id, key] of [['background-overlay', 'backgroundOverlay'], ['background-vignette', 'vignette'], ['background-fog', 'groundFog']]) {
-            const input = root.querySelector(`#${id}`);
-            if (input) input.checked = state[key] !== false;
-        }
     }
 
     readState(root) {
         return {
             background: this._checkedValue(root) || null,
-            backgroundOverlay: root.querySelector('#background-overlay')?.checked ?? true,
-            vignette: root.querySelector('#background-vignette')?.checked ?? true,
-            groundFog: root.querySelector('#background-fog')?.checked ?? true,
         };
     }
 
@@ -378,7 +371,7 @@ export class VNBackgroundManager {
     // HTML Generation
     // ══════════════════════════════════════════════════════════
 
-    generateSelector(currentBg = null, currentOverlay = true, currentVignette = true, currentFog = true) {
+    generateSelector(currentBg = null, { manageFolders = true } = {}) {
         const sceneBg = this._getSceneBackground();
         const customFolder = VNBackgroundManager.getCustomFolder();
         const thumbSize = parseInt(localStorage.getItem('player-queue.bg-thumb-size')) || VNBackgroundManager.DEFAULT_THUMB;
@@ -389,10 +382,6 @@ export class VNBackgroundManager {
             ? `<input type="radio" name="background" class="vn-bg-holder" value="none" hidden>`
             : `<input type="radio" name="background" class="vn-bg-holder" value="${esc(currentBg)}" data-label="${esc(VNBackgroundManager._fileLabel(currentBg))}" checked hidden>`;
 
-        const chip = (id, checked, icon, label) => `<label class="vn-bg-chip">
-                            <input type="checkbox" id="${id}" ${checked ? 'checked' : ''}><i class="fas ${icon}"></i><span>${label}</span>
-                        </label>`;
-
         return `<details class="vn-collapsible vn-bg-section" open>
             <summary class="vn-collapsible-header"><i class="fas fa-image"></i> ${loc('vn.bg.header')} <i class="fas fa-chevron-down vn-chevron"></i></summary>
             <div class="vn-collapsible-body">
@@ -400,14 +389,6 @@ export class VNBackgroundManager {
                     <div class="vn-bg-current">
                         ${holder}<div class="vn-bg-current-body">${this._currentBarHtml(currentBg, inGallery ? '' : VNBackgroundManager._fileLabel(currentBg))}</div>
                         ${sceneBg ? `<button type="button" class="vn-btn vn-btn-sm vn-use-scene-btn"><i class="fas fa-map"></i> ${loc('vn.bg.currentScene')}</button>` : ''}
-                    </div>
-                    <div class="vn-bg-look" role="group" aria-label="${loc('vn.bg.look')}">
-                        <span class="vn-bg-look-title">${loc('vn.bg.look')}</span>
-                        <div class="vn-bg-look-chips">
-                        ${chip('background-overlay', currentOverlay, 'fa-circle-half-stroke', loc('vn.bg.overlay'))}
-                        ${chip('background-vignette', currentVignette, 'fa-expand', loc('vn.bg.vignette'))}
-                        ${chip('background-fog', currentFog, 'fa-smog', loc('vn.bg.groundFog'))}
-                        </div>
                     </div>
                 </div>
                 <div class="vn-bg-browser">
@@ -419,10 +400,10 @@ export class VNBackgroundManager {
                             <button type="button" class="vn-bg-search-clear" title="${loc('vn.bg.searchClear')}" hidden><i class="fas fa-xmark"></i></button>
                         </div>
                         <label class="vn-bg-size-ctrl" title="${loc('vn.bg.cardSizeTitle')}"><i class="fas fa-th-large"></i><span class="vn-bg-size-label">${loc('vn.bg.cardSizeLabel')}</span><input type="range" class="vn-bg-size-slider" min="72" max="240" step="8" value="${thumbSize}"></label>
-                        <div class="vn-bg-folder-btns">
+                        ${manageFolders ? `<div class="vn-bg-folder-btns">
                             <button type="button" class="vn-btn vn-btn-sm vn-pick-folder-btn" title="${esc(`${loc('vn.bg.pickFolderTitle')}: ${customFolder || this._defaultPath}`)}"><i class="fas fa-folder-tree"></i> ${loc('vn.bg.pickFolder')}</button>
                             ${customFolder ? `<button type="button" class="vn-btn vn-btn-sm vn-reset-folder-btn" title="${loc('vn.bg.resetFolderTitle')}"><i class="fas fa-undo"></i></button>` : ''}
-                        </div>
+                        </div>` : ''}
                     </div>
                     <div class="vn-background-gallery" style="--vn-bg-thumb-w: ${thumbSize}px">${this.generateGalleryContent(currentBg)}</div>
                 </div>
@@ -672,10 +653,7 @@ export class VNBackgroundManager {
         if (!section) return;
         this._clearSearchUI(root);
         const currentBg = this._checkedValue(root) ?? null;
-        const currentOverlay = root.querySelector('#background-overlay')?.checked ?? true;
-        const currentVignette = root.querySelector('#background-vignette')?.checked ?? true;
-        const currentFog = root.querySelector('#background-fog')?.checked ?? true;
-        section.outerHTML = this.generateSelector(currentBg, currentOverlay, currentVignette, currentFog);
+        section.outerHTML = this.generateSelector(currentBg);
         this._keepSelection(root, currentBg);
         this._syncSelectionUI(root);
     }

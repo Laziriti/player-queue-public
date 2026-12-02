@@ -11,6 +11,7 @@ import { ParallaxSystem } from './systems/parallax.js';
 import { VNCameraSystem } from './systems/camera.js';
 import { VNLightAngle, resolveVisualAngle } from '../vn-light-angle.js';
 import { VISUAL_SETTINGS_DEFAULTS } from '../../scene/vn-scene-contract.js';
+import { VISUAL_COLOR_CONTROLS } from './config/visual-color-controls.js';
 
 class VNAtmosphere {
     // ─── Независимые оси: частицы ─────────────────────────────
@@ -75,6 +76,7 @@ class VNAtmosphere {
         const kenBurnsDir = game.settings.get('player-queue', 'kenBurnsDirection');
 
         this._camera.setEnabled(cameraEnabled && !lite);
+        this.setFrameMotion(visualSettings.frame);
         // Параллакс — это постоянный цикл requestAnimationFrame, поэтому в лёгком режиме его не запускаем вовсе
         if (lite) return;
         this._parallax.start(overlayEl, {
@@ -82,6 +84,10 @@ class VNAtmosphere {
             depth: parallaxDepth,
             kenBurns: { enabled: kenBurnsDir !== 'none', direction: kenBurnsDir }
         });
+    }
+
+    setFrameMotion(frame) {
+        this._parallax.setFrameMotion(frame);
     }
 
     /**
@@ -111,7 +117,10 @@ class VNAtmosphere {
         this._visualSettings = this._readVisualSettings(settings);
         const { visualLayerStrength, visualBackground, visualTintColor, visualTintStrength } = this._visualSettings;
         if (previous?.visualLayerStrength !== visualLayerStrength || previous?.visualTintColor !== visualTintColor
-            || previous?.visualTintStrength !== visualTintStrength) this._visualFX.setLayerAppearance(this._visualSettings);
+            || previous?.visualTintStrength !== visualTintStrength
+            || Object.keys(VISUAL_COLOR_CONTROLS).some(key => previous?.[key] !== this._visualSettings[key])) {
+            this._visualFX.setLayerAppearance(this._visualSettings);
+        }
         this._visualFX.setEffectSettings(this._visualSettings);
         if (previous?.visualBackground !== visualBackground) this._visualFX.setBackgroundEnabled(visualBackground);
     }

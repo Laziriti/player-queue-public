@@ -1,4 +1,5 @@
-import { Container, Graphics } from '../../../../assets/vendor/pixi-8.23.0/pixi.min.mjs';
+import { Container, FillGradient, Graphics } from '../../../../assets/vendor/pixi-8.23.0/pixi.min.mjs';
+import { portraitWrap } from './portrait-wraps.js';
 
 const TAU = Math.PI * 2;
 const radians = degrees => degrees * Math.PI / 180;
@@ -18,7 +19,8 @@ const ORBS = {
 };
 
 export function hasConstructs(base) {
-    return orbiting.has(base) || base === 'psionic' || base === 'reality_rift';
+    return orbiting.has(base) || base === 'psionic' || base === 'reality_rift'
+        || base === 'astral_orbits' || base === 'binding_seal';
 }
 
 /** Sample once per resize, then advance each object by distance along the ellipse. */
@@ -93,26 +95,31 @@ function tint(from, to, t) {
     return color;
 }
 
-function orb(index, variant) {
-    const graphic = new Graphics();
-    if (variant === 'void') {
-        graphic.circle(0,0,57).fill({ color: 0x8e6ae3, alpha: .15 });
-        graphic.circle(0,0,50).fill(0xe2dcff);
-        for (let i = 0; i < 14; i++) {
-            graphic.circle(i*.25,i*.25,49-i*1.9).fill(tint(0xb498ec, 0x070914, i/13));
-        }
-        return graphic;
-    }
-    const [light, mid, dark] = (ORBS[variant] ?? ORBS.mana)[index];
-    graphic.circle(0,0,57).fill({ color: mid, alpha: .17 });
-    graphic.circle(0,0,50).fill(0x080c1b);
-    for (let i = 1; i <= 22; i++) {
-        const t = i / 22;
-        const color = t < .46 ? tint(dark,mid,t/.46) : tint(mid,light,(t-.46)/.54);
-        graphic.circle(-19*t,-23*t,50-i*2).fill(color);
-    }
-    graphic.ellipse(-20,-23,8,5).fill({ color: 0xffffff, alpha: .42 });
-    return graphic;
+function orb(index, variant, gradients) {
+    const isVoid = variant === 'void';
+    const [light, mid, dark] = isVoid ? [0xe2dcff, 0x9872ee, 0x090719] : (ORBS[variant] ?? ORBS.mana)[index];
+    const glowColor = `#${mid.toString(16).padStart(6, '0')}`;
+    const corona = new FillGradient({
+        type: 'radial', textureSize: 64,
+        colorStops: [
+            { offset: 0, color: `${glowColor}66` }, { offset: .62, color: `${glowColor}66` },
+            { offset: .86, color: `${glowColor}20` }, { offset: 1, color: `${glowColor}00` },
+        ],
+    });
+    const surface = new FillGradient({
+        type: 'radial', textureSize: 64,
+        center: isVoid ? { x: .53, y: .54 } : { x: .38, y: .34 },
+        outerCenter: isVoid ? undefined : { x: .5, y: .5 },
+        colorStops: isVoid ? [
+            { offset: 0, color: 0x03040b }, { offset: .62, color: dark }, { offset: .84, color: 0x352254 },
+            { offset: .96, color: mid }, { offset: 1, color: light },
+        ] : [
+            { offset: 0, color: 0xffffff }, { offset: .16, color: light },
+            { offset: .56, color: mid }, { offset: 1, color: dark },
+        ],
+    });
+    gradients.push(corona, surface);
+    return new Graphics().circle(0,0,72).fill(corona).circle(0,0,50).fill(surface);
 }
 
 const GLYPHS = [
@@ -168,10 +175,13 @@ export class PortraitConstructs {
         this.back = new Container();
         this.front = new Container();
         this.rings = [];
+        this.gradients = [];
+        this.wrap = portraitWrap(base, variant, this.back, this.front, GLYPHS);
+        if (this.wrap) return;
         if (orbiting.has(base)) {
             this.objects = Array.from({ length: 3 }, (_, i) => {
                 if (base === 'arcane') return new Graphics();
-                if (base === 'orbs') return orb(i, variant);
+                if (base === 'orbs') return orb(i, variant, this.gradients);
                 return facets([[0,-55],[28,-5],[9,55],[-13,45],[-28,-8]], [0,-5],
                     [0xd6f4ff, 0x5b82a9, 0x272b62, 0x8b8cd4, 0xb9dcf9]);
             });
@@ -201,13 +211,16 @@ export class PortraitConstructs {
         }
     }
 
-    update({ seconds: t, transitioning, active, width: w, height: h, padX, padY, viewportWidth }) {
+    update(frame) {
+        const { seconds: t, transitioning, active, width: w, height: h, padX, padY, viewportWidth } = frame;
         this.back.visible = this.front.visible = !transitioning;
+        this.wrap?.setActive?.(active && !transitioning, frame);
         if (transitioning) return;
         this.back.position.set(padX, padY);
         this.front.position.set(padX, padY);
         this.back.alpha = this.front.alpha = active ? 1 : .72;
-        if (orbiting.has(this.base)) this.updateOrbit(t, w, h, viewportWidth);
+        if (this.wrap) this.wrap.update(frame);
+        else if (orbiting.has(this.base)) this.updateOrbit(t, w, h, viewportWidth);
         else if (this.base === 'psionic') {
             const phase = Math.abs(Math.cos(Math.PI * t / 14));
             const spread = phase * phase;
@@ -244,7 +257,8 @@ export class PortraitConstructs {
                     object.length = length;
                 }
             } else {
-                object.scale.set(size/100);
+                const depthScale = this.base === 'orbs' ? 1 + .18 * y / (h * .15) : 1;
+                object.scale.set(size/100 * depthScale);
                 if (this.base === 'archmage') {
                     const sway = Math.cos((t+2.7*i)*TAU/8);
                     object.y -= 3*sway;
@@ -282,5 +296,9 @@ export class PortraitConstructs {
             shard.scale.set(shardSize/100);
             shard.rotation = radians(angle-8*sway);
         });
+    }
+
+    destroy() {
+        for (const gradient of this.gradients) gradient.destroy();
     }
 }

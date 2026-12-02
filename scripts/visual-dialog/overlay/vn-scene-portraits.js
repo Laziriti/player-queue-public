@@ -1,5 +1,6 @@
 import { VNCharFx } from '../visual-effects/character-fx/vn-character-fx.js';
-import { fitNameplate } from './vn-nameplate.js';
+import { applyPortraitNameplate, fitNameplate, resolveNameplateStyle } from './vn-nameplate.js';
+import { nameplatePreferences, rememberedNameplate } from '../scene/vn-nameplate-preferences.js';
 
 function applyVisibility(portrait, visibility = 'visible') {
     portrait.classList.toggle('vn-character-hidden', visibility === 'hidden');
@@ -46,6 +47,17 @@ export class VNScenePortraits {
         for (const portrait of this.#portraits()) {
             const id = portrait.dataset.tokenId;
             if (this.state.hasToken(id)) VNCharFx.apply(portrait, this.state.charFx[id]);
+        }
+    }
+
+    applyNameplates() {
+        const preferences = nameplatePreferences();
+        for (const portrait of this.#portraits()) {
+            const { tokenId, actorId } = portrait.dataset;
+            if (!this.state.hasToken(tokenId)) continue;
+            applyPortraitNameplate(portrait, resolveNameplateStyle(
+                rememberedNameplate(preferences, actorId), this.state.portraitNameplates[tokenId]
+            ));
         }
     }
 

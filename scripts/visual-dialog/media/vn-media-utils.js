@@ -26,6 +26,30 @@ export function createBackgroundVideo(src) {
     return video;
 }
 
+/** Wait for a decoded frame, with optional cancellation and a time limit. */
+export async function waitForVideoFrame(video, { signal, timeoutMs } = {}) {
+    signal?.throwIfAborted();
+    if (video.error) throw video.error;
+    if (video.readyState >= 2) return; // HAVE_CURRENT_DATA
+
+    return new Promise((resolve, reject) => {
+        const listeners = new AbortController();
+        const options = { signal: listeners.signal };
+        let timer;
+        const finish = (settle, value) => {
+            clearTimeout(timer);
+            listeners.abort();
+            settle(value);
+        };
+        video.addEventListener('loadeddata', () => finish(resolve), options);
+        video.addEventListener('error', () => finish(reject, video.error), options);
+        signal?.addEventListener('abort', () => finish(reject, signal.reason), options);
+        if (timeoutMs != null) {
+            timer = setTimeout(() => finish(reject, new DOMException('Video frame timed out', 'TimeoutError')), timeoutMs);
+        }
+    });
+}
+
 export function releaseVideo(video) {
     video.pause();
     video.removeAttribute('src');

@@ -7,20 +7,19 @@
 
 import { PlayerQueue } from './queue/player-queue.js';
 import { MODULE_ID, PRIORITIES, PRIORITY_SOUND_SETTINGS, applyForcedTheme, priorityIconUrl } from './queue/queue-constants.js';
-import { NAMEPLATE_CONFIGS, NAMEPLATE_FONTS, nameplateFontFamily } from './visual-dialog/overlay/vn-nameplate.js';
+import { NAMEPLATE_FONTS, HIDDEN_NAMEPLATE, loadNameplateFiles, nameplateGroups, nameplateLabel, nameplateFontFamily } from './visual-dialog/overlay/vn-nameplate.js';
 import { escapeHtml, stripEmoji } from './utils/text.js';
 import { normalizeAssetPath as normPath } from './utils/paths.js';
-import { filePickerImplementation } from './utils/file-picker.js';
 import { EffectFiltersApp } from './effect-filters.js';
+import { NAMEPLATE_MEMORY_SETTINGS } from './visual-dialog/scene/vn-nameplate-preferences.js';
+import { OVERRIDE_PRESET_DEFAULTS, saveSceneDefaults } from './visual-dialog/scene/vn-scene-preferences.js';
+import { VNDialogBuilder } from './visual-dialog/dialog/vn-dialog-builder.js';
 
 const { ApplicationV2 } = foundry.applications.api;
 
 const loc = key => game.i18n.localize(key);
 const esc = escapeHtml;
 
-const PLATE_FOLDER = 'modules/player-queue/assets/dialog name labels';
-const PLATE_EXTS = ['webp', 'png', 'jpg', 'jpeg', 'gif'];
-const NO_PLATE = '__hidden__';
 
 /**
  * control: toggle | range | segmented | corner | select | plates | fonts | color | folder | button
@@ -86,6 +85,10 @@ const SECTIONS = [
                 ]
             },
             {
+                id: 'nameplateMemory',
+                items: Object.values(NAMEPLATE_MEMORY_SETTINGS).map(key => ({ key, control: 'checkbox', world: true })),
+            },
+            {
                 id: 'characters', items: [
                     { key: 'dimInactive', control: 'toggle', world: true },
                     { key: 'blurInactive', control: 'toggle', world: true },
@@ -105,22 +108,18 @@ const SECTIONS = [
             },
         ]
     },
+    {
+        id: 'sceneDefaults', icon: 'fa-sliders', gm: true, groups: [
+            { id: 'main', items: [
+                { key: 'editSceneDefaults', control: 'button', action: 'openSceneDefaults', icon: 'fa-pen' },
+                { key: OVERRIDE_PRESET_DEFAULTS, control: 'toggle' },
+            ] },
+        ]
+    },
 ];
 
 const PRIORITY_KEYS = Object.values(PRIORITY_SOUND_SETTINGS);
 const sectionKeys = section => section.groups.flatMap(g => g.custom === 'priorities' ? PRIORITY_KEYS : g.items.filter(i => i.control !== 'button').map(i => i.key));
-
-let plateFilesCache = null;
-async function loadPlateFiles() {
-    if (plateFilesCache) return plateFilesCache;
-    try {
-        const result = await filePickerImplementation().browse('data', PLATE_FOLDER);
-        plateFilesCache = result.files.filter(f => PLATE_EXTS.some(ext => f.toLowerCase().endsWith(`.${ext}`)));
-    } catch {
-        plateFilesCache = [];
-    }
-    return plateFilesCache;
-}
 
 class ModuleSettingsApp extends ApplicationV2 {
     static DEFAULT_OPTIONS = {
@@ -136,6 +135,7 @@ class ModuleSettingsApp extends ApplicationV2 {
         actions: {
             showSection: ModuleSettingsApp.#onShowSection,
             resetSection: ModuleSettingsApp.#onResetSection,
+            openSceneDefaults: ModuleSettingsApp.#onOpenSceneDefaults,
             resetNameplateColor: ModuleSettingsApp.#onResetNameplateColor,
             playSound: ModuleSettingsApp.#onPlaySound,
             openEffectFilters: ModuleSettingsApp.#onOpenEffectFilters
@@ -145,13 +145,14 @@ class ModuleSettingsApp extends ApplicationV2 {
     #section = SECTIONS[0].id;
     #values = {};
     #savedTimer = 0;
+    #defaultsEditor;
 
     get #canWorld() {
         return !!game.user.can?.('SETTINGS_MODIFY') || !!game.user.isGM;
     }
 
     #sections() {
-        return SECTIONS.filter(s => !s.world || this.#canWorld);
+        return SECTIONS.filter(s => (!s.world || this.#canWorld) && (!s.gm || game.user.isGM));
     }
 
     async _prepareContext() {
@@ -159,7 +160,7 @@ class ModuleSettingsApp extends ApplicationV2 {
         for (const section of this.#sections()) {
             for (const key of sectionKeys(section)) this.#values[key] = game.settings.get(MODULE_ID, key);
         }
-        return { plates: this.#canWorld ? await loadPlateFiles() : [] };
+        return { plates: this.#canWorld ? await loadNameplateFiles() : [] };
     }
 
     async _renderHTML(context) {
@@ -232,7 +233,7 @@ class ModuleSettingsApp extends ApplicationV2 {
                     </div>
                     <button type="button" class="pqs-reset" data-action="resetSection" data-section="${section.id}"
                             title="${esc(loc('settingsApp.resetTitle'))}">
-                        <i class="fas fa-rotate-left" aria-hidden="true"></i><span>${esc(loc('settingsApp.reset'))}</span>
+                        <i class="fas fa-rotate-left" aria-hidden="true"></i><span>${esc(loc(section.id === 'sceneDefaults' ? 'settingsApp.sceneDefaultsReset' : 'settingsApp.reset'))}</span>
                     </button>
                 </header>
                 <div class="pqs-body">${groups}</div>
@@ -246,7 +247,7 @@ class ModuleSettingsApp extends ApplicationV2 {
             ? `<span class="pqs-badge" title="${esc(loc('settingsApp.worldTitle'))}">${esc(loc('settingsApp.world'))}</span>` : '';
         const needs = item.needs ? ` data-needs="${item.needs}"` : '';
         const wide = item.control === 'plates' || item.control === 'fonts';
-        const tag = item.control === 'toggle' ? 'label' : 'div';
+        const tag = item.control === 'toggle' || item.control === 'checkbox' ? 'label' : 'div';
         return `
             <${tag} class="pqs-row${wide ? ' is-wide' : ''}" data-key="${item.key}"${needs}>
                 <span class="pqs-text">
@@ -271,6 +272,8 @@ class ModuleSettingsApp extends ApplicationV2 {
         switch (item.control) {
             case 'toggle':
                 return `<span class="pqs-switch"><input type="checkbox" role="switch" data-setting="${key}"${value ? ' checked' : ''}><span class="pqs-track" aria-hidden="true"></span></span>`;
+            case 'checkbox':
+                return `<input class="pqs-checkbox" type="checkbox" data-setting="${key}"${value ? ' checked' : ''}>`;
             case 'range':
                 return `<span class="pqs-range"><input type="range" data-setting="${key}" min="${range.min}" max="${range.max}" step="${range.step}" value="${value}" aria-label="${name}"><output data-unit="${item.unit ?? ''}">${value}${item.unit ?? ''}</output></span>`;
             case 'segmented':
@@ -302,14 +305,23 @@ class ModuleSettingsApp extends ApplicationV2 {
                 <span class="pqs-plate-img">${inner}</span>
                 <span class="pqs-plate-name">${esc(label)}</span>
             </label>`;
-        const cards = [
+        const basic = [
             card('', loc('settingsApp.plateDefault'), '<i class="fas fa-image" aria-hidden="true"></i>'),
-            card(NO_PLATE, loc('settingsApp.plateNone'), '<i class="fas fa-ban" aria-hidden="true"></i>'),
-            ...files.map(f => card(f,
-                NAMEPLATE_CONFIGS[f]?.label ?? NAMEPLATE_CONFIGS[normPath(f)]?.label ?? f.split('/').pop().replace(/\.[^.]+$/, '').replace(/_/g, ' '),
-                `<img src="${esc(encodeURI(normPath(f)))}" alt="" loading="lazy" draggable="false">`))
-        ];
-        return `<span class="pqs-plates" role="radiogroup" aria-label="${esc(stripEmoji(loc('settings.nameplateImage.name')))}">${cards.join('')}</span>`;
+            card(HIDDEN_NAMEPLATE, loc('settingsApp.plateNone'), '<i class="fas fa-ban" aria-hidden="true"></i>')
+        ].join('');
+        const themes = nameplateGroups(files).map(({ label, paths }) => {
+            const cards = paths.map(path => card(path, nameplateLabel(path),
+                `<img src="${esc(encodeURI(normPath(path)))}" alt="" loading="lazy" draggable="false">`)).join('');
+            return `
+                <span class="pqs-plate-theme" role="group" aria-label="${esc(label)}">
+                    <span class="pqs-plate-theme-title" aria-hidden="true">${esc(label)}</span>
+                    <span class="pqs-plate-grid">${cards}</span>
+                </span>`;
+        }).join('');
+        return `<span class="pqs-plates" role="radiogroup" aria-label="${esc(stripEmoji(loc('settings.nameplateImage.name')))}">
+            <span class="pqs-plate-grid">${basic}</span>
+            ${themes}
+        </span>`;
     }
 
     #fonts(item, value) {
@@ -455,12 +467,19 @@ class ModuleSettingsApp extends ApplicationV2 {
         await this.render();
     }
 
+    static async #onOpenSceneDefaults() {
+        if (!game.user.isGM) return;
+        this.#defaultsEditor ??= VNDialogBuilder.forDefaults();
+        await this.#defaultsEditor.openDefaultsDialog();
+    }
+
     static async #onResetSection(event, target) {
-        const section = SECTIONS.find(s => s.id === target.dataset.section);
+        const section = this.#sections().find(s => s.id === target.dataset.section);
         if (!section) return;
+        const sceneDefaults = section.id === 'sceneDefaults';
         const ok = await foundry.applications.api.DialogV2.confirm({
             window: { title: loc('settingsApp.resetConfirmTitle'), icon: 'fas fa-rotate-left' },
-            content: `<p>${esc(loc('settingsApp.resetConfirm').replace('{section}', loc(`settingsApp.sections.${section.id}.title`)))}</p>`,
+            content: `<p>${esc(sceneDefaults ? loc('settingsApp.sceneDefaultsResetConfirm') : loc('settingsApp.resetConfirm').replace('{section}', loc(`settingsApp.sections.${section.id}.title`)))}</p>`,
             rejectClose: false
         });
         if (!ok) return;
@@ -473,6 +492,14 @@ class ModuleSettingsApp extends ApplicationV2 {
             } catch (err) {
                 console.error(`${MODULE_ID} | не удалось сбросить настройку ${key}`, err);
                 failed.push(key);
+            }
+        }
+        if (sceneDefaults) {
+            this.#defaultsEditor?.close();
+            try { await saveSceneDefaults({}); }
+            catch (error) {
+                console.error(`${MODULE_ID} | Could not reset scene defaults`, error);
+                failed.push('sceneDefaults');
             }
         }
         if (failed.length) ui.notifications.error(loc('settingsApp.saveFailed'));

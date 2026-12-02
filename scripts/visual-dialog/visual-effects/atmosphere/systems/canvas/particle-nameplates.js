@@ -53,7 +53,10 @@ export function observeParticleNameplates(overlay, back, upper) {
         frame = null;
         const front = overlay.classList.contains('vn-particles-fg') ? back : upper;
         const framed = document.body.classList.contains('vn-nameplate-has-image');
-        const bounds = front?.clientWidth ? plates.map(plate => plateBounds(plate, framed)).filter(Boolean) : [];
+        const bounds = front?.clientWidth ? plates.map(plate => {
+            const mode = plate.parentElement?.dataset.npFrame;
+            return plateBounds(plate, mode ? mode === 'image' : framed);
+        }).filter(Boolean) : [];
         for (const container of containers) {
             const mask = container === front ? maskImage(container, bounds) : '';
             if (masks.get(container) === mask) continue;
@@ -90,7 +93,7 @@ export function observeParticleNameplates(overlay, back, upper) {
             watchPlates();
         } else if (records.some(({ target }) => isGeometry(target) || target === document.body)) schedule();
     });
-    mutations.observe(overlay, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] });
+    mutations.observe(overlay, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'data-np-frame'] });
     mutations.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     for (const type of ['transitionrun', 'animationstart', 'transitionend', 'animationend', 'transitioncancel', 'animationcancel']) {
         overlay.addEventListener(type, ({ target }) => {

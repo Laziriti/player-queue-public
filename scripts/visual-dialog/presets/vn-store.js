@@ -1,8 +1,8 @@
 // Collection writes have one authority: the active GM. Callbacks stay on the caller;
 // only data crosses the socket. A stale draft is rejected and recomputed, never merged blindly.
-import { MODULE_ID, PRESETS_SETTING_KEY, FOLDERS_SETTING_KEY } from '../vn-constants.js';
+import { MODULE_ID, PRESETS_SETTING_KEY, FOLDERS_SETTING_KEY, ACTOR_NAMEPLATES_SETTING_KEY } from '../vn-constants.js';
 import { isRecord } from '../../utils/validation.js';
-const KEYS = new Set([PRESETS_SETTING_KEY, FOLDERS_SETTING_KEY]);
+const KEYS = new Set([PRESETS_SETTING_KEY, FOLDERS_SETTING_KEY, ACTOR_NAMEPLATES_SETTING_KEY]);
 const FORBIDDEN = new Set(['__proto__', 'constructor', 'prototype']);
 
 function sameData(a, b) {

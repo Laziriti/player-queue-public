@@ -5,13 +5,14 @@
 import { VNSceneState } from './scene/vn-scene-state.js';
 import { VNPresets } from './presets/vn-presets.js';
 import { VNFolders } from './presets/vn-folders.js';
-import { PARTICLE_LAYERS, PARTICLE_DEPTHS, isScenePayload, isParticleSettingsPatch, isVisualSettingsPatch,
+import { PARTICLE_LAYERS, PARTICLE_DEPTHS, isScenePayload, isParticleSettingsPatch, isVisualSettingsPatch, isFrameSettingsPatch,
     isSupportedParticleEffect, isSupportedVisualEffect, SCALE_LIMITS, SCENE_FIELDS, resolveVisualAngle } from './scene/vn-scene-contract.js';
 import { VNAtmosphere } from './visual-effects/atmosphere/index.js';
 import { normalizeParticleEffect } from './visual-effects/atmosphere/config/particle-types.js';
 import { normalizeVisualEffect } from './visual-effects/atmosphere/config/visual-types.js';
 import { QueueBridge } from './scene/vn-queue-bridge.js';
 import { VNTransitions } from './visual-effects/vn-transitions.js';
+import { PORTRAIT_EXITS } from './visual-effects/vn-transition-config.js';
 import { VNDialogBuilder } from './dialog/vn-dialog-builder.js';
 import { VNSocketHandler } from './scene/vn-socket-handler.js';
 import { stripDupSuffix, parseActorId } from './scene/vn-id-utils.js';
@@ -22,17 +23,21 @@ import { VNChatPanel } from './overlay/vn-chat-panel.js';
 import { VNSceneHTML } from './overlay/vn-scene-html.js';
 import { VNSequence } from './scene/vn-sequence.js';
 import { resolveStep, inheritedMusic } from './presets/vn-sequence-model.js';
+import { withPresetDefaults } from './scene/vn-scene-preferences.js';
 import { applyCaptionStyle, resolveCaptionStyle } from './overlay/vn-caption.js';
 import { VNPresetLink } from './overlay/vn-preset-link.js';
 import { VNPreloader } from './media/vn-preload.js';
 import { fitNameplates } from './overlay/vn-nameplate.js';
+import { NAMEPLATE_PREFERENCES_CHANGED } from './scene/vn-nameplate-preferences.js';
 import { VNScenePortraits } from './overlay/vn-scene-portraits.js';
 import { VNMinimizedOverlay } from './overlay/vn-minimized-overlay.js';
 import { VNSceneLifetime } from './scene/vn-scene-lifetime.js';
 import { VNSceneChanges, SCENE_SOURCE } from './scene/vn-scene-changes.js';
 import { VNSceneBackground } from './scene/vn-scene-background.js';
+import { applySceneFrame, shakeSceneFrame } from './scene/vn-scene-frame.js';
 import { debounce } from '../utils/timing.js';
 import { clamp } from '../utils/math.js';
+import { promptDialog } from '../utils/dialog.js';
 
 const UNKNOWN_NAME = 'vn.actor.unknown';
 
@@ -102,12 +107,15 @@ class VisualNovelScene {
             state: this.state, getOverlay: () => this.$overlay, html: this._html,
             resolveTokens: (...args) => VisualNovelScene.resolveTokens(...args),
             atmosphere: this._atmosphere, background: this._background, effectsUI: this._effectsUI,
+            applyFrame: () => this._applyFrame(),
+            applyVignette: () => this._applyVignetteUI(false),
             particleLook: () => this._particleLook(), applyLayerUI: () => this._applyParticlesLayerUI(),
             applyCharFx: () => this._portraits.applyEffects(),
             settlePortraits: speakers => {
                 this._portraits.applyTransforms();
                 this._portraits.applyAllVisibility();
                 this._portraits.applyEffects();
+                this._portraits.applyNameplates();
                 this._restoreSpeakers(speakers);
             },
             applyCaption: () => this._applyCaption(),
@@ -125,6 +133,7 @@ class VisualNovelScene {
         this._registerSettings();
         VNPresets.register();
         VNFolders.register();
+        this._nameplatePreferencesHook ??= Hooks.on(NAMEPLATE_PREFERENCES_CHANGED, () => this._portraits.applyNameplates());
         await this.loadFavoriteActors();
     }
 
@@ -150,6 +159,8 @@ class VisualNovelScene {
     static debounce(fn, ms = 50) { return debounce(fn, ms); }
 
     _cancelSceneWork() {
+        this._portraitExitPrompt?.abort();
+        this._portraitExitPrompt = null;
         const overlay = this._sceneLifetime?.overlay;
         this._sceneLifetime?.dispose();
         overlay?.querySelectorAll('.vn-character').forEach(el => { el.style.visibility = ''; });
@@ -474,12 +485,38 @@ class VisualNovelScene {
         this._changes.commit('setGroundFog', { enabled }, emit);
     }
 
+    setFrameSettings(patch, source = true) {
+        if (!this.state.isActive || !this._changes.canApply(source) || !isFrameSettingsPatch(patch)) return;
+        const { frame, ...toggles } = patch;
+        Object.assign(this.state, toggles);
+        if (Object.hasOwn(toggles, 'backgroundOverlay')) {
+            this._background.setOverlay(this.$overlay, this.state.background, toggles.backgroundOverlay);
+        }
+        if (frame) {
+            this.state.frame = SCENE_FIELDS.frame.normalize({ ...this.state.frame, ...frame });
+            this._applyFrame();
+        }
+        this._applyVignetteUI();
+        this._changes.commit('setFrameSettings', { frameSettings: patch }, source);
+    }
+
+    shakeFrame(source = true) {
+        if (!this.state.isActive || !this._changes.canApply(source)) return;
+        shakeSceneFrame(this.$overlay?.[0]);
+        this._changes.emit('shakeFrame', {}, source);
+    }
+
+    _applyFrame() {
+        applySceneFrame(this.$overlay?.[0], this.state.frame);
+        this._atmosphere.setFrameMotion(this.state.frame);
+    }
+
     /** The vignette and ground-fog layers stay in the DOM (every visual effect restyles them); the classes only hide them. */
-    _applyVignetteUI() {
+    _applyVignetteUI(syncSettings = true) {
         const overlay = this.$overlay?.[0];
         overlay?.classList.toggle('vn-no-vignette', this.state.vignette === false);
         overlay?.classList.toggle('vn-no-fog', this.state.groundFog === false);
-        this._effectsUI.syncSettings();
+        if (syncSettings) this._effectsUI.syncSettings();
     }
 
     setParticleIntensity(intensity, emit = true) {
@@ -662,8 +699,14 @@ class VisualNovelScene {
     // Dialog (delegated)
     // ══════════════════════════════════════════════════════════
 
-    openSceneDialog() { this._dialogBuilder.openSceneDialog(); }
-    editSceneDialog() { this._dialogBuilder.editSceneDialog(); }
+    openSceneDialog() {
+        if (game.user.isGM) this._dialogBuilder.openSceneDialog();
+    }
+
+    editSceneDialog() {
+        if (game.user.isGM) this._dialogBuilder.editSceneDialog();
+    }
+
     openPortraitSizeDialog() { this._dialogBuilder.openScaleDialog(); }
 
     // ══════════════════════════════════════════════════════════
@@ -687,7 +730,7 @@ class VisualNovelScene {
      */
     async launchPreset(preset, { gmOnly = false, stepIndex = null } = {}) {
         if (!VNPresets.isSequence(preset)) {
-            if (!this.createScene(gmOnly ? { ...preset, gmOnly } : preset)) return false;
+            if (!this.createScene(withPresetDefaults(gmOnly ? { ...preset, gmOnly } : preset))) return false;
             this._presetLink.start(preset);
             return true;
         }
@@ -701,7 +744,7 @@ class VisualNovelScene {
         const step = resolveStep(steps, index);
         const musicUuid = step.musicUuid || inheritedMusic(steps, index);
         const captionStyle = resolveCaptionStyle(preset.captionStyle, step.captionStyle);
-        if (!this.createScene({ ...step, captionStyle, musicUuid, gmOnly })) return false;
+        if (!this.createScene(withPresetDefaults({ ...step, captionStyle, musicUuid, gmOnly }))) return false;
         this._sequence.start(preset, index);
         return true;
     }
@@ -746,6 +789,7 @@ class VisualNovelScene {
         $('body').append(this._html.scene(tokens));
         this._invalidateOverlayCache();
         const lifetime = this._sceneLifetime = new VNSceneLifetime(this.$overlay[0]);
+        this._portraits.applyNameplates();
         fitNameplates(this.$overlay[0]);
         this._portraits.applyTransforms();
         QueueBridge.refreshFloating();
@@ -753,6 +797,7 @@ class VisualNovelScene {
         if (this.state.initialEntrance !== 'none') {
             this.$overlay[0].querySelectorAll('.vn-character').forEach(el => el.style.visibility = 'hidden');
         }
+        this._applyFrame();
         this._background.applyBackground(this.$overlay, this.state.background, this.state.backgroundOverlay);
 
         lifetime.timeout(() => {
@@ -772,13 +817,13 @@ class VisualNovelScene {
     updateSceneLayout(payload, emit = true) {
         if (!this.state.isActive || !this._changes.canApply(emit)) return false;
         if (!isScenePayload(payload)) throw new TypeError('Invalid VN scene payload');
-        const revision = this._layout.invalidate();
-        const changes = this._layout.prepare(applySceneLayoutPayload(this.state, payload, VisualNovelScene._normalizePortraitMap));
-        if (payload.vignette != null || payload.groundFog != null) this._applyVignetteUI();
-
-        // A transition is a one-shot instruction, not persisted scene state.
+        // Transition cues travel with the update and are absent from the saved snapshot.
         const transition = payload.transition ?? null;
-        const timing = VNTransitions.timing(transition);
+        const revision = this._layout.invalidate();
+        const changes = this._layout.prepare(
+            applySceneLayoutPayload(this.state, payload, VisualNovelScene._normalizePortraitMap), transition?.portraitExit);
+
+        const timing = VNTransitions.timing(transition, this.state.characterEntrance);
         const wasPrivate = this._gmOnly;
         if ('gmOnly' in payload && this._changes.isLocal(emit)) this._changes.setPrivate(payload.gmOnly, emit);
         if (payload.musicUuid !== undefined) this.state.musicUuid = payload.musicUuid;
@@ -793,6 +838,47 @@ class VisualNovelScene {
         const queueData = QueueBridge.getQueue();
         requestAnimationFrame(() => this._layout.render(changes, timing, revision, queueData));
         return true;
+    }
+
+    async _promptPortraitExit(portrait) {
+        if (!game.user.isGM || !portrait || this._portraitExitPrompt) return;
+        const tokenId = portrait.dataset.tokenId;
+        const position = VisualNovelScene._sidePosition($(portrait));
+        if (!this.state.getIdsForPosition(position).includes(tokenId)) return;
+
+        const prompt = this._portraitExitPrompt = new AbortController();
+        const { signal } = prompt;
+        const loc = key => game.i18n.localize(key);
+        const buttons = Object.entries(PORTRAIT_EXITS).map(([action, { icon }]) =>
+            ({ action, label: loc(`vn.portraitExit.types.${action}`), icon: `fas ${icon}` }));
+        buttons.push({ action: 'cancel', label: loc('vn.dialog.btnCancel'), icon: 'fas fa-times', default: true });
+        try {
+            const type = await promptDialog({
+                classes: ['vn-confirm-dialog', 'vn-portrait-exit-dialog'],
+                window: { title: game.i18n.format('vn.portraitExit.title', { name: portrait.dataset.name }), icon: 'fas fa-person-walking-arrow-right' },
+                position: { width: 360 },
+                modal: true,
+                buttons,
+            }, {
+                onRender: dialog => {
+                    const close = () => dialog.close();
+                    if (signal.aborted) { close(); return; }
+                    signal.addEventListener('abort', close, { once: true });
+                    dialog.addEventListener('close', () => signal.removeEventListener('abort', close), { once: true });
+                },
+            });
+            if (signal.aborted || !portrait.isConnected || !Object.hasOwn(PORTRAIT_EXITS, type)
+                || !this.state.getIdsForPosition(position).includes(tokenId)) return;
+
+            const payload = Object.fromEntries(VNSceneState.POSITIONS.map(side => [`${side}Ids`, this.state.getIdsForPosition(side)]));
+            payload[`${position}Ids`] = payload[`${position}Ids`].filter(id => id !== tokenId);
+            payload.speakers = { ...this.state.speakers };
+            if (payload.speakers[position] === tokenId) payload.speakers[position] = null;
+            payload.transition = { type: 'cut', portraitExit: { tokenId, position, type } };
+            this.updateSceneLayout(payload);
+        } finally {
+            if (this._portraitExitPrompt === prompt) this._portraitExitPrompt = null;
+        }
     }
 
     _restoreSpeakers(prevSpeakers) {
@@ -1009,9 +1095,10 @@ class VisualNovelScene {
         if (entrance === 'none') return;
         const revision = this._layout._revision;
         overlay.querySelectorAll('.vn-character').forEach((charEl, index) => {
+            if (charEl.classList.contains('vn-exiting')) return;
             charEl.style.visibility = 'hidden';
             this._sceneLifetime?.timeout(() => {
-                if (this._layout.isCurrent(revision) && charEl.isConnected) VNTransitions.enterCharacter(charEl, entrance);
+                if (this._layout.isCurrent(revision) && charEl.isConnected && !charEl.classList.contains('vn-exiting')) VNTransitions.enterCharacter(charEl, entrance);
                 else charEl.style.visibility = '';
             }, index * staggerMs, () => { charEl.style.visibility = ''; });
         });
@@ -1095,6 +1182,10 @@ class VisualNovelScene {
             '#size-dialog': () => this.openPortraitSizeDialog(),
         };
         for (const [sel, fn] of Object.entries(actions)) $(document).on(`click${ns}`, sel, fn);
+        $(document).on(`click${ns}`, '#vn-scene-overlay .vn-portrait-remove', e => {
+            e.stopPropagation();
+            return this._promptPortraitExit(e.currentTarget.closest(VisualNovelScene.SEL.CHARACTER));
+        });
 
         $(document).on(`click${ns}`, '.vn-broadcast-button', () => this.broadcastToPlayers());
         this._sequence.attachListeners(ns);

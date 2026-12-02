@@ -5,11 +5,10 @@
 // так же, как у «Лёгкого режима»):
 //   fxDisabled  — массив "вид:id" эффектов, которые не рисуются (вид: visual | particle | charfx)
 //   particleIntensityMax — потолок «интенсивности частиц» (1–20, как ползунок ведущего; 20 = без ограничения)
-// Файл без импортов намеренно: его читают и атмосфера, и эффекты портретов, а меню настроек собирает из реестров.
 // ============================================================
 
 import { normalizeParticleEffect, normalizeParticleFilterId } from './atmosphere/config/particle-types.js';
-import { normalizeVisualEffect } from './atmosphere/config/visual-types.js';
+import { normalizeVisualEffect, VISUAL_TIERS } from './atmosphere/config/visual-types.js';
 
 const MODULE_ID = 'player-queue';
 
@@ -22,14 +21,12 @@ export const FX_TIERS = ['heavy', 'medium', 'light'];
  *            из отдельных элементов, туман с размытием из десятков узлов
  *   medium — несколько анимируемых слоёв на весь экран, режимы смешивания, размытые копии, много светящихся частиц
  *   light  — статичная цветокоррекция и один-два слоя, простые частицы без размытия
- * Идентификатор, которого здесь нет, считается medium (см. tierOf). Меняйте группы здесь — меню подхватит само.
+ * Нагрузка визуальных эффектов задаётся в visual-types.js. Без явной группы используется medium.
  */
 export const FX_PERF = {
-    visual: {
-        heavy:  ['underwater', 'dream', 'eldritch_depths', 'kaleidoscope', 'cubes', 'void_breach', 'earthquake', 'glass_shatter', 'cosmic_horror', 'ghosts', 'ethereal', 'catastrophe'],
-        medium: ['divine', 'sacred', 'fire', 'darkness', 'storm', 'rain_glass', 'hologram', 'neon', 'vhs', 'sandstorm', 'ice', 'fog', 'drunk', 'firelight', 'window_scene', 'heat', 'paper_map', 'warmth'],
-        light:  ['sky', 'monochrome', 'noir', 'memory', 'forest', 'cave'],
-    },
+    visual: Object.fromEntries(FX_TIERS.map(tier => [
+        tier, Object.keys(VISUAL_TIERS).filter(id => VISUAL_TIERS[id] === tier),
+    ])),
     particle: {
         heavy:  ['ghosts', 'bokeh', 'smoke'],
         medium: ['sakura', 'embers', 'fireflies', 'sparks', 'divine_motes', 'eldritch_spores', 'apocalypse_debris', 'void_shards', 'particles:cosmic', 'bubbles:abyss', 'glass_dust', 'meteors', 'confetti'],
@@ -37,7 +34,7 @@ export const FX_PERF = {
     },
     charfx: {
         heavy:  ['vhs', 'glass', 'fire', 'possessed'],
-        medium: ['hologram', 'glitch', 'ghost', 'shadow', 'ice', 'noir', 'drunk', 'rage', 'holy', 'memory', 'dream', 'neon', 'xray', 'gold', 'arcane', 'archmage', 'orbs', 'psionic', 'reality_rift', 'marionette'],
+        medium: ['hologram', 'glitch', 'ghost', 'shadow', 'ice', 'noir', 'drunk', 'rage', 'holy', 'memory', 'dream', 'neon', 'xray', 'gold', 'arcane', 'archmage', 'astral_orbits', 'binding_seal', 'orbs', 'psionic', 'reality_rift', 'marionette'],
         light:  ['stone', 'cracked', 'invisible', 'living_engraving'],
     },
 };

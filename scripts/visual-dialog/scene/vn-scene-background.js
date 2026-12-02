@@ -5,6 +5,7 @@ import { createBackgroundVideo, isVideoSource } from '../media/vn-media-utils.js
 import { cssUrl } from '../../utils/paths.js';
 
 const elementOf = value => value?.[0] ?? (typeof value?.querySelector === 'function' ? value : null);
+const mediaLayer = layer => layer?.closest('.vn-frame-media') ?? layer;
 
 export class VNSceneBackground {
     applyBackground($overlay, background, showOverlay, preparedVideo = null) {
@@ -50,39 +51,41 @@ export class VNSceneBackground {
         if (!el) return;
         const existing = el.querySelector('.vn-background-overlay');
         if (showOverlay && background && background !== 'none') {
-            if (!existing) el.querySelector('.vn-bg-layer')?.insertAdjacentHTML('afterend', '<div class="vn-background-overlay"></div>');
+            if (!existing) mediaLayer(el.querySelector('.vn-bg-layer'))?.insertAdjacentHTML('afterend', '<div class="vn-background-overlay"></div>');
         } else existing?.remove();
     }
 
     /**
      * Animated background switch. `timing` comes from VNTransitions.timing (transition type + speed; 'cut' = instant).
-     * The background dimming is NOT handled here: the caller fades it at the start (fadeOverlay).
+     * The start callback commits the rest of the scene when the background is ready to appear.
      */
-    async switchWithTransition($overlay, newBg, showOverlay, atmosphere, timing, isCurrent = () => true) {
+    async switchWithTransition($overlay, newBg, showOverlay, atmosphere, timing, isCurrent = () => true, cues = {}) {
         if (!isCurrent()) return;
         const el = elementOf($overlay);
-        if (!el || !newBg || newBg === 'none' || timing.type === 'cut') {
-            this.applyBackground($overlay, newBg, showOverlay);
-            return;
-        }
-
-        // Nothing to transition from (first background): just show it. A video counts as content too.
-        const oldBgLayer = el.querySelector('.vn-bg-layer');
-        if (!oldBgLayer?.style.backgroundImage && !oldBgLayer?.querySelector('.vn-bg-video')) {
-            this.applyBackground($overlay, newBg, showOverlay);
+        await VNPreloader.ready(newBg, null, cues.signal);
+        if (!isCurrent()) return;
+        const oldBgLayer = el?.querySelector('.vn-bg-layer');
+        const hasOldMedia = oldBgLayer?.style.backgroundImage || oldBgLayer?.querySelector('.vn-bg-video');
+        if (!hasOldMedia || !newBg || newBg === 'none' || timing.type === 'cut') {
+            const video = VNPreloader.isVideo(newBg) ? await VNTransitions.prepareVideo(newBg, cues.signal) : null;
+            try {
+                if (!isCurrent()) return;
+                cues.start?.();
+                this.applyBackgroundInstant($overlay, newBg, showOverlay, video);
+            } finally {
+                if (video && !video.isConnected) VNTransitions.releaseVideos(video);
+            }
             return;
         }
 
         try {
-            // Start the dissolve only once the new image is decoded, otherwise it fades in from an empty layer
-            await VNPreloader.ready(newBg);
-            if (!isCurrent()) return;
-            await VNTransitions.switchBackground(el, newBg, timing.type, timing.bg || null, isCurrent);
+            await VNTransitions.switchBackground(el, newBg, timing.type, timing.bg || null, isCurrent, cues);
             if (isCurrent()) atmosphere?.resetZoom?.();
         } catch (e) {
             if (!isCurrent()) return;
             console.error('VN: Background transition failed:', e);
-            this.applyBackground($overlay, newBg, showOverlay);
+            cues.start?.();
+            this.applyBackgroundInstant($overlay, newBg, showOverlay);
         }
     }
 
@@ -117,7 +120,7 @@ export class VNSceneBackground {
             const dimming = document.createElement('div');
             dimming.className = 'vn-background-overlay vn-bo-in';
             dimming.addEventListener('animationend', () => dimming.classList.remove('vn-bo-in'), { once: true });
-            layers[layers.length - 1]?.insertAdjacentElement('afterend', dimming);
+            mediaLayer(layers[layers.length - 1])?.insertAdjacentElement('afterend', dimming);
         } else if ((!show || !hasBackground) && existing) {
             existing.classList.remove('vn-background-overlay', 'vn-bo-in');
             existing.classList.add('vn-bo-leaving', 'vn-bo-out');

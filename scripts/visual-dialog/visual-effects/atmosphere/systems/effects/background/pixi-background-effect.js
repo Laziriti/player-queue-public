@@ -1,26 +1,34 @@
-import { mediaExtension } from '../../../../../media/vn-media-utils.js';
+import { mediaExtension, waitForVideoFrame } from '../../../../../media/vn-media-utils.js';
+import { waitForAnimationAssets } from '../../../../animation-readiness.js';
 
 export const backgroundSurfaces = new WeakMap();
+const pendingBackgrounds = new WeakMap();
+
+export async function waitForBackgroundEffects(layer, signal) {
+    // Let observers see the new media before reading the work started for it.
+    await Promise.resolve();
+    const pending = pendingBackgrounds.get(layer);
+    if (!pending?.size) return;
+    await waitForAnimationAssets(Promise.allSettled(pending.values()), { signal, timeout: 1500 });
+}
 
 export function imageURL(backgroundImage) {
     return backgroundImage.match(/^url\("(.*)"\)$/s)?.[1]?.replace(/\\(["\\])/g, '$1');
 }
 
-function readyVideo(video, signal) {
-    if (video.error) return Promise.reject(video.error);
-    if (video.readyState >= 2) return Promise.resolve();
-    return new Promise((resolve, reject) => {
-        const listeners = new AbortController();
-        const done = (callback, value) => {
-            signal.removeEventListener('abort', cancel);
-            listeners.abort();
-            callback(value);
-        };
-        const cancel = () => done(reject, signal.reason);
-        signal.addEventListener('abort', cancel, { once: true });
-        video.addEventListener('loadeddata', () => done(resolve), { signal: listeners.signal });
-        video.addEventListener('error', () => done(reject, video.error), { signal: listeners.signal });
-    });
+export function fitBackgroundLayout(layout, media, contain) {
+    const sourceWidth = media?.videoWidth ?? media?.naturalWidth;
+    const sourceHeight = media?.videoHeight ?? media?.naturalHeight;
+    if (!contain || !sourceWidth || !sourceHeight || !layout.width || !layout.height) return layout;
+    const fit = Math.min(layout.width / sourceWidth, layout.height / sourceHeight);
+    return { ...layout, width: Math.max(1, Math.round(sourceWidth * fit)),
+        height: Math.max(1, Math.round(sourceHeight * fit)), contained: true };
+}
+
+export function sizeBackgroundCanvas(canvas, layout) {
+    Object.assign(canvas.style, layout.contained ? {
+        inset: '0', margin: 'auto', width: `${layout.width}px`, height: `${layout.height}px`,
+    } : { inset: '', margin: '', width: '', height: '' });
 }
 
 export class PixiBackgroundEffect {
@@ -32,7 +40,7 @@ export class PixiBackgroundEffect {
     constructor({ load, canvasClass, measure = (_overlay, layer) => ({
         width: layer.clientWidth, height: layer.clientHeight
     }), prepare, animate = (mesh, now) => mesh.render(now / 1000), mount = (canvas, layer) => layer.appendChild(canvas),
-        continuous = true, composeBackground = false }) {
+        continuous = true, isAnimating = () => false, composeBackground = false }) {
         this.load = load;
         this.canvasClass = canvasClass;
         this.measure = measure;
@@ -40,10 +48,15 @@ export class PixiBackgroundEffect {
         this.animate = animate;
         this.mount = mount;
         this.continuous = continuous;
+        this.isAnimating = isAnimating;
         this.composeBackground = composeBackground;
     }
 
     get signal() { return this.#lifetime.signal; }
+
+    get loading() {
+        return [...this.#layers.values()].some(entry => entry.pending);
+    }
 
     drawFor(milliseconds) {
         this.#animateUntil = performance.now() + milliseconds;
@@ -53,15 +66,16 @@ export class PixiBackgroundEffect {
     start(overlay) {
         this.overlay = overlay;
         this.mutations = new MutationObserver(records => {
-            if (records.some(({ target, type }) => {
-                if (type === 'childList') return target === overlay || target.matches?.('.vn-bg-layer, .vn-orbit-stage');
+            if (records.some(({ target, type, attributeName }) => {
+                if (type === 'childList') return target === overlay || target.matches?.('.vn-bg-layer, .vn-orbit-stage, .vn-frame-media');
+                if (target === overlay) return attributeName === 'data-frame-contain';
                 if (target.classList?.contains('vn-bg-video')) return true;
                 // Parallax updates the layer transform every frame, without changing its media.
                 const entry = this.#layers.get(target);
                 return entry && entry.backgroundImage !== target.style.backgroundImage;
             })) this.#syncLayers();
         });
-        this.mutations.observe(overlay, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'src'] });
+        this.mutations.observe(overlay, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'src', 'data-frame-contain'] });
         this.resize = new ResizeObserver(() => this.#syncLayers());
         this.resize.observe(overlay);
         this.#syncLayers();
@@ -77,7 +91,7 @@ export class PixiBackgroundEffect {
     }
 
     #syncLayers() {
-        const layers = new Set(this.overlay.querySelectorAll(':scope > .vn-bg-layer, :scope > .vn-orbit-stage > .vn-bg-layer'));
+        const layers = new Set(this.overlay.querySelectorAll('.vn-bg-layer'));
         for (const [layer, entry] of this.#layers) {
             if (layers.has(layer)) continue;
             this.resize.unobserve(layer);
@@ -97,29 +111,39 @@ export class PixiBackgroundEffect {
             }
             entry.backgroundImage = backgroundImage;
             if (!url || entry.abort.signal.aborted) continue;
-            const layout = this.measure(this.overlay, layer);
+            const layout = this.#measure(entry);
             const wasVisible = entry.visible;
             entry.visible = layout.width > 0 && layout.height > 0;
             if (!entry.visible) continue;
             const dpr = window.devicePixelRatio;
-            const changed = !entry.layout || Object.keys(layout).some(key => layout[key] !== entry.layout[key]);
+            const changed = !entry.layout || layout.contained !== entry.layout.contained
+                || Object.keys(layout).some(key => layout[key] !== entry.layout[key]);
             if (changed) {
                 entry.layout = layout;
                 entry.data = this.prepare?.(layout, layer);
                 entry.start = performance.now();
             }
             if (!entry.pending && !entry.mesh) {
+                const pending = pendingBackgrounds.get(layer) ?? new Map();
+                pendingBackgrounds.set(layer, pending);
                 entry.pending = true;
-                void this.#load(entry);
+                const loading = this.#load(entry);
+                pending.set(entry, loading);
+                void loading.then(() => pending.delete(entry));
             } else if (entry.mesh && (changed || dpr !== entry.dpr || !wasVisible)) {
                 this.#tryRender(entry, () => {
                     entry.mesh.resize(layout, entry.data);
+                    sizeBackgroundCanvas(entry.canvas, layout);
                     if (!this.continuous) this.animate(entry.mesh, performance.now(), entry.start, entry.data);
                 });
             }
             entry.dpr = dpr;
         }
         this.#requestFrame();
+    }
+
+    #measure({ layer, video, image }) {
+        return fitBackgroundLayout(this.measure(this.overlay, layer), video ?? image, this.overlay.hasAttribute('data-frame-contain'));
     }
 
     async #load(entry) {
@@ -136,15 +160,25 @@ export class PixiBackgroundEffect {
                 resource.crossOrigin = 'anonymous';
                 resource.src = url;
             }
-            const [Mesh] = await Promise.all([
-                this.load(), video ? readyVideo(video, signal) : resource.decode()
-            ]);
+            const prepared = await waitForAnimationAssets(Promise.all([
+                this.load(), video ? waitForVideoFrame(video, { signal }) : resource.decode()
+            ]).then(([Mesh]) => ({ Mesh }), error => ({ error })), { signal, timeout: 5000 });
             if (signal.aborted || !layer.isConnected) return;
-            mesh = new Mesh();
+            if (!prepared) throw new Error('Background effect resources timed out');
+            if (prepared.error) throw prepared.error;
+            mesh = new prepared.Mesh();
             await mesh.init(canvas, resource, video ? 'video' : mediaExtension(url));
             if (signal.aborted || !layer.isConnected) return;
+            const layout = this.#measure(entry);
+            if (layout.contained && (layout.width !== entry.layout.width || layout.height !== entry.layout.height
+                || !entry.layout.contained)) {
+                entry.layout = layout;
+                entry.data = this.prepare?.(layout, layer);
+            }
             mesh.resize(entry.layout, entry.data);
-            this.animate(mesh, performance.now(), entry.start, entry.data);
+            sizeBackgroundCanvas(canvas, entry.layout);
+            entry.start = performance.now();
+            this.animate(mesh, entry.start, entry.start, entry.data);
             mesh.checkUpload();
             canvas.addEventListener('webglcontextlost', () => this.#fail(entry, new Error('WebGL context lost')), { signal });
             video?.addEventListener('error', () => this.#fail(entry, video.error), { signal });
@@ -189,7 +223,7 @@ export class PixiBackgroundEffect {
     };
 
     #needsFrame(entry) {
-        return entry.mesh && entry.visible && !entry.mesh.present && (this.continuous || this.#animateUntil >= performance.now()
+        return entry.mesh && entry.visible && !entry.mesh.present && (this.continuous || this.isAnimating() || this.#animateUntil >= performance.now()
             || (entry.video && !entry.video.requestVideoFrameCallback));
     }
 
@@ -207,6 +241,7 @@ export class PixiBackgroundEffect {
     }
 
     #dispose(entry) {
+        pendingBackgrounds.get(entry.layer)?.delete(entry);
         entry.abort.abort();
         if (entry.canvas) backgroundSurfaces.delete(entry.canvas);
         entry.canvas?.remove();

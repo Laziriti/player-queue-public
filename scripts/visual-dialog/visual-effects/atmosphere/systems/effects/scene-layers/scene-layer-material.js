@@ -45,7 +45,7 @@ function splitImages(css) {
     return images;
 }
 
-const movingPaints = new Set(['vnHoloGrid', 'vnEtherealGrid', 'vnVhsTrackNoise', 'vnEtherealEdges', 'vnCosmicRippleExpand']);
+const movingPaints = new Set(['vnHoloGrid', 'vnVhsTrackNoise']);
 const length = (value = '0', space) => parseFloat(value) * (value.endsWith('%') ? space / 100 : 1);
 const component = (css, index) => {
     const values = css.split(/,\s*/);
@@ -54,7 +54,6 @@ const component = (css, index) => {
 
 function motionMaterials(style, width, height, track) {
     const frames = track.effect.getKeyframes();
-    const ripple = track.animationName === 'vnCosmicRippleExpand';
     const sizes = style.backgroundSize.split(', ');
     return splitImages(style.backgroundImage).flatMap((image, index) => {
         if (image === 'none') return [];
@@ -62,20 +61,11 @@ function motionMaterials(style, width, height, track) {
         const tileWidth = w === 'auto' ? width : length(w, width);
         const tileHeight = h === 'auto' ? height : length(h, height);
         const keys = frames.map(frame => {
-            let x, y;
-            if (ripple) {
-                // The rings have pixel-sized stops. A larger CSS background moves their centre without scaling the rings.
-                const [w, h] = frame.backgroundSize.split(' ');
-                x = (length(w, width) - width) * 0.5;
-                y = (length(h, height) - height) * 0.35;
-            } else {
-                const [px, py] = frame.backgroundPosition
-                    ? component(frame.backgroundPosition, index).split(' ')
-                    : [component(frame.backgroundPositionX, index), component(frame.backgroundPositionY, index)];
-                x = length(px, width - tileWidth);
-                y = length(py, height - tileHeight);
-            }
-            return { x, y, offset: frame.computedOffset, easing: frame.easing };
+            const [px, py] = frame.backgroundPosition
+                ? component(frame.backgroundPosition, index).split(' ')
+                : [component(frame.backgroundPositionX, index), component(frame.backgroundPositionY, index)];
+            return { x: length(px, width - tileWidth), y: length(py, height - tileHeight),
+                offset: frame.computedOffset, easing: frame.easing };
         });
         const maxX = Math.max(...keys.map(key => key.x)), maxY = Math.max(...keys.map(key => key.y));
         return [{
@@ -83,8 +73,8 @@ function motionMaterials(style, width, height, track) {
             height: height + maxY - Math.min(...keys.map(key => key.y)),
             paint: {
                 'background-image': image,
-                'background-size': ripple ? `${2 * width}px ${2 * height}px` : `${tileWidth}px ${tileHeight}px`,
-                'background-position': ripple ? '0 0' : `${maxX}px ${maxY}px`
+                'background-size': `${tileWidth}px ${tileHeight}px`,
+                'background-position': `${maxX}px ${maxY}px`
             },
             frames: keys.map(({ x, y, offset, easing }) => ({ translate: `${x - maxX}px ${y - maxY}px`, offset, easing }))
         }];

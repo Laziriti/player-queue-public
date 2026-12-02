@@ -1,9 +1,9 @@
 // Rendering helpers for import/export selection; actions and tab state stay in the manager.
-import { NAMEPLATE_CONFIGS } from '../overlay/vn-nameplate.js';
+import { nameplateGroups, nameplateLabel } from '../overlay/vn-nameplate.js';
 import { buildActorPipsHtml } from './presets/vn-preset-card-html.js';
 import { presetSceneNames } from '../presets/vn-preset-utils.js';
 import { escapeHtml as esc } from '../../utils/text.js';
-import { decodePath } from '../../utils/paths.js';
+import { decodePath, normalizeAssetPath } from '../../utils/paths.js';
 
 export function buildIOPresetGroups(groups, idPrefix, allChecked = false, viewMode = 'detailed') {
     return groups.map(({ label, icon, presets: group }) => {
@@ -60,12 +60,10 @@ export function buildIORowCompact(preset, idPrefix, checked) {
 }
 
 export function applyButtonsHtml(item, idAttr) {
-    const nameplateLabel = item.nameplate
-        ? (NAMEPLATE_CONFIGS[item.nameplate]?.label ?? item.nameplate.split('/').pop().replace(/\.[^.]+$/, ''))
-        : null;
+    const plateLabel = item.nameplate ? nameplateLabel(item.nameplate) : null;
     const folderLabel = item.backgroundFolder ? (item.backgroundFolder.split('/').pop() || item.backgroundFolder) : null;
     return [
-        nameplateLabel ? `<button type="button" class="vn-btn vn-btn-xs vn-io-apply-nameplate" ${idAttr} title="${esc(game.i18n.format('vn.dialog.setNameplateTitle', { label: nameplateLabel }))}"><i class="fas fa-id-badge"></i> ${esc(nameplateLabel)}</button>` : '',
+        plateLabel ? `<button type="button" class="vn-btn vn-btn-xs vn-io-apply-nameplate" ${idAttr} title="${esc(game.i18n.format('vn.dialog.setNameplateTitle', { label: plateLabel }))}"><i class="fas fa-id-badge"></i> ${esc(plateLabel)}</button>` : '',
         folderLabel ? `<button type="button" class="vn-btn vn-btn-xs vn-io-apply-folder" ${idAttr} title="${esc(game.i18n.format('vn.dialog.setFolderTitle', { folder: item.backgroundFolder }))}"><i class="fas fa-folder-open"></i> ${esc(folderLabel)}</button>` : '',
     ].filter(Boolean).join('');
 }
@@ -230,9 +228,13 @@ export function buildModuleSelect(modules) {
 
 
 export function buildNameplateSelect(current) {
-    const opts = Object.entries(NAMEPLATE_CONFIGS).map(([path, cfg]) =>
-        `<option value="${esc(path)}" ${path === current ? 'selected' : ''}>${esc(cfg.label || path.split('/').pop().replace(/\.[^.]+$/, ''))}</option>`
-    ).join('');
+    const currentPath = normalizeAssetPath(current);
+    const opts = nameplateGroups().map(({ label, paths }) => {
+        const options = paths.map(path =>
+            `<option value="${esc(path)}"${path === currentPath ? ' selected' : ''}>${esc(nameplateLabel(path))}</option>`
+        ).join('');
+        return `<optgroup label="${esc(label)}">${options}</optgroup>`;
+    }).join('');
     return `<select id="vn-io-nameplate" class="vn-io-select">
         <option value="" ${!current ? 'selected' : ''}>${game.i18n.localize('vn.dialog.selectNameplate')}</option>
         ${opts}
@@ -298,7 +300,7 @@ export function buildLibraryList(items, importSource) {
 export function buildExportInstructions(moduleId, opts, snippet) {
     const notesHtml = [
         opts.setName ? `<li>${game.i18n.format(opts.created ? 'vn.dialog.exportSetNoteCreated' : 'vn.dialog.exportSetNoteUpdated', { name: esc(opts.setName), total: opts.setsTotal })}</li>` : '',
-        opts.nameplate ? `<li>${game.i18n.format('vn.dialog.nameplateNote', {filename: opts.nameplate.split('/').pop()})}</li>` : '',
+        opts.nameplate ? `<li>${game.i18n.format('vn.dialog.nameplateNote', {filename: esc(nameplateLabel(opts.nameplate))})}</li>` : '',
         opts.backgroundFolder ? `<li>${game.i18n.format('vn.dialog.bgFolderNote', {folder: opts.backgroundFolder})}</li>` : '',
     ].filter(Boolean).join('');
 

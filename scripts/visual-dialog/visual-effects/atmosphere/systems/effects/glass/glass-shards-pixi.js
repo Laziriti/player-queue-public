@@ -322,7 +322,7 @@ export class GlassBackgroundMesh extends PixiBackgroundMesh {
         this.meshLayout = null;
     }
 
-    render(now, reduced, shardSize) {
+    render(seconds, reduced, shardSize) {
         if (this.meshLayout !== this.layout || this.shardSize !== shardSize) {
             const { width, height } = this.layout;
             const geometry = buildShards(width, height, shardSize);
@@ -331,8 +331,7 @@ export class GlassBackgroundMesh extends PixiBackgroundMesh {
             this.meshLayout = this.layout;
             this.shardSize = shardSize;
         }
-        this.started ??= now;
-        this.uniforms.uTime = reduced ? 1.35 : Math.max(0, now - this.started) / 1000;
+        this.uniforms.uTime = seconds;
         this.uniforms.uStill = reduced ? 1 : 0;
         super.render();
     }

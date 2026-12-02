@@ -185,7 +185,7 @@ export class GlassPortraitMesh {
         const wobble = motion && active && !transitioning;
         if (wobble) this.wobbleStart ??= now;
         else this.wobbleStart = null;
-        const glint = motion ? glassGlint(seconds, active, width, height) : { offset: -100, visible: false };
+        const glint = motion ? glassGlint(seconds, width, height) : { offset: -100, visible: false };
         const repaint = dirty || wobble || this.wasWobbling || glint.visible || this.glintVisible;
         this.uniforms.uWobbleTime = wobble ? (now - this.wobbleStart) / 1000 : -1;
         this.uniforms.uGlint = glint.offset;
@@ -202,9 +202,9 @@ export class GlassPortraitMesh {
     }
 }
 
-export function glassGlint(time, active, width, height) {
-    const phase = time % (active ? 6 : 10.8);
-    const fraction = Math.min(1, phase / (active ? 2.7 : 4.86));
+function glassGlint(time, width, height) {
+    const phase = time % 6;
+    const fraction = Math.min(1, phase / 2.7);
     const eased = fraction * fraction * (3 - 2 * fraction);
     const offset = -1.8 + 3.6 * eased;
     const extent = 0.67 + GLINT_SKEW * height / (2 * width);

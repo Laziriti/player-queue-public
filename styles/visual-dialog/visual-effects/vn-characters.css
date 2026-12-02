@@ -144,7 +144,7 @@
     scale: calc(var(--flip-x, 1) * 0.97) 0.97;
     translate: 0 var(--vn-rest-y);
     filter: var(--vn-dim) blur(var(--vn-blur))
-    drop-shadow(0 5px 15px rgba(0, 0, 0, 0.8)) !important;
+    drop-shadow(0 5px 15px rgb(0 0 0 / calc(0.8 * var(--vn-portrait-shadow-multiplier, 1)))) !important;
 }
 
 /* Затемнение и размытие неактивных — переменные оверлея. Мировые настройки dimInactive / blurInactive (ведущий решает за всех клиентов)
@@ -174,7 +174,7 @@
 /* Depth of Field — усиленное размытие при активной камере */
 #vn-scene-overlay.vn-camera-dof .vn-character:not(.active):not(.vn-character-hidden) .vn-character-img {
     filter: var(--vn-dim-dof) blur(var(--vn-blur-dof))
-        drop-shadow(0 5px 15px rgba(0, 0, 0, 0.85)) !important;
+        drop-shadow(0 5px 15px rgb(0 0 0 / calc(0.85 * var(--vn-portrait-shadow-multiplier, 1)))) !important;
 }
 
 /* Свечение у неактивных — приглушено */
@@ -287,6 +287,43 @@
     animation-duration: calc(var(--vn-tr-ms) * 0.7);
 }
 
+/* The original portrait also handles reduced effects and images that Pixi cannot upload. */
+.vn-character:is(.vn-entering-teleport, .vn-entering-rift) .vn-character-img:not([data-portrait-motion]) {
+    animation: vnPortraitEntranceFade calc(var(--vn-tr-ms) * .48) ease-out both;
+}
+
+@keyframes vnPortraitEntranceFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.vn-character.vn-tr-timed:is(.vn-entering-teleport, .vn-entering-rift) .vn-character-nameplate {
+    animation: vnNameAppear calc(var(--vn-tr-ms) * .24) ease calc(var(--vn-tr-ms) * .73) both;
+}
+
+.vn-character.active:is(.vn-entering-teleport, .vn-entering-rift) .vn-speaking-indicator {
+    animation: vnPortraitEntranceFade calc(var(--vn-tr-ms) * .20) ease calc(var(--vn-tr-ms) * .75) both;
+}
+
+.vn-character.vn-tr-timed:is(.vn-entering-teleport, .vn-entering-rift) .vn-character-glow {
+    animation: vnCinematicGlowAppear calc(var(--vn-tr-ms) * .27) ease calc(var(--vn-tr-ms) * .68) both;
+}
+
+/* Inactive portraits have an !important glow opacity, so delay visibility independently. */
+@keyframes vnCinematicGlowAppear {
+    0% { visibility: hidden; opacity: 0; scale: .5; }
+    1% { visibility: visible; }
+    100% { visibility: visible; opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vn-character.vn-tr-timed:is(.vn-entering-teleport, .vn-entering-rift)
+        :is(.vn-character-img, .vn-character-nameplate, .vn-character-glow, .vn-speaking-indicator) {
+        animation: none;
+        visibility: inherit;
+    }
+}
+
 /* Подсветка говорящего / расфокус при смене шага не должны тянуться 0.8 с */
 #vn-scene-overlay.vn-tr-live .vn-character-img,
 #vn-scene-overlay.vn-tr-live .vn-character-glow,
@@ -308,18 +345,6 @@
     60%      { translate: 1px -1px; }
     75%      { translate: -1px -2px; }
     90%      { translate: 0 -1px; }
-}
-
-/* ── Ethereal — невесомое парение ── */
-.vn-vfx-ethereal .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
-    animation: vnCharBreathEthereal 7s ease-in-out infinite;
-}
-
-@keyframes vnCharBreathEthereal {
-    0%, 100% { translate: 0 0; }
-    25%      { translate: 2px -4px; }
-    50%      { translate: -1px -7px; }
-    75%      { translate: 1px -3px; }
 }
 
 /* ── Blood Moon — тяжёлое, тревожное ── */
@@ -347,8 +372,8 @@
     75%      { translate: -1px -1px; }
 }
 
-/* ── Cosmic Horror — медленное, неуютное ── */
-.vn-vfx-cosmic_horror .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
+/* ── Cosmic Entity ── */
+.vn-vfx-cosmic_entity .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathCosmic 7s ease-in-out infinite;
 }
 

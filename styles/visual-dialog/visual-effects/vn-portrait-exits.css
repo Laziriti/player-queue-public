@@ -1,0 +1,68 @@
+#vn-scene-overlay .vn-portrait-remove {
+    position: absolute;
+    inset-inline-end: 5%;
+    inset-block-start: max(7px, 3%);
+    z-index: 24;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    min-height: 0;
+    padding: 0;
+    background: #17121de8;
+    color: #fff4e4;
+    border: 1px solid #a88964;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px #0008;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s ease, background-color .16s ease;
+}
+
+#vn-scene-overlay .vn-character:not(.vn-exiting):is(:hover, :focus-within) .vn-portrait-remove {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#vn-scene-overlay .vn-portrait-remove:is(:hover, :focus-visible) { background: #594031; }
+#vn-scene-overlay .vn-portrait-remove:focus-visible { outline: 2px solid #ffe3a6; outline-offset: 2px; }
+#vn-scene-overlay .vn-exiting .vn-portrait-remove { visibility: hidden; }
+
+@media (hover: none) {
+    #vn-scene-overlay .vn-character:not(.vn-exiting) .vn-portrait-remove {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.vn-portrait-exit-dialog .form-footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vn-portrait-exit-dialog .dialog-content:empty { display: none; }
+
+.vn-exiting-fade > .vn-character-fx {
+    animation: vnExitFade var(--vn-tr-ms) ease-in both;
+}
+
+#vn-scene-overlay .vn-character:is(.vn-exiting-fade, .vn-exiting-teleport, .vn-exiting-burn)
+    > :is(.vn-speaking-indicator, .vn-queue-mark, .vn-character-nameplate, .vn-character-glow) {
+    animation: vnExitFade min(280ms, var(--vn-tr-ms)) ease-in both;
+}
+
+@keyframes vnExitFade { to { opacity: 0; visibility: hidden; } }
+
+/* The fallback covers hidden portraits, animated images and clients without WebGL. */
+.vn-character:is(.vn-exiting-teleport, .vn-exiting-burn) > .vn-character-fx:not([data-portrait-exit-frame]) {
+    animation: vnExitFallback var(--vn-tr-ms) both;
+}
+
+@keyframes vnExitFallback {
+    0%, 35% { opacity: 1; }
+    80%, 100% { opacity: 0; visibility: hidden; }
+}
+
+#vn-scene-overlay .vn-character > [data-portrait-exit-frame] > .vn-fx-portrait {
+    filter: none !important;
+}

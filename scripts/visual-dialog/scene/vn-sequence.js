@@ -5,7 +5,9 @@
 import { promptDialog } from '../../utils/dialog.js';
 import { SCENE_SOURCE } from './vn-scene-changes.js';
 import { PARTICLE_SETTINGS_DEFAULTS, VISUAL_SETTINGS_DEFAULTS } from './vn-scene-contract.js';
-import { STAGE_FIELDS, hasActors, sameCast, clearStage, resolveStep, inheritedMusic } from '../presets/vn-sequence-model.js';
+import { FRAME_DEFAULTS } from './vn-frame-settings.js';
+import { withPresetDefaults } from './vn-scene-preferences.js';
+import { STAGE_FIELDS, hasActors, sameCast, clearStage, resolveStep, retainInheritedStage, inheritedMusic } from '../presets/vn-sequence-model.js';
 import { VNPresets } from '../presets/vn-presets.js';
 import { VNPreloader } from '../media/vn-preload.js';
 import { escapeHtml } from '../../utils/text.js';
@@ -121,7 +123,7 @@ export class VNSequence {
      */
     preload(source = true) {
         if (!this.active || this._preset.preload === false) return;
-        const urls = VNPreloader.stepUrls(this.steps.map((_, i) => resolveStep(this.steps, i)), this._index);
+        const urls = VNPreloader.stepUrls(this.steps.map((_, i) => withPresetDefaults(resolveStep(this.steps, i))), this._index);
         if (!urls.length) return;
         VNPreloader.enqueue(urls);
         if (!this._scene._gmOnly) this._scene.emitSocketEvent('preload', { urls }, source);
@@ -144,9 +146,11 @@ export class VNSequence {
         // Legacy steps use defaults rather than inheriting the previous step's portrait effects or entrances.
         const payload = {
             ...step,
+            frame: step.frame ?? FRAME_DEFAULTS,
             ...Object.fromEntries(Object.entries(VISUAL_SETTINGS_DEFAULTS).map(([key, value]) => [key, step[key] ?? value])),
             captionStyle: resolveCaptionStyle(this._preset.captionStyle, step.captionStyle),
             charFx: step.charFx ?? {},
+            portraitNameplates: step.portraitNameplates ?? {},
             initialEntrance: VNTransitions.resolveEntrance(step.initialEntrance),
             characterEntrance: VNTransitions.resolveEntrance(step.characterEntrance),
             particleScale: step.particleScale ?? PARTICLE_SETTINGS_DEFAULTS.particleScale,
@@ -163,7 +167,7 @@ export class VNSequence {
             speed: this._preset.transitionSpeed || 'normal',
             direction,
         };
-        scene.updateSceneLayout(payload, true);
+        scene.updateSceneLayout(withPresetDefaults(payload), true);
         if (step.portraitScale != null && step.portraitScale !== scene.state.portraitScale) {
             scene.setPortraitScale(step.portraitScale, true);
         }
@@ -190,11 +194,7 @@ export class VNSequence {
             thumbnailData: previous.background === state.background ? previous.thumbnailData : undefined,
         });
         step.id = previous.id;
-        // Still the inherited cast? Then keep inheriting instead of freezing a copy of it into this step
-        if (previous.inheritActors && !hasActors(previous)
-            && sameCast(step, resolveStep(this.steps, index))) {
-            clearStage(step);
-        }
+        retainInheritedStage(this.steps, index, step);
         if (state.musicUuid === inheritedMusic(this.steps, index)) step.musicUuid = null;
 
         const steps = [...this.steps];

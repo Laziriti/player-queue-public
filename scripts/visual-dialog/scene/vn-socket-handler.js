@@ -1,5 +1,5 @@
 import { SCENE_SOURCE } from './vn-scene-changes.js';
-import { isScenePayload, isParticleSettingsPatch, isVisualSettingsPatch, SCENE_CHECKS, SCENE_POSITIONS } from './vn-scene-contract.js';
+import { isScenePayload, isParticleSettingsPatch, isVisualSettingsPatch, isFrameSettingsPatch, SCENE_CHECKS, SCENE_POSITIONS } from './vn-scene-contract.js';
 import { isString, isBoolean } from '../../utils/validation.js';
 
 // ============================================================
@@ -16,6 +16,7 @@ const ACTION_FIELDS = {
     wrap: SCENE_CHECKS.particleWrap,
     settings: isParticleSettingsPatch,
     visualSettings: isVisualSettingsPatch,
+    frameSettings: isFrameSettingsPatch,
     visibility: isString, urls: Array.isArray,
 };
 
@@ -34,6 +35,8 @@ export class VNSocketHandler {
         setBackgroundOverlay: { gmOnly: true,  required: ['enabled'] },
         setVignette:          { gmOnly: true,  required: ['enabled'] },
         setGroundFog:         { gmOnly: true,  required: ['enabled'] },
+        setFrameSettings:     { gmOnly: true,  required: ['frameSettings'] },
+        shakeFrame:           { gmOnly: true },
         setParticleEffect:    { gmOnly: true,  required: ['particle'] },
         setVisualEffect:      { gmOnly: true,  required: ['visual'] },
         setParticlesLayer: { gmOnly: true, required: ['layer'] },
@@ -150,6 +153,8 @@ export class VNSocketHandler {
             case 'setBackgroundOverlay': s.setBackgroundOverlay(!!p.enabled, SCENE_SOURCE.SOCKET); break;
             case 'setVignette':          s.setVignette(!!p.enabled, SCENE_SOURCE.SOCKET); break;
             case 'setGroundFog':         s.setGroundFog(!!p.enabled, SCENE_SOURCE.SOCKET); break;
+            case 'setFrameSettings':     s.setFrameSettings(p.frameSettings, SCENE_SOURCE.SOCKET); break;
+            case 'shakeFrame':           s.shakeFrame(SCENE_SOURCE.SOCKET); break;
             case 'setParticleEffect':    s.setParticleEffect(p.particle, SCENE_SOURCE.SOCKET); break;
             case 'setVisualEffect':      s.setVisualEffect(p.visual, SCENE_SOURCE.SOCKET); break;
             case 'setParticlesLayer':    s.setParticlesLayer(p.layer, SCENE_SOURCE.SOCKET); break;

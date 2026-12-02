@@ -6,6 +6,8 @@ import { PlayerQueue } from './queue/player-queue.js';
 import { ModuleSettingsApp } from './module-settings.js';
 import { NAMEPLATE_FONTS, applyNameplateImage, applyNameplateFont, applyNameplateColor } from './visual-dialog/overlay/vn-nameplate.js';
 import { setPortraitFxPhaseRandomization } from './visual-dialog/visual-effects/character-fx/portrait-effects.js';
+import { registerNameplatePreferences } from './visual-dialog/scene/vn-nameplate-preferences.js';
+import { registerScenePreferences } from './visual-dialog/scene/vn-scene-preferences.js';
 
 // Every setting below has config:false: they are all edited in ModuleSettingsApp (scripts/module-settings.js), whose single menu button
 // is the only thing the standard Foundry settings page shows for this module.
@@ -176,6 +178,8 @@ function registerSettings() {
         scope: 'world', config: false, type: String, default: '',
         onChange: (v) => applyNameplateColor(v)
     });
+    registerNameplatePreferences();
+    registerScenePreferences();
 
     S('backgroundFolder', {
         scope: 'world', config: false, type: String, default: ''

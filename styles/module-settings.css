@@ -245,6 +245,11 @@ label.pqs-row:hover {
     justify-content: flex-start;
 }
 
+.pqs-checkbox {
+    accent-color: var(--pqs-accent);
+    cursor: pointer;
+}
+
 .pqs-row.is-disabled,
 .pqs-prio.is-disabled {
     opacity: 0.45;
@@ -534,7 +539,24 @@ label.pqs-row.is-disabled {
 }
 
 .pqs-plates {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.pqs-plate-theme {
+    display: grid;
+    gap: 6px;
+}
+
+.pqs-plate-theme-title {
+    color: var(--pqs-dim);
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.pqs-plate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: 9px;
 }
 
 .pqs-fonts {

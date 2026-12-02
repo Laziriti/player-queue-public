@@ -1,4 +1,92 @@
-import { CanvasSource, Container, Sprite, Texture, WebGLRenderer } from '../../../../assets/vendor/pixi-8.23.0/pixi.min.mjs';
+import { CanvasSource, Container, Mesh, MeshGeometry, RenderTexture, Shader, Sprite, Texture, WebGLRenderer } from '../../../../assets/vendor/pixi-8.23.0/pixi.min.mjs';
+import { teleportEntranceFragment, riftEntranceFragment } from './portrait-entrance-shaders.js';
+import { teleportExitFragment, burnExitFragment } from './portrait-exit-shaders.js';
+
+const transitionFragments = {
+    teleport: teleportEntranceFragment,
+    rift: riftEntranceFragment,
+    'teleport-out': teleportExitFragment,
+    'burn-out': burnExitFragment,
+};
+
+const transitionVertex = `#version 300 es
+    in vec2 aPosition;
+    uniform vec2 uSize;
+    out vec2 vPoint;
+    void main() {
+        vPoint = aPosition * uSize;
+        gl_Position = vec4(aPosition * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
+    }
+`;
+
+/** Composite a cinematic transition around the current material using one shared scratch texture. */
+class PortraitTransitionPass {
+    geometry = new MeshGeometry({
+        positions: new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]),
+        indices: new Uint32Array([0, 1, 2, 0, 2, 3]),
+    });
+    meshes = new Map();
+
+    getMesh(type) {
+        if (!this.meshes.has(type)) {
+            const vector = size => ({ value: new Float32Array(size), type: `vec${size}<f32>` });
+            const shader = Shader.from({
+                gl: { vertex: transitionVertex, fragment: transitionFragments[type],
+                    name: `vn-portrait-transition-${type}`, preferredFragmentPrecision: 'highp' },
+                resources: {
+                    uPortrait: Texture.EMPTY.source,
+                    transition: {
+                        uSize: vector(2),
+                        uPadding: vector(2),
+                        uImage: vector(4),
+                        uSample: vector(4),
+                        uProgress: { value: 0, type: 'f32' },
+                        uPortraitLight: vector(2),
+                    },
+                },
+            });
+            this.meshes.set(type, new Mesh({ geometry: this.geometry, shader }));
+        }
+        return this.meshes.get(type);
+    }
+
+    draw(renderer, portrait, width, height, resolution, plain, motion) {
+        const { type, progress, image, light } = motion.cinematic;
+        const { padX, padY, padBottom, scaleX } = motion;
+        const mesh = this.getMesh(type);
+        const resources = mesh.shader.resources;
+        const uniforms = resources.transition.uniforms;
+        uniforms.uSize[0] = width + 2 * padX;
+        uniforms.uSize[1] = height + padY + padBottom;
+        uniforms.uPadding[0] = padX;
+        uniforms.uPadding[1] = padY;
+        uniforms.uImage.set(image);
+        uniforms.uProgress = progress;
+        uniforms.uPortraitLight.set(light);
+        const [centerX, top, imageWidth, imageHeight] = image;
+        if (plain) {
+            resources.uPortrait = portrait.texture.source;
+            uniforms.uSample.set([Math.sign(scaleX) * imageHeight / imageWidth, 1, .5, 0]);
+        } else {
+            this.texture ??= RenderTexture.create({ width, height, resolution, dynamic: true });
+            this.texture.resize(width, height, resolution);
+            renderer.render({ container: portrait.root, target: this.texture, clear: true });
+            resources.uPortrait = this.texture.source;
+            // These meshes write directly to clip space, with the top at texture Y=1.
+            uniforms.uSample.set([imageHeight / width, -imageHeight / height, centerX / width, 1 - top / height]);
+        }
+        renderer.render({ container: mesh, clear: true });
+    }
+
+    destroy() {
+        for (const mesh of this.meshes.values()) {
+            mesh.shader.destroy();
+            mesh.destroy();
+        }
+        this.geometry.destroy(true);
+        this.texture?.destroy(true);
+    }
+}
 
 export const portraitMotionUniforms = () => ({
     uPlacement: { value: new Float32Array([1, 1, 0, 0]), type: 'vec4<f32>' },
@@ -87,7 +175,10 @@ export class PortraitRenderer {
             this.renderer.resize(outputWidth, outputHeight, resolution);
             this.size = size;
         }
-        const container = portrait instanceof PlainPortrait ? this.plainFrame(portrait, motion) : portrait.root;
+        const fullMotion = motion;
+        const cinematic = motion?.cinematic;
+        if (cinematic) motion = { ...motion, padX: 0, padY: 0, padBottom: 0 };
+        const plain = portrait instanceof PlainPortrait;
         if (portrait.uniforms) {
             const uniforms = portrait.uniforms;
             uniforms.uSurface.set([width, height]);
@@ -95,15 +186,23 @@ export class PortraitRenderer {
                 const { x, y, scaleX, scaleY, alpha, padX, padY, pivotX, pivotY } = motion;
                 const centerX = padX + pivotX + x + (width / 2 - pivotX) * scaleX;
                 const centerY = padY + pivotY + y + (height / 2 - pivotY) * scaleY;
-                uniforms.uPlacement.set([scaleX * width / outputWidth, scaleY * height / outputHeight,
-                    2 * centerX / outputWidth - 1, 1 - 2 * centerY / outputHeight]);
+                const placedWidth = cinematic ? width : outputWidth;
+                const placedHeight = cinematic ? height : outputHeight;
+                uniforms.uPlacement.set([scaleX * width / placedWidth, scaleY * height / placedHeight,
+                    2 * centerX / placedWidth - 1, 1 - 2 * centerY / placedHeight]);
                 uniforms.uOpacity = alpha;
             } else {
                 uniforms.uPlacement.set([1, 1, 0, 0]);
                 uniforms.uOpacity = 1;
             }
         }
-        this.renderer.render({ container, clear: true });
+        if (cinematic) {
+            this.transitionPass ??= new PortraitTransitionPass();
+            this.transitionPass.draw(this.renderer, portrait, width, height, resolution, plain, fullMotion);
+        } else {
+            const container = plain ? this.plainFrame(portrait, motion) : portrait.root;
+            this.renderer.render({ container, clear: true });
+        }
         const gl = this.renderer.gl;
         if (gl.isContextLost() || (checkUpload && gl.getError() !== gl.NO_ERROR)) {
             throw new Error('Pixi could not render the portrait effect');
@@ -111,6 +210,11 @@ export class PortraitRenderer {
         const bitmap = this.surface.transferToImageBitmap();
         try { target.transferFromImageBitmap(bitmap); }
         finally { bitmap.close(); }
+    }
+
+    clearTransition() {
+        this.transitionPass?.destroy();
+        this.transitionPass = null;
     }
 
     plainFrame(portrait, motion) {
@@ -132,6 +236,7 @@ export class PortraitRenderer {
 
     destroy() {
         this.abort.abort();
+        this.clearTransition();
         this.motionStage?.destroy({ children: true });
         this.renderer.destroy();
     }

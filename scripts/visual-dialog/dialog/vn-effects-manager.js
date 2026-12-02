@@ -10,7 +10,8 @@ import { effectPickerLabel, renderEffectTiles, setVariantGroupOpen, syncEffectVa
     toggleVariantGroup } from '../effect-controls/vn-effect-picker.js';
 import { withParticleMotion } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
 import { renderParticleEffectSettings, syncParticleEffectSettings } from '../effect-controls/vn-particle-effect-settings-ui.js';
-import { PARTICLE_SETTINGS_DEFAULTS, VISUAL_SETTINGS_DEFAULTS, resolveParticlesLayer, resolveVisualAngle } from '../scene/vn-scene-contract.js';
+import { VISUAL_SETTINGS_DEFAULTS, resolveParticlesLayer, resolveVisualAngle } from '../scene/vn-scene-contract.js';
+import { SCENE_EDITOR_DEFAULTS } from '../scene/vn-scene-preferences.js';
 import { renderParticleSettings, readParticleSettings, syncParticleSettings, updateParticleRange,
     particleSettingPatch } from '../effect-controls/vn-particle-settings-ui.js';
 import { renderVisualSettings, readVisualSettings, syncVisualSettings, syncVisualControlVisibility, syncVisualSettingsScope, updateVisualRange, visualTintColorPatch }
@@ -65,8 +66,7 @@ export class VNEffectsManager {
                 }
                 const btn = el.matches('.vn-atmo-item') ? el : el.querySelector('.vn-atmo-item');
                 const hit = !q || (btn?.title || '').toLowerCase().includes(q)
-                    || (el.dataset.variantAxis === 'particle'
-                        && [...el.querySelectorAll('.vn-variant-option')].some(option => option.textContent.toLowerCase().includes(q)));
+                    || [...el.querySelectorAll('.vn-variant-option')].some(option => option.textContent.toLowerCase().includes(q));
                 el.style.display = hit ? '' : 'none';
                 if (hit) shown++;
             }
@@ -74,7 +74,7 @@ export class VNEffectsManager {
         });
     }
 
-    generateTab(particle = 'particles', currentVisual = 'none', settings = { particleDepth: 'soft' }) {
+    generateTab(particle = 'particles', currentVisual = 'none', settings = SCENE_EDITOR_DEFAULTS) {
         currentVisual = normalizeVisualEffect(currentVisual);
         const currentParticle = normalizeParticleEffect(particle);
         const particleGrid = renderEffectTiles('particle', currentParticle);
@@ -128,7 +128,7 @@ export class VNEffectsManager {
                 return;
             }
             if (e.target.closest('.vn-particle-settings-reset')) {
-                syncParticleSettings(root, PARTICLE_SETTINGS_DEFAULTS);
+                syncParticleSettings(root, SCENE_EDITOR_DEFAULTS);
                 return;
             }
             const particleChoice = e.target.closest('button[data-particle-setting]');

@@ -16,6 +16,7 @@ import { bakePuffAtlas, bakeSprite, bakeUnit } from './sprites.js';
 import { GhostSprites, GhostSoul, GhostVapor } from './ghosts.js';
 import { PARTICLE_MOTIONS } from './particle-motion.js';
 import { cubicBezier } from '../../../easing.js';
+import { waitForAnimationAssets } from '../../../animation-readiness.js';
 
 const DEG = Math.PI / 180;
 const TAU = Math.PI * 2;
@@ -132,13 +133,19 @@ const bitmaps = new Map();
 /** Картинка частицы как ImageBitmap (в воркере нет Image): fetch + createImageBitmap, одна загрузка на адрес */
 function loadBitmap(url) {
     let hit = bitmaps.get(url);
-    if (!hit) bitmaps.set(url, hit = fetch(url).then(r => r.blob()).then(createImageBitmap).catch(() => null));
+    if (!hit) bitmaps.set(url, hit = fetch(url).then(response => {
+        if (!response.ok) throw new Error('Particle image request failed');
+        return response.blob();
+    }).then(createImageBitmap).catch(() => {
+        bitmaps.delete(url);
+        return null;
+    }));
     return hit;
 }
 
 /** Внешний вид и движение одного вида частиц (тип + вариант). */
 class SpriteKind {
-    constructor(spec, res) {
+    constructor(spec, res, images) {
         this.res = res;
         const sprite = spec.sprite ?? {};
         const m = spec.motion;
@@ -167,8 +174,7 @@ class SpriteKind {
         this.windTilt = !!spec.windTilt;
         this.cache = new Map();
 
-        this.bitmaps = [];
-        (spec.images ?? []).forEach((url, i) => loadBitmap(url).then(bmp => { this.bitmaps[i] = bmp; }));
+        this.bitmaps = (spec.images ?? []).map(url => images.get(url));
         this.isImage = !!spec.images?.length;
     }
 
@@ -385,9 +391,10 @@ export class ParticleRenderer {
     }
 
     async #init(m) {
-        const pending = this.pending = { messages: [] };
+        const pending = this.pending = { messages: [], abort: new AbortController() };
         const unclaimed = new Map();
         try {
+            const assets = this.#prepareAssets(m.scene, pending.abort.signal);
             const { PixiParticleSurface } = await import('./pixi-particle-surface.js');
             for (const [name, canvas] of Object.entries(m.canvases)) {
                 if (this.pending !== pending) return;
@@ -400,7 +407,9 @@ export class ParticleRenderer {
                 });
                 if (surface.context.isContextLost()) throw new Error('Particle WebGL context lost during startup');
             }
+            const images = await assets;
             if (this.pending !== pending) return;
+            this.images = images;
             this.#start(m, unclaimed);
         } catch (error) {
             if (this.pending === pending) this.#fail(error?.message ?? String(error));
@@ -410,6 +419,20 @@ export class ParticleRenderer {
         }
         this.pending = null;
         for (const message of pending.messages) this.handle(message);
+    }
+
+    async #prepareAssets(scene, signal) {
+        const urls = new Set(Object.values(scene.kinds).flatMap(spec => spec.images ?? []));
+        const images = new Map();
+        const loads = [...urls].map(async url => {
+            const image = await loadBitmap(url);
+            if (image) images.set(url, image);
+        });
+        const ghosts = scene.ghost && (this.ghosts = new GhostSprites(scene.ghost.images));
+        await waitForAnimationAssets(Promise.all([...loads, ghosts?.ready]), { signal, timeout: 3000 });
+        ghosts?.stopLoading();
+        // Freeze the selection for this run, even if a timed-out request later fills the shared cache.
+        return new Map(images);
     }
 
     #start(m, surfaces) {
@@ -431,7 +454,7 @@ export class ParticleRenderer {
         }
 
         this.#build();
-
+        this.#render(0);
         this.clock = new ParticleClock(performance.now(), m.tempo ?? 1);
         this.reply({ type: 'ready', backend: 'pixi' });
         if (!this.frozen) this.#loop();
@@ -441,9 +464,8 @@ export class ParticleRenderer {
     #build() {
         const { scene, res } = this;
         const kinds = {};
-        for (const [id, spec] of Object.entries(scene.kinds)) kinds[id] = new SpriteKind(spec, res);
+        for (const [id, spec] of Object.entries(scene.kinds)) kinds[id] = new SpriteKind(spec, res, this.images);
         const ghostVariant = scene.ghost?.variant;
-        if (scene.ghost) this.ghosts ??= new GhostSprites(scene.ghost.images);
 
         for (const layer of Object.values(this.layers)) {
             layer.items = [];
@@ -467,6 +489,9 @@ export class ParticleRenderer {
 
         // Первый кадр рисует каждый спрайт один раз почти прозрачно: текстуры уходят на видеокарту сразу, а не рывком, когда частица впервые появится
         this.warm = Object.values(kinds).flatMap(k => k.puffs ? [k.puffs] : [...k.cache.values()]);
+        for (const canvas of [...this.images.values(), ...(this.ghosts?.heads ?? [])]) {
+            if (canvas) this.warm.push({ canvas });
+        }
     }
 
     /** Холст стал другого разрешения (другой монитор, масштаб, полный экран): холсты слоёв и спрайты пересобираются в новом res */
@@ -523,11 +548,11 @@ export class ParticleRenderer {
                 ctx.setTransform(1, 0, 0, 1, 0, 0);
                 ctx.globalAlpha = 0.02;
                 for (const spr of this.warm) ctx.drawImage(spr.canvas, 0, 0, 1, 1);
-                this.warm = null;
             }
             ctx.globalAlpha = 1;
             ctx.present();
         }
+        if (this.warm && Object.values(this.layers).some(({ W, H }) => W && H)) this.warm = null;
     }
 
     #freeze(ms) {
@@ -544,6 +569,7 @@ export class ParticleRenderer {
     }
 
     #stop() {
+        this.pending?.abort.abort();
         this.pending = null;
         cancelRaf(this.id);
         this.id = 0;

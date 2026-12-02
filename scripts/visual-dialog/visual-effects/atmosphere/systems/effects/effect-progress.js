@@ -1,25 +1,35 @@
+import { animationElapsed } from '../../../animation-readiness.js';
+
 // Retarget from the value currently on screen, including during a reversal.
 export class EffectProgress {
-    constructor(percent) {
+    constructor(percent, { baseDuration = 350, durationPerUnit = 2450 } = {}) {
         this.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-        this.from = this.target = percent / 100;
-        this.started = this.duration = 0;
+        this.current = this.from = this.target = percent / 100;
+        this.duration = 0;
+        this.baseDuration = baseDuration;
+        this.durationPerUnit = durationPerUnit;
     }
 
     at(now) {
-        if (this.reducedMotion.matches || !this.duration) return this.target;
-        const t = Math.min(1, Math.max(0, (now - this.started) / this.duration));
-        return this.from + (this.target - this.from) * t * t * (3 - 2 * t);
+        if (this.reducedMotion.matches || !this.duration) {
+            this.duration = 0;
+            return this.current = this.target;
+        }
+        const t = Math.min(1, this.elapsed(now) / this.duration);
+        if (t === 1) this.duration = 0;
+        return this.current = this.from + (this.target - this.from) * t * t * (3 - 2 * t);
     }
+
+    get active() { return this.duration > 0; }
 
     set(percent) {
         const target = percent / 100;
         if (target === this.target) return;
-        const now = performance.now();
-        this.from = this.at(now);
+        this.from = this.current;
         this.target = target;
-        this.started = now;
-        this.duration = this.reducedMotion.matches ? 0 : 350 + 2450 * Math.abs(target - this.from);
+        this.elapsed = animationElapsed();
+        this.duration = this.reducedMotion.matches ? 0 : this.baseDuration + this.durationPerUnit * Math.abs(target - this.from);
+        if (!this.duration) this.current = target;
         return this.duration;
     }
 }

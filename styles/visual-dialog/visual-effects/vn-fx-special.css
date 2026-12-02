@@ -6,45 +6,38 @@
 
 /* ══════════════════════════════════════════════════════════
    CARNIVAL (Праздник / Карнавал)
-   Конфетти, серпантин, тёплый праздничный свет.
-   Таверна, победа, коронация.
+   Гирлянда и цветные отблески на заднем плане.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-carnival .vn-fx-tint {
     opacity: 1;
-    background: radial-gradient(
-        ellipse at 50% -10%,
-        rgba(255, 222, 80, 0.08) 0%,
-        rgba(255, 180, 50, 0.04) 40%,
-        transparent 70%
-    );
-    animation: vnCarnivalTint 8s ease-in-out infinite alternate;
-}
-
-@keyframes vnCarnivalTint {
-    0%   { opacity: 0.8; }
-    100% { opacity: 1.0; }
+    background:
+        radial-gradient(ellipse at 18% 31%, rgba(238, 93, 112, 0.29), transparent 56%),
+        radial-gradient(ellipse at 82% 29%, rgba(81, 204, 178, 0.24), transparent 54%);
 }
 
 .vn-vfx-carnival .vn-bg-layer {
     --vn-bg-color-grade: saturate(1.08) brightness(1.04) contrast(0.97);
 }
 
-/* Праздничные прожекторы сверху */
-.vn-vfx-carnival .vn-fx-rays {
-    opacity: 0.4;
-    background:
-        radial-gradient(ellipse at 22%  0%, rgba(255, 222, 80, 0.28) 0%, transparent 28%),
-        radial-gradient(ellipse at 50%  0%, rgba(255, 200, 60, 0.22) 0%, transparent 24%),
-        radial-gradient(ellipse at 78%  0%, rgba(255, 180, 120, 0.22) 0%, transparent 28%);
-    animation: vnCarnivalLights 6s ease-in-out infinite;
-    filter: blur(14px);
+.vn-vfx-carnival .vn-fx-edges {
+    opacity: 0.82;
+    background: radial-gradient(ellipse 60% 47% at 50% -27%,
+        transparent 98.75%, rgba(28, 15, 27, 0.58) 99.25%, rgba(243, 188, 144, 0.34) 99.65%, transparent 100.25%);
 }
 
-@keyframes vnCarnivalLights {
-    0%, 100% { opacity: 0.30; transform: translateY(0); }
-    33%      { opacity: 0.52; transform: translateY(-5px); }
-    66%      { opacity: 0.35; transform: translateY(3px); }
+/* The bulbs sit along the arc above and continue into the upper corners. */
+.vn-vfx-carnival .vn-fx-rays {
+    opacity: 0.93;
+    background:
+        radial-gradient(ellipse 22px 27px at 7% 6.8%, #fff1c6 6%, #ffd26e 14%, rgba(255, 162, 68, 0.38) 33%, transparent 100%),
+        radial-gradient(ellipse 23px 29px at 21% 15%, #fff1df 6%, #ff95af 15%, rgba(255, 85, 135, 0.43) 34%, transparent 100%),
+        radial-gradient(ellipse 18px 25px at 34% 19.4%, #fff9df 6%, #ffe296 15%, rgba(255, 190, 83, 0.42) 36%, transparent 100%),
+        radial-gradient(ellipse 21px 27px at 47% 21%, #e6fff3 6%, #a9f5cf 15%, rgba(84, 234, 178, 0.36) 34%, transparent 100%),
+        radial-gradient(ellipse 20px 26px at 60% 20.3%, #fff7dc 6%, #ffda82 15%, rgba(255, 180, 66, 0.38) 34%, transparent 100%),
+        radial-gradient(ellipse 23px 29px at 73% 17.2%, #fff0e8 6%, #ff9ab2 15%, rgba(255, 88, 147, 0.41) 34%, transparent 100%),
+        radial-gradient(ellipse 20px 25px at 85% 12.5%, #e9fff8 6%, #b6ffe8 15%, rgba(103, 233, 198, 0.39) 34%, transparent 100%),
+        radial-gradient(ellipse 22px 28px at 95% 5.1%, #fff4d6 6%, #ffcf76 15%, rgba(255, 178, 81, 0.37) 34%, transparent 100%);
 }
 
 .vn-vfx-carnival .vn-vignette {
@@ -57,17 +50,17 @@
 }
 
 .vn-vfx-carnival .vn-ambient-light {
-    opacity: 0.22 !important;
+    opacity: 0.31 !important;
     background:
-        radial-gradient(ellipse at 50% 15%, rgba(255, 222, 80, 0.45) 0%, transparent 45%),
-        radial-gradient(ellipse at 18% 75%, rgba(255, 100, 180, 0.22) 0%, transparent 35%),
-        radial-gradient(ellipse at 82% 70%, rgba(100, 155, 255, 0.18) 0%, transparent 32%) !important;
+        radial-gradient(ellipse at 47% 23%, rgba(255, 209, 123, 0.42), transparent 52%),
+        radial-gradient(ellipse at 21% 26%, rgba(255, 107, 145, 0.39), transparent 40%),
+        radial-gradient(ellipse at 84% 23%, rgba(110, 243, 210, 0.33), transparent 41%) !important;
     animation: vnCarnivalAmbient 7s ease-in-out infinite alternate !important;
 }
 
 @keyframes vnCarnivalAmbient {
-    0%   { opacity: 0.18; }
-    100% { opacity: 0.28; }
+    0%   { opacity: 0.27; }
+    100% { opacity: 0.38; }
 }
 
 .vn-vfx-carnival .vn-character.active .vn-character-img {
@@ -89,6 +82,12 @@
 @keyframes vnCarnivalGlow {
     0%   { opacity: 0.70; }
     100% { opacity: 1.00; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vn-vfx-carnival :is(.vn-ambient-light, .vn-character-glow) {
+        animation: none !important;
+    }
 }
 
 
@@ -331,7 +330,7 @@
 .vn-vfx-hologram-custom-scan .vn-fx-scan {
     --vn-hologram-scan-line: color-mix(in srgb, var(--vn-hologram-scan-color) 32%, transparent);
     --vn-hologram-scan-beam: color-mix(in srgb, var(--vn-hologram-scan-color) 35%, transparent);
-    --vn-visual-layer-tint: none;
+    --vn-visual-layer-tint: initial;
     mix-blend-mode: normal;
 }
 
@@ -466,6 +465,7 @@
         vnDrunkSway 9.3s ease-in-out infinite,
         vnDrunkTilt 13.7s ease-in-out infinite,
         vnDrunkBreath 7.1s ease-in-out infinite;
+    animation-composition: add;
 }
 
 @keyframes vnDrunkSway {

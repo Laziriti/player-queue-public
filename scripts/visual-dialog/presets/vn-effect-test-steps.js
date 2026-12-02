@@ -31,6 +31,7 @@ export function buildEffectTestSteps(state, localize, format) {
         backgroundOverlay: state.backgroundOverlay,
         vignette: state.vignette,
         groundFog: state.groundFog,
+        frame: state.frame,
         particleEffect: 'none',
         visualEffect: 'none',
     };

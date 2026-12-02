@@ -5,6 +5,8 @@
 // Не использует document/window: работает в воркере.
 // ============================================================
 
+import { smoothstep } from '../../../../../utils/math.js';
+
 const SQRT2 = Math.SQRT2;
 const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
 const mod = (a, n) => ((a % n) + n) % n;
@@ -189,8 +191,6 @@ function valueNoise(x, y, seed) {
     return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
 }
 
-const smooth = (lo, hi, v) => { const t = clamp01((v - lo) / (hi - lo)); return t * t * (3 - 2 * t); };
-
 function paintPuff(pixels, size, style, seed, phase) {
     const { color, alpha, frequency, threshold, softness, curl } = style;
     const flowX = Math.cos(phase) * curl, flowY = Math.sin(phase) * curl;
@@ -203,7 +203,7 @@ function paintPuff(pixels, size, style, seed, phase) {
             const x = (i + 0.5) / size * 2 - 1;
             const r = Math.hypot((x - bend) / spread, y);
             if (r >= 1) continue;
-            const edge = (1 - smooth(0.32, 1, r)) * (1 - smooth(0.86, 1, Math.abs(x)));
+            const edge = (1 - smoothstep(0.32, 1, r)) * (1 - smoothstep(0.86, 1, Math.abs(x)));
             const nx = x * frequency, ny = y * frequency;
             const wx = valueNoise(nx + 7.3 + flowX, ny + flowY, seed + 99) - 0.5;
             const wy = valueNoise(nx - flowY, ny + 3.1 + flowX, seed + 131) - 0.5;
@@ -212,7 +212,7 @@ function paintPuff(pixels, size, style, seed, phase) {
             const density = 0.57 * valueNoise(qx, qy, seed)
                 + 0.27 * valueNoise(qx * 2.08 - flowY, qy * 2.08, seed + 31)
                 + 0.16 * valueNoise(qx * 4.13, qy * 4.13 + flowX, seed + 62);
-            const a = smooth(threshold, threshold + softness, density + edge * 0.11) * edge * alpha;
+            const a = smoothstep(threshold, threshold + softness, density + edge * 0.11) * edge * alpha;
             if (a <= 0.002) continue;
             const shade = 0.76 + 0.27 * density + 0.19 * (1 - y);
             const offset = (j * size + i) * 4;

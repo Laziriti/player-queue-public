@@ -6,7 +6,7 @@ import { portraitFragment, portraitVertex } from './portrait-shaders.js';
 import { PortraitTexture, portraitMotionUniforms } from './portrait-surface.js';
 import { seededRandom } from '../../../utils/seeded-random.js';
 
-const STATIC = new Set(['cracked', 'neon', 'neon:cyan', 'neon:acid', 'stone', 'stone:mossy']);
+const STATIC = new Set(['cracked', 'neon', 'neon:cyan', 'neon:acid', 'stone', 'stone:mossy', 'stone:polished']);
 const QUICK_MOTION = new Set(['glitch', 'vhs', 'rage', 'drunk']);
 const ENGRAVING_MS = 520;
 const PUPPET_MS = 1800;
@@ -133,6 +133,7 @@ export class PortraitMesh {
         this.root = new Container();
         if (effect === 'plain') {
             this.constructs = new PortraitConstructs(base, variant);
+            this.inactivePlaybackRate = 1;
             this.root.addChild(this.constructs.back, this.mesh, this.constructs.front);
         } else this.root.addChild(this.mesh);
     }
@@ -140,6 +141,7 @@ export class PortraitMesh {
     padding(width, height) {
         if (this.base === 'holy') return [Math.ceil(width * .58), Math.ceil(height * .63)];
         if (this.constructs) return [Math.ceil(width * .23 + 28), Math.ceil(width * .15 + height * .08 + 16)];
+        if (this.base === 'fire') return [36, 66, 24];
         if (this.base === 'ghost' || this.base === 'shadow' || this.base === 'possessed') {
             return [Math.ceil(Math.max(40, width * .22)), Math.ceil(Math.max(60, height * .24))];
         }
@@ -168,7 +170,7 @@ export class PortraitMesh {
     update(frame) {
         const { seconds, active, transitioning, motion, dirty, lite } = frame;
         const wasAnimated = this.animated;
-        this.uniforms.uTime = seconds / (active ? 1 : 1.8);
+        this.uniforms.uTime = seconds;
         this.uniforms.uGlow = active ? 1 : .45;
         this.uniforms.uDecorations = transitioning ? 0 : 1;
         this.uniforms.uMotion = motion ? 1 : 0;
@@ -199,6 +201,7 @@ export class PortraitMesh {
     destroy() {
         this.mesh.geometry.destroy(true);
         this.root.destroy({ children: true });
+        this.constructs?.destroy();
         this.shader.destroy();
         this.cracks?.source.destroy();
         this.texture.destroy();

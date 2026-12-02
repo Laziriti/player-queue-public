@@ -4,6 +4,7 @@
 
 import { resolveActorImg, stripDupSuffix, FALLBACK_AVATAR } from '../scene/vn-id-utils.js';
 import { isVideoSource } from './vn-media-utils.js';
+import { waitForAnimationAssets } from '../visual-effects/animation-readiness.js';
 
 const MAX_CACHED = 80;
 const CONCURRENCY = 2;
@@ -62,9 +63,9 @@ export class VNPreloader {
     }
 
     /** Resolves when the image is loaded, or after `timeoutMs` — whichever comes first. */
-    static ready(url, timeoutMs = 1500) {
+    static ready(url, timeoutMs = 1500, signal) {
         if (!this.isPreloadable(url)) return Promise.resolve();
-        return Promise.race([this.load(url), new Promise(resolve => setTimeout(resolve, timeoutMs))]);
+        return waitForAnimationAssets(this.load(url), { signal, timeout: timeoutMs });
     }
 
     static decodedImage(url) {

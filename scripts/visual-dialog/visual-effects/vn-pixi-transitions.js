@@ -2,11 +2,15 @@ import { CanvasSource, Container, Graphics, Mesh, RenderTarget, Shader } from '.
 import { VNPreloader } from '../media/vn-preload.js';
 import { mediaExtension } from '../media/vn-media-utils.js';
 import { VNStageTransition } from './vn-stage-transition.js';
+import { holdSceneIntro } from './scene-intro.js';
+import { currentSceneFrame, frameGrade } from '../scene/vn-scene-frame.js';
+import { FRAME_DEFAULTS } from '../scene/vn-frame-settings.js';
 import { cubicBezier } from './easing.js';
 import { PixiSceneSurface } from './atmosphere/systems/effects/scene-layers/pixi-scene-surface.js';
-import { backgroundSurfaces, imageURL } from './atmosphere/systems/effects/background/pixi-background-effect.js';
+import { backgroundSurfaces, fitBackgroundLayout, imageURL, sizeBackgroundCanvas, waitForBackgroundEffects } from './atmosphere/systems/effects/background/pixi-background-effect.js';
 import { PixiBackgroundQuad, backgroundQuadGeometry, backgroundQuadVertex } from './atmosphere/systems/effects/background/pixi-background-quad.js';
 import { clamp, lerp as mix } from '../../utils/math.js';
+import { animationElapsed } from './animation-readiness.js';
 
 const ease = p => cubicBezier([0.25, 0.1, 0.25, 1], p);
 const easeSweep = p => cubicBezier([0.65, 0, 0.35, 1], p);
@@ -17,19 +21,19 @@ const TELEPORT_HANDOFF = .82;
 function play(ms, signal, draw) {
     if (signal.aborted) return Promise.resolve();
     return new Promise((resolve, reject) => {
-        const start = performance.now();
+        const elapsed = animationElapsed();
         let frame;
         const cleanup = () => {
             cancelAnimationFrame(frame);
-            clearTimeout(timeout);
             signal.removeEventListener('abort', finish);
+            document.removeEventListener('visibilitychange', onVisibilityChange);
         };
         const finish = () => {
             cleanup();
             resolve();
         };
         const tick = now => {
-            const progress = clamp((now - start) / ms, 0, 1);
+            const progress = document.hidden || ms <= 0 ? 1 : clamp(elapsed(now) / ms, 0, 1);
             try {
                 if (draw(progress, now) === false || progress === 1) finish();
                 else frame = requestAnimationFrame(tick);
@@ -38,16 +42,17 @@ function play(ms, signal, draw) {
                 reject(error);
             }
         };
-        const timeout = setTimeout(() => tick(start + ms), ms + 50);
+        const onVisibilityChange = () => { if (document.hidden) tick(performance.now()); };
         signal.addEventListener('abort', finish, { once: true });
-        tick(start);
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        frame = requestAnimationFrame(tick);
+        if (document.hidden) tick(performance.now());
     });
 }
 
 const teleportFragment = `#version 300 es
     in vec2 vPoint;
     uniform sampler2D uOutgoing;
-    uniform sampler2D uIncoming;
     uniform float uProgress;
     uniform float uDirection;
     out vec4 color;
@@ -82,20 +87,18 @@ const teleportFragment = `#version 300 es
         float reach = mix(-.20, .93, arrival);
         float distanceFromCenter = length(p * vec2(1.0, .92));
         float reveal = 1.0 - smoothstep(reach - .15, reach + .19, distanceFromCenter);
-        vec3 from = vec3(0.0);
-        if (reveal < 1.0) {
-            from = streaks(uOutgoing, p, 1.0 + 4.4 * dive * dive + 2.0 * through, dive, 3.2 * dive + 3.6 * through);
+        float remaining = 1.0 - reveal;
+        if (remaining <= 0.0) {
+            color = vec4(0.0);
+            return;
         }
-        float settling = smoothstep(.51, .89, t);
-        vec3 to = vec3(0.0);
-        if (reveal > 0.0) {
-            to = streaks(uIncoming, p, mix(.37, 1.0, settling), (1.0 - settling) * .88, 4.4 + settling * 2.6);
-        }
-        color = vec4(mix(from, to, reveal), 1.0);
+        vec3 from = streaks(uOutgoing, p, 1.0 + 4.4 * dive * dive + 2.0 * through, dive, 3.2 * dive + 3.6 * through);
+        // The transparent opening reveals the browser's live, styled destination.
+        color = vec4(from * remaining, remaining);
     }
 `;
 
-function captureBackground(media, width, height, dim) {
+function captureBackground(media, width, height, dim, frame = FRAME_DEFAULTS) {
     const canvas = document.createElement('canvas');
     const scale = Math.min(1, TELEPORT_MAX_DIMENSION / Math.max(width, height));
     canvas.width = Math.max(1, Math.round(width * scale));
@@ -104,11 +107,14 @@ function captureBackground(media, width, height, dim) {
     if (media) {
         const w = media.videoWidth ?? media.naturalWidth;
         const h = media.videoHeight ?? media.naturalHeight;
-        const fit = Math.max(canvas.width / w, canvas.height / h);
+        const fit = (frame.fit === 'contain' ? Math.min : Math.max)(canvas.width / w, canvas.height / h) * frame.scale / 100;
         const drawnWidth = w * fit, drawnHeight = h * fit;
-        ctx.fillStyle = '#080911';
+        ctx.fillStyle = frame.matte;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(media, (canvas.width - drawnWidth) / 2, (canvas.height - drawnHeight) / 2, drawnWidth, drawnHeight);
+        ctx.filter = frameGrade(frame);
+        ctx.drawImage(media, (canvas.width - drawnWidth) / 2 + canvas.width * frame.x / 100,
+            (canvas.height - drawnHeight) / 2 + canvas.height * frame.y / 100, drawnWidth, drawnHeight);
+        ctx.filter = 'none';
     } else {
         const gradient = ctx.createRadialGradient(canvas.width * .5, canvas.height * .8, 0,
             canvas.width * .5, canvas.height * .8, Math.max(canvas.width, canvas.height) * .7);
@@ -130,12 +136,11 @@ function captureBackground(media, width, height, dim) {
     return new CanvasSource({ resource: canvas });
 }
 
-/** A single Pixi pass bends the backgrounds in depth while the DOM cast fades independently. */
-export async function playPixiTeleport(overlay, timing, { url, video, dim }, swap, signal) {
+/** Warp the outgoing background and open an aperture over the live destination. */
+export async function playPixiTeleport(overlay, timing, swap, signal) {
     const layer = overlay.querySelector('.vn-bg-layer');
     const oldVideo = layer?.querySelector('.vn-bg-video');
     const oldUrl = imageURL(layer?.style.backgroundImage ?? '');
-    const incomingVideo = video ?? (oldVideo?.getAttribute('src') === url ? oldVideo : null);
     const load = async (imageUrl, clip) => {
         if (clip) {
             if (clip.readyState < 2) throw new Error('Background video has no decoded frame');
@@ -147,22 +152,20 @@ export async function playPixiTeleport(overlay, timing, { url, video, dim }, swa
         if (!image) throw new Error('Background image has no decoded frame');
         return image;
     };
-    const [from, to] = await Promise.all([load(oldUrl, oldVideo), load(url, incomingVideo)]);
+    const from = await load(oldUrl, oldVideo);
     if (signal.aborted || !overlay.isConnected) return;
 
     const surface = new PixiSceneSurface();
-    let outgoing, incoming, shader, geometry;
+    let outgoing, shader, geometry;
     try {
         if (!await surface.mount(overlay, 'vn-pixi-transition-cover vn-pixi-teleport', signal, null, TELEPORT_MAX_DIMENSION)) return;
         surface.canvas.style.visibility = 'hidden';
-        outgoing = captureBackground(from, surface.width, surface.height, !!overlay.querySelector('.vn-background-overlay'));
-        incoming = captureBackground(to, surface.width, surface.height, dim);
+        outgoing = captureBackground(from, surface.width, surface.height, !!overlay.querySelector('.vn-background-overlay'), currentSceneFrame(overlay));
         geometry = backgroundQuadGeometry();
         shader = Shader.from({
             gl: { vertex: backgroundQuadVertex, fragment: teleportFragment, name: 'vn-teleport', preferredFragmentPrecision: 'highp' },
             resources: {
                 uOutgoing: outgoing,
-                uIncoming: incoming,
                 scene: {
                     uSize: { value: new Float32Array([1, 1]), type: 'vec2<f32>' },
                     uProgress: { value: 0, type: 'f32' },
@@ -178,13 +181,15 @@ export async function playPixiTeleport(overlay, timing, { url, video, dim }, swa
             const unit = clamp((t - start) / (end - start), 0, 1);
             return unit * unit * (3 - 2 * unit);
         };
-        await VNStageTransition.teleport(overlay, surface.canvas, swap, signal, (style, animationSignal) =>
+        await VNStageTransition.teleport(overlay, surface.canvas, swap, signal, (style, animationSignal, revealIntro) =>
             play(timing.bg, animationSignal, t => {
                 if (gl.isContextLost()) throw new Error('Teleport WebGL context lost');
+                if (t >= .65) revealIntro?.();
                 style.setProperty('--vn-teleport-background-out', t < TELEPORT_COVERED ? 1 : 0);
                 style.setProperty('--vn-teleport-cast-out', 1 - easeBetween(0, .20, t));
                 style.setProperty('--vn-teleport-cast-in', easeBetween(.83, 1, t));
                 style.setProperty('--vn-teleport-warp', easeBetween(.08, TELEPORT_COVERED, t) * (1 - easeBetween(TELEPORT_HANDOFF, .99, t)));
+                style.setProperty('--vn-teleport-arrival-scale', mix(1.18, 1, easeBetween(.49, .88, t)));
                 shader.resources.scene.uniforms.uProgress = t;
                 surface.renderer.render({ container: surface.stage });
             }));
@@ -193,7 +198,6 @@ export async function playPixiTeleport(overlay, timing, { url, video, dim }, swa
         geometry?.destroy(true);
         shader?.destroy();
         outgoing?.destroy();
-        incoming?.destroy();
     }
 }
 
@@ -313,7 +317,7 @@ class BackgroundEffectPass {
 }
 
 /** Draw the incoming media. The outgoing layer stays live underneath the transparent pass. */
-export async function playPixiBackground(layer, url, video, type, ms, signal) {
+export async function playPixiBackground(layer, url, video, type, ms, signal, reveal) {
     const kind = video ? 'video' : mediaExtension(url);
     const foreground = () => [...layer.children].find(child => child.matches('.vn-pixi-background:not(.vn-pixi-transition)'));
     // Keep native playback for animated image formats.
@@ -329,12 +333,14 @@ export async function playPixiBackground(layer, url, video, type, ms, signal) {
     let lost = false;
     canvas.addEventListener('webglcontextlost', () => { lost = true; });
     try {
+        await waitForBackgroundEffects(layer, signal);
+        if (signal.aborted) return;
         if (!foreground()) {
             mesh = new PixiBackgroundQuad();
             await mesh.init(canvas, image, kind, { fragment, name: 'vn-background-transition', uniforms: lookUniforms(0) });
         }
         if (signal.aborted) return;
-        let width, height, dpr;
+        let width, height, dpr, contain;
         let rendered = false;
         await play(ms, signal, (t, now) => {
             const nextWidth = layer.clientWidth, nextHeight = layer.clientHeight;
@@ -356,16 +362,21 @@ export async function playPixiBackground(layer, url, video, type, ms, signal) {
                     surface.mesh.checkUpload();
                     layer.classList.add('vn-bg-pixi-transition');
                     layer.style.visibility = '';
+                    reveal();
                 }
                 return true;
             }
             if (lost) throw new Error('Background transition WebGL context lost');
             if (!mesh) return false;
-            if (width !== nextWidth || height !== nextHeight || dpr !== window.devicePixelRatio) {
+            const fit = !!layer.closest('[data-frame-contain]');
+            if (width !== nextWidth || height !== nextHeight || dpr !== window.devicePixelRatio || contain !== fit) {
                 width = nextWidth;
                 height = nextHeight;
                 dpr = window.devicePixelRatio;
-                mesh.resize({ width, height });
+                contain = fit;
+                const layout = fitBackgroundLayout({ width, height }, image, contain);
+                mesh.resize(layout);
+                sizeBackgroundCanvas(canvas, layout);
             }
             backgroundFrame(mesh.uniforms, type, t);
             mesh.render();
@@ -376,6 +387,7 @@ export async function playPixiBackground(layer, url, video, type, ms, signal) {
                 layer.classList.add('vn-bg-pixi-transition');
                 layer.style.visibility = '';
                 rendered = true;
+                reveal();
             }
             return true;
         });
@@ -414,7 +426,7 @@ const sweepFragment = `#version 300 es
 /** The curtain is above the stage and below the controls. */
 export async function playPixiCover(overlay, type, msIn, msOut, swap, signal) {
     const surface = new PixiSceneSurface();
-    let geometry, shader, swapped = false;
+    let geometry, shader, revealIntro, swapped = false;
     let lost = false, swapping = false;
     try {
         if (!await surface.mount(overlay, 'vn-pixi-transition-cover', signal, () => { lost = true; })) {
@@ -439,12 +451,15 @@ export async function playPixiCover(overlay, type, msIn, msOut, swap, signal) {
         }
         const phase = closing => play(closing ? msIn : msOut, signal, t => {
             if (lost) throw new Error('Curtain WebGL context lost');
+            if (!closing && t >= .35) revealIntro?.();
             draw(t, closing);
             surface.renderer.render({ container: surface.stage });
         });
         await phase(true);
         if (signal.aborted) return;
         swapped = swapping = true;
+        revealIntro = holdSceneIntro(overlay);
+        signal.addEventListener('abort', revealIntro, { once: true });
         await swap();
         swapping = false;
         await phase(false);
@@ -452,6 +467,10 @@ export async function playPixiCover(overlay, type, msIn, msOut, swap, signal) {
         if (swapping) throw error;
         if (!signal.aborted) console.error('VN: Pixi curtain failed', error);
     } finally {
+        if (revealIntro) {
+            signal.removeEventListener('abort', revealIntro);
+            revealIntro();
+        }
         surface.destroy();
         geometry?.destroy(true);
         shader?.destroy();

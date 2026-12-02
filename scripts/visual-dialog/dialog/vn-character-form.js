@@ -1,11 +1,19 @@
 import { parseActorId } from '../scene/vn-id-utils.js';
 
+export const cardNameplate = new WeakMap();
+
+export function setCardNameplate(card, style) {
+    cardNameplate.set(card, style);
+    card.toggleAttribute('data-nameplate-override', Object.keys(style).length > 0);
+}
+
 /** One ordered snapshot of on-stage cards. Counts span all zones, so copies keep their #N identity. */
 export function collectCharacterForm(root, { backgroundOnly = false } = {}) {
     const counts = new Map();
     const records = [];
     const ids = { left: [], center: [], right: [] };
     const portraitImages = {}, portraitNames = {}, visibility = {}, charFx = {};
+    const portraitNameplates = {};
     const canvasToActorId = new Map();
     const cards = root.querySelectorAll('#left-tokens .vn-token-option, #center-tokens .vn-token-option, #right-tokens .vn-token-option');
     for (const element of cards) {
@@ -28,6 +36,8 @@ export function collectCharacterForm(root, { backgroundOnly = false } = {}) {
         if (vis !== 'visible') visibility[instanceId] = vis;
         const fx = element.dataset.charFx;
         if (fx && fx !== 'none') charFx[instanceId] = fx;
+        const style = cardNameplate.get(element);
+        if (style && Object.keys(style).length) portraitNameplates[instanceId] = style;
     }
 
     // Preserve legacy canvas-token aliases and their precedence over canonical transform keys.
@@ -40,5 +50,5 @@ export function collectCharacterForm(root, { backgroundOnly = false } = {}) {
         }
         return mapped;
     };
-    return { records, ids, portraitImages, portraitNames, visibility, charFx, remap };
+    return { records, ids, portraitImages, portraitNames, visibility, charFx, portraitNameplates, remap };
 }

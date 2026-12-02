@@ -5,6 +5,7 @@ import { VNTransitions } from '../visual-effects/vn-transitions.js';
 import { VNPreloader } from '../media/vn-preload.js';
 import { fitNameplates } from '../overlay/vn-nameplate.js';
 import { particleMotion } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
+import { waitForBackgroundEffects } from '../visual-effects/atmosphere/systems/effects/background/pixi-background-effect.js';
 
 export function particleSettingsChanges(previous, state) {
     const changed = key => previous[key] !== state[key];
@@ -34,12 +35,13 @@ export function applySceneLayoutPayload(state, payload, normalizePortraitMap = v
     }
     const changed = key => previous[key] !== state[key];
     return {
-        speakersAfter: { ...state.speakers },
         castChanged: CAST_FIELDS.some((key, i) => JSON.stringify(state[key]) !== prevCast[i]),
         bgChanged: !!(previous.background && changed('background')),
+        frameChanged: Object.entries(state.frame ?? {}).some(([key, value]) => previous.frame?.[key] !== value),
         particleChanged: changed('particleEffect'), visualChanged: changed('visualEffect'),
         ...particleSettingsChanges(previous, state),
         angleChanged: changed('visualAngle'),
+        dimmingChanged: changed('backgroundOverlay') || changed('vignette') || changed('groundFog'),
         visualAppearanceChanged: Object.keys(VISUAL_SETTINGS_DEFAULTS).some(key => key !== 'visualAngle' && changed(key)),
         newLayer: state.particlesLayer,
     };
@@ -48,19 +50,27 @@ export function applySceneLayoutPayload(state, payload, normalizePortraitMap = v
 
 export class VNSceneLayout {
     constructor({ state, getOverlay, html, resolveTokens, atmosphere, background, effectsUI,
-        particleLook, applyLayerUI, applyCharFx, settlePortraits, applyCaption }) {
+        particleLook, applyLayerUI, applyCharFx, settlePortraits, applyCaption, applyFrame, applyVignette }) {
         Object.assign(this, { state, getOverlay, html, resolveTokens, atmosphere, background, effectsUI,
-            particleLook, applyLayerUI, applyCharFx, settlePortraits, applyCaption });
+            particleLook, applyLayerUI, applyCharFx, settlePortraits, applyCaption, applyFrame, applyVignette });
         this._revision = 0;
+        this._loading = new AbortController();
         this._entrances = new Map();
     }
 
     invalidate(reset = false) {
         if (reset) this._pendingChanges = null;
         this._revision++;
-        VNTransitions.cancel(this.getOverlay()?.[0]);
+        this._loading.abort();
+        this._loading = new AbortController();
+        const overlay = this.getOverlay()?.[0];
+        VNTransitions.cancel(overlay);
+        if (reset) {
+            overlay?.querySelectorAll('.vn-character:is(.vn-entering, .vn-exiting, [data-entrance-pending], [data-exit-pending])')
+                .forEach(el => VNTransitions.enterCharacter(el, 'none'));
+        }
         clearTimeout(this._quickTransitionTimer);
-        this.getOverlay()?.[0]?.classList.remove('vn-tr-live');
+        overlay?.classList.remove('vn-tr-live');
         for (const [id, el] of this._entrances) {
             clearTimeout(id);
             el.style.visibility = '';
@@ -70,11 +80,14 @@ export class VNSceneLayout {
     }
 
     // Carry unfinished changes into the next update: state may have advanced before its DOM did.
-    prepare(changes) {
+    prepare(changes, portraitExit) {
         const next = { ...changes };
         for (const [key, value] of Object.entries(this._pendingChanges ?? {})) {
             if (typeof value === 'boolean') next[key] ||= value;
         }
+        const exits = [...(this._pendingChanges?.portraitExits ?? [])];
+        if (portraitExit) exits.push(portraitExit);
+        next.portraitExits = exits.filter(({ tokenId, position }) => !this.state.getIdsForPosition(position).includes(tokenId));
         this._pendingChanges = next;
         return next;
     }
@@ -95,15 +108,13 @@ export class VNSceneLayout {
         );
     }
 
-    async _updateSide(ids, sideSelector, position, queueData, timing, revision = this._revision) {
+    async _updateSide(position, queueData, timing, revision, portraitExits) {
         const entrance = this.state.characterEntrance;
         const animateEntrance = entrance !== 'none' && timing.enter > 0;
+        const ids = this.state.getIdsForPosition(position);
         const tokens = this.resolveTokens(ids, this.state.portraitImages, this.state.portraitNames);
-        const container = this.getOverlay()?.[0]?.querySelector(`.vn-side${sideSelector}`);
+        const container = this.getOverlay()?.[0]?.querySelector(`.vn-${position}-side`);
         if (!container) return;
-
-        const { useMultiRow } = this.html.computeRowLayout(ids.length, position);
-        container.classList.toggle('vn-multi-row', useMultiRow);
 
         const oldChars = container.querySelectorAll('.vn-character');
         const oldIds = Array.from(oldChars).map(el => el.dataset.tokenId);
@@ -111,7 +122,7 @@ export class VNSceneLayout {
 
         // A newer update may retain a portrait whose exit animation was already started.
         for (const el of oldChars) {
-            if (newIds.includes(el.dataset.tokenId) && el.classList.contains('vn-exiting')) {
+            if (newIds.includes(el.dataset.tokenId) && el.matches('.vn-exiting, [data-exit-pending]')) {
                 VNTransitions.enterCharacter(el, 'none');
             }
         }
@@ -122,8 +133,15 @@ export class VNSceneLayout {
         const removingEls = Array.from(oldChars).filter(el => !newIdSet.has(el.dataset.tokenId));
         const addingIds = new Set(newIds.filter(id => !oldIdSet.has(id)));
 
-        if (removingEls.length) await Promise.all(removingEls.map(el => VNTransitions.exitCharacter(el, timing.exit)));
+        if (removingEls.length) {
+            await Promise.all(removingEls.map(el => {
+                const cue = portraitExits.findLast(exit => exit.position === position && exit.tokenId === el.dataset.tokenId);
+                return VNTransitions.exitCharacter(el, timing.exit, cue?.type);
+            }));
+        }
         if (!this.isCurrent(revision)) return;
+        const { useMultiRow } = this.html.computeRowLayout(ids.length, position);
+        container.classList.toggle('vn-multi-row', useMultiRow);
 
         if (tokens.length) {
             // Characters that stay are moved into the new markup instead of being re-created: a rebuilt portrait
@@ -195,6 +213,8 @@ export class VNSceneLayout {
     }
 
     _applyAtmosphere(changes) {
+        if (changes.frameChanged) this.applyFrame?.();
+        this.applyVignette?.();
         const { particleChanged, visualChanged, angleChanged, visualAppearanceChanged } = changes;
         this.applyParticles(changes);
         if (visualChanged) this.atmosphere.setVisual(this.state.visualEffect, this.state);
@@ -206,44 +226,47 @@ export class VNSceneLayout {
 
     /** The revision guards cancel work belonging to a superseded update or a closed scene. */
     async render(changes, timing, revision, queueData) {
-        const { bgChanged, castChanged, speakersAfter } = changes;
+        const { bgChanged, castChanged, portraitExits = [] } = changes;
         if (!this.isCurrent(revision)) return;
+        const { signal } = this._loading;
         const settle = () => {
             if (!this.isCurrent(revision)) return;
-            this.settlePortraits(speakersAfter);
+            this.settlePortraits({ ...this.state.speakers });
         };
         const updateSides = (t = timing) => Promise.all(VNSceneState.POSITIONS.map(side =>
-            this._updateSide(this.state[`${side}Ids`], `.vn-${side}-side`, side, queueData, t, revision)));
+            this._updateSide(side, queueData, t, revision, portraitExits)));
 
-        // Background, outgoing and incoming characters all run at once instead of one after another
-        this._beginQuickTransition(timing);
-        // Nothing starts before the new picture is decoded, so effect, background and characters stay in step
-        if (bgChanged) await VNPreloader.ready(this.state.background);
-        const stage = VNTransitions.STAGE_TYPES.includes(timing.type);
-        const cover = timing.cover && bgChanged && castChanged;
-        if (stage) {
-            // Decode before the browser freezes rendering for its old/new snapshots.
-            await Promise.all(VNPreloader.stepUrls([this.state.toPayload()]).map(url => VNPreloader.ready(url)));
-        }
-        if (!this.isCurrent(revision)) return;
+        const lookChanged = changes.visualChanged || changes.visualAppearanceChanged || changes.angleChanged
+            || changes.particleChanged || changes.frameChanged || changes.dimmingChanged;
+        const captureLook = lookChanged && VNTransitions.LOOK_TYPES.includes(timing.type);
+        const stage = captureLook || VNTransitions.STAGE_TYPES.includes(timing.type);
+        const cover = timing.cover && ((bgChanged && castChanged) || lookChanged);
 
         // Whole-stage transitions swap the cast and background while the outgoing scene is captured or covered.
         if (stage || cover) {
-            const video = VNPreloader.isVideo(this.state.background) ? await VNTransitions.prepareVideo(this.state.background) : null;
+            // Decode before the browser freezes rendering for its old/new snapshots.
+            if (stage) await Promise.all(VNPreloader.stepUrls([this.state.toPayload()])
+                .map(url => VNPreloader.ready(url, null, signal)));
+            else await VNPreloader.ready(this.state.background, null, signal);
+            if (!this.isCurrent(revision)) return;
+            const video = bgChanged && VNPreloader.isVideo(this.state.background)
+                ? await VNTransitions.prepareVideo(this.state.background, signal) : null;
             try {
                 if (!this.isCurrent(revision)) return;
                 const swap = async () => {
                     if (!this.isCurrent(revision)) return;
+                    this._beginQuickTransition(timing);
                     this._applyAtmosphere(changes);
                     this.background.applyBackgroundInstant(this.getOverlay(), this.state.background, this.state.backgroundOverlay, video);
                     this.applyCaption();
                     await updateSides({ ...timing, exit: 0, enter: 0, stagger: 0 });
                     settle();
+                    if (this.isCurrent(revision)) {
+                        await waitForBackgroundEffects(this.getOverlay()[0].querySelector('.vn-bg-layer'), signal);
+                    }
                 };
                 const overlay = this.getOverlay()[0];
-                if (stage) await VNTransitions.stage(overlay, timing, swap, {
-                    url: this.state.background, video, dim: this.state.backgroundOverlay
-                });
+                if (stage) await VNTransitions.stage(overlay, timing, swap);
                 else await VNTransitions.cover(overlay, timing, swap);
             } finally {
                 if (video && !video.isConnected) VNTransitions.releaseVideos(video);
@@ -252,21 +275,24 @@ export class VNSceneLayout {
             return;
         }
 
-        // The whole "look" — visual effect, effect layers, background dimming — switches in the very frame the new
-        // picture starts to fade in, and within ~0.2 s (--vn-tr-fx), far ahead of the dissolve.
-        // So the new picture is never shown bare and then darkened afterwards.
-        this._applyAtmosphere(changes);
-        // Characters who stay on stage change their portrait effect together with the step, not after the dissolve
-        this.applyCharFx();
-        this.background.fadeOverlay(this.getOverlay(), this.state.backgroundOverlay, this.state.background);
-
-        const bgDone = bgChanged
-            ? this.background.switchWithTransition(this.getOverlay(), this.state.background, this.state.backgroundOverlay, this.atmosphere, timing, () => this.isCurrent(revision))
-            : Promise.resolve(this.background.applyBackground(this.getOverlay(), this.state.background, this.state.backgroundOverlay));
-        this.applyCaption();
-        await updateSides();
-        settle();
-        await bgDone;
+        let sidesDone;
+        const start = () => {
+            if (!this.isCurrent(revision)) return;
+            this._beginQuickTransition(timing);
+            this._applyAtmosphere(changes);
+            this.applyCharFx();
+            this.background.fadeOverlay(this.getOverlay(), this.state.backgroundOverlay, this.state.background);
+            this.applyCaption();
+            sidesDone = updateSides().then(settle);
+        };
+        if (bgChanged) {
+            await this.background.switchWithTransition(this.getOverlay(), this.state.background, this.state.backgroundOverlay,
+                this.atmosphere, timing, () => this.isCurrent(revision), { start, signal });
+        } else {
+            start();
+            this.background.applyBackground(this.getOverlay(), this.state.background, this.state.backgroundOverlay);
+        }
+        await sidesDone;
         if (this.isCurrent(revision)) this._pendingChanges = null;
     }
 }

@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-PLACES — Места и свет: candlelit, torchlit, windowlight, forest, cave
+   VN-FX-PLACES — Места и свет
    ══════════════════════════════════════════════════════════ */
 
 
@@ -570,6 +570,10 @@
     animation: vnStainedGlassRim 1.8s ease-out both;
 }
 
+.vn-vfx-stained_glass.vn-intro-held .vn-character.active:not(.vn-entering, .vn-exiting, .vn-character-hidden) {
+    animation-play-state: paused;
+}
+
 .vn-vfx-stained_glass .vn-character.active:not(.vn-entering, .vn-exiting, .vn-character-hidden) .vn-character-img {
     filter: drop-shadow(-2px 0 1px var(--vn-stained-glass-rim))
         drop-shadow(-4px 0 7px var(--vn-stained-glass-rim))
@@ -593,4 +597,68 @@
         animation: none;
         --vn-stained-glass-rim: rgba(255, 116, 111, 0.42);
     }
+}
+/* The beam and its shadow use the same moving masks over solid scene materials. */
+.vn-vfx-flashlight {
+    --vn-flashlight-origin: var(--vn-flashlight-x, 50%) var(--vn-flashlight-y, 0%);
+    --vn-flashlight-aim: calc(var(--vn-flashlight-direction, 180deg) + var(--vn-flashlight-tilt, 0deg));
+    /* Put the cone tip behind the source so the beam already has width at the screen edge. */
+    --vn-flashlight-tip-distance: calc(12vmin * var(--vn-flashlight-width, 0));
+    --vn-flashlight-tip-x: calc(var(--vn-flashlight-x, 50%) - sin(var(--vn-flashlight-aim)) * var(--vn-flashlight-tip-distance));
+    --vn-flashlight-tip-y: calc(var(--vn-flashlight-y, 0%) + cos(var(--vn-flashlight-aim)) * var(--vn-flashlight-tip-distance));
+    --vn-flashlight-spread: calc(18deg * var(--vn-flashlight-width, 0));
+    --vn-flashlight-cone: conic-gradient(
+        from calc(var(--vn-flashlight-aim) - 180deg) at var(--vn-flashlight-tip-x) var(--vn-flashlight-tip-y),
+        transparent 0deg calc(153deg - var(--vn-flashlight-spread)),
+        rgb(0 0 0 / .2) calc(158deg - var(--vn-flashlight-spread)),
+        #000 calc(166deg - var(--vn-flashlight-spread)) calc(194deg + var(--vn-flashlight-spread)),
+        rgb(0 0 0 / .2) calc(202deg + var(--vn-flashlight-spread)),
+        transparent calc(207deg + var(--vn-flashlight-spread))
+    );
+    --vn-flashlight-falloff: radial-gradient(circle farthest-corner at var(--vn-flashlight-origin),
+        #000 5%, rgb(0 0 0 / .9) 36%, rgb(0 0 0 / .58) 69%, rgb(0 0 0 / .2) 100%);
+}
+
+.vn-vfx-flashlight .vn-fx-edges {
+    background-color: #020509;
+    opacity: .76;
+    mask-image: linear-gradient(#000, #000), var(--vn-flashlight-cone), var(--vn-flashlight-falloff);
+    mask-composite: subtract, intersect;
+}
+
+.vn-vfx-flashlight .vn-fx-rays {
+    background-color: #d6ebfd;
+    opacity: .19;
+    mask-image: var(--vn-flashlight-cone), var(--vn-flashlight-falloff);
+    mask-composite: intersect;
+}
+
+.vn-vfx-fluorescent .vn-fx-tint {
+    /* Multiply keeps the cool cast and the falloff visible on near-white backgrounds. */
+    mix-blend-mode: multiply;
+    background:
+        radial-gradient(ellipse 76% 112% at 50% -17%,
+            transparent 40%, rgb(29 45 51 / .16) 72%, rgb(24 36 43 / .44) 100%),
+        linear-gradient(180deg,
+            rgb(174 229 209 / .52), rgb(148 199 186 / .46) 49%, rgb(102 146 143 / .42));
+    opacity: 1;
+}
+
+.vn-vfx-fluorescent .vn-fx-rays {
+    background: linear-gradient(180deg,
+        rgb(218 255 237 / .47), rgb(204 247 228 / .34) 24%,
+        rgb(174 225 210 / .20) 47%, rgb(155 206 197 / .08) 67%, transparent 85%);
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / .42), #000 24% 76%, rgb(0 0 0 / .42));
+    opacity: 1;
+    animation: vnFluorescentDip 17s ease-in-out infinite;
+}
+
+@keyframes vnFluorescentDip {
+    0%, 43%, 52%, 80%, 88%, 100% { opacity: 1; }
+    47% { opacity: .42; }
+    84% { opacity: .68; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vn-vfx-fluorescent .vn-fx-rays { animation: none; }
 }

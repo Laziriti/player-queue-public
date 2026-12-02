@@ -87,6 +87,53 @@ const common = `#version 300 es
     vec4 aura(vec4 figure, vec2 p, vec3 tint, float radius, float strength) {
         return over(figure, paint(tint, glow(p, radius) * strength * uGlow));
     }
+    // An opaque texel at the crop boundary continues off-frame.
+    float cropEdge(vec2 uv) {
+        vec2 inset = min(uv,1.0-uv) * uImage.zw;
+        float atCrop = 1.0 - smoothstep(0.0,2.5,min(inset.x,inset.y));
+        return atCrop * textureLod(uTexture,clamp(uv,0.0,1.0),0.0).a;
+    }
+`;
+
+const stoneMaterial = `
+    vec3 stoneMaterial(vec2 p, vec4 src, int finish) {
+        vec2 surface = p - uImage.xy;
+        float l = lightness(rgb(src));
+        float tone = smoothstep(.03,.96,l);
+        vec2 uv = imageUV(p);
+        vec2 tap = vec2(2.4,3.2) / uImage.zw;
+        float lod = log2(max(1.0,float(textureSize(uTexture,0).x) * 1.8 / uImage.z));
+        vec4 gradient = textureLod(uTexture,uv+tap,lod) - textureLod(uTexture,uv-tap,lod);
+        float relief = lightness(gradient.rgb) + .15 * gradient.a;
+        if (finish == 2) {
+            float gray = mix(.16,.87,tone) + clamp(relief,-.3,.3) * .20;
+            if (uDecorations > 0.0) {
+                vec2 strata = rotate(surface,.55) / vec2(21,63);
+                float seam = abs(sin(strata.x + 4.0 * cloud(strata)));
+                float vein = 1.0 - smoothstep(.02,.14,seam);
+                gray -= vein * (.06 + .10 * tone);
+                // A fixed light catches raised details in the source, like a statue under a lamp.
+                float reflection = smoothstep(.05,.36,relief) * mix(.55,1.0,tone);
+                gray = mix(gray,.98,reflection * .45);
+            }
+            return vec3(gray);
+        }
+        vec3 c = mix(vec3(.19,.18,.17),vec3(.75,.73,.68),tone);
+        if (uDecorations > 0.0) {
+            float grain = noise(surface * .57);
+            float strata = cloud(rotate(surface,.30) / vec2(35,13));
+            float pits = smoothstep(.61,.86,noise(surface * .91));
+            c += (grain - .5) * .13 + (strata - .5) * .24 - pits * .12;
+            if (finish == 1) {
+                float growth = cloud(surface / 24.0 + vec2(2.6,5.1));
+                float shelter = (1.0 - l) * .14 + clamp(relief,-.1,.32) * .32;
+                float moss = smoothstep(.57,.76,growth + shelter + .07 * uv.y + .10 * (grain - .5));
+                vec3 mossTint = mix(vec3(.14,.19,.075),vec3(.52,.60,.23),tone * .70 + grain * .30);
+                c = mix(c,mossTint,moss * .92);
+            }
+        }
+        return c + clamp(relief,-.34,.34) * .33;
+    }
 `;
 
 // Each effect compiles only its own draw function. Variants share that program.
@@ -161,33 +208,60 @@ const effects = {
     fire: `
         vec4 src = portrait(p);
         vec3 c = rgb(src);
-        vec3 orange = vec3(1,.35,.035);
+        vec3 orange = vec3(1,.28,.035);
         float pulse = wave(2.3);
-        float rim = glow(p, 4.0), heat = glow(p, 19.0);
-        vec4 back = paint(orange, (rim * .5 + heat * .61) * uGlow * (.74 + pulse * .26));
+        bool charred = VARIANT == 2;
+        float halo = glow(p, 12.0);
+        vec4 back = paint(orange, halo * (charred ? .14 : .54) * uGlow);
         if (VARIANT == 0) {
-            c = saturation(sepia(c,.45),1.53) * vec3(1.13,1.05,.95) * (1.0 + .12 * pulse);
+            c = saturation(sepia(c,.35),1.35) * vec3(1.12,1.03,.94);
             if (uDecorations > 0.0) {
-                float flame = cloud(p / vec2(19,40) + vec2(0, uTime * 2.0));
-                float tongues = smoothstep(.46,.76,flame) * clamp(heat - src.a * .78, 0.,1.);
-                back = over(paint(vec3(1,.46,.07), tongues * 1.1 * uGlow), back);
-                c = screenColor(c, orange * smoothstep(.56, .8, flame) * .29);
+                // Read the silhouette below this pixel to keep the flames rooted to the figure.
+                float flame = cloud(p / vec2(10,26) + vec2(.22 * sin(uTime * 1.7), uTime * 2.6));
+                float rise = 8.0 + 30.0 * smoothstep(.31,.77,flame);
+                float plume = glow(p + vec2(0,rise), 6.0);
+                float tongue = smoothstep(.25,.65,plume) * smoothstep(.33,.69,flame);
+                float core = smoothstep(.16,.72,halo) * smoothstep(.28,.72,flame);
+                vec3 hot = mix(orange,vec3(1,.91,.48),core);
+                back = over(paint(hot,tongue * .94 * uGlow),back);
+                if (src.a > 0.0) {
+                    float rim = clamp((src.a - glow(p,5.0)) * 1.5,0.0,1.0);
+                    c = screenColor(c,hot * (.12 + rim * (.40 + .28 * pulse)));
+                }
             }
         } else {
-            bool charred = VARIANT == 2;
             c = charred ? contrast(sepia(c,.4) * .36,1.23)
                         : contrast(saturation(sepia(c,.62),1.42) * .74,1.28);
             if (uDecorations > 0.0) {
-                float veins = 1.0 - smoothstep(.009, charred ? .021 : .054, abs(cloud(p / 37.0) - .47));
-                float gaps = smoothstep(charred ? .67 : .35, .81, noise(p / 17.0 + 2.0));
-                c = screenColor(c, orange * veins * gaps * (.48 + .47 * wave(3.7)));
+                if (src.a > 0.0) {
+                    float heat = abs(cloud(p / 34.0) - .47);
+                    float veins = 1.0 - smoothstep(.008,charred ? .032 : .054,heat);
+                    float gaps = smoothstep(charred ? .54 : .27,.77,noise(p / 17.0 + 2.0));
+                    float coal = noise(p / 2.0);
+                    c += (coal - .5) * (charred ? .18 : .08);
+                    c = screenColor(c,mix(orange,vec3(1,.78,.30),veins * .68)
+                                      * veins * gaps * (.46 + .52 * wave(3.7)));
+                }
                 if (charred) {
-                    float smoke = cloud(p / vec2(24,49) + vec2(.5,uTime * .72));
-                    float mask = ellipse(p / uSize, vec2(.5,.45), vec2(.71,.64));
-                    back = paint(vec3(.31,.29,.30),mask * smoothstep(.4,.79,smoke) * .62 * uGlow);
+                    float smoke = cloud(p / vec2(18,39) + vec2(.5,uTime * .76));
+                    float plume = glow(p + vec2(0,29.0),19.0);
+                    back = over(paint(vec3(.42,.39,.36),plume * smoothstep(.28,.71,smoke) * .77 * uGlow),back);
                 }
             }
-            if (charred) back *= .57;
+        }
+        if (src.a < .999 && uDecorations > 0.0) {
+            // Move a sparse, seeded grid upwards. The silhouette supplies the spawning area.
+            vec2 air = (p + vec2(sin(p.y * .07 + uTime * 1.4) * 4.0,uTime * 32.0)) / vec2(12,19);
+            vec2 cell = floor(air);
+            float seed = hash(cell);
+            if (seed > (charred ? .88 : .66)) {
+                vec2 offset = vec2(.23) + .54 * vec2(hash(cell + 8.7),hash(cell - 12.3));
+                float distanceToSpark = length((fract(air) - offset) * vec2(12,14));
+                float reach = glow(p + vec2(0,18.0 + 30.0 * seed),11.0);
+                float spark = (1.0 - smoothstep(.32,1.65,distanceToSpark)) * smoothstep(.10,.55,reach);
+                vec3 ember = mix(vec3(1,.46,.13),vec3(1,.88,.53),wave(1.9 + seed));
+                back = over(paint(ember,spark * uGlow),back);
+            }
         }
         return over(paint(c,src.a),back);
     `,
@@ -298,27 +372,18 @@ const effects = {
     `,
     stone: `
         vec4 src = portrait(p);
-        float l = lightness(rgb(src));
-        float grade = VARIANT == 2 ? (l - .5) * 1.12 + .5 : (l - .5) * 1.4 + .5;
-        vec3 c = vec3(grade) * (VARIANT == 2 ? 1.14 : .82);
-        if (VARIANT == 1) {
-            float moss = smoothstep(.44,.69,cloud(p / 27.0)) * clamp(p.y / uSize.y + .17, 0.0, 1.0);
-            c = mix(c,vec3(.22,.38,.12),moss * uDecorations);
-        }
-        if (VARIANT == 2) {
-            float pos = mix(-.65,1.7,smoothstep(.0,.45,fract(uTime / 6.5)));
-            float glint = 1.0 - smoothstep(.0,.13,abs((p.x - .25 * p.y) / uSize.x - pos));
-            c = screenColor(c,vec3((.11 + glint * .61) * uDecorations));
-        }
+        vec3 c = src.a > 0.0 ? stoneMaterial(p,src,VARIANT) : vec3(0);
         return aura(paint(c,src.a),p-vec2(0,2),vec3(0),5.0,.66);
     `,
     cracked: `
         vec4 src = portrait(p);
-        vec3 c = vec3((lightness(rgb(src)) - .5) * 1.4 + .5) * vec3(.86,.83,.79);
-        if (src.a > 0.0 && uDecorations > .0) {
-            c += (cloud(p / 8.0) - .5) * .36;
-            vec4 cracks = texture(uCracks, p / uSize);
-            c = c * (1.0 - cracks.a) + cracks.rgb;
+        vec3 c = vec3(0);
+        if (src.a > 0.0) {
+            c = stoneMaterial(p,src,0);
+            if (uDecorations > 0.0) {
+                vec4 cracks = texture(uCracks, p / uSize);
+                c = c * (1.0 - cracks.a) + cracks.rgb;
+            }
         }
         return aura(paint(c,src.a),p-vec2(0,2),vec3(0),5.0,.66);
     `,
@@ -359,11 +424,7 @@ const effects = {
         vec2 d = vec2(1.25);
         outline = max(outline, max(max(portrait(p+d).a,portrait(p-d).a),
                                    max(portrait(p+d*vec2(1,-1)).a,portrait(p+d*vec2(-1,1)).a)));
-        // An opaque texel at the crop boundary continues off-frame. Suppress its artificial outline.
-        vec2 uv = imageUV(p);
-        vec2 inset = min(uv,1.0-uv) * uImage.zw;
-        float atCrop = 1.0 - smoothstep(0.0,2.5,min(inset.x,inset.y));
-        float cropped = atCrop * textureLod(uTexture,clamp(uv,0.0,1.0),0.0).a;
+        float cropped = cropEdge(imageUV(p));
         vec4 rim = paint(tint,outline * (1.0 - cropped));
         vec4 halo = paint(glowTint,glow(p,7.0)*.75*uGlow * (1.0 - cropped));
         return over(paint(contrast(rgb(src)*.14,1.2),src.a),over(rim,halo));
@@ -542,12 +603,13 @@ const effects = {
 };
 
 export function portraitFragment(effect) {
+    const material = effect === 'stone' || effect === 'cracked' ? stoneMaterial : '';
     const cracks = effect === 'cracked' ? 'uniform sampler2D uCracks;' : '';
     const cue = effect === 'living_engraving' || effect === 'marionette' ? 'uniform float uCue;' : '';
     const threads = effect === 'marionette' ? `
         uniform vec2 uPadding;
         uniform vec2 uThreadLeft, uThreadCenter, uThreadRight;` : '';
-    return `${common}\n${cracks}\n${cue}\n${threads}\n#define VARIANT int(uVariant)
+    return `${common}\n${material}\n${cracks}\n${cue}\n${threads}\n#define VARIANT int(uVariant)
         vec4 drawEffect(vec2 p) { ${effects[effect]} }
         void main() { color = drawEffect(vPoint) * uOpacity; }
     `;

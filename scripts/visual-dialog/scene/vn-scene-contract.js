@@ -3,11 +3,14 @@ import { isRecord, isString, isBoolean, isNumber, arrayOf, recordOf, optionalFie
 import { clamp } from '../../utils/math.js';
 import { normalizeParticleEffect, PARTICLE_TYPES, PARTICLE_VARIANTS } from '../visual-effects/atmosphere/config/particle-types.js';
 import { particleMotionModes } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
-import { DEFAULT_ENTRANCE, resolveEntrance } from '../visual-effects/vn-transition-config.js';
+import { DEFAULT_ENTRANCE, PORTRAIT_EXITS, resolveEntrance } from '../visual-effects/vn-transition-config.js';
 import { normalizeCharFx } from '../visual-effects/character-fx/config.js';
 import { isCaptionStyle, normalizeCaptionStyle } from '../overlay/vn-caption.js';
+import { isNameplateStyle } from '../overlay/vn-nameplate.js';
 import { VISUAL_EFFECT_SETTINGS } from '../visual-effects/atmosphere/config/visual-effect-settings.js';
+import { VISUAL_COLOR_CONTROLS } from '../visual-effects/atmosphere/config/visual-color-controls.js';
 import { normalizeVisualEffect, VISUAL_TYPES, VISUAL_VARIANTS } from '../visual-effects/atmosphere/config/visual-types.js';
+import { FRAME_DEFAULTS, FRAME_TOGGLES, isFrameSettings, normalizeFrameSettings } from './vn-frame-settings.js';
 
 export { isRecord, isString, isBoolean, isNumber, arrayOf, recordOf, optionalFields } from '../../utils/validation.js';
 
@@ -36,9 +39,12 @@ const bounded = (min, max, round = v => v) => v => clamp(round(v), min, max);
 const field = (value, check, normalize = v => v) => ({ value, check, normalize });
 const tintColor = (initial = '#ffffff') => field(initial, isTintColor, value => value.toLowerCase());
 const visualControls = {
-    range: ({ initial }) => field(initial, isNumber, bounded(0, 100, Math.round)),
+    toggle: ({ initial }) => field(initial, isBoolean),
+    range: ({ initial, min = 0, max = 100 }) => field(initial, isNumber, bounded(min, max, Math.round)),
     color: ({ initial }) => tintColor(initial),
-    select: ({ initial, choices }) => field(initial, value => isString(value) && Object.hasOwn(choices, value)),
+    select: ({ initial, choices, aliases = {} }) => field(initial,
+        value => isString(value) && (Object.hasOwn(choices, value) || Object.hasOwn(aliases, value)),
+        value => Object.hasOwn(aliases, value) ? aliases[value] : value),
 };
 const strings = () => field([], arrayOf(isString));
 const map = (check, normalize) => field({}, recordOf(check), normalize);
@@ -51,6 +57,7 @@ export const SCENE_FIELDS = {
     leftIds: strings(), centerIds: strings(), rightIds: strings(), presetActors: strings(),
     background: field(null, isString),
     backgroundOverlay: field(true, isBoolean), vignette: field(true, isBoolean), groundFog: field(true, isBoolean),
+    frame: field(FRAME_DEFAULTS, isFrameSettings, normalizeFrameSettings),
     portraitScale: field(1, isNumber, bounded(SCALE_LIMITS.MIN, SCALE_LIMITS.MAX)),
     initialEntrance: field(DEFAULT_ENTRANCE, isString, resolveEntrance),
     characterEntrance: field(DEFAULT_ENTRANCE, isString, resolveEntrance),
@@ -59,6 +66,8 @@ export const SCENE_FIELDS = {
     visualAngle: field(0, isNumber, resolveVisualAngle),
     visualLayerStrength: field(100, isNumber, bounded(0, 100, Math.round)),
     visualTintColor: tintColor(), visualTintStrength: field(0, isNumber, bounded(0, 100, Math.round)),
+    ...Object.fromEntries(Object.entries(VISUAL_COLOR_CONTROLS).map(([key, definition]) =>
+        [key, visualControls.range(definition)])),
     visualBackground: field(true, isBoolean), visualForeground: field(false, isBoolean),
     ...Object.fromEntries(Object.entries(VISUAL_EFFECT_SETTINGS).map(([key, definition]) =>
         [key, visualControls[definition.control](definition)])),
@@ -81,8 +90,12 @@ export const SCENE_FIELDS = {
         && optionalFields(v, { id: isString, label: isString }))),
     caption: field('', isString), captionStyle: field({}, isCaptionStyle, normalizeCaptionStyle),
     portraitImages: map(isString), portraitNames: map(isString), portraitScales: map(isNumber),
+    portraitNameplates: map(isNameplateStyle),
 };
 export const SCENE_CHECKS = Object.fromEntries(Object.entries(SCENE_FIELDS).map(([key, f]) => [key, f.check]));
+export const FRAME_SETTINGS_DEFAULTS = Object.freeze({ frame: FRAME_DEFAULTS, backgroundOverlay: true, vignette: true, groundFog: true });
+export const isFrameSettingsPatch = value => isRecord(value) && Object.entries(value).every(([key, setting]) =>
+    (key === 'frame' || Object.hasOwn(FRAME_TOGGLES, key)) && SCENE_CHECKS[key](setting));
 export const PARTICLE_SETTINGS_FIELDS = [
     'particlesLayer', 'particleIntensity', 'particleScale', 'particleOpacity', 'particleSolidTexture', 'particleTempo',
     'particleTintColor', 'particleTintStrength',
@@ -96,6 +109,7 @@ export const isParticleSettingsPatch = value => isRecord(value) && Object.entrie
         && SCENE_FIELDS[key].check(setting));
 const VISUAL_SETTINGS_FIELDS = [
     'visualLayerStrength', 'visualTintColor', 'visualTintStrength', 'visualBackground', 'visualForeground', 'visualAngle',
+    ...Object.keys(VISUAL_COLOR_CONTROLS),
     ...Object.keys(VISUAL_EFFECT_SETTINGS),
 ];
 export const VISUAL_SETTINGS_DEFAULTS = Object.freeze(Object.fromEntries(
@@ -107,11 +121,14 @@ export const LEGACY_SCENE_CHECKS = {
     atmosphereEffect: isString, particlesForeground: isBoolean, hidden: recordOf(isBoolean),
 };
 export const CAST_FIELDS = ['leftIds', 'centerIds', 'rightIds'];
-export const STAGE_FIELDS = [...CAST_FIELDS, 'portraitImages', 'portraitNames', 'portraitScales', 'flipped', 'visibility', 'charFx'];
+export const STAGE_FIELDS = [...CAST_FIELDS, 'portraitImages', 'portraitNames', 'portraitScales', 'portraitNameplates', 'flipped', 'visibility', 'charFx'];
 export const LAYOUT_FIELDS = Object.keys(SCENE_FIELDS).filter(k => !['portraitScale', 'musicUuid', 'soundCues'].includes(k));
 
 export function isScenePayload(value) {
-    return isRecord(value) && optionalFields(value, SCENE_CHECKS) && optionalFields(value, LEGACY_SCENE_CHECKS);
+    const exit = value?.transition?.portraitExit;
+    return isRecord(value) && optionalFields(value, SCENE_CHECKS) && optionalFields(value, LEGACY_SCENE_CHECKS)
+        && (exit == null || (isRecord(exit) && isString(exit.tokenId) && SCENE_POSITIONS.includes(exit.position)
+            && isString(exit.type) && Object.hasOwn(PORTRAIT_EXITS, exit.type)));
 }
 
 export function sceneDefaults() {

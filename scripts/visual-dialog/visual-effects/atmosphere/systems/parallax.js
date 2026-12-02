@@ -25,6 +25,9 @@ export class ParallaxSystem {
         this._boundMouseMove = null;
         this._enabled = true;
         this._maxShift = ParallaxSystem.DEFAULT_SHIFT;
+        this._frameZoom = 'inherit';
+        this._frameDrift = 'inherit';
+        this._motionPreference = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 
         // Camera system
         this._camera = null;
@@ -69,6 +72,13 @@ export class ParallaxSystem {
             this._kbOffsetX = 0;
             this._kbOffsetY = 0;
         }
+    }
+
+    setFrameMotion({ zoom = 'inherit', drift = 'inherit' } = {}) {
+        if (zoom === this._frameZoom && drift === this._frameDrift) return;
+        this._frameZoom = zoom;
+        this._frameDrift = drift;
+        this.resetZoom();
     }
 
     /**
@@ -159,7 +169,11 @@ export class ParallaxSystem {
         // То же под «Кубами»: на слое лежит трёхмерная стена с перспективой, покадровый transform родителя заставил бы её перерисовываться
         const kaleido = this._overlayEl?.classList.contains('vn-vfx-kaleidoscope') || this._overlayEl?.classList.contains('vn-vfx-cubes');
 
-        if (this._isAnimated || !this._enabled || kaleido) {
+        const zoom = this._frameZoom === 'on';
+        const drift = this._frameDrift === 'left' || this._frameDrift === 'right';
+        const contain = this._overlayEl.hasAttribute('data-frame-contain');
+        const follow = this._enabled && !this._isAnimated && !kaleido && !contain;
+        if (this._motionPreference?.matches || this._overlayEl.classList.contains('minimized') || !(follow || zoom || drift)) {
             this._currentX = 0.5;
             this._currentY = 0.5;
             // Смотрим на реальный стиль, а не на _lastTransform: после stop()+start() счётчик обнуляется,
@@ -169,17 +183,18 @@ export class ParallaxSystem {
         } else {
             const elapsed = (Date.now() - this._zoomStart) / 1000;
             const zoomProgress = Math.min(elapsed / ParallaxSystem.ZOOM_DURATION, 1);
-            const scale = ParallaxSystem.BASE_SCALE + zoomProgress * ParallaxSystem.MAX_ZOOM_EXTRA;
+            const zoomAmount = zoom || (follow && this._frameZoom === 'inherit') ? zoomProgress * ParallaxSystem.MAX_ZOOM_EXTRA : 0;
+            const scale = (contain ? 1 : ParallaxSystem.BASE_SCALE) + zoomAmount;
 
             const diffX = this._mouseX - this._currentX;
             const diffY = this._mouseY - this._currentY;
-            if (Math.abs(diffX) > 0.0005 || Math.abs(diffY) > 0.0005) {
+            if (follow && (Math.abs(diffX) > 0.0005 || Math.abs(diffY) > 0.0005)) {
                 this._currentX += diffX * ParallaxSystem.LERP_FACTOR;
                 this._currentY += diffY * ParallaxSystem.LERP_FACTOR;
             }
 
             // Ken Burns drift
-            if (this._kbEnabled && this._kbDirectionX) {
+            if (follow && this._frameDrift === 'inherit' && this._kbEnabled && this._kbDirectionX) {
                 const kbMax = this._maxShift * ParallaxSystem.KB_MAX;
                 this._kbOffsetX += this._kbDirectionX * ParallaxSystem.KB_SPEED * this._maxShift;
                 this._kbOffsetY += this._kbDirectionY * ParallaxSystem.KB_SPEED * this._maxShift;
@@ -189,10 +204,11 @@ export class ParallaxSystem {
 
             // Camera system
             this._camera?.tick();
-            const cam = this._camera?.getOffset() ?? { dx: 0, dy: 0, scale: 1.0 };
+            const cam = (follow && this._camera?.getOffset()) || { dx: 0, dy: 0, scale: 1.0 };
 
-            const dx = (this._currentX - 0.5) * this._maxShift + cam.dx + this._kbOffsetX;
-            const dy = (this._currentY - 0.5) * this._maxShift + cam.dy + this._kbOffsetY;
+            const driftOffset = drift ? (this._frameDrift === 'left' ? 1 : -1) * 12 * Math.min(elapsed / 24, 1) : 0;
+            const dx = (follow ? (this._currentX - 0.5) * this._maxShift : 0) + cam.dx + this._kbOffsetX + driftOffset;
+            const dy = (follow ? (this._currentY - 0.5) * this._maxShift : 0) + cam.dy + this._kbOffsetY;
             const finalScale = scale * cam.scale;
             const t = `translate3d(${-dx.toFixed(2)}px,${-dy.toFixed(2)}px,0) scale(${finalScale.toFixed(4)})`;
             if (t !== this._lastTransform) {

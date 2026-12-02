@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════
    Background Tab (VNBackgroundManager)
-   Order: selected background + look chips  >  gallery card (toolbar + grid)  >  "other source" row
+   Order: selected background > gallery card (toolbar + grid) > "other source" row
    ══════════════════════════════════════════════════════════ */
 
 .vn-bg-section {
@@ -17,58 +17,6 @@
     gap: 10px;
     margin-bottom: 10px;
 }
-
-.vn-bg-look {
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    padding: 6px 10px 8px;
-    background: var(--vn-inset);
-    border: 1px solid var(--vn-border);
-    border-radius: var(--vn-radius);
-}
-.vn-bg-look-title {
-    font-size: max(11px, 0.68em);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--vn-text-dim);
-}
-.vn-bg-look-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-
-.vn-bg-chip {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 11px;
-    border: 1px solid var(--vn-border);
-    border-radius: 999px;
-    background: var(--vn-surface);
-    color: var(--vn-text-dim);
-    font-size: 0.8em;
-    cursor: pointer;
-    user-select: none;
-    transition: background var(--vn-transition), border-color var(--vn-transition), color var(--vn-transition);
-}
-.vn-bg-chip input[type="checkbox"] {
-    position: absolute;
-    width: 0; height: 0; margin: 0;
-    opacity: 0;
-    pointer-events: none;
-}
-.vn-bg-chip > .fas { font-size: 0.9em; opacity: 0.7; }
-.vn-bg-chip:hover { background: var(--vn-surface-hover); color: var(--vn-text); }
-.vn-bg-chip:has(input:checked) {
-    background: var(--vn-accent-dim);
-    border-color: var(--vn-accent);
-    color: var(--vn-accent);
-    font-weight: 600;
-}
-.vn-bg-chip:has(input:checked) > .fas { opacity: 1; }
-.vn-bg-chip:has(input:focus-visible) { box-shadow: 0 0 0 2px var(--vn-accent-dim); }
 
 /* ── Gallery card: toolbar on top, grid below ── */
 .vn-bg-browser {

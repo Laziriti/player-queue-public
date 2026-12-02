@@ -3,80 +3,174 @@
 // ============================================================
 
 import { cssUrl, normalizeAssetPath } from '../../utils/paths.js';
+import { filePickerImplementation } from '../../utils/file-picker.js';
+import { isRecord } from '../../utils/validation.js';
+
+export const HIDDEN_NAMEPLATE = '__hidden__';
+export const NAMEPLATE_STYLE_FIELDS = ['frame', 'font', 'color'];
+const PLATE_FOLDER = 'modules/player-queue/assets/dialog name labels';
+let plateFiles;
+
+export async function loadNameplateFiles() {
+    plateFiles ??= Promise.resolve().then(async () => {
+        const { files } = await filePickerImplementation().browse('data', PLATE_FOLDER);
+        const images = files.filter(path => /\.(webp|png|jpe?g|gif)$/i.test(path));
+        const found = new Set(images.map(normalizeAssetPath));
+        return [...images, ...Object.keys(NAMEPLATE_CONFIGS).filter(path => !found.has(path))];
+    }).catch(() => Object.keys(NAMEPLATE_CONFIGS));
+    return plateFiles;
+}
+
+const NAMEPLATE_THEMES = {
+    fantasy: 'vn.nameplates.themes.fantasy',
+    gothic: 'vn.nameplates.themes.gothic',
+    retro: 'vn.nameplates.themes.retro',
+    other: 'vn.nameplates.themes.other',
+};
 
 // Per-image display parameters. Add an entry for each new nameplate image; without one the defaults below apply.
 // The frame's aspect ratio is read from the image itself (applyNameplateImage), never configured.
-// textWidth: fixed width of the text element in px (the plate is always this wide) — ~90% of the frame's dark inner panel
+// textWidth: fixed width of the text element in px (the plate is always this wide) — ~90% of the frame's inner panel
 //            (the inner panel is ~80–86% of the image width; frame width = textWidth + 2 × paddingX ≈ 380px)
 // paddingX:  how far the frame extends beyond the text element on each side (px)
 // offsetY:   vertical shift of the frame from the text centre in px (positive = frame shifts down); the inner panel is
 //            usually a little below the image centre, so this is a small negative number
 // fontSize:  text font size (any CSS value)
+// lightPanel: use dark ink and darker queue colors on pale artwork
 const NAMEPLATE_CONFIGS = {
     'modules/player-queue/assets/dialog name labels/name_label_drakkenheim.webp': {
-        label:     'Drakkenheim',
+        labelKey:  'vn.nameplates.labels.amethyst',
+        theme:     'gothic',
         textWidth: 290,
         paddingX:  45,
         offsetY:   -2,
         fontSize:  '1.2em',
     },
     'modules/player-queue/assets/dialog name labels/name_label_dark_fantasy.webp': {
-        label:     'Dark Fantasy',
+        labelKey:  'vn.nameplates.labels.thorns',
+        theme:     'gothic',
         textWidth: 290,
         paddingX:  45,
         offsetY:   -2,
         fontSize:  '1.2em',
     },
     'modules/player-queue/assets/dialog name labels/name_label_knight.webp': {
-        label:     'Knight',
+        labelKey:  'vn.nameplates.labels.heraldry',
+        theme:     'fantasy',
         textWidth: 270,
         paddingX:  55,
         offsetY:   -2,
         fontSize:  '1.2em',
     },
     'modules/player-queue/assets/dialog name labels/name_label_strahd.webp': {
-        label:     'Curse of Strahd',
+        labelKey:  'vn.nameplates.labels.bloodRubies',
+        theme:     'gothic',
         textWidth: 294,
         paddingX:  43,
         offsetY:   0,
         fontSize:  '1.2em',
     },
     'modules/player-queue/assets/dialog name labels/name_label_desert.webp': {
-        label:     'Desert',
+        labelKey:  'vn.nameplates.labels.sands',
+        theme:     'fantasy',
         textWidth: 280,
         paddingX:  50,
         offsetY:   -2,
         fontSize:  '1.2em',
     },
     'modules/player-queue/assets/dialog name labels/name_label_forest.webp': {
-        label:     'Forest',
+        labelKey:  'vn.nameplates.labels.forest',
+        theme:     'fantasy',
         textWidth: 290,
         paddingX:  45,
         offsetY:   -2,
         fontSize:  '1.2em',
     },
     'modules/player-queue/assets/dialog name labels/name_label_frozen.webp': {
-        label:     'Frozen',
+        labelKey:  'vn.nameplates.labels.frost',
+        theme:     'fantasy',
         textWidth: 280,
         paddingX:  50,
         offsetY:   -1,
         fontSize:  '1.2em',
     },
     'modules/player-queue/assets/dialog name labels/name_label_pony.webp': {
-        label:     'Pony',
+        labelKey:  'vn.nameplates.labels.rainbow',
+        theme:     'fantasy',
         textWidth: 270,
         paddingX:  55,
         offsetY:   -1,
         fontSize:  '1.2em',
     },
     'modules/player-queue/assets/dialog name labels/name_label_sea.webp': {
-        label:     'Sea',
+        labelKey:  'vn.nameplates.labels.tides',
+        theme:     'fantasy',
         textWidth: 294,
         paddingX:  43,
         offsetY:   -3,
         fontSize:  '1.2em',
     },
+    'modules/player-queue/assets/dialog name labels/name_label_80_detective.webp': {
+        labelKey:  'vn.nameplates.labels.detective',
+        theme:     'retro',
+        textWidth: 272,
+        paddingX:  54,
+        offsetY:   -2,
+        fontSize:  '1.2em',
+        lightPanel: true,
+    },
+    'modules/player-queue/assets/dialog name labels/name_label_80_fbi.webp': {
+        labelKey:  'vn.nameplates.labels.fbi',
+        theme:     'retro',
+        textWidth: 230,
+        paddingX:  75,
+        offsetY:   0,
+        fontSize:  '1.2em',
+        lightPanel: true,
+    },
+    'modules/player-queue/assets/dialog name labels/name_label_80_hospital.webp': {
+        labelKey:  'vn.nameplates.labels.hospital',
+        theme:     'retro',
+        textWidth: 272,
+        paddingX:  54,
+        offsetY:   -7,
+        fontSize:  '1.2em',
+        lightPanel: true,
+    },
+    'modules/player-queue/assets/dialog name labels/name_label_80_passport.webp': {
+        labelKey:  'vn.nameplates.labels.passport',
+        theme:     'retro',
+        textWidth: 264,
+        paddingX:  58,
+        offsetY:   -2,
+        fontSize:  '1.2em',
+        lightPanel: true,
+    },
+    'modules/player-queue/assets/dialog name labels/name_label_neon.webp': {
+        labelKey:  'vn.nameplates.labels.neon',
+        theme:     'retro',
+        textWidth: 276,
+        paddingX:  52,
+        offsetY:   -2,
+        fontSize:  '1.2em',
+    },
 };
+
+function nameplateConfig(path) {
+    return NAMEPLATE_CONFIGS[path] ?? NAMEPLATE_CONFIGS[normalizeAssetPath(path)];
+}
+
+function nameplateLabel(path) {
+    const key = nameplateConfig(path)?.labelKey;
+    return key ? game.i18n.localize(key) : normalizeAssetPath(path).split('/').pop().replace(/\.[^.]+$/, '').replace(/_/g, ' ');
+}
+
+function nameplateGroups(paths = Object.keys(NAMEPLATE_CONFIGS)) {
+    const groups = Object.entries(NAMEPLATE_THEMES).map(([theme, key]) => ({ theme, label: game.i18n.localize(key), paths: [] }));
+    const byTheme = new Map(groups.map(group => [group.theme, group]));
+    for (const path of paths) byTheme.get(nameplateConfig(path)?.theme ?? 'other').paths.push(path);
+    return groups.filter(group => group.paths.length);
+}
 
 // Fonts of the name on the plate (world setting nameplateFont). Files and @font-face: assets/fonts/, styles/visual-dialog/vn-nameplate-fonts.css
 // (every font is SIL OFL, has Cyrillic + Latin; the CSS family is "PQ <label>"). Add a font: files + @font-face + an entry here.
@@ -105,7 +199,58 @@ const NAMEPLATE_FONTS = {
 
 const DEFAULT_RATIO = 3;
 const FIT_MIN = 0.75;
+const FRAME_PROPS = ['--vn-nameplate-image', '--vn-nameplate-ratio', '--np-text-width', '--np-padding-x', '--np-offset-y', '--np-font-size'];
+const FONT_PROPS = ['--np-font-family', '--np-font-weight', '--np-font-scale', '--np-letter-spacing'];
+const portraitStyles = new WeakMap();
+const frameLoads = new Map();
 let applyToken = 0;
+
+function isNameplateStyle(value) {
+    return isRecord(value) && Object.entries(value).every(([key, v]) => {
+        if (!NAMEPLATE_STYLE_FIELDS.includes(key)) return false;
+        if (v === null) return true;
+        if (typeof v !== 'string') return false;
+        if (key === 'frame') return true;
+        if (key === 'font') return v === '' || Object.hasOwn(NAMEPLATE_FONTS, v);
+        return v === '' || /^#[0-9a-f]{6}$/i.test(v);
+    });
+}
+
+/** Undefined follows the actor; null bypasses it and follows the world. */
+function resolveNameplateStyle(personal, authored) {
+    const style = { ...personal, ...authored };
+    return Object.fromEntries(Object.entries(style).filter(([, value]) => value != null));
+}
+
+function frameLoad(path) {
+    // CSS URLs resolve relative to the stylesheet; both the probe and the frame use an absolute URL.
+    const url = (/^https?:\/\/|^\//.test(path) ? path : '/' + path).replace(/[\n\r]/g, '');
+    if (frameLoads.has(url)) return frameLoads.get(url);
+    const frame = { url, cfg: nameplateConfig(path) ?? {}, ratio: 0 };
+    frame.ready = new Promise(resolve => {
+        const probe = new Image();
+        probe.onload = () => {
+            frame.ratio = probe.naturalWidth && probe.naturalHeight ? probe.naturalWidth / probe.naturalHeight : DEFAULT_RATIO;
+            resolve(true);
+        };
+        probe.onerror = () => {
+            frameLoads.delete(url);
+            resolve(false);
+        };
+        probe.src = url;
+    });
+    frameLoads.set(url, frame);
+    return frame;
+}
+
+function setFrameProperties(element, { url, cfg, ratio }) {
+    element.style.setProperty('--vn-nameplate-image', cssUrl(url));
+    element.style.setProperty('--vn-nameplate-ratio', ratio);
+    element.style.setProperty('--np-text-width', `${cfg.textWidth ?? 290}px`);
+    element.style.setProperty('--np-padding-x', `${cfg.paddingX ?? 0}px`);
+    element.style.setProperty('--np-offset-y', `${cfg.offsetY ?? 0}px`);
+    element.style.setProperty('--np-font-size', cfg.fontSize ?? '0.9em');
+}
 
 /** Shrinks the font of one plate (--np-fit, down to FIT_MIN) until the name fits its width; what still does not fit gets an ellipsis. */
 function fitNameplate(el) {
@@ -127,40 +272,20 @@ function fitNameplates(root = document) {
 function applyNameplateImage(path) {
     const token = ++applyToken;
     const root = document.documentElement;
-    const PROPS = ['--vn-nameplate-image', '--vn-nameplate-ratio', '--np-text-width', '--np-padding-x', '--np-offset-y', '--np-font-size'];
-    const plain = () => {
-        PROPS.forEach(p => root.style.removeProperty(p));
-        document.body.classList.remove('vn-nameplate-has-image');
+    const apply = frame => {
+        if (token !== applyToken) return;
+        if (frame) setFrameProperties(root, frame);
+        else FRAME_PROPS.forEach(prop => root.style.removeProperty(prop));
+        document.body.classList.toggle('vn-nameplate-has-image', !!frame);
+        document.body.classList.toggle('vn-nameplate-light-panel', frame?.cfg.lightPanel === true);
+        document.body.classList.toggle('vn-nameplate-hidden', path === HIDDEN_NAMEPLATE);
         fitNameplates();
     };
-
+    if (!path || path === HIDDEN_NAMEPLATE) return apply(null);
     document.body.classList.remove('vn-nameplate-hidden');
-    if (path === '__hidden__') {
-        plain();
-        document.body.classList.add('vn-nameplate-hidden');
-    } else if (path) {
-        // CSS url() in a stylesheet resolves relative to the .css file — prepend / to make absolute
-        const url = /^https?:\/\/|^\//.test(path) ? path : '/' + path;
-        const cfg = NAMEPLATE_CONFIGS[path] || NAMEPLATE_CONFIGS[normalizeAssetPath(path)] || {};
-        // The frame is shown only once its proportions are known, otherwise it would flash stretched
-        const probe = new Image();
-        probe.onload = () => {
-            if (token !== applyToken) return;
-            const ratio = probe.naturalWidth && probe.naturalHeight ? probe.naturalWidth / probe.naturalHeight : DEFAULT_RATIO;
-            root.style.setProperty('--vn-nameplate-image', cssUrl(url.replace(/[\n\r]/g, '')));
-            root.style.setProperty('--vn-nameplate-ratio', ratio);
-            root.style.setProperty('--np-text-width', `${cfg.textWidth ?? 290}px`);
-            root.style.setProperty('--np-padding-x', `${cfg.paddingX ?? 0}px`);
-            root.style.setProperty('--np-offset-y', `${cfg.offsetY ?? 0}px`);
-            root.style.setProperty('--np-font-size', cfg.fontSize ?? '0.9em');
-            document.body.classList.add('vn-nameplate-has-image');
-            fitNameplates();
-        };
-        probe.onerror = () => { if (token === applyToken) plain(); };
-        probe.src = url;
-    } else {
-        plain();
-    }
+    const frame = frameLoad(path);
+    if (frame.ratio) apply(frame);
+    else frame.ready.then(ok => apply(ok ? frame : null));
 }
 
 /** Empty or invalid color restores the existing active/inactive and queue priority colors. */
@@ -172,32 +297,65 @@ function applyNameplateColor(color) {
 
 /** CSS font-family value of a registry font (for the plate itself and for previews in the settings). */
 function nameplateFontFamily(key) {
-    const cfg = NAMEPLATE_FONTS[key];
+    const cfg = Object.hasOwn(NAMEPLATE_FONTS, key) ? NAMEPLATE_FONTS[key] : null;
     return cfg ? `"PQ ${cfg.label}", ${cfg.generic}` : '';
+}
+
+function setFontProperties(element, key) {
+    FONT_PROPS.forEach(prop => element.style.removeProperty(prop));
+    const family = nameplateFontFamily(key);
+    if (!family) return null;
+    const cfg = NAMEPLATE_FONTS[key];
+    element.style.setProperty('--np-font-family', family);
+    element.style.setProperty('--np-font-weight', cfg.weight);
+    element.style.setProperty('--np-font-scale', cfg.scale);
+    element.style.setProperty('--np-letter-spacing', cfg.spacing);
+    return document.fonts?.load(`${cfg.weight} 1em ${family}`, 'AaЯя').catch(() => {});
 }
 
 /** Sets the font of every name plate. Unknown key / empty = the theme's own font. */
 function applyNameplateFont(key) {
-    const root = document.documentElement;
-    const cfg = NAMEPLATE_FONTS[key];
-    const PROPS = ['--np-font-family', '--np-font-weight', '--np-font-scale', '--np-letter-spacing'];
-    if (!cfg) {
-        PROPS.forEach(p => root.style.removeProperty(p));
-        document.body.classList.remove('vn-nameplate-font');
-        fitNameplates();
-        return;
-    }
-    const family = nameplateFontFamily(key);
-    root.style.setProperty('--np-font-family', family);
-    root.style.setProperty('--np-font-weight', cfg.weight);
-    root.style.setProperty('--np-font-scale', cfg.scale);
-    root.style.setProperty('--np-letter-spacing', cfg.spacing);
-    document.body.classList.add('vn-nameplate-font');
+    const ready = setFontProperties(document.documentElement, key);
+    document.body.classList.toggle('vn-nameplate-font', !!nameplateFontFamily(key));
     fitNameplates();
-    // Name widths are those of the fallback font until the file arrives: fit again then. The sample covers both subsets (latin, cyrillic).
-    document.fonts?.load(`${cfg.weight} 1em ${family}`, 'AaЯя')
-        .then(() => { if (document.body.classList.contains('vn-nameplate-font')) fitNameplates(); })
-        .catch(() => {});
+    // Name widths are measured again after the Latin and Cyrillic font files arrive.
+    ready?.then(() => fitNameplates());
 }
 
-export { NAMEPLATE_CONFIGS, NAMEPLATE_FONTS, applyNameplateImage, applyNameplateFont, applyNameplateColor, nameplateFontFamily, fitNameplate, fitNameplates };
+function applyPortraitFrame(portrait, path) {
+    const apply = frame => {
+        if (portraitStyles.get(portrait)?.frame !== path) return;
+        if (frame) setFrameProperties(portrait, frame);
+        else FRAME_PROPS.forEach(prop => portrait.style.removeProperty(prop));
+        if (path === undefined) delete portrait.dataset.npFrame;
+        else portrait.dataset.npFrame = frame ? 'image' : path === HIDDEN_NAMEPLATE ? 'hidden' : 'plain';
+        portrait.classList.toggle('vn-nameplate-light-panel', frame?.cfg.lightPanel === true);
+        fitNameplates(portrait);
+    };
+    if (!path || path === HIDDEN_NAMEPLATE) return apply(null);
+    const frame = frameLoad(path);
+    if (frame.ratio) apply(frame);
+    else frame.ready.then(ok => apply(ok ? frame : null));
+}
+
+function applyPortraitNameplate(portrait, style) {
+    const previous = portraitStyles.get(portrait) ?? {};
+    portraitStyles.set(portrait, style);
+    if (previous.frame !== style.frame) applyPortraitFrame(portrait, style.frame);
+    if (previous.font !== style.font) {
+        const ready = setFontProperties(portrait, style.font);
+        if (style.font === undefined) delete portrait.dataset.npFont;
+        else portrait.dataset.npFont = style.font ? 'custom' : 'theme';
+        if (style.font === '') portrait.style.setProperty('--np-font-scale', '1');
+        fitNameplates(portrait);
+        ready?.then(() => { if (portrait.isConnected) fitNameplates(portrait); });
+    }
+    if (previous.color !== style.color) {
+        if (style.color === undefined) portrait.style.removeProperty('--np-text-color');
+        else portrait.style.setProperty('--np-text-color', style.color || 'initial');
+    }
+}
+
+export { NAMEPLATE_CONFIGS, NAMEPLATE_FONTS, applyNameplateImage, applyNameplateFont, applyNameplateColor,
+    applyPortraitNameplate, isNameplateStyle, resolveNameplateStyle, nameplateGroups, nameplateLabel, nameplateFontFamily,
+    fitNameplate, fitNameplates };

@@ -68,7 +68,7 @@
     width: 100vw;
     height: 100vh;
     z-index: 100;
-    background: #000;
+    background: var(--vn-frame-matte, #000);
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -95,7 +95,7 @@
 
 .vn-bg-layer {
     position: absolute;
-    top: -15px; left: -15px; right: -15px; bottom: -15px;
+    inset: calc(-1 * var(--vn-frame-overscan, 15px));
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -105,8 +105,7 @@
     will-change: transform;
 }
 
-#vn-scene-overlay .vn-bg-layer:not([style*="background-image"]),
-#vn-scene-overlay .vn-bg-layer[style*='background-image: url("")'] {
+#vn-scene-overlay .vn-bg-layer:not(:has(> .vn-bg-video)):is(:not([style*="background-image"]), [style*='background-image: url("")']) {
     background: radial-gradient(ellipse at 50% 80%, rgba(20, 24, 40, 1) 0%, rgba(5, 5, 12, 1) 100%);
     top: 0; left: 0; right: 0; bottom: 0;
 }
@@ -134,6 +133,59 @@
     object-fit: cover;
     pointer-events: none;
     z-index: 0;
+}
+
+/* Base frame controls. Background framing composes with the effect/parallax transform. */
+#vn-scene-overlay[data-frame-contain] .vn-bg-layer { inset: 0 !important; background-size: contain; }
+#vn-scene-overlay[data-frame-contain] .vn-bg-layer:has(> .vn-bg-video) { background: none; }
+#vn-scene-overlay[data-frame-contain] .vn-bg-video { object-fit: contain; }
+.vn-frame-filters { position: absolute; pointer-events: none; }
+.vn-frame-media, .vn-frame-bars { position: absolute; inset: 0; pointer-events: none; }
+.vn-frame-media { z-index: 0; filter: var(--vn-frame-grade, none); }
+.vn-frame-bars { z-index: 4; }
+.vn-frame-bars::before, .vn-frame-bars::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: var(--vn-frame-bars, 0px);
+    background: #000;
+}
+.vn-frame-bars::before { top: 0; }
+.vn-frame-bars::after { bottom: 0; }
+#vn-scene-overlay.minimized :is(.vn-frame-media, .vn-frame-bars) { display: none; }
+
+@property --vn-rumble-x { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --vn-rumble-y { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --vn-impact-x { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --vn-impact-y { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+#vn-scene-overlay {
+    --vn-shake-x: calc(var(--vn-rumble-x, 0px) + var(--vn-impact-x, 0px));
+    --vn-shake-y: calc(var(--vn-rumble-y, 0px) + var(--vn-impact-y, 0px));
+}
+#vn-scene-overlay .vn-bg-layer {
+    scale: var(--vn-frame-scale, none);
+}
+#vn-scene-overlay:is(.vn-frame-offset, .vn-frame-rumble, .vn-frame-impact) .vn-bg-layer {
+    translate: calc(var(--vn-frame-x, 0%) + var(--vn-shake-x)) calc(var(--vn-frame-y, 0%) + var(--vn-shake-y));
+}
+#vn-scene-overlay:is(.vn-frame-rumble, .vn-frame-impact) :is(.vn-character-img, .vn-character-glow) {
+    translate: var(--vn-shake-x) var(--vn-shake-y);
+}
+#vn-scene-overlay.vn-frame-rumble:not(.vn-lite, .minimized, .vn-closing) {
+    animation: vnSceneOpen 0.8s cubic-bezier(0.16, 1, 0.3, 1) both, vnFrameRumble 0.53s linear infinite;
+}
+@keyframes vnFrameRumble {
+    0%, 100% { --vn-rumble-x: 0px; --vn-rumble-y: calc(var(--vn-frame-shake) * -.4); }
+    22% { --vn-rumble-x: var(--vn-frame-shake); --vn-rumble-y: calc(var(--vn-frame-shake) * .6); }
+    45% { --vn-rumble-x: calc(var(--vn-frame-shake) * -.8); --vn-rumble-y: calc(var(--vn-frame-shake) * -.5); }
+    73% { --vn-rumble-x: calc(var(--vn-frame-shake) * .7); --vn-rumble-y: var(--vn-frame-shake); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #vn-scene-overlay { --vn-shake-x: 0px; --vn-shake-y: 0px; }
+    #vn-scene-overlay.vn-frame-rumble:not(.vn-lite, .minimized, .vn-closing) {
+        animation: vnSceneOpen 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
 }
 
 
@@ -804,7 +856,51 @@
 
 /* ── Dropdown "particles / dimming / vignette" (toolbar, GM) ── */
 
-.vn-fxset-picker { width: 280px; }
+.vn-frame-wrap { position: static; }
+.vn-frame-picker { width: min(620px, calc(100vw - 32px)); max-height: 75vh; }
+.vn-frame-picker:not([hidden]) { display: flex; flex-direction: column; }
+.vn-frame-picker .vn-frame-form { overflow-y: auto; min-height: 0; width: 100%; box-sizing: border-box; }
+.vn-frame-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    align-items: start;
+    gap: 10px 12px;
+    padding: 8px;
+    max-width: 780px;
+    margin-inline: auto;
+}
+.vn-frame-column { display: grid; gap: 10px; min-width: 0; }
+.vn-frame-group {
+    min-width: 0;
+    margin: 0;
+    padding: 8px 10px 10px;
+    border: 1px solid var(--vn-border);
+    border-radius: var(--vn-radius);
+    background: var(--vn-inset);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.vn-frame-group legend { padding: 0 4px; color: var(--vn-accent); font-weight: 600; }
+.vn-frame-control, .vn-frame-toggle { display: flex; align-items: center; gap: 6px; min-height: 24px; }
+.vn-frame-control { justify-content: space-between; }
+.vn-frame-control > span:first-child { flex: 1 1 45%; }
+.vn-frame-control :is(select, input[type="color"]) {
+    width: min(52%, 160px); min-width: 0; min-height: 24px;
+    border: 1px solid var(--vn-border); border-radius: 4px;
+    background: var(--vn-surface); color: inherit;
+}
+.vn-frame-range { display: flex; align-items: center; gap: 5px; flex: 1 1 55%; min-width: 0; }
+.vn-frame-range input { width: 100%; min-width: 0; accent-color: var(--vn-accent); margin: 0; }
+.vn-frame-range output { flex: 0 0 4.2ch; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vn-frame-toggle input { margin: 0; accent-color: var(--vn-accent); }
+.vn-frame-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.vn-frame-actions button {
+    width: auto; padding: 4px 10px; min-height: 28px;
+    border: 1px solid var(--vn-border); border-radius: 4px;
+    background: var(--vn-surface); color: inherit; cursor: pointer;
+}
+.vn-frame-actions button:hover { background: var(--vn-surface-hover); }
 
 .vn-atmo-settings-wrap { position: static; }
 .vn-atmo-settings-picker {
@@ -928,6 +1024,7 @@
 .vn-visual-settings-switch input[value="effect"]:checked ~ .vn-visual-settings-thumb { inset-inline-start: 50%; }
 .vn-visual-settings-page { display: flex; flex-direction: column; gap: 6px; }
 .vn-visual-settings-page[hidden] { display: none; }
+.vn-visual-foreground-control[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) {
     :is(.vn-particle-settings-thumb, .vn-visual-settings-thumb) { transition: none; }
 }
@@ -1056,9 +1153,6 @@
 :is(.vn-particle-settings-reset, .vn-visual-settings-reset):hover { background: var(--vn-surface-hover); color: var(--vn-text, #fff); }
 
 /* Same switch as in the scene dialog (.vn-overlay-toggle), but the label takes the free width and the switch sits at the end */
-.vn-fxset-body .vn-fxset-toggle { display: flex; padding: 5px 6px; color: var(--vn-text-dim); }
-.vn-fxset-body .vn-fxset-toggle > i { width: 14px; text-align: center; color: var(--vn-text-dim); }
-.vn-fxset-body .vn-fxset-toggle > span:not(.vn-toggle-track) { flex: 1 1 auto; }
 
 .vn-visual-settings :is(.vn-visual-background, .vn-visual-foreground)[type="checkbox"] {
     display: block !important;
@@ -1610,13 +1704,13 @@
 .vn-character.active .vn-character-img {
     filter: brightness(1) contrast(1) saturate(1)
     drop-shadow(0 0 25px var(--vn-accent-glow))
-    drop-shadow(0 5px 15px rgba(0, 0, 0, 0.6));
+    drop-shadow(0 5px 15px rgb(0 0 0 / calc(0.6 * var(--vn-portrait-shadow-multiplier, 1))));
 }
 
 .vn-character.active:hover .vn-character-img {
     filter: brightness(1.05) contrast(1.02) saturate(1.05)
     drop-shadow(0 0 30px var(--vn-accent-glow))
-    drop-shadow(0 5px 15px rgba(0, 0, 0, 0.6));
+    drop-shadow(0 5px 15px rgb(0 0 0 / calc(0.6 * var(--vn-portrait-shadow-multiplier, 1))));
 }
 
 /* Игрок персонажа в очереди: значок с восклицательными знаками поверх портрета.
@@ -1761,21 +1855,21 @@
 
 /* Рамка выше текста (высота = ширина рамки / ratio картинки) и выступает под ним; поднимаем плашку ровно настолько,
    чтобы нижний край рамки оставался на экране (текст ~20px высотой, запас 4px) */
-.vn-nameplate-has-image .vn-character-nameplate {
+:is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])) .vn-character-nameplate {
     bottom: max(20px, calc(var(--np-offset-y, 0px) + (var(--np-text-width, 200px) + var(--np-padding-x, 0px) * 2) / var(--vn-nameplate-ratio, 3) / 2 - 6px));
 }
 
 /* Крайний персонаж стороны стоит у края экрана, а рамка шире портрета: сдвигаем плашку внутрь на выступающую часть
    (14px = отступ сцены 20px минус 6px воздуха у края) */
-.vn-nameplate-has-image .vn-left-side .vn-character:first-child .vn-character-nameplate {
+.vn-left-side :is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])):first-child .vn-character-nameplate {
     left: calc(50% + max(0px, (var(--np-text-width, 200px) + var(--np-padding-x, 0px) * 2 - 100%) / 2 - 14px));
 }
-.vn-nameplate-has-image .vn-right-side .vn-character:last-child .vn-character-nameplate {
+.vn-right-side :is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])):last-child .vn-character-nameplate {
     left: calc(50% - max(0px, (var(--np-text-width, 200px) + var(--np-padding-x, 0px) * 2 - 100%) / 2 - 14px));
 }
 
 /* Frame image: absolutely centered on the text element, extends paddingX beyond text on each side */
-.vn-nameplate-has-image .vn-character-nameplate::before {
+:is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])) .vn-character-nameplate::before {
     content: '';
     position: absolute;
     width: calc(100% + var(--np-padding-x, 0px) * 2);
@@ -1789,7 +1883,16 @@
     pointer-events: none;
 }
 
-.vn-nameplate-has-image .vn-nameplate-text {
+body.vn-nameplate-light-panel .vn-character:not([data-np-frame]),
+.vn-character.vn-nameplate-light-panel {
+    --np-frame-text: #292a2b;
+    --np-frame-active: #141517;
+    --np-frame-priority-1: #593700;
+    --np-frame-priority-2: #76152a;
+    --np-frame-shadow: none;
+}
+
+:is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])) .vn-nameplate-text {
     background: none !important;
     border: none !important;
     border-radius: 0 !important;
@@ -1807,35 +1910,37 @@
     max-width: none;
     text-align: center;
     font-size: calc(var(--np-font-size, 0.9em) * var(--np-fit, 1) * var(--np-font-scale, 1));
-    color: var(--np-text-color, rgba(240, 220, 175, 0.9));
+    color: var(--np-text-color, var(--np-frame-text, rgba(240, 220, 175, 0.9)));
     font-weight: 700;
     letter-spacing: 0.8px;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 1), 0 0 10px rgba(0, 0, 0, 0.7);
+    text-shadow: var(--np-frame-shadow, 0 1px 3px rgba(0, 0, 0, 1), 0 0 10px rgba(0, 0, 0, 0.7));
 }
 
-.vn-nameplate-has-image .vn-character.active .vn-nameplate-text {
-    color: var(--np-text-color, #fff8e0);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 1), 0 0 14px rgba(210, 175, 80, 0.45);
+:is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])).active .vn-nameplate-text {
+    color: var(--np-text-color, var(--np-frame-active, #fff8e0));
+    text-shadow: var(--np-frame-shadow, 0 1px 3px rgba(0, 0, 0, 1), 0 0 14px rgba(210, 175, 80, 0.45));
 }
 
-.vn-nameplate-has-image .vn-character.queue-priority-1.active .vn-nameplate-text {
-    color: var(--np-text-color, #ffd060);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 1), 0 0 14px rgba(235, 180, 50, 0.55);
+:is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])).queue-priority-1.active .vn-nameplate-text {
+    color: var(--np-text-color, var(--np-frame-priority-1, #ffd060));
+    text-shadow: var(--np-frame-shadow, 0 1px 3px rgba(0, 0, 0, 1), 0 0 14px rgba(235, 180, 50, 0.55));
 }
 
-.vn-nameplate-has-image .vn-character.queue-priority-2.active .vn-nameplate-text {
-    color: var(--np-text-color, #ff8898);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 1), 0 0 14px rgba(200, 60, 80, 0.55);
+:is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])).queue-priority-2.active .vn-nameplate-text {
+    color: var(--np-text-color, var(--np-frame-priority-2, #ff8898));
+    text-shadow: var(--np-frame-shadow, 0 1px 3px rgba(0, 0, 0, 1), 0 0 14px rgba(200, 60, 80, 0.55));
 }
 
-body.vn-nameplate-hidden .vn-character-nameplate {
+body.vn-nameplate-hidden .vn-character:not([data-np-frame]) .vn-character-nameplate,
+.vn-character[data-np-frame="hidden"] .vn-character-nameplate {
     display: none;
 }
 
 /* Шрифт имени (настройка nameplateFont; переменные ставит applyNameplateFont). Специфичность выше, чем у
    .vn-character.active .vn-nameplate-text, поэтому вес «активного» (700) не перебивает вес выбранного шрифта —
    иначе браузер дорисует жирность поверх файла, в котором её нет */
-body.vn-nameplate-font .vn-character .vn-nameplate-text {
+body.vn-nameplate-font .vn-character:not([data-np-font]) .vn-nameplate-text,
+.vn-character[data-np-font="custom"] .vn-nameplate-text {
     font-family: var(--np-font-family);
     font-weight: var(--np-font-weight);
     letter-spacing: var(--np-letter-spacing);
@@ -2542,11 +2647,11 @@ body.vn-dragging .vn-token-option { transition: none; }
 
 .vn-token-option.selected .vn-token-name { color: var(--vn-accent); }
 
-/* ── Corner badges on a card in a position slot: visibility (top-right) and portrait effect (top-left) ──
+/* ── Corner badges: visibility (top-right), portrait effect (top-left), nameplate (bottom-right) ──
    They hang over the corners so the face stays clear. At rest a badge is invisible; it shows on hover / keyboard focus
    of the card, and stays as a small indicator while its setting is not the default (hidden / has an effect). */
 
-.vn-scene-dialog .vn-token-option > :is(.vn-token-hide-btn, .vn-token-fx-btn) {
+.vn-scene-dialog .vn-token-option > :is(.vn-token-hide-btn, .vn-token-fx-btn, .vn-token-nameplate-btn) {
     position: absolute;
     top: -6px;
     width: 20px;
@@ -2568,27 +2673,30 @@ body.vn-dragging .vn-token-option { transition: none; }
 }
 .vn-scene-dialog .vn-token-option > .vn-token-hide-btn { right: -6px; left: auto; }
 .vn-scene-dialog .vn-token-option > .vn-token-fx-btn { left: -6px; right: auto; }
+.vn-scene-dialog .vn-token-option > .vn-token-nameplate-btn { right: -6px; bottom: -6px; top: auto; }
 
-.vn-scene-dialog .vn-token-option > :is(.vn-token-hide-btn, .vn-token-fx-btn):hover {
+.vn-scene-dialog .vn-token-option > :is(.vn-token-hide-btn, .vn-token-fx-btn, .vn-token-nameplate-btn):hover {
     background: #000;
     color: #fff;
     border-color: var(--vn-border-hover);
 }
 
-.vn-scene-dialog .vn-token-selector .vn-token-option > :is(.vn-token-hide-btn, .vn-token-fx-btn) {
+.vn-scene-dialog .vn-token-selector .vn-token-option > :is(.vn-token-hide-btn, .vn-token-fx-btn, .vn-token-nameplate-btn) {
     display: flex;
     opacity: 0;
     pointer-events: none;
 }
-.vn-scene-dialog .vn-token-selector .vn-token-option:is(:hover, :focus-within) > :is(.vn-token-hide-btn, .vn-token-fx-btn),
+.vn-scene-dialog .vn-token-selector .vn-token-option:is(:hover, :focus-within) > :is(.vn-token-hide-btn, .vn-token-fx-btn, .vn-token-nameplate-btn),
 .vn-scene-dialog .vn-token-selector .vn-token-option:is([data-visibility="hidden"], [data-visibility="name-hidden"]) > .vn-token-hide-btn,
-.vn-scene-dialog .vn-token-selector .vn-token-option[data-char-fx] > .vn-token-fx-btn {
+.vn-scene-dialog .vn-token-selector .vn-token-option[data-char-fx] > .vn-token-fx-btn,
+.vn-scene-dialog .vn-token-selector .vn-token-option[data-nameplate-override] > .vn-token-nameplate-btn {
     opacity: 1;
     pointer-events: auto;
 }
 /* A set (non-default) badge is smaller until the card is hovered: just an indicator */
 .vn-scene-dialog .vn-token-selector .vn-token-option:not(:hover, :focus-within):is([data-visibility="hidden"], [data-visibility="name-hidden"]) > .vn-token-hide-btn,
-.vn-scene-dialog .vn-token-selector .vn-token-option[data-char-fx]:not(:hover, :focus-within) > .vn-token-fx-btn {
+.vn-scene-dialog .vn-token-selector .vn-token-option[data-char-fx]:not(:hover, :focus-within) > .vn-token-fx-btn,
+.vn-scene-dialog .vn-token-selector .vn-token-option[data-nameplate-override]:not(:hover, :focus-within) > .vn-token-nameplate-btn {
     transform: scale(0.8);
 }
 
@@ -2608,12 +2716,68 @@ body.vn-dragging .vn-token-option { transition: none; }
     color: var(--vn-danger);
 }
 
-/* Portrait effect badge (top-left, see the corner badges above) in its "effect set" colour */
-.vn-scene-dialog .vn-token-option[data-char-fx] > .vn-token-fx-btn {
+.vn-scene-dialog .vn-token-option[data-char-fx] > .vn-token-fx-btn,
+.vn-scene-dialog .vn-token-option[data-nameplate-override] > .vn-token-nameplate-btn {
     background: var(--vn-accent-fill);
     border-color: transparent;
     color: var(--vn-on-accent);
 }
+
+.vn-nameplate-editor {
+    display: grid;
+    gap: 10px;
+}
+
+.vn-nameplate-preview {
+    display: grid;
+    place-items: center;
+    min-height: 128px;
+    border: 1px solid var(--vn-border);
+    border-radius: var(--vn-radius);
+    background: radial-gradient(ellipse at center, #374151, #1c2027);
+    overflow: hidden;
+}
+
+.vn-nameplate-preview .vn-character {
+    max-width: 100%;
+    cursor: default;
+}
+
+.vn-nameplate-preview > .vn-character .vn-character-nameplate {
+    position: relative;
+    inset: auto;
+    transform: none;
+    opacity: 1;
+}
+
+.vn-nameplate-preview-hidden {
+    display: none;
+    color: #e2e8f0;
+}
+
+body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-frame])) .vn-nameplate-preview-hidden,
+.vn-nameplate-preview:has([data-np-frame="hidden"]) .vn-nameplate-preview-hidden {
+    display: block;
+}
+
+.vn-nameplate-field {
+    display: grid;
+    grid-template-columns: minmax(6em, 28%) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.vn-nameplate-field select { width: 100%; }
+
+.vn-nameplate-color-field {
+    display: grid;
+    grid-template-columns: minmax(6em, 28%) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.vn-nameplate-color-field .vn-nameplate-field { display: contents; }
+.vn-nameplate-color-field input[type="color"] { width: 38px; }
 
 /* Effect picker (native popover, shared by all cards). Not setting `display` on the closed state keeps [popover] hidden. */
 .vn-fx-menu {
@@ -3181,7 +3345,7 @@ body.vn-dragging .vn-token-option { transition: none; }
     background-color: rgba(0, 0, 0, 0.82);
 }
 
-#vn-scene-overlay.vn-lite :is(.vn-ambient-light, .vn-ground-fog, .vn-particles, .vn-character-glow,
+#vn-scene-overlay.vn-lite :is(.vn-ambient-light, .vn-particles, .vn-character-glow,
     .vn-fx-tint, .vn-fx-rays, .vn-fx-edges, .vn-fx-scan, .vn-fx-flash, .vn-fx-bloom) {
     display: none !important;
 }

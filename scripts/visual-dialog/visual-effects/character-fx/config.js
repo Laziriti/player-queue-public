@@ -7,7 +7,7 @@ export const CHAR_FX_GROUPS = [
             'none', 'hologram', 'shadow', 'ghost', 'glitch',
             'fire', 'ice', 'gold', 'stone', 'cracked', 'glass', 'xray', 'memory', 'dream',
             'noir', 'neon', 'invisible', 'rage', 'possessed', 'drunk', 'holy', 'arcane',
-            'archmage', 'orbs', 'psionic', 'reality_rift', 'marionette', 'living_engraving',
+            'archmage', 'astral_orbits', 'binding_seal', 'orbs', 'psionic', 'reality_rift', 'marionette', 'living_engraving',
         ],
     },
     { id: 'signal', fx: ['vhs'] },
@@ -18,6 +18,10 @@ export const CHAR_FX_GROUPS = [
  * Каждый вариант — самостоятельный id эффекта (так он и хранится в state.charFx); первый — сам базовый тип.
  */
 export const CHAR_FX_VARIANTS = {
+    archmage: [
+        { id: 'archmage', label: 'vn.charFx.variants.normal' },
+        { id: 'archmage:rune_circle', label: 'vn.charFx.variants.rune_circle' },
+    ],
     orbs: [
         { id: 'orbs', label: 'vn.charFx.variants.mana' },
         { id: 'orbs:elements', label: 'vn.charFx.variants.elements' },
@@ -116,6 +120,8 @@ export const CHAR_FX_ICONS = {
     holy: 'fa-hands-praying',
     arcane: 'fa-cubes',
     archmage: 'fa-hat-wizard',
+    astral_orbits: 'fa-meteor',
+    binding_seal: 'fa-lock',
     orbs: 'fa-circle',
     psionic: 'fa-brain',
     reality_rift: 'fa-circle-notch',

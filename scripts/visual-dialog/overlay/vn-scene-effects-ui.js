@@ -1,7 +1,10 @@
 // GM effect pickers: controls, variant groups and synchronization with scene state.
 import { VNAtmosphere } from '../visual-effects/atmosphere/index.js';
 import { syncEffectVariants, toggleVariantGroup } from '../effect-controls/vn-effect-picker.js';
-import { PARTICLE_SETTINGS_DEFAULTS, VISUAL_SETTINGS_DEFAULTS } from '../scene/vn-scene-contract.js';
+import { FRAME_SETTINGS_DEFAULTS, PARTICLE_SETTINGS_DEFAULTS, VISUAL_SETTINGS_DEFAULTS } from '../scene/vn-scene-contract.js';
+import { applyFrameControls, frameControlPatch, updateFrameRange } from '../scene/vn-frame-controls.js';
+import { FRAMING_DEFAULTS } from '../scene/vn-frame-settings.js';
+import { applySceneFrame } from '../scene/vn-scene-frame.js';
 import { particleSettingPatch, syncParticleSettings, updateParticleRange } from '../effect-controls/vn-particle-settings-ui.js';
 import { syncVisualSettings, syncVisualControlVisibility, syncVisualSettingsScope, updateVisualRange, visualSettingPatch } from '../effect-controls/vn-visual-settings-ui.js';
 import { VNOverlayPickers } from './vn-overlay-pickers.js';
@@ -22,14 +25,7 @@ export class VNSceneEffectsUI {
         syncParticleEffectSettings(overlay, particleEffect, particleEffectSettings);
         syncLiveParticleSettingsScope(overlay, particleEffect);
         syncVisualSettings(overlay, this._scene.state);
-        const panel = overlay?.querySelector('.vn-fxset-picker');
-        if (!panel) return;
-        const overlayToggle = panel.querySelector('.vn-fxset-dimming');
-        if (overlayToggle) overlayToggle.checked = this._scene.state.backgroundOverlay !== false;
-        const vignetteToggle = panel.querySelector('.vn-fxset-vignette');
-        if (vignetteToggle) vignetteToggle.checked = this._scene.state.vignette !== false;
-        const fogToggle = panel.querySelector('.vn-fxset-fog');
-        if (fogToggle) fogToggle.checked = this._scene.state.groundFog !== false;
+        applyFrameControls(overlay?.querySelector('.vn-frame-picker'), this._scene.state);
     }
 
     syncButtons() {
@@ -64,7 +60,7 @@ export class VNSceneEffectsUI {
         for (const [selector, key, pickerSelector] of [
             ['.vn-particle-cycle-btn', 'particle', '.vn-atmosphere-picker'],
             ['.vn-visual-cycle-btn', 'visual', '.vn-atmosphere-picker'],
-            ['.vn-fxset-btn', 'settings', '.vn-fxset-picker'],
+            ['.vn-frame-btn', 'frame', '.vn-frame-picker'],
         ]) {
             $(document).on(`click${ns}`, selector, e => {
                 e.stopPropagation();
@@ -97,15 +93,28 @@ export class VNSceneEffectsUI {
         });
         $(document).on(`input${ns}`, '#vn-scene-overlay .vn-visual-angle', (e) => this._scene.setVisualAngle(e.currentTarget.value, true));
         $(document).on(`click${ns}`, '#vn-scene-overlay .vn-visual-angle-reset', () => this._scene.setVisualAngle(0, true));
-        $(document).on(`input${ns}`, '#vn-scene-overlay input[type="range"][data-visual-setting]', e =>
-            updateVisualRange(e.currentTarget));
+        $(document).on(`input${ns}`, '#vn-scene-overlay input[type="range"][data-visual-setting]', e => {
+            const control = e.currentTarget;
+            updateVisualRange(control);
+            const setting = control.dataset.visualSetting;
+            if (setting === 'flashlightTilt' || setting === 'flashlightWidth') this._scene.setVisualSettings(visualSettingPatch(control));
+        });
         $(document).on(`change${ns}`, '#vn-scene-overlay [data-visual-setting]', e =>
             this._scene.setVisualSettings(visualSettingPatch(e.currentTarget)));
         $(document).on(`click${ns}`, '#vn-scene-overlay .vn-visual-settings-reset', () =>
             this._scene.setVisualSettings(VISUAL_SETTINGS_DEFAULTS));
-        $(document).on(`change${ns}`, '#vn-scene-overlay .vn-fxset-dimming', (e) => this._scene.setBackgroundOverlay(e.currentTarget.checked, true));
-        $(document).on(`change${ns}`, '#vn-scene-overlay .vn-fxset-vignette', (e) => this._scene.setVignette(e.currentTarget.checked, true));
-        $(document).on(`change${ns}`, '#vn-scene-overlay .vn-fxset-fog', (e) => this._scene.setGroundFog(e.currentTarget.checked, true));
+        $(document).on(`input${ns}`, '#vn-scene-overlay input[data-frame-control]', e => {
+            const input = e.currentTarget;
+            updateFrameRange(input);
+            applySceneFrame(input.closest('#vn-scene-overlay'), { ...this._scene.state.frame, ...frameControlPatch(input) });
+        });
+        $(document).on(`change${ns}`, '#vn-scene-overlay [data-frame-control]', e =>
+            this._scene.setFrameSettings({ frame: frameControlPatch(e.currentTarget) }));
+        $(document).on(`change${ns}`, '#vn-scene-overlay [data-frame-toggle]', e =>
+            this._scene.setFrameSettings({ [e.currentTarget.dataset.frameToggle]: e.currentTarget.checked }));
+        $(document).on(`click${ns}`, '#vn-scene-overlay .vn-frame-reset', () => this._scene.setFrameSettings(FRAME_SETTINGS_DEFAULTS));
+        $(document).on(`click${ns}`, '#vn-scene-overlay .vn-framing-reset', () => this._scene.setFrameSettings({ frame: FRAMING_DEFAULTS }));
+        $(document).on(`click${ns}`, '#vn-scene-overlay .vn-frame-shake-now', () => this._scene.shakeFrame());
 
         $(document).on(`click${ns}`, '#vn-scene-overlay .vn-atmo-item', e => {
             const tile = e.currentTarget;

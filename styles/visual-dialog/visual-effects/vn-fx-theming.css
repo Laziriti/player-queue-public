@@ -21,10 +21,10 @@
 .vn-vfx-corruption { --vn-accent-glow: rgba(160, 0, 220, 0.25); }
 .vn-vfx-moonlight  { --vn-accent-glow: rgba(180, 200, 255, 0.2); }
 .vn-vfx-apocalypse  { --vn-accent-glow: rgba(255, 80, 0, 0.3); }
-.vn-vfx-ethereal    { --vn-accent-glow: rgba(150, 200, 255, 0.25); }
 .vn-vfx-blood_moon  { --vn-accent-glow: rgba(200, 0, 0, 0.3); }
 .vn-vfx-void_breach   { --vn-accent-glow: rgba(140, 60, 255, 0.3); }
-.vn-vfx-cosmic_horror { --vn-accent-glow: rgba(100, 0, 180, 0.3); }
+.vn-vfx-cosmic_horror { --vn-accent-glow: rgba(93, 123, 135, 0.25); }
+.vn-vfx-cosmic_entity { --vn-accent-glow: rgba(100, 0, 180, 0.3); }
 .vn-vfx-abyss         { --vn-accent-glow: rgba(0, 150, 200, 0.2); }
 
 .vn-vfx-dawn        { --vn-accent-glow: rgba(255, 190, 150, 0.2); }
@@ -47,7 +47,8 @@
    ══════════════════════════════════════════════════════════ */
 
 /* С плашкой-картинкой box-shadow отключён (!important), анимировать нечего */
-body:not(.vn-nameplate-has-image) .vn-character.active .vn-nameplate-text {
+body:not(.vn-nameplate-has-image) .vn-character.active:not([data-np-frame]) .vn-nameplate-text,
+.vn-character.active[data-np-frame="plain"] .vn-nameplate-text {
     animation: vnNameplateGlow 3s ease-in-out infinite alternate;
 }
 
@@ -127,17 +128,6 @@ body:not(.vn-nameplate-has-image) .vn-character.active .vn-nameplate-text {
     box-shadow: 0 0 8px rgba(255, 85, 0, 0.8);
 }
 
-.vn-vfx-ethereal .vn-speaking-indicator span {
-    background: #a0c8ff;
-    box-shadow: 0 0 8px rgba(160, 200, 255, 0.8);
-    animation: vnEtherealIndicator 4s ease-in-out infinite;
-}
-
-@keyframes vnEtherealIndicator {
-    0%, 100% { filter: hue-rotate(0deg); }
-    50%      { filter: hue-rotate(40deg); }
-}
-
 .vn-vfx-blood_moon .vn-speaking-indicator span {
     background: #cc2020;
     box-shadow: 0 0 8px rgba(200, 30, 30, 0.8);
@@ -149,6 +139,11 @@ body:not(.vn-nameplate-has-image) .vn-character.active .vn-nameplate-text {
 }
 
 .vn-vfx-cosmic_horror .vn-speaking-indicator span {
+    background: #879ba3;
+    box-shadow: 0 0 6px rgba(119, 143, 155, 0.42);
+}
+
+.vn-vfx-cosmic_entity .vn-speaking-indicator span {
     background: #6400b4;
     box-shadow: 0 0 8px rgba(100, 0, 180, 0.7);
 }
@@ -184,9 +179,9 @@ body:not(.vn-nameplate-has-image) .vn-character.active .vn-nameplate-text {
 .vn-vfx-warm .vn-scene-title       { text-shadow: 0 0 15px rgba(200, 130, 50, 0.3); }
 .vn-vfx-cold .vn-scene-title       { text-shadow: 0 0 15px rgba(100, 160, 220, 0.3); }
 .vn-vfx-apocalypse .vn-scene-title  { text-shadow: 0 0 20px rgba(255, 80, 0, 0.4), 0 0 40px rgba(200, 30, 0, 0.2); }
-.vn-vfx-ethereal .vn-scene-title    { text-shadow: 0 0 20px rgba(150, 200, 255, 0.3), 0 0 40px rgba(200, 150, 255, 0.2); }
 .vn-vfx-blood_moon .vn-scene-title  { text-shadow: 0 0 20px rgba(200, 0, 0, 0.4), 0 0 40px rgba(100, 0, 0, 0.2); }
 .vn-vfx-void_breach .vn-scene-title   { text-shadow: 0 0 15px rgba(140, 60, 255, 0.3), 0 0 30px rgba(80, 0, 200, 0.15); }
-.vn-vfx-cosmic_horror .vn-scene-title { text-shadow: 0 0 15px rgba(100, 0, 180, 0.3), 0 0 30px rgba(60, 0, 120, 0.15); }
+.vn-vfx-cosmic_horror .vn-scene-title { text-shadow: 0 0 16px rgba(95, 127, 140, 0.25); }
+.vn-vfx-cosmic_entity .vn-scene-title { text-shadow: 0 0 15px rgba(100, 0, 180, 0.3), 0 0 30px rgba(60, 0, 120, 0.15); }
 .vn-vfx-abyss .vn-scene-title         { text-shadow: 0 0 12px rgba(0, 150, 200, 0.25); }
 

@@ -2,6 +2,8 @@ import { motionPadding, portraitPose } from './portrait-motion.js';
 import { seededRandom } from '../../../utils/seeded-random.js';
 import { MODULE_ID } from '../../vn-constants.js';
 import { mediaExtension } from '../../media/vn-media-utils.js';
+import { isPixiExit, isPixiPortraitTransition } from '../vn-transition-config.js';
+import { animationElapsed } from '../animation-readiness.js';
 
 const portraits = new Map();
 const MAX_BITMAP_PIXELS = 2048 * 2048;
@@ -25,7 +27,7 @@ export function ensurePortraitLayer(character) {
     return layer;
 }
 
-export function startPortraitMotion(character, type, duration) {
+function motionEntry(character) {
     // Hidden characters use the original silhouette (never a material texture).
     if (!character.isConnected || character.classList.contains('vn-character-hidden') || character.closest('.vn-lite')) return;
     const source = character.querySelector('img.vn-character-img');
@@ -35,20 +37,46 @@ export function startPortraitMotion(character, type, duration) {
     const layer = ensurePortraitLayer(character);
     if (!layer) return;
     if (!portraits.has(layer)) applyPortraitEffect(layer, source, null, null);
+    return portraits.get(layer);
+}
+
+export async function preparePortraitMotion(character) {
+    const entry = motionEntry(character);
+    if (!entry || entry.status === 'failed') return false;
+    if (entry.status === undefined) entry.loading = load(entry);
+    await entry.loading;
+    return isCurrent(entry) && entry.status === 'ready';
+}
+
+export function startPortraitMotion(character, type, duration, onComplete) {
+    const layer = character.querySelector(':scope > .vn-character-fx');
     const entry = portraits.get(layer);
-    if (entry.status === 'failed') return;
-    entry.transition = { type, duration, start: performance.now() };
-    if (type !== 'exit') layer.dataset.portraitPending = '';
+    if (entry?.status !== 'ready') return;
+    const entering = type !== 'exit' && !isPixiExit(type);
+    const transition = entry.transition = { type, duration, elapsed: animationElapsed(), onComplete };
+    if (entering) layer.dataset.portraitPending = '';
     entry.dirty = true;
     requestFrame();
+    return () => {
+        const current = portraits.get(layer);
+        return current?.transition === transition && isCurrent(current) && needsFrame(current)
+            && !document.hidden && !character.closest('.minimized');
+    };
 }
 
 export function stopPortraitMotion(character) {
     const layer = character.querySelector(':scope > .vn-character-fx');
     const entry = portraits.get(layer);
-    if (!entry?.transition) return;
+    if (!entry) return;
+    if (!entry.transition) {
+        if (!entry.base) removePortrait(layer);
+        return;
+    }
+    const type = entry.transition.type;
     delete entry.transition;
+    releaseUnusedTransition(entry.renderer, type);
     delete layer.dataset.portraitPending;
+    delete layer.dataset.portraitExitFrame;
     if (!entry.base) removePortrait(layer);
     else {
         entry.dirty = true;
@@ -69,7 +97,7 @@ export function applyPortraitEffect(layer, img, base, variant) {
         phase, transition: previous?.transition };
     portraits.set(layer, entry);
     if (previous) dispose(previous);
-    if (entry.transition && entry.transition.type !== 'exit') layer.dataset.portraitPending = '';
+    if (entry.transition && entry.transition.type !== 'exit' && !isPixiExit(entry.transition.type)) layer.dataset.portraitPending = '';
 
     if (!removals) {
         removals = new MutationObserver(records => {
@@ -105,7 +133,10 @@ export function applyPortraitEffect(layer, img, base, variant) {
 }
 
 export function clearPortraitEffect(layer) {
-    if (portraits.get(layer)?.base) removePortrait(layer);
+    const entry = portraits.get(layer);
+    if (!entry?.base) return;
+    if (isPixiPortraitTransition(entry.transition?.type) && !layer.closest('.vn-lite')) applyPortraitEffect(layer, entry.img, null, null);
+    else removePortrait(layer);
 }
 
 export function setPortraitFxPhaseRandomization(enabled) {
@@ -117,6 +148,7 @@ function removePortrait(layer) {
     const entry = portraits.get(layer);
     if (!entry) return;
     portraits.delete(layer);
+    releaseUnusedTransition(entry.renderer, entry.transition?.type);
     dispose(entry);
     releaseUnusedRenderer(entry.transition || !entry.base ? 250 : 0);
     if (portraits.size) return;
@@ -136,6 +168,7 @@ function dispose(entry) {
 
 function clearDrawing(entry) {
     delete entry.layer.dataset.portraitPending;
+    delete entry.layer.dataset.portraitExitFrame;
     delete entry.layer.dataset.portraitReady;
     delete entry.layer.dataset.glassReady;
     entry.carrier?.remove();
@@ -183,13 +216,14 @@ async function load(entry) {
             image.crossOrigin = 'anonymous';
             image.src = entry.url;
         }
-        await image.decode();
+        const [api, renderer] = await Promise.all([
+            !entry.base ? import('./portrait-surface.js')
+                : entry.base === 'glass' ? import('./glass-portrait-mesh.js') : import('./portrait-mesh.js'),
+            getRenderer(),
+            image.decode(),
+        ]);
         if (!isCurrent(entry)) return;
         const glass = entry.base === 'glass';
-        const api = !entry.base ? await import('./portrait-surface.js')
-            : glass ? await import('./glass-portrait-mesh.js') : await import('./portrait-mesh.js');
-        if (!isCurrent(entry)) return;
-        const renderer = await getRenderer();
         if (!isCurrent(entry) || entry.status !== 'loading') return;
         const carrier = document.createElement('div');
         carrier.className = 'vn-character-img vn-fx-portrait' + (glass ? ' vn-fx-glass-portrait' : '');
@@ -218,8 +252,16 @@ async function load(entry) {
 function fail(entry, error) {
     console.error('VN: Pixi portrait rendering failed', error);
     entry.status = 'failed';
+    releaseUnusedTransition(entry.renderer, entry.transition?.type);
     clearDrawing(entry);
     releaseUnusedRenderer();
+}
+
+function releaseUnusedTransition(renderer, type) {
+    if (!renderer || !isPixiPortraitTransition(type)) return;
+    if (![...portraits.values()].some(e => e.status !== 'failed' && isPixiPortraitTransition(e.transition?.type))) {
+        renderer.clearTransition();
+    }
 }
 
 function releaseUnusedRenderer(delay = 0) {
@@ -232,7 +274,7 @@ function releaseUnusedRenderer(delay = 0) {
 }
 
 function needsFrame(entry) {
-    return entry.width && entry.height && !entry.character.classList.contains('vn-character-hidden')
+    return (entry.base || entry.transition) && entry.width && entry.height && !entry.character.classList.contains('vn-character-hidden')
         && (entry.status === undefined || (entry.status === 'ready'
             && (entry.base !== 'living_engraving' || entry.character.style.visibility !== 'hidden')
             && (entry.dirty || (entry.transition && !entry.transition.done)
@@ -254,7 +296,7 @@ function render(now) {
     for (const entry of portraits.values()) {
         if (!isCurrent(entry) || !needsFrame(entry)) continue;
         if (entry.status === undefined) {
-            void load(entry);
+            entry.loading = load(entry);
             continue;
         }
         try { draw(entry, now); }
@@ -267,6 +309,8 @@ function draw(entry, now) {
     const { effect, renderer, width, height, target, carrier, canvas, character } = entry;
     // Material effects with slow motion can reuse a bitmap between updates.
     const transition = entry.transition;
+    const cinematic = isPixiPortraitTransition(transition?.type);
+    const outgoing = isPixiExit(transition?.type);
     if (!transition && !entry.dirty && now - entry.lastDraw < (effect.frameInterval ?? 0)) return;
     const active = character.classList.contains('active');
     const motion = !reducedMotion.matches;
@@ -276,7 +320,9 @@ function draw(entry, now) {
     const [padX, padY, padBottom = padY] = effect.padding(width, height);
     const surfaceWidth = Math.ceil(width + 2 * padX);
     const surfaceHeight = Math.ceil(height + padY + padBottom);
-    const [motionX, motionY, motionBottom] = transition ? motionPadding(transition.type, surfaceWidth, surfaceHeight) : [0, 0, 0];
+    const [motionX, motionY, motionBottom] = transition
+        ? motionPadding(transition.type, cinematic ? width : surfaceWidth, cinematic ? height : surfaceHeight)
+        : [0, 0, 0];
     const outputWidth = surfaceWidth + 2 * motionX;
     const outputHeight = surfaceHeight + motionY + motionBottom;
     // Tall padded effects can use a longer bitmap within the same pixel budget.
@@ -284,7 +330,11 @@ function draw(entry, now) {
         Math.sqrt(MAX_BITMAP_PIXELS / (outputWidth * outputHeight)));
     const resized = entry.drawnWidth !== width || entry.drawnHeight !== height || entry.resolution !== resolution
         || entry.padX !== padX || entry.padY !== padY || entry.padBottom !== padBottom;
-    if (motion && entry.lastDraw != null) entry.seconds += Math.min(now - entry.lastDraw, 100) / 1000;
+    // Apply speaker speed to the latest interval so a speaker change preserves the phase.
+    if (motion && entry.lastDraw != null) {
+        const rate = active ? 1 : (effect.inactivePlaybackRate ?? 1 / 1.8);
+        entry.seconds += Math.min(now - entry.lastDraw, 100) * rate / 1000;
+    }
     entry.seconds ??= 0;
     entry.lastDraw = motion ? now : null;
     const seconds = motion ? entry.seconds + (randomizePhases ? entry.phase : 0) : 0;
@@ -305,11 +355,23 @@ function draw(entry, now) {
     }
     let pose;
     if (transition) {
-        const progress = Math.min(1, Math.max(0, (now - transition.start) / transition.duration));
+        const progress = transition.duration > 0 ? Math.min(1, transition.elapsed(now) / transition.duration) : 1;
         const flip = (character.style.getPropertyValue('--flip-x') || entry.img.style.getPropertyValue('--flip-x')) === '-1' ? -1 : 1;
-        pose = { ...portraitPose(transition.type, progress, active, flip),
+        pose = { ...portraitPose(transition.type, cinematic ? 1 : progress, active, flip),
             padX: motionX, padY: motionY, padBottom: motionBottom, pivotX: padX + width / 2, pivotY: padY + height };
-        transition.done = progress === 1;
+        if (cinematic && motion && !lite && (progress < 1 || outgoing)) {
+            const [left, top, imageWidth, imageHeight] = effect.uniforms?.uImage ?? effect.rect;
+            const { pivotX, pivotY, scaleX, scaleY, y } = pose;
+            const dim = outgoing && !active && !entry.overlay?.classList.contains('vn-no-dim');
+            const dof = entry.overlay?.classList.contains('vn-camera-dof');
+            pose.cinematic = {
+                type: transition.type, progress,
+                light: dim ? (dof ? [.38, .18] : [.45, .25]) : [1, 1],
+                image: [pivotX + (padX + left + imageWidth / 2 - pivotX) * scaleX,
+                    pivotY + (padY + top - pivotY) * scaleY + y, imageWidth * Math.abs(scaleX), imageHeight * scaleY],
+            };
+        }
+        transition.done = progress === 1 || (cinematic && (!motion || lite));
     }
     const output = `${padX + motionX},${padY + motionY},${outputWidth},${outputHeight},${resolution}`;
     if (entry.output !== output) {
@@ -323,6 +385,7 @@ function draw(entry, now) {
     }
     renderer.draw(effect, target, surfaceWidth, surfaceHeight, resolution, resized, pose);
     carrier.toggleAttribute('data-portrait-motion', !!pose);
+    entry.layer.toggleAttribute('data-portrait-exit-frame', outgoing && !!pose?.cinematic);
     delete entry.layer.dataset.portraitPending;
     if (!carrier.isConnected) {
         entry.layer.append(carrier);
@@ -336,5 +399,10 @@ function draw(entry, now) {
                 if (source?.startTime != null) animation.startTime = source.startTime;
             }
         }
+    }
+    if (transition?.done && transition.onComplete) {
+        const complete = transition.onComplete;
+        delete transition.onComplete;
+        complete();
     }
 }

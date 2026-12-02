@@ -14,7 +14,9 @@ export class SceneEffectCues extends TimedEffect {
                 this._startLightning(overlay);
                 this._startGlitch(overlay, false);
                 break;
-            case 'cosmic_horror': this._startCosmicPulse(overlay); break;
+            case 'cosmic_horror':
+                if (variant === 'eye') this._startCosmicPulse(overlay);
+                break;
             case 'abyss': this._startAbyssPressure(overlay); break;
             case 'ghosts': this._startGhostHaunt(overlay); break;
         }

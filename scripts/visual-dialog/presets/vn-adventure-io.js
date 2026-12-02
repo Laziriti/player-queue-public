@@ -243,15 +243,16 @@ export class VNAdventureIO {
 
     // Merge imported presets into game.settings
     // overwrite=false: skip duplicates; overwrite=true: replace existing by id
+    // overwriteIds: replace only these existing IDs when overwrite=false
     // folderOpts: null = keep folderIds as-is; { importFolders: true, folders: [] } = recreate structure;
     //             { importFolders: false } = set all folderIds to null
     // tags: strings added to every imported preset (e.g. module and set names)
-    static async mergeImport(presets, overwrite = false, folderOpts = null, { replace = false, tags = [] } = {}) {
-
-        let folderIdMap = new Map();
-        if (folderOpts?.importFolders && folderOpts.folders?.length) {
-            folderIdMap = await VNAdventureIO._importFolders(folderOpts.folders);
-        }
+    static async mergeImport(presets, overwrite = false, folderOpts = null,
+        { overwriteIds = [], replace = false, tags = [] } = {}) {
+        if (!presets.length && !replace) return 0;
+        const folderIdMap = folderOpts?.importFolders && folderOpts.folders?.length
+            ? await VNFolders.importTree(folderOpts.folders)
+            : new Map();
 
         // folderOpts === null: keep folderIds as they are
         const moveToFolder = folderOpts === null ? null : (p) => {
@@ -262,47 +263,14 @@ export class VNAdventureIO {
         const transform = (moveToFolder || tags.length)
             ? (p) => VNAdventureIO.withTags(moveToFolder ? moveToFolder(p) : p, tags)
             : null;
-        return VNPresets.importMany(presets, { overwrite, replace, transform });
-    }
-
-    // Create/map folders from an imported folders array; returns Map<incomingId, localId>
-    static async _importFolders(folders) {
-        const Folders = VNFolders;
-        const existing = Folders.getAll();
-        const idMap = new Map();
-
-        // Topological sort: parents before children
-        const sorted = [];
-        const remaining = [...folders];
-        while (remaining.length) {
-            const before = remaining.length;
-            for (let i = remaining.length - 1; i >= 0; i--) {
-                const f = remaining[i];
-                if (!f.parentId || idMap.has(f.parentId) || existing[f.parentId]) {
-                    sorted.push(f);
-                    remaining.splice(i, 1);
-                }
-            }
-            if (remaining.length === before) { sorted.push(...remaining); break; }
-        }
-
-        for (const f of sorted) {
-            if (existing[f.id]) {
-                idMap.set(f.id, f.id);
-            } else {
-                const mappedParent = f.parentId ? (idMap.get(f.parentId) ?? null) : null;
-                const newFolder = await Folders.create(f.name, mappedParent);
-                idMap.set(f.id, newFolder.id);
-            }
-        }
-        return idMap;
+        return VNPresets.importMany(presets, { overwrite, overwriteIds, replace, transform });
     }
 
     // Split presets into fresh (new) and dupes (id already in world)
     static async classifyImport(presets) {
         const existing = await VNPresets.getAll();
-        const fresh = presets.filter(p => !existing[p.id]);
-        const dupes = presets.filter(p =>  existing[p.id]);
+        const fresh = presets.filter(p => !Object.hasOwn(existing, p.id));
+        const dupes = presets.filter(p => Object.hasOwn(existing, p.id));
         return { fresh, dupes };
     }
 
