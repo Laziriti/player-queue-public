@@ -103,8 +103,13 @@ export function buildIOTab({ exportList, empty, mode, groupMode, viewMode, modul
                     </div>
                     <div class="vn-io-preset-list vn-io-scroll" id="vn-io-export-list">${exportEmpty || exportList}</div>
                 </div>
-                <div class="vn-io-export-footer">
-                    <div class="vn-io-panel-title"><i class="fas fa-bullseye"></i> ${t('vn.dialog.ioExportTarget')}</div>
+                <div class="vn-io-export-footer" data-target="file">
+                    <label class="vn-io-label" for="vn-io-target">${t('vn.dialog.ioExportTarget')}</label>
+                    <select class="vn-io-select" id="vn-io-target">
+                        <option value="file">${t('vn.dialog.ioJsonFile')}</option>
+                        <option value="module">${t('vn.dialog.ioAdventureModule')}</option>
+                    </select>
+                    <div class="vn-io-hint vn-io-file-hint">${t('vn.dialog.ioFileLinks')}</div>
                     <div class="vn-io-fields">
                         <div class="vn-io-module-input-row">
                             <label class="vn-io-label"><i class="fas fa-cube"></i> ${t('vn.dialog.moduleLabel')}</label>
@@ -133,8 +138,8 @@ export function buildIOTab({ exportList, empty, mode, groupMode, viewMode, modul
                         <button type="button" class="vn-btn vn-btn-sm vn-btn-accent" id="vn-io-export-btn">
                             <i class="fas fa-file-export"></i> <span id="vn-io-export-label">${t('vn.dialog.btnExportToModule')}</span>
                         </button>
-                        <button type="button" class="vn-btn vn-btn-sm" id="vn-io-export-file-btn">
-                            <i class="fas fa-download"></i> ${t('vn.dialog.btnDownloadJson')}
+                        <button type="button" class="vn-btn vn-btn-sm vn-btn-accent" id="vn-io-export-file-btn">
+                            <i class="fas fa-download"></i> <span id="vn-io-file-label">${t('vn.dialog.btnDownloadJson')}</span>
                         </button>
                     </div>
                 </div>
@@ -186,7 +191,15 @@ export function buildIOTab({ exportList, empty, mode, groupMode, viewMode, modul
                     <div class="vn-io-step-title"><span class="vn-io-step-num">2</span> ${t('vn.dialog.ioStepPresets')}</div>
                     <div id="vn-io-import-sets" class="vn-io-set-picker" hidden></div>
                     <div id="vn-io-import-warn" class="vn-io-hint vn-io-warn" hidden></div>
+                    <div id="vn-io-import-summary" class="vn-io-hint" aria-live="polite"></div>
                     <div id="vn-io-import-presets" class="vn-io-preset-list"></div>
+                    <details id="vn-io-replace" hidden>
+                        <summary>${t('vn.dialog.ioReplaceCollection')}</summary>
+                        <p>${t('vn.dialog.ioReplaceHint')}</p>
+                        <button type="button" class="vn-btn vn-btn-sm" id="vn-io-replace-btn">
+                            <i class="fas fa-triangle-exclamation"></i> ${t('vn.dialog.ioReviewReplace')}
+                        </button>
+                    </details>
                     <div class="vn-io-empty-state"><i class="fas fa-arrow-up"></i> ${t('vn.dialog.ioImportEmpty')}</div>
                 </section>
             </div>
@@ -328,8 +341,13 @@ export function buildImportWarning(status, title) {
     return `<i class="fas fa-triangle-exclamation"></i> ${game.i18n.format(`vn.dialog.libraryWarn.${status}`, { title: esc(title) })}`;
 }
 
-export function buildImportMessage(lines, file = false) {
-    return `<div style="padding:6px 0">${lines.filter(Boolean).map(line => `<p style="margin:${file ? '0 0 8px' : '4px 0'}">${line}</p>`).join('')}</div>`;
+export function buildImportMessage(lines, { missing = [], unknown = [] } = {}) {
+    const list = (items, key) => items.length ? `<details class="vn-io-resource-list" open>
+        <summary>${game.i18n.format(key, { count: items.length })}</summary>
+        <ul>${items.slice(0, 100).map(item => `<li>${esc(item)}</li>`).join('')}${items.length > 100 ? '<li>…</li>' : ''}</ul>
+    </details>` : '';
+    return `<div style="padding:6px 0">${lines.filter(Boolean).map(line => `<p style="margin:4px 0">${esc(line)}</p>`).join('')}
+        ${list(missing, 'vn.dialog.ioMissing')}${list(unknown, 'vn.dialog.ioUnchecked')}</div>`;
 }
 
 export function buildFolderImportMessage(count) {

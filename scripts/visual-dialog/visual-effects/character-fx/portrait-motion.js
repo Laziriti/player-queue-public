@@ -16,8 +16,12 @@ export function motionPadding(type, width, height) {
         case 'shadow': return [0, 0, 24];
         case 'teleport':
         case 'teleport-out':
+        case 'rift-out':
         case 'rift': return [Math.ceil(Math.max(width * .55, height * .22)), Math.ceil(height * .28), Math.ceil(height * .20)];
         case 'burn-out': return [Math.ceil(height * .19), Math.ceil(height * .30), Math.ceil(height * .10)];
+        case 'ash-out': return [Math.ceil(height * .32), Math.ceil(height * .30), Math.ceil(height * .06)];
+        case 'shadow-out': return [Math.ceil(height * .14), Math.ceil(height * .20), Math.ceil(height * .10)];
+        case 'freeze-out': return [Math.ceil(height * .22), Math.ceil(height * .12), Math.ceil(height * .28)];
         case 'exit': return [0, 0, 10];
         default: return [0, 0, 4];
     }

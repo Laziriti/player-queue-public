@@ -37,6 +37,12 @@
     --vn-storm-flash-grade: brightness(1.12);
 }
 
+.vn-storm-bolt {
+    position: absolute;
+    z-index: 1;
+    filter: var(--vn-visual-layer-grade,) var(--vn-visual-layer-tint,);
+}
+
 /* Персонажи тоже на миг подсвечиваются */
 .vn-vfx-storm .vn-fx-flash.vn-lightning-active ~ .vn-side .vn-character-img {
     filter: brightness(1.6) contrast(1.2) !important;
@@ -954,4 +960,33 @@
     filter: drop-shadow(0 0 1px rgba(255, 219, 146, 0.98))
         drop-shadow(0 0 3px rgba(255, 190, 88, 0.72))
         drop-shadow(0 5px 15px rgba(0, 0, 0, 0.55)) !important;
+}
+
+/* ── Свет в объектив (lens_flare): солнце в кадре, блики и ореол. Слой лежит под портретами; режим «поверх персонажей» поднимает его на z-index 20 ── */
+.vn-pixi-background.vn-lens-flare-pixi {
+    z-index: 4;
+    mix-blend-mode: screen;
+}
+
+.vn-vfx-lens_flare {
+    --vn-portrait-backlight-filter:
+        brightness(calc(1 + 0.05 * var(--vn-visual-layer-strength, 1)))
+        contrast(calc(1 - 0.06 * var(--vn-visual-layer-strength, 1)))
+        drop-shadow(0 0 3px rgb(255 214 150 / calc(0.5 * var(--vn-visual-layer-strength, 1))));
+}
+
+/* Запасной вид без шейдера: ореол и горизонтальная полоса в точке солнца */
+.vn-vfx-lens_flare.vn-lens-flare-rendered :is(.vn-fx-rays, .vn-fx-edges) { display: none; }
+
+.vn-vfx-lens_flare .vn-fx-edges {
+    opacity: 1;
+    mix-blend-mode: screen;
+    background: radial-gradient(circle at var(--vn-lens-x, 72%) var(--vn-lens-y, 22%),
+        #fffdf2 0%, #ffe9b0cc 3%, #ffc27a66 10%, #ffb06a22 28%, transparent 55%);
+}
+
+.vn-vfx-lens_flare .vn-fx-rays {
+    opacity: 0.6;
+    background: radial-gradient(ellipse 70% 0.8% at var(--vn-lens-x, 72%) var(--vn-lens-y, 22%),
+        #ffe8bed0, transparent);
 }

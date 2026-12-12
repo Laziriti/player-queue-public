@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="plate" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.3" stop-color="#3d454c"/>
+      <stop offset="1" stop-color="#0d1013"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f1cf86"/>
+      <stop offset="0.45" stop-color="#a97a2f"/>
+      <stop offset="0.7" stop-color="#5a3d14"/>
+      <stop offset="1" stop-color="#d9b062"/>
+    </linearGradient>
+    <radialGradient id="bolt" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#f6dfa5"/>
+      <stop offset="1" stop-color="#6d4a17"/>
+    </radialGradient>
+    <radialGradient id="glass" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#cfe8f4" stop-opacity="0.16"/>
+      <stop offset="0.6" stop-color="#7fb2c8" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#021018" stop-opacity="0.32"/>
+    </radialGradient>
+    <circle id="rivet" r="14" fill="url(#bolt)" stroke="#2a1d08" stroke-width="2"/>
+  </defs>
+  <path fill="url(#plate)" fill-rule="evenodd" d="M0 0H1600V900H0Z M470 450a330 330 0 1 0 660 0a330 330 0 1 0 -660 0Z"/>
+  <circle cx="800" cy="450" r="350" fill="none" stroke="url(#brass)" stroke-width="40"/>
+  <circle cx="800" cy="450" r="372" fill="none" stroke="#050607" stroke-opacity="0.55" stroke-width="6"/>
+  <circle cx="800" cy="450" r="329" fill="none" stroke="#050607" stroke-width="6"/>
+  <g>
+    <use href="#rivet" x="800" y="50"/><use href="#rivet" x="1083" y="167"/><use href="#rivet" x="1200" y="450"/><use href="#rivet" x="1083" y="733"/>
+    <use href="#rivet" x="800" y="850"/><use href="#rivet" x="517" y="733"/><use href="#rivet" x="400" y="450"/><use href="#rivet" x="517" y="167"/>
+  </g>
+  <circle cx="800" cy="450" r="330" fill="url(#glass)"/>
+  <path d="M590 270a270 270 0 0 1 140-110" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="12" stroke-linecap="round"/>
+</svg>

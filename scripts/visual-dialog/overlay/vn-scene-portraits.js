@@ -1,4 +1,5 @@
 import { VNCharFx } from '../visual-effects/character-fx/vn-character-fx.js';
+import { updatePortraitEffectButton } from '../effect-controls/vn-portrait-effect-picker.js';
 import { applyPortraitNameplate, fitNameplate, resolveNameplateStyle } from './vn-nameplate.js';
 import { nameplatePreferences, rememberedNameplate } from '../scene/vn-nameplate-preferences.js';
 
@@ -43,10 +44,13 @@ export class VNScenePortraits {
         this.#portrait(tokenId)?.style.setProperty('--char-scale', scale);
     }
 
-    applyEffects() {
+    applyEffects(tokenId) {
         for (const portrait of this.#portraits()) {
             const id = portrait.dataset.tokenId;
-            if (this.state.hasToken(id)) VNCharFx.apply(portrait, this.state.charFx[id]);
+            if ((tokenId !== undefined && id !== tokenId) || !this.state.hasToken(id)) continue;
+            const fx = this.state.charFx[id];
+            VNCharFx.apply(portrait, fx, this.state.charFxSettings[id]);
+            updatePortraitEffectButton(portrait.querySelector('.vn-portrait-fx'), fx);
         }
     }
 

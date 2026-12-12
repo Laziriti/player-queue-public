@@ -10,12 +10,11 @@ export class SpaceRuptureMesh {
             uCut: { value: 0, type: 'f32' },
             uOpen: { value: 0, type: 'f32' },
             uImpact: { value: 0, type: 'f32' },
-            uDimensions: { value: new Float32Array(2), type: 'vec2<f32>' },
-            uVariant: { value: variant, type: 'i32' },
+            uDimensions: { value: new Float32Array(4), type: 'vec4<f32>' },
         });
         this.shader = new Shader({
             glProgram: GlProgram.from({
-                vertex: backgroundQuadVertex, fragment: spaceRuptureFragment, name: 'vn-space-rupture',
+                vertex: backgroundQuadVertex, fragment: spaceRuptureFragment(variant), name: `vn-space-rupture-${variant}`,
             }),
             resources: { rupture: this.uniforms },
         });
@@ -23,7 +22,7 @@ export class SpaceRuptureMesh {
         stage.addChild(this.mesh);
     }
 
-    render(surface, { time, cut, open, impact }, { span, opening }) {
+    render(surface, { time, cut, open, impact }, { span, opening, offset, tilt }) {
         const uniforms = this.uniforms.uniforms;
         uniforms.uSize[0] = surface.renderer.width;
         uniforms.uSize[1] = surface.renderer.height;
@@ -33,6 +32,8 @@ export class SpaceRuptureMesh {
         uniforms.uImpact = impact;
         uniforms.uDimensions[0] = span;
         uniforms.uDimensions[1] = opening;
+        uniforms.uDimensions[2] = offset;
+        uniforms.uDimensions[3] = tilt;
         surface.present();
     }
 

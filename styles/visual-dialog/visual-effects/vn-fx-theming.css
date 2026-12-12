@@ -26,6 +26,9 @@
 .vn-vfx-cosmic_horror { --vn-accent-glow: rgba(93, 123, 135, 0.25); }
 .vn-vfx-cosmic_entity { --vn-accent-glow: rgba(100, 0, 180, 0.3); }
 .vn-vfx-abyss         { --vn-accent-glow: rgba(0, 150, 200, 0.2); }
+.vn-vfx-dark_sorcery  { --vn-accent-glow: rgba(120, 220, 130, 0.22); }
+.vn-vfx-dark_sorcery-flame,
+.vn-vfx-dark_sorcery-circle { --vn-accent-glow: rgba(160, 70, 255, 0.3); }
 
 .vn-vfx-dawn        { --vn-accent-glow: rgba(255, 190, 150, 0.2); }
 .vn-vfx-day         { --vn-accent-glow: rgba(255, 240, 190, 0.2); }
@@ -33,6 +36,7 @@
 .vn-vfx-dusk        { --vn-accent-glow: rgba(150, 120, 210, 0.22); }
 .vn-vfx-overcast    { --vn-accent-glow: rgba(170, 180, 195, 0.18); }
 .vn-vfx-heat        { --vn-accent-glow: rgba(255, 190, 90, 0.22); }
+.vn-vfx-lens_flare  { --vn-accent-glow: rgba(255, 200, 120, 0.22); }
 .vn-vfx-candlelit   { --vn-accent-glow: rgba(255, 170, 70, 0.22); }
 .vn-vfx-torchlit    { --vn-accent-glow: rgba(255, 120, 40, 0.25); }
 .vn-vfx-windowlight { --vn-accent-glow: rgba(255, 235, 180, 0.2); }

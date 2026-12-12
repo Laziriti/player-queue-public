@@ -29,12 +29,12 @@ export const FX_PERF = {
     ])),
     particle: {
         heavy:  ['ghosts', 'bokeh', 'smoke'],
-        medium: ['sakura', 'embers', 'fireflies', 'sparks', 'divine_motes', 'eldritch_spores', 'apocalypse_debris', 'void_shards', 'particles:cosmic', 'bubbles:abyss', 'glass_dust', 'meteors', 'confetti'],
-        light:  ['particles', 'snow', 'rain', 'bubbles', 'ash', 'sand_grains', 'feathers', 'page_scraps', 'balloons', 'hail', 'leaves', 'fluff'],
+        medium: ['sakura', 'embers', 'fireflies', 'animals', 'insects', 'sparks', 'divine_motes', 'eldritch_spores', 'apocalypse_debris', 'void_shards', 'particles:cosmic', 'bubbles:abyss', 'glass_dust', 'meteors', 'confetti', 'weapons'],
+        light:  ['particles', 'snow', 'rain', 'bubbles', 'ash', 'sand_grains', 'feathers', 'page_scraps', 'cards', 'balloons', 'hail', 'leaves', 'clover', 'fluff'],
     },
     charfx: {
         heavy:  ['vhs', 'glass', 'fire', 'possessed'],
-        medium: ['hologram', 'glitch', 'ghost', 'shadow', 'ice', 'noir', 'drunk', 'rage', 'holy', 'memory', 'dream', 'neon', 'xray', 'gold', 'arcane', 'archmage', 'astral_orbits', 'binding_seal', 'orbs', 'psionic', 'reality_rift', 'marionette'],
+        medium: ['hologram', 'glitch', 'ghost', 'shadow', 'ice', 'noir', 'drunk', 'rage', 'holy', 'memory', 'old_film', 'dream', 'neon', 'xray', 'gold', 'arcane', 'archmage', 'astral_orbits', 'binding_seal', 'orbs', 'psionic', 'reality_rift', 'marionette'],
         light:  ['stone', 'cracked', 'invisible', 'living_engraving'],
     },
 };

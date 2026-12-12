@@ -10,7 +10,7 @@ uniform vec2 uView;
 uniform vec4 uLayer;
 uniform vec4 uCover;
 uniform vec2 uMotion;
-uniform vec2 uDimensions;
+uniform vec4 uDimensions;
 uniform float uTime;
 uniform float uStrength;
 out vec4 outColor;
@@ -26,7 +26,7 @@ void main() {
     vec2 q = ruptureLocal(screenPoint, uView, 1, uDimensions.x);
     float x = q.x / ruptureSpan(1);
     float taper = ruptureTaper(x);
-    if (taper <= 0.0 || abs(q.y) > 0.30) discard;
+    if (taper <= 0.0 || abs(q.y) > 0.30 + max(0.0, uDimensions.y - 1.0) * 0.25) discard;
     float cut = uMotion.x;
     float open = uMotion.y;
     vec2 edges = ruptureEdges(x, 1, open * uDimensions.y, uTime);
@@ -64,14 +64,14 @@ export class SpaceRuptureRefraction extends PixiBackgroundQuad {
                 uView: { value: new Float32Array(2), type: 'vec2<f32>' },
                 uLayer: { value: new Float32Array(4), type: 'vec4<f32>' },
                 uMotion: { value: new Float32Array(2), type: 'vec2<f32>' },
-                uDimensions: { value: new Float32Array(2), type: 'vec2<f32>' },
+                uDimensions: { value: new Float32Array(4), type: 'vec4<f32>' },
                 uTime: { value: 0, type: 'f32' },
                 uStrength: { value: 1, type: 'f32' },
             },
         });
     }
 
-    render(motion, { span, opening }, strength, overlay, layer) {
+    render(motion, { span, opening, offset, tilt }, strength, overlay, layer) {
         if (!layer) return;
         const view = overlay.getBoundingClientRect();
         const bounds = layer.getBoundingClientRect();
@@ -91,6 +91,8 @@ export class SpaceRuptureRefraction extends PixiBackgroundQuad {
         uniforms.uMotion[1] = motion.open;
         uniforms.uDimensions[0] = span;
         uniforms.uDimensions[1] = opening;
+        uniforms.uDimensions[2] = offset;
+        uniforms.uDimensions[3] = tilt;
         uniforms.uTime = motion.time;
         uniforms.uStrength = strength;
         super.render();

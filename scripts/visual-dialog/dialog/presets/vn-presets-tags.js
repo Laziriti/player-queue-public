@@ -16,8 +16,10 @@ export class VNPresetsTags {
     }
 
     _countListTags(root) {
-        const counts = new Map();
+        const counts = new Map(), seen = new Set();
         root.querySelectorAll('.vn-preset-item[data-tags], .vn-preset-card[data-tags]').forEach(item => {
+            if (seen.has(item.dataset.preset)) return;
+            seen.add(item.dataset.preset);
             for (const t of (item.dataset.tags || '').split(',').filter(Boolean)) counts.set(t, (counts.get(t) || 0) + 1);
         });
         return counts;

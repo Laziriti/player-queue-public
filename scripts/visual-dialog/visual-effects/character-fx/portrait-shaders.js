@@ -18,6 +18,17 @@ const common = `#version 300 es
     uniform vec4 uImage;
     uniform float uTime;
     uniform float uGlow;
+    uniform vec4 uAccent;
+    uniform vec4 uAdjust;
+    #define AMOUNT uAdjust.w
+
+    vec3 accent(vec3 original) { return mix(original, uAccent.rgb, uAccent.a); }
+    vec3 highlight(vec3 original) { return mix(original, mix(uAccent.rgb, vec3(1), .65), uAccent.a); }
+    vec3 materialTint(vec3 original) {
+        float l = dot(original, vec3(.2126, .7152, .0722));
+        vec3 tone = mix(uAccent.rgb * (l * 1.65), vec3(1), smoothstep(.57, 1.1, l));
+        return mix(original, tone, .8 * uAccent.a);
+    }
     uniform float uDecorations;
     uniform float uMotion;
     uniform float uLite;
@@ -104,7 +115,7 @@ const stoneMaterial = `
         vec2 tap = vec2(2.4,3.2) / uImage.zw;
         float lod = log2(max(1.0,float(textureSize(uTexture,0).x) * 1.8 / uImage.z));
         vec4 gradient = textureLod(uTexture,uv+tap,lod) - textureLod(uTexture,uv-tap,lod);
-        float relief = lightness(gradient.rgb) + .15 * gradient.a;
+        float relief = (lightness(gradient.rgb) + .15 * gradient.a) * AMOUNT;
         if (finish == 2) {
             float gray = mix(.16,.87,tone) + clamp(relief,-.3,.3) * .20;
             if (uDecorations > 0.0) {
@@ -123,7 +134,7 @@ const stoneMaterial = `
             float grain = noise(surface * .57);
             float strata = cloud(rotate(surface,.30) / vec2(35,13));
             float pits = smoothstep(.61,.86,noise(surface * .91));
-            c += (grain - .5) * .13 + (strata - .5) * .24 - pits * .12;
+            c += ((grain - .5) * .13 + (strata - .5) * .24 - pits * .12) * AMOUNT;
             if (finish == 1) {
                 float growth = cloud(surface / 24.0 + vec2(2.6,5.1));
                 float shelter = (1.0 - l) * .14 + clamp(relief,-.1,.32) * .32;
@@ -139,6 +150,21 @@ const stoneMaterial = `
 // Each effect compiles only its own draw function. Variants share that program.
 const effects = {
     plain: `return portrait(p);`,
+    // Light from a construct: a rim on the silhouette plus a wash near the edges, never the portrait's interior.
+    lit: `
+        vec4 src = portrait(p);
+        if (uDecorations == 0.0 || uLightColor.a <= 0.0 || src.a <= 0.0) return src;
+        float unit = clamp(uSize.x / 260.0, .7, 1.6);
+        vec2 tight = vec2(3.0 * unit, 0), wide = vec2(10.0 * unit, 0);
+        float inside = .25 * (portrait(p + tight).a + portrait(p - tight).a
+                            + portrait(p + tight.yx).a + portrait(p - tight.yx).a);
+        float around = .25 * (portrait(p + wide).a + portrait(p - wide).a
+                            + portrait(p + wide.yx).a + portrait(p - wide.yx).a);
+        float cut = 1.0 - cropEdge(imageUV(p));
+        float reach = 1.0 - smoothstep(0.0, 1.0, length((p - uLight.xy) / uLight.zw));
+        vec3 light = accent(uLightColor.rgb) * uLightColor.a * reach * ((1.0 - inside) * 1.5 + (1.0 - around) * .45) * cut;
+        return paint(screenColor(rgb(src), light), src.a);
+    `,
     hologram: `
         float phase = fract(uTime / 6.0);
         float flicker = (step(.18, phase) - step(.195, phase))
@@ -148,24 +174,25 @@ const effects = {
         p.x += 3.0 * flicker;
         vec4 src = portrait(p);
         vec3 tint = VARIANT == 1 ? vec3(.32, 1, .18) : vec3(.24, .80, 1);
+        tint = accent(tint);
         vec3 c = duotone(contrast(rgb(src), 1.16), tint * .05, tint * 1.54);
         float scan = 1.0 - smoothstep(.18, .36, fract(p.y / 3.0));
         float y = p.y / uSize.y;
         float band = 1.0 - smoothstep(.0, .11, abs(y - mix(-.12, 1.12, fract(uTime / 3.6))));
-        c = screenColor(c * (1.0 - .42 * scan * uDecorations), tint * band * .28 * uDecorations);
+        c = screenColor(c * (1.0 - .42 * scan * AMOUNT * uDecorations), tint * band * .28 * uDecorations);
         return aura(paint(c, src.a * (.94 - .47 * flicker)), p, tint * .78, 11.0, .87);
     `,
     shadow: `
         vec4 src = portrait(p);
-        vec3 purple = vec3(.39, .14, .73);
+        vec3 purple = accent(vec3(.39, .14, .73));
         float pulse = .63 + .32 * wave(5.0);
-        vec4 base = paint(purple, glow(p, 20.0) * pulse * 1.28 * uGlow);
+        vec4 base = paint(purple, glow(p, 20.0) * pulse * AMOUNT * 1.28 * uGlow);
         if (VARIANT == 1 && uDecorations > .0) {
             vec2 v = p / uSize;
             float mask = ellipse(v, vec2(.5,.46), vec2(.75,.73));
             vec2 flow = p / vec2(26,56) + vec2(0,uTime * .85);
             float smoke = smoothstep(.28, .72, cloud(flow));
-            base = over(paint(purple * .68, mask * smoke * .95 * uGlow), base);
+            base = over(paint(purple * .68, mask * smoke * .95 * AMOUNT * uGlow), base);
             float darkCore = smoothstep(.52,.84,cloud(flow + .3));
             base = over(paint(purple * .15, mask * darkCore * .8), base);
         }
@@ -173,9 +200,9 @@ const effects = {
     `,
     ghost: `
         float lift = wave(7.0);
-        p.y += 9.0 * lift;
+        p.y += 9.0 * lift * AMOUNT;
         vec4 src = portrait(p);
-        vec3 frost = vec3(.65,.85,1);
+        vec3 frost = accent(vec3(.65,.85,1));
         vec3 c = mix(saturation(rgb(src), .39), duotone(rgb(src), vec3(.06,.16,.20), frost * 1.26), .54);
         vec4 back = paint(frost, glow(p, 15.0) * .46 * uGlow);
         if (uDecorations > .0) {
@@ -199,8 +226,8 @@ const effects = {
         float slip = burst * (rows - .5) * 28.0;
         vec2 q = p + vec2(slip, .0);
         vec4 src = portrait(q);
-        vec2 shift = vec2(1.5 + burst * 4.5, 0);
-        vec4 cyan = paint(vec3(0,.88,1), portrait(q + shift).a * (.35 + burst * .45));
+        vec2 shift = vec2(1.5 + burst * 4.5, 0) * AMOUNT;
+        vec4 cyan = paint(accent(vec3(0,.88,1)), portrait(q + shift).a * (.35 + burst * .45));
         vec4 red = paint(vec3(1,0,.24), portrait(q - shift).a * (.35 + burst * .45));
         vec3 c = mix(rgb(src), rgb(src).bgr, burst * step(.63, rows) * .48);
         return over(paint(c, src.a), over(cyan, red));
@@ -208,11 +235,11 @@ const effects = {
     fire: `
         vec4 src = portrait(p);
         vec3 c = rgb(src);
-        vec3 orange = vec3(1,.28,.035);
+        vec3 orange = accent(vec3(1,.28,.035));
         float pulse = wave(2.3);
         bool charred = VARIANT == 2;
         float halo = glow(p, 12.0);
-        vec4 back = paint(orange, halo * (charred ? .14 : .54) * uGlow);
+        vec4 back = paint(orange, halo * AMOUNT * (charred ? .14 : .54) * uGlow);
         if (VARIANT == 0) {
             c = saturation(sepia(c,.35),1.35) * vec3(1.12,1.03,.94);
             if (uDecorations > 0.0) {
@@ -222,8 +249,8 @@ const effects = {
                 float plume = glow(p + vec2(0,rise), 6.0);
                 float tongue = smoothstep(.25,.65,plume) * smoothstep(.33,.69,flame);
                 float core = smoothstep(.16,.72,halo) * smoothstep(.28,.72,flame);
-                vec3 hot = mix(orange,vec3(1,.91,.48),core);
-                back = over(paint(hot,tongue * .94 * uGlow),back);
+                vec3 hot = mix(orange,highlight(vec3(1,.91,.48)),core);
+                back = over(paint(hot,tongue * AMOUNT * .94 * uGlow),back);
                 if (src.a > 0.0) {
                     float rim = clamp((src.a - glow(p,5.0)) * 1.5,0.0,1.0);
                     c = screenColor(c,hot * (.12 + rim * (.40 + .28 * pulse)));
@@ -239,7 +266,7 @@ const effects = {
                     float gaps = smoothstep(charred ? .54 : .27,.77,noise(p / 17.0 + 2.0));
                     float coal = noise(p / 2.0);
                     c += (coal - .5) * (charred ? .18 : .08);
-                    c = screenColor(c,mix(orange,vec3(1,.78,.30),veins * .68)
+                    c = screenColor(c,mix(orange,highlight(vec3(1,.78,.30)),veins * .68)
                                       * veins * gaps * (.46 + .52 * wave(3.7)));
                 }
                 if (charred) {
@@ -259,8 +286,8 @@ const effects = {
                 float distanceToSpark = length((fract(air) - offset) * vec2(12,14));
                 float reach = glow(p + vec2(0,18.0 + 30.0 * seed),11.0);
                 float spark = (1.0 - smoothstep(.32,1.65,distanceToSpark)) * smoothstep(.10,.55,reach);
-                vec3 ember = mix(vec3(1,.46,.13),vec3(1,.88,.53),wave(1.9 + seed));
-                back = over(paint(ember,spark * uGlow),back);
+                vec3 ember = mix(accent(vec3(1,.46,.13)),highlight(vec3(1,.88,.53)),wave(1.9 + seed));
+                back = over(paint(ember,spark * AMOUNT * uGlow),back);
             }
         }
         return over(paint(c,src.a),back);
@@ -337,17 +364,32 @@ const effects = {
             c = screenColor(c, frost * spark * (VARIANT == 1 ? .13 : .9));
         }
         float bloom = VARIANT == 2 ? .52 : .76;
-        return over(paint(c,src.a), paint(frost, uGlow * (.35 * edge + bloom * glow(p,15.0))));
+        return over(paint(mix(rgb(src),materialTint(c),AMOUNT),src.a), paint(accent(frost), AMOUNT * uGlow * (.35 * edge + bloom * glow(p,15.0))));
     `,
     gold: `
         vec4 src = portrait(p);
-        vec4 halo = paint(vec3(1,.73,.28), glow(p,8.0) * .22 * uGlow);
+        vec4 halo = paint(accent(vec3(1,.78,.22)), glow(p,8.0) * .20 * uGlow);
         if (src.a <= 0.0) return halo;
         float l = clamp(lightness(rgb(src)),0.0,1.0);
-        // Reserve near-white for reflections and keep even the deepest material shadows golden.
-        vec3 c = mix(vec3(.26,.135,.023),vec3(.76,.455,.078),smoothstep(0.0,.46,l));
-        c = mix(c,vec3(1,.78,.25),smoothstep(.23,.73,l));
-        c = mix(c,vec3(1,.88,.49),smoothstep(.65,1.0,l));
+
+        // A swollen silhouette gives solid volume: lit from the upper left, never darker than deep gold.
+        float texelsPerPx = float(textureSize(uTexture,0).x) / uImage.z;
+        float radius = max(7.0, uImage.z * .065);
+        float bulgeLod = max(0.0, log2(radius * texelsPerPx));
+        vec2 bx = vec2(radius,0), by = vec2(0,radius);
+        vec2 slope = vec2(softTap(p + bx,bulgeLod) - softTap(p - bx,bulgeLod),
+                          softTap(p + by,bulgeLod) - softTap(p - by,bulgeLod));
+        vec3 n = normalize(vec3(-1.3 * slope, 1.0));
+        vec3 toLight = normalize(vec3(-.45,-.60,.66));
+        float volume = dot(n,toLight) - toLight.z;
+        float spec = pow(max(0.0, dot(n, normalize(toLight + vec3(0,0,1)))), 36.0);
+
+        // The painted shading survives as engraving, compressed so no area turns to shadow.
+        float tone = mix(.28,.84,l) + .62 * volume + .30 * spec;
+        vec3 c = mix(vec3(.36,.235,.02),vec3(.88,.64,.05),smoothstep(.10,.50,tone));
+        c = mix(c,vec3(1,.82,.10),smoothstep(.46,.78,tone));
+        c = mix(c,vec3(1,.92,.40),smoothstep(.80,1.05,tone));
+        c = mix(c,vec3(1,.97,.70),smoothstep(1.05,1.30,tone));
 
         // Sample across the light direction to pick out silhouette and raised details.
         vec2 uv = imageUV(p);
@@ -357,29 +399,29 @@ const effects = {
         float relief = lightness(gradient.rgb) + .25 * gradient.a;
         float edge = smoothstep(.035,.31,relief);
         float lit = smoothstep(.19,.74,l);
-        c = mix(c,vec3(1,.91,.59),edge * (.11 + .19 * lit));
+        c = mix(c,vec3(1,.92,.52),edge * (.14 + .22 * lit));
 
         float reflection = uv.x - .36 * (uv.y - .5) + .15 * (l - .5) + .30 * relief;
         float key = 1.0 - smoothstep(.014,.105,abs(reflection - .36));
-        c = mix(c,vec3(1,.95,.72),key * (.10 + .46 * lit));
+        c = mix(c,vec3(1,.95,.62),key * (.10 + .40 * lit));
 
         float pos = mix(-.45,1.45,smoothstep(.08,.63,fract(uTime / 6.2)));
         float sweep = abs(reflection - pos);
         float shine = (1.0 - smoothstep(.008,.11,sweep)) * (.09 + .20 * lit)
                     + (1.0 - smoothstep(.003,.026,sweep)) * (.06 + .24 * lit + .26 * edge);
-        c = mix(c,vec3(1,.98,.83),shine * uDecorations * uMotion);
-        return over(paint(c,src.a),halo);
+        c = mix(c,vec3(1,.97,.74),min(1.0, shine * AMOUNT) * uDecorations * uMotion);
+        return over(paint(materialTint(c),src.a),halo);
     `,
     stone: `
         vec4 src = portrait(p);
-        vec3 c = src.a > 0.0 ? stoneMaterial(p,src,VARIANT) : vec3(0);
+        vec3 c = src.a > 0.0 ? materialTint(stoneMaterial(p,src,VARIANT)) : vec3(0);
         return aura(paint(c,src.a),p-vec2(0,2),vec3(0),5.0,.66);
     `,
     cracked: `
         vec4 src = portrait(p);
         vec3 c = vec3(0);
         if (src.a > 0.0) {
-            c = stoneMaterial(p,src,0);
+            c = materialTint(stoneMaterial(p,src,0));
             if (uDecorations > 0.0) {
                 vec4 cracks = texture(uCracks, p / uSize);
                 c = c * (1.0 - cracks.a) + cracks.rgb;
@@ -390,93 +432,125 @@ const effects = {
     xray: `
         vec4 src = portrait(p);
         // Match the original CSS negative, including the 165-degree rotation of the sepia tint.
-        float exposure = .9 * clamp(1.1 - 1.2 * lightness(rgb(src)),0.0,1.0);
+        float exposure = AMOUNT * .9 * clamp(1.1 - 1.2 * lightness(rgb(src)),0.0,1.0);
         vec3 tint = clamp(sepia(vec3(exposure),1.0),0.0,1.0);
         mat3 hue = mat3(-.6023,.4558,.2151, 1.2206,.4759,1.5907, .3817,.0683,-.8057);
         vec3 c = saturation(clamp(hue * tint,0.0,1.0),.9);
-        vec4 back = paint(vec3(.67,.90,1),uGlow * (.44 * glow(p,4.0) + .75 * glow(p,12.0)));
-        return over(paint(c,src.a),back) * (.90 + .10 * wave(5.0));
+        vec4 back = paint(accent(vec3(.67,.90,1)),uGlow * (.44 * glow(p,4.0) + .75 * glow(p,12.0)));
+        return over(paint(materialTint(c),src.a),back) * (.90 + .10 * wave(5.0));
     `,
     memory: `
         vec4 src = portrait(p);
-        vec3 c = contrast(sepia(rgb(src),.9),.9) * 1.10;
-        return aura(paint(c,src.a),p,vec3(.96,.80,.48),20.0,(.55 + .22 * wave(6.0)) * uDecorations);
+        vec3 c = materialTint(contrast(sepia(rgb(src),.9 * AMOUNT),.9) * 1.10);
+        return aura(paint(c,src.a),p,accent(vec3(.96,.80,.48)),20.0,(.55 + .22 * wave(6.0)) * uDecorations);
+    `,
+    old_film: `
+        vec2 jitter = vec2(0);
+        if (uMotion > .5 && uDecorations > 0.0) {
+            float tick = floor(uTime * 8.0);
+            jitter = (vec2(hash(vec2(tick,1.0)),hash(vec2(tick,2.0))) - .5) * vec2(1.2,.8);
+        }
+        p += jitter;
+        vec4 src = portrait(p);
+        vec2 uv = imageUV(p);
+        // Old film: soft focus, darker edges, gate jitter, grain and scratches.
+        vec4 soft = textureLod(uTexture,clamp(uv,0.0,1.0),1.6);
+        vec3 c = contrast(sepia(mix(rgb(src),rgb(soft),.35),.9),.9) * 1.10;
+        float faded = smoothstep(.2,1.0,length((uv - vec2(.5,.45)) * vec2(1.25,1.0)));
+        c = mix(c, c * vec3(.62,.50,.38) + vec3(.05,.03,.01), faded * .6);
+        c *= .95 + .05 * hash(vec2(floor(uTime * 12.0),5.0)) * uMotion;
+        c += (hash(floor(p) + floor(uTime * 9.0) * .73) - .5) * .14 * AMOUNT * uDecorations;
+        float scratch = step(.992,hash(vec2(floor(p.x),floor(uTime * 3.0))));
+        c += vec3(.35,.30,.20) * scratch * .5 * uDecorations;
+        c = materialTint(c);
+        return aura(paint(c,src.a),p,accent(vec3(.96,.80,.48)),20.0,(.55 + .22 * wave(6.0)) * uDecorations);
     `,
     dream: `
         vec4 src = portrait(p);
         vec3 c = mix(rgb(src),duotone(rgb(src),vec3(.08,.15,.25),vec3(.67,.97,1.15)),.54) * 1.12;
-        return aura(paint(c,src.a),p,vec3(.52,.70,1),22.0,(.62 + .22 * wave(6.8)) * uDecorations);
+        return aura(paint(mix(c,materialTint(c),.5),src.a),p,accent(vec3(.52,.70,1)),22.0,AMOUNT * (.62 + .22 * wave(6.8)) * uDecorations);
     `,
     noir: `
         vec4 src = portrait(p);
-        float c = ((lightness(rgb(src)) - .5) * 1.65 + .5) * .90;
+        float c = ((lightness(rgb(src)) - .5) * 1.65 * AMOUNT + .5) * .90;
         float grain = hash(floor(p) + floor(uTime * 12.0) * .37);
         float scratches = step(.994,hash(vec2(floor(p.x),floor(uTime * 4.0))));
         c += ((grain - .5) * .12 + .18 * scratches) * uDecorations;
-        return aura(paint(vec3(c),src.a),p,vec3(0),6.0,.9);
+        return aura(paint(materialTint(vec3(c)),src.a),p,vec3(0),6.0,.9);
     `,
     neon: `
         vec4 src = portrait(p);
         vec3 tint = VARIANT == 0 ? vec3(1,.31,.85) : VARIANT == 1 ? vec3(.243,.91,1) : vec3(.71,1,.23);
         vec3 glowTint = VARIANT == 2 ? vec3(1,.94,.23) : mix(tint,vec3(.24,.65,1),.44);
-        vec2 r = vec2(1.8,0);
+        vec2 r = vec2(1.8,0) * AMOUNT;
         float outline = max(max(portrait(p+r).a,portrait(p-r).a),max(portrait(p+r.yx).a,portrait(p-r.yx).a));
-        vec2 d = vec2(1.25);
+        vec2 d = vec2(1.25) * AMOUNT;
         outline = max(outline, max(max(portrait(p+d).a,portrait(p-d).a),
                                    max(portrait(p+d*vec2(1,-1)).a,portrait(p+d*vec2(-1,1)).a)));
         float cropped = cropEdge(imageUV(p));
-        vec4 rim = paint(tint,outline * (1.0 - cropped));
-        vec4 halo = paint(glowTint,glow(p,7.0)*.75*uGlow * (1.0 - cropped));
+        vec4 rim = paint(accent(tint),outline * (1.0 - cropped));
+        vec4 halo = paint(accent(glowTint),glow(p,7.0)*.75*uGlow * (1.0 - cropped));
         return over(paint(contrast(rgb(src)*.14,1.2),src.a),over(rim,halo));
     `,
     invisible: `
         vec4 src = portrait(p);
-        vec4 base = aura(paint(contrast(rgb(src)*.7,.85),src.a),p,vec3(.70,.88,1),7.0,.85);
-        return base * (.14 + .15 * wave(3.2));
+        vec4 base = aura(paint(contrast(rgb(src)*.7,.85),src.a),p,accent(vec3(.70,.88,1)),7.0,.85);
+        return base * AMOUNT * (.14 + .15 * wave(3.2));
     `,
     rage: `
         float phase = fract(uTime / 4.6);
         float shaking = (step(.17,phase)-step(.24,phase)) + (step(.62,phase)-step(.72,phase));
-        shaking *= uDecorations * step(.5,uGlow);
+        shaking *= AMOUNT * uDecorations * step(.5,uGlow);
         p += shaking * vec2(sin(uTime*113.0)*4.0,cos(uTime*197.0)*2.0);
         vec4 src = portrait(p);
         float pulse = wave(2.2);
-        vec3 c = saturation(rgb(src),1.75+.65*pulse) * vec3(1.20,1.04,.99);
-        return aura(paint(c,src.a),p,vec3(1,.12,.045),13.0,.64+.25*pulse);
+        // Keep skin and cloth recognisable; the anger sits in the edge light and the aura.
+        vec3 c = saturation(rgb(src),1.08+.18*pulse) * vec3(1.05,.93,.91);
+        float rim = clamp((src.a - glow(p,3.5)) * 1.6,0.0,1.0);
+        c = screenColor(c, accent(vec3(.95,.08,.04)) * rim * (.3 + .4 * pulse) * uDecorations);
+        vec3 deep = accent(vec3(.82,.03,.02)), hot = highlight(vec3(1,.36,.08));
+        vec4 back = paint(deep, glow(p,13.0) * (.5 + .22 * pulse) * uGlow);
+        if (uDecorations > 0.0) {
+            float lick = cloud(p / vec2(11,20) + vec2(0,uTime * 3.4));
+            float flare = smoothstep(.38,.74,lick);
+            float spike = glow(p + vec2(0,4.0 + 11.0 * flare),8.0) * flare;
+            back = over(paint(mix(deep,hot,flare * .6), spike * .55 * uGlow), back);
+        }
+        return over(paint(c,src.a),back);
     `,
     possessed: `
         vec4 src = portrait(p);
         vec3 c = contrast(saturation(rgb(src),.6),1.25) * .61;
-        vec4 back = paint(vec3(.24,.001,.02),glow(p,15.0)*uGlow*(.72+.26*wave(5.0)));
+        vec4 back = paint(mix(vec3(.24,.001,.02),uAccent.rgb*.4,uAccent.a),glow(p,15.0)*uGlow*(.72+.26*wave(5.0)));
         if (uDecorations > 0.0) {
             float smoke = cloud(p/vec2(31,47) + vec2(.2,uTime*.55));
             float mask = ellipse(p/uSize,vec2(.5,.49),vec2(.67,.71));
-            back = over(paint(vec3(.47,.013,.041),smoothstep(.30,.71,smoke)*mask*.92*uGlow),back);
+            back = over(paint(accent(vec3(.47,.013,.041)),AMOUNT * smoothstep(.30,.71,smoke)*mask*.92*uGlow),back);
         }
         return over(paint(c,src.a),back);
     `,
     drunk: `
         float sway = (2.0 * wave(VARIANT == 2 ? 3.4 : 4.2) - 1.0) * uMotion;
         vec2 anchor = uSize * vec2(.5,1.0);
-        float amplitude = VARIANT == 0 ? 1.0 : VARIANT == 1 ? .44 : 1.95;
+        float amplitude = AMOUNT * (VARIANT == 0 ? 1.0 : VARIANT == 1 ? .44 : 1.95);
         p = rotate(p-anchor,-.028*sway*amplitude) + anchor - vec2(4.0*sway*amplitude,0);
         vec4 src = portrait(p);
         vec3 c = saturation(sepia(rgb(src),.15),1.15);
         if (uDecorations == 0.0 || uMotion == 0.0) return paint(c,src.a);
         vec4 echo = portrait(p - vec2(sway * 6.0 * amplitude,uMotion * (VARIANT == 2 ? -sway*2.0 : 0.0)));
         float amount = (VARIANT == 2 ? .51 : .30 * min(1.0,amplitude)) + .08*sway;
-        return over(paint(saturation(sepia(rgb(echo),.18),1.17),echo.a * amount),paint(c,src.a));
+        return over(paint(materialTint(saturation(sepia(rgb(echo),.18),1.17)),echo.a * amount),paint(c,src.a));
     `,
     holy: `
         vec4 src = portrait(p);
         if (uDecorations == 0.0 || src.a >= 1.0) return src;
         bool radiant = VARIANT == 1;
-        vec3 amber = vec3(1,.66,.25);
-        vec3 warm = vec3(1,.85,.55);
-        vec3 white = vec3(1,.98,.89);
-        vec2 head = p - vec2(uSize.x*.5,uImage.y + uImage.w*.11);
+        vec3 amber = accent(vec3(1,.66,.25));
+        vec3 warm = mix(vec3(1,.85,.55),mix(uAccent.rgb,vec3(1),.18),uAccent.a);
+        vec3 white = highlight(vec3(1,.98,.89));
+        vec2 head = p - vec2(uSize.x*.5,uImage.y + uImage.w*.11) - uAdjust.xy * uImage.zw;
         float angle = atan(head.y,head.x);
-        float radius = min(uImage.z,uImage.w*.72) * .185;
+        float radius = min(uImage.z,uImage.w*.72) * .185 * uAdjust.z;
         float distanceToRing = length(head) - radius;
         float width = max(1.55,radius*.066);
         float edge = distanceToRing / width;
@@ -533,12 +607,12 @@ const effects = {
             float t = clamp((p.y + uPadding.y) / max(1.0, end.y + uPadding.y), 0.0, 1.0);
             float slack = (1.0 - taut) * (i == 1 ? -5.0 : side * 9.0);
             float threadX = mix(topX, end.x, t) + 4.0 * t * (1.0 - t) * slack;
-            float distance = abs(p.x - threadX);
+            float distance = abs(p.x - threadX) / AMOUNT;
             float span = 1.0 - smoothstep(end.y - .35, end.y + 1.2, p.y);
             threads = max(threads, (1.0 - smoothstep(.18, .9, distance)) * span);
             shadows = max(shadows, (1.0 - smoothstep(.5, 1.6, distance)) * span);
         }
-        vec4 silk = over(paint(vec3(.89, .81, .68), threads * mix(.69, .93, taut)),
+        vec4 silk = over(paint(accent(vec3(.89, .81, .68)), threads * mix(.69, .93, taut)),
                          paint(vec3(.17, .11, .085), shadows * .70));
         return over(src, silk);
     `,
@@ -558,7 +632,7 @@ const effects = {
         float outerAlpha = max(max(left.a, right.a), max(up.a, down.a));
         float contour = smoothstep(.08, .88, outerAlpha - innerAlpha);
         float body = 1.0 - smoothstep(sweep - .105, sweep - .025, tip);
-        vec3 ink = vec3(.135, .100, .085);
+        vec3 ink = accent(vec3(.135, .100, .085));
         vec3 inkEdge = mix(ink, vec3(.78, .65, .49), .72 * (1.0 - src.a));
         vec4 outline = paint(inkEdge, contour * reveal * .94);
         if (src.a <= .001) return outline;
@@ -567,8 +641,8 @@ const effects = {
         float tooth = noise(p * vec2(.30, 1.55)) * .58 + hash(floor(p * 1.6)) * .42;
         vec3 paper = vec3(.956, .907, .797) + (tooth - .5) * mix(.06, .16, tone);
         float warp = (noise(p * .09) - .5) * .95 + (bleed - .5) * .56;
-        float diagonals = abs(fract((p.x * .59 + p.y * .81 + warp) / 4.2) - .5);
-        float crossings = abs(fract((p.x * -.78 + p.y * .63 + warp) / 5.4) - .5);
+        float diagonals = abs(fract((p.x * .59 + p.y * .81 + warp) * AMOUNT / 4.2) - .5);
+        float crossings = abs(fract((p.x * -.78 + p.y * .63 + warp) * AMOUNT / 5.4) - .5);
         float shadow = 1.0 - tone;
         float hatch = (1.0 - smoothstep(.04 + shadow * .21, .12 + shadow * .21, diagonals))
                     * smoothstep(.10, .51, shadow);
@@ -590,14 +664,15 @@ const effects = {
             float row = hash(vec2(floor((p.y - uTime*45.0) / 3.0),7.0));
             float slip = (step(.91,row) - (1.0-step(.085,row))) * (1.2+tear*12.0);
             vec2 q = p + vec2(slip,0);
-            vec4 red = portrait(q-vec2(2.5,0)), mid = portrait(q), blue = portrait(q+vec2(2.5,0));
+            vec2 offset = vec2(2.5 * AMOUNT,0);
+            vec4 red = portrait(q-offset), mid = portrait(q), blue = portrait(q+offset);
             src.a = max(red.a,max(mid.a,blue.a));
             c = vec3(red.r,mid.g,blue.b)/max(src.a,.0001);
         }
         float streak = 1.0-smoothstep(.0,.077,abs(p.y/uSize.y-mix(-.2,1.2,fract(uTime/2.6))));
         float scan = 1.0-smoothstep(.15,.34,fract(p.y/3.0));
         c = contrast(saturation(c,1.25),1.1)*1.04;
-        c = screenColor(c*(1.0-.28*scan*uDecorations),vec3(streak*.2*uDecorations));
+        c = screenColor(c*(1.0-.28*scan*uDecorations*accent(vec3(1))),accent(vec3(1)) * streak*.2*uDecorations);
         return paint(c,src.a);
     `,
 };
@@ -606,10 +681,11 @@ export function portraitFragment(effect) {
     const material = effect === 'stone' || effect === 'cracked' ? stoneMaterial : '';
     const cracks = effect === 'cracked' ? 'uniform sampler2D uCracks;' : '';
     const cue = effect === 'living_engraving' || effect === 'marionette' ? 'uniform float uCue;' : '';
+    const light = effect === 'lit' ? 'uniform vec4 uLight, uLightColor;' : '';
     const threads = effect === 'marionette' ? `
         uniform vec2 uPadding;
         uniform vec2 uThreadLeft, uThreadCenter, uThreadRight;` : '';
-    return `${common}\n${material}\n${cracks}\n${cue}\n${threads}\n#define VARIANT int(uVariant)
+    return `${common}\n${material}\n${cracks}\n${cue}\n${light}\n${threads}\n#define VARIANT int(uVariant)
         vec4 drawEffect(vec2 p) { ${effects[effect]} }
         void main() { color = drawEffect(vPoint) * uOpacity; }
     `;

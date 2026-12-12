@@ -4,6 +4,7 @@ import { MODULE_ID } from '../../vn-constants.js';
 import { mediaExtension } from '../../media/vn-media-utils.js';
 import { isPixiExit, isPixiPortraitTransition } from '../vn-transition-config.js';
 import { animationElapsed } from '../animation-readiness.js';
+import { portraitOptions } from './portrait-effect-settings.js';
 
 const portraits = new Map();
 const MAX_BITMAP_PIXELS = 2048 * 2048;
@@ -84,17 +85,26 @@ export function stopPortraitMotion(character) {
     }
 }
 
-export function applyPortraitEffect(layer, img, base, variant) {
+export function applyPortraitEffect(layer, img, base, variant, settings) {
+    const options = portraitOptions(base, settings);
     const url = img.src;
     const previous = portraits.get(layer);
-    if (previous?.url === url && previous.base === base && previous.variant === variant && previous.img === img) return;
+    if (previous?.url === url && previous.base === base && previous.variant === variant && previous.img === img) {
+        previous.settings = settings;
+        if (JSON.stringify(previous.options) !== JSON.stringify(options)) {
+            previous.options = options;
+            previous.dirty = true;
+            requestFrame();
+        }
+        return;
+    }
     const character = layer.parentElement;
     const tokenId = character.dataset.tokenId;
     // Duplicate cast entries can share an image but have different token IDs.
     const phase = base && tokenId ? seededRandom(`portrait-timing|${tokenId}`)() * PHASE_SPREAD_SECONDS : 0;
     if (base) randomizePhases ??= game.settings.get(MODULE_ID, 'randomizePortraitFxPhase') ?? true;
     const entry = { layer, img, url, base, variant, character, overlay: character.closest('#vn-scene-overlay'),
-        phase, transition: previous?.transition };
+        phase, settings, options, transition: previous?.transition };
     portraits.set(layer, entry);
     if (previous) dispose(previous);
     if (entry.transition && entry.transition.type !== 'exit' && !isPixiExit(entry.transition.type)) layer.dataset.portraitPending = '';
@@ -119,7 +129,7 @@ export function applyPortraitEffect(layer, img, base, variant) {
     });
     entry.resize.observe(img);
     entry.changes = new MutationObserver(() => {
-        if (img.src !== url) applyPortraitEffect(layer, img, base, variant);
+        if (img.src !== url) applyPortraitEffect(layer, img, base, variant, entry.settings);
         else {
             if (character.classList.contains('vn-character-hidden')) entry.lastDraw = null;
             entry.dirty = true;
@@ -317,7 +327,7 @@ function draw(entry, now) {
     const entering = character.classList.contains('vn-entering');
     const transitioning = entering || character.classList.contains('vn-exiting');
     const lite = entry.overlay?.classList.contains('vn-lite') ?? false;
-    const [padX, padY, padBottom = padY] = effect.padding(width, height);
+    const [padX, padY, padBottom = padY] = effect.padding(width, height, entry.options);
     const surfaceWidth = Math.ceil(width + 2 * padX);
     const surfaceHeight = Math.ceil(height + padY + padBottom);
     const [motionX, motionY, motionBottom] = transition
@@ -333,15 +343,10 @@ function draw(entry, now) {
     // Apply speaker speed to the latest interval so a speaker change preserves the phase.
     if (motion && entry.lastDraw != null) {
         const rate = active ? 1 : (effect.inactivePlaybackRate ?? 1 / 1.8);
-        entry.seconds += Math.min(now - entry.lastDraw, 100) * rate / 1000;
+        entry.seconds += Math.min(now - entry.lastDraw, 100) * rate * entry.options.speed / 1000;
     }
     entry.seconds ??= 0;
     entry.lastDraw = motion ? now : null;
-    const seconds = motion ? entry.seconds + (randomizePhases ? entry.phase : 0) : 0;
-    const repaint = effect.update({ seconds, motion, active, entering, transitioning, lite,
-        width, height, padX, padY, now, viewportWidth: window.innerWidth, dirty: entry.dirty || resized });
-    entry.dirty = false;
-    if (!repaint && (!transition || transition.done)) return;
     if (resized) {
         entry.drawnWidth = width;
         entry.drawnHeight = height;
@@ -353,6 +358,11 @@ function draw(entry, now) {
             scaleX: Math.round(surfaceWidth * resolution) / surfaceWidth,
             scaleY: Math.round(surfaceHeight * resolution) / surfaceHeight });
     }
+    const seconds = motion ? entry.seconds + (randomizePhases ? entry.phase : 0) : 0;
+    const repaint = effect.update({ options: entry.options, seconds, motion, active, entering, transitioning, lite,
+        width, height, padX, padY, now, viewportWidth: window.innerWidth, dirty: entry.dirty || resized });
+    entry.dirty = false;
+    if (!repaint && (!transition || transition.done)) return;
     let pose;
     if (transition) {
         const progress = transition.duration > 0 ? Math.min(1, transition.elapsed(now) / transition.duration) : 1;

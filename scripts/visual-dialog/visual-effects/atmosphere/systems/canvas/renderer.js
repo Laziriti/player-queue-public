@@ -15,13 +15,14 @@
 import { bakePuffAtlas, bakeSprite, bakeUnit } from './sprites.js';
 import { GhostSprites, GhostSoul, GhostVapor } from './ghosts.js';
 import { PARTICLE_MOTIONS } from './particle-motion.js';
+import { bakeCreatureFrames } from './creature-sprites.js';
 import { cubicBezier } from '../../../easing.js';
 import { waitForAnimationAssets } from '../../../animation-readiness.js';
 
 const DEG = Math.PI / 180;
 const TAU = Math.PI * 2;
 // Sprite draws are synchronous. Reuse one result for all particles in this renderer thread.
-const flightSample = { x: 0, y: 0, rotation: 0, width: 1, opacity: 1 };
+const flightSample = { x: 0, y: 0, rotation: 0, width: 1, opacity: 1, frame: 0, curvature: 0, pathLength: 0 };
 
 /** Ширина «переворачивающегося» листа: cos² плавно ходит между min и 1, без изломов в крайних точках */
 function flipWidth(flip, u, ph) {
@@ -171,10 +172,16 @@ class SpriteKind {
         this.unitSize = sprite.unit ?? null;
         this.puffs = sprite.puff ? bakePuffAtlas(sprite.puff) : null;
         this.puffPeriod = sprite.puff?.period;
+        this.meteor = spec.meteor;
         this.windTilt = !!spec.windTilt;
         this.cache = new Map();
 
+        // Animated sprites bake one set of frames per palette, optionally using loaded images.
+        const creature = spec.creature;
         this.bitmaps = (spec.images ?? []).map(url => images.get(url));
+        this.frames = creature
+            ? creature.palettes.map(id => bakeCreatureFrames(creature.kind, creature.view, id, this.bitmaps))
+            : null;
         this.isImage = !!spec.images?.length;
     }
 
@@ -214,7 +221,7 @@ class SpriteParticle {
         } else if (kind.stages) {
             this.stageSprites = kind.stages.map((_, i) => kind.spriteFor(p.w, p.h, idx, i, p.xb));
             this.stageU = kind.stages.map(st => st.u);
-        } else if (!kind.isImage) this.sprite = kind.spriteFor(p.w, p.h, idx, undefined, p.xb);
+        } else if (!kind.isImage && !kind.frames && !kind.meteor) this.sprite = kind.spriteFor(p.w, p.h, idx, undefined, p.xb);
         const rot = (p.rot ?? 0) * DEG;
         this.c0 = Math.cos(rot);
         this.s0 = Math.sin(rot);
@@ -223,7 +230,7 @@ class SpriteParticle {
     draw(ctx, v) {
         const { kind, p } = this;
         const duration = v.override || p.duration;
-        const phase = v.t - p.delay;
+        const phase = v.t + (p.startPhase === undefined ? -p.delay : p.startPhase * duration);
         if (phase < 0) return;
         const u = (phase % duration) / duration;
         if (!v.wrap) {
@@ -241,13 +248,17 @@ class SpriteParticle {
         if (flight) {
             flight.x = flight.y = flight.rotation = 0;
             flight.width = flight.opacity = 1;
+            flight.frame = 0;
             PARTICLE_MOTIONS[kind.flight.type](kind.flight, u, p, v, flight);
             o *= flight.opacity;
         }
         if (v.wrap && o <= 0.003) return;
 
         let sprite = this.sprite, image = null;
-        if (kind.isImage) {
+        if (kind.frames) {
+            const frames = kind.frames[(p.img ?? 0) % kind.frames.length];
+            image = frames[Math.floor((((flight.frame % 1) + 1) % 1) * frames.length)];
+        } else if (kind.isImage) {
             image = kind.bitmaps[p.img ?? 0];
             if (!image) return;
         } else if (this.stageSprites) {
@@ -297,7 +308,7 @@ class SpriteParticle {
         }
         if (!v.wrap) {
             // Keep offscreen spawns eligible to enter, and let the whole rotated sprite clear the edge.
-            const halfW = p.w / 2 * (sprite ? sprite.canvas.width / (res * sprite.w) : 1);
+            const halfW = kind.meteor ? p.w * 0.83 : p.w / 2 * (sprite ? sprite.canvas.width / (res * sprite.w) : 1);
             const halfH = p.h / 2 * (sprite ? sprite.canvas.height / (res * sprite.h) : 1);
             const radius = (Math.abs(a) * halfW + Math.abs(c) * halfH) * v.scale;
             if (cx + radius <= 0 || cx - radius >= v.W) {
@@ -312,6 +323,10 @@ class SpriteParticle {
         ctx.setTransform(a * size, b * size, c * size, d * size, cx * res, cy * res);
         ctx.globalAlpha = p.alpha === undefined ? o : o * p.alpha;
 
+        if (kind.meteor) {
+            ctx.drawMeteor(p.w, p.h, flight, p.ph2, kind.meteor === 'comet');
+            return;
+        }
         if (this.puffFrames) {
             const speed = 0.85 + (p.ph2 ?? 0) * 0.3;
             const cycles = u * duration / kind.puffPeriod * speed + (p.ph ?? 0);
@@ -375,6 +390,7 @@ export class ParticleRenderer {
             case 'init': return this.#init(m);
             case 'resize': return this.#resize(m.layer, m.W, m.H, m.vh, m.vw);
             case 'res': return this.#setRes(m.res);
+            case 'items': return this.#replaceItems(m.from, m.added);
             case 'override': this.override = m.seconds || 0; return;
             case 'wind': this.wind?.setTarget(m.level || 0, m.gusts !== false); return;
             case 'solid-texture':
@@ -463,34 +479,54 @@ export class ParticleRenderer {
     /** Запекает спрайты в текущем res и создаёт частицы слоёв. Частица — чистая функция времени, поэтому пересборка не сбрасывает анимацию. */
     #build() {
         const { scene, res } = this;
-        const kinds = {};
-        for (const [id, spec] of Object.entries(scene.kinds)) kinds[id] = new SpriteKind(spec, res, this.images);
-        const ghostVariant = scene.ghost?.variant;
-
-        for (const layer of Object.values(this.layers)) {
-            layer.items = [];
-            layer.souls = 0;
-            layer.ctx.resetTextures();
-        }
-        for (const it of scene.items) {
-            const layer = this.layers[it.l] ?? this.layers.back;
-            if (it.t === 's') layer.items.push(new SpriteParticle(kinds[it.k], it.p));
-            else if (it.t === 'v') layer.items.push(new GhostVapor(it.n, this.ghosts, ghostVariant));
-            else if (it.t === 'g') {
-                layer.items.push(new GhostSoul(it.n, it.pos, it.head, this.ghosts, scene.ghost));
-                layer.souls++;
-            }
-        }
-        // Дальние рисуются раньше ближних (сортировка устойчива: без глубины порядок прежний)
-        for (const layer of Object.values(this.layers)) {
-            layer.ctx.setGhostTrailCapacity(layer.souls);
-            if (layer.items.some(item => item.depth)) layer.items.sort((p, q) => (p.depth ?? 0) - (q.depth ?? 0));
-        }
+        this.kinds = Object.fromEntries(Object.entries(scene.kinds).map(([id, spec]) =>
+            [id, new SpriteKind(spec, res, this.images)]));
+        this.items = [];
+        for (const layer of Object.values(this.layers)) layer.ctx.resetTextures();
+        this.#syncItems(0);
 
         // Первый кадр рисует каждый спрайт один раз почти прозрачно: текстуры уходят на видеокарту сразу, а не рывком, когда частица впервые появится
-        this.warm = Object.values(kinds).flatMap(k => k.puffs ? [k.puffs] : [...k.cache.values()]);
+        this.warm = Object.values(this.kinds).flatMap(kind => {
+            if (kind.puffs) return [kind.puffs];
+            if (kind.frames) return Array.from(new Set(kind.frames.flat()), canvas => ({ canvas }));
+            return [...kind.cache.values()];
+        });
         for (const canvas of [...this.images.values(), ...(this.ghosts?.heads ?? [])]) {
             if (canvas) this.warm.push({ canvas });
+        }
+    }
+
+    #replaceItems(from, added) {
+        this.scene.items.length = from;
+        this.scene.items.push(...added);
+        this.#syncItems(from);
+    }
+
+    #syncItems(from) {
+        const { ghost, items } = this.scene;
+        this.items.length = from;
+        for (let i = from; i < items.length; i++) {
+            const { t, k, p, n, pos, head } = items[i];
+            if (t === 's') this.items.push(new SpriteParticle(this.kinds[k], p));
+            else if (t === 'v') this.items.push(new GhostVapor(n, this.ghosts, ghost.variant));
+            else this.items.push(new GhostSoul(n, pos, head, this.ghosts, ghost));
+        }
+
+        const layers = Object.values(this.layers);
+        const previousSouls = layers.map(layer => layer.souls);
+        for (const layer of layers) {
+            layer.items = [];
+            layer.souls = 0;
+        }
+        for (const [i, item] of this.items.entries()) {
+            const { l, t } = items[i];
+            const layer = this.layers[l] ?? this.layers.back;
+            layer.items.push(item);
+            if (t === 'g') layer.souls++;
+        }
+        for (const [i, layer] of layers.entries()) {
+            if (previousSouls[i] !== layer.souls) layer.ctx.setGhostTrailCapacity(layer.souls);
+            if (layer.items.some(item => item.depth)) layer.items.sort((p, q) => (p.depth ?? 0) - (q.depth ?? 0));
         }
     }
 

@@ -1,3 +1,4 @@
+import { withPresetDefaults } from '../../scene/vn-scene-preferences.js';
 // Selected preset details, metadata editing and the embedded sequence editor.
 import { VNPresets } from '../../presets/vn-presets.js';
 import { escapeHtml as esc } from '../../../utils/text.js';
@@ -82,18 +83,24 @@ export class VNPresetsPanel {
         const panelAction = (action, icon, key, extra = '') =>
             `<button type="button" class="vn-btn vn-btn-sm ${extra} vn-panel-action" data-action="${action}" data-preset="${preset.id}"><i class="fas ${icon}"></i> ${game.i18n.localize(key)}</button>`;
         // A sequence is launched, not loaded into the form; its content is edited step by step instead
-        const launchAction = panelAction('launch', 'fa-play', 'vn.dialog.presetActionLaunch', 'vn-btn-accent vn-panel-action--launch');
+        const original = preset.steps?.[0] ?? preset;
+        const effective = withPresetDefaults(original);
+        const overrides = Object.keys(effective).filter(k => JSON.stringify(original[k]) !== JSON.stringify(effective[k]));
+        const changes = overrides.length ? `<details class="vn-override-info"><summary>${game.i18n.localize('vn.dialog.overridden')}</summary>
+            ${overrides.map(k => `<div><b>${esc(k)}</b> ${esc(JSON.stringify(original[k]) ?? '—')} → ${esc(JSON.stringify(effective[k]) ?? '—')}</div>`).join('')}</details>` : '';
+        const launchAction = changes + panelAction('launch', 'fa-play', 'vn.dialog.presetActionLaunch', 'vn-btn-accent vn-panel-action--launch');
         const primaryActions = isSequence
-            ? launchAction
-            : launchAction + panelAction('load', 'fa-upload', 'vn.dialog.presetActionLoad') + panelAction('update', 'fa-arrows-rotate', 'vn.dialog.presetActionUpdate');
+            ? ''
+            : launchAction + panelAction('preview', 'fa-eye-slash', 'vn.sequence.preview') + panelAction('load', 'fa-upload', 'vn.dialog.presetActionLoad') + panelAction('update', 'fa-arrows-rotate', 'vn.dialog.presetActionUpdate');
         const optionsHtml = isSequence ? this.sequenceEditor.optionsHtml(preset) : '';
         const stepsHtml = isSequence ? this.sequenceEditor.stepsHtml(preset) : '';
 
-        const nameAndActions = `
+        const nameField = `
                 <div class="vn-panel-section">
                     <label class="vn-panel-label">${game.i18n.localize('vn.dialog.panelLabelName')}</label>
                     <input type="text" class="vn-panel-name-input" value="${esc(preset.name)}" autocomplete="off" spellcheck="false">
-                </div>
+                </div>`;
+        const actions = `
                 <div class="vn-panel-section">
                     <div class="vn-panel-actions${isSequence ? ' vn-panel-actions--compact' : ''}">
                         ${primaryActions}
@@ -131,10 +138,17 @@ export class VNPresetsPanel {
                     <div class="vn-panel-tag-dropdown">${suggestHtml}</div>
                 </div>`;
 
-        // Same panel width as a regular preset; a composite one just scrolls further down (options, then the steps)
+        const expanded = sameBody?.querySelector('.vn-seqed-defaults')?.open;
         const body = isSequence
-            ? `<div class="vn-panel-body">${nameAndActions}${optionsHtml}<hr class="vn-panel-section-divider">${stepsHtml}${infoAndTags}</div>`
-            : `<div class="vn-panel-body">${nameAndActions}${infoAndTags}</div>`;
+            ? `<div class="vn-panel-body">
+                ${nameField}
+                ${preset.steps?.length ? `<div class="vn-panel-actions vn-seqed-launch">${launchAction}${panelAction('preview', 'fa-eye-slash', 'vn.sequence.preview')}</div>` : ''}
+                <details class="vn-seqed-defaults"${expanded ? ' open' : ''}>
+                    <summary><i class="fas fa-sliders"></i> ${game.i18n.localize('vn.sequence.stepOptions')}</summary>
+                    ${optionsHtml}
+                </details>
+                ${stepsHtml}${actions}${infoAndTags}</div>`
+            : `<div class="vn-panel-body">${nameField}${actions}${infoAndTags}</div>`;
 
         panel.innerHTML = `
             <div class="vn-panel-header--preset-detail">

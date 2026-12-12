@@ -51,6 +51,9 @@
     "control": {
       "queueLabel": "Player Queue",
       "vnSceneLabel": "Dialog Scene"
+    },
+    "widget": {
+      "gmActions": "Left-click to announce in chat, right-click to remove silently"
     }
   },
   "settings": {
@@ -261,7 +264,8 @@
       "sizeDecrease": "Smaller",
       "sizeReset": "Reset",
       "sizeIncrease": "Larger",
-      "sizeSettings": "Settings"
+      "sizeSettings": "Settings",
+      "editOverlays": "Arrange overlays (V toggles the selected item’s visibility)"
     },
     "help": {
       "btnTitle": "Scene controls help",
@@ -282,7 +286,16 @@
       "k_close": "×",
       "d_close": "close scene",
       "k_chat": "Chat",
-      "d_chat": "embedded scene chat"
+      "d_chat": "embedded scene chat",
+      "overlays": {
+        "title": "Arranging overlays",
+        "enable": "Turn on Arrange overlays in the GM toolbar.",
+        "shiftWheel": "Shift+Wheel",
+        "scale": "Resize. You can also drag the selection handle.",
+        "rotate": "Rotate the selected item.",
+        "visibility": "Hide or show the selected item.",
+        "remove": "Remove the selected item."
+      }
     },
     "queue": {
       "title": "Queue",
@@ -358,7 +371,20 @@
         "dream": "Dream orbs",
         "ether": "Ethereal orbs",
         "ghostVortex": "Distant vortex",
-        "ghostVortexCenter": "Inside the vortex"
+        "ghostVortexCenter": "Inside the vortex",
+        "fish": "Fish",
+        "midges": "Midges",
+        "mosquitoes": "Mosquitoes",
+        "flies": "Flies",
+        "swords": "Swords",
+        "arrows": "Arrows",
+        "spears": "Spears",
+        "daggers": "Daggers",
+        "axes": "Axes",
+        "commonClover": "Common",
+        "magicClover": "Magic",
+        "standardCards": "Standard deck",
+        "customDeck": "Custom deck"
       },
       "visualVariants": {
         "classic": "Classic",
@@ -387,6 +413,9 @@
         "warmSepia": "Warm sepia",
         "heavyMemory": "Heavy memory",
         "fadedFrame": "Faded frame",
+        "filmReel": "Film reel",
+        "silentFilm": "Silent film",
+        "damagedFilm": "Damaged",
         "cyberpunk": "Cyberpunk",
         "club": "Club",
         "wetStreets": "Wet streets",
@@ -427,7 +456,16 @@
         "astralPlane": "Astral Plane",
         "shadowPlane": "Shadow Plane",
         "feyPlane": "Fey Plane",
-        "deepEtherealPlane": "Deep Ethereal"
+        "deepEtherealPlane": "Deep Ethereal",
+        "tvTube": "CRT tube",
+        "tvMono": "Black and white",
+        "tvWeak": "Weak signal",
+        "goldenHour": "Golden Hour",
+        "anamorphic": "Anamorphic",
+        "noonSun": "Noon Sun",
+        "necroticMist": "Necrotic mist",
+        "blackFlame": "Black flame",
+        "ritualCircle": "Ritual circle"
       },
       "groups": {
         "basic": "Basic",
@@ -467,7 +505,12 @@
         "leaves": "Falling leaves",
         "fluff": "Fluff and pollen",
         "smoke": "Smoke and steam",
-        "meteors": "Shooting stars"
+        "meteors": "Shooting stars",
+        "animals": "Animals",
+        "insects": "Insects",
+        "weapons": "Weapons",
+        "clover": "Clover",
+        "cards": "Playing cards"
       },
       "visual": {
         "none": "Off",
@@ -501,6 +544,7 @@
         "memory": "🕰️ Memory",
         "neon": "🌃 Neon / cyberpunk",
         "vhs": "📼 VHS",
+        "oldFilm": "🎞️ Old film",
         "fog": "🌫️ Fog",
         "drunk": "🍺 Drunkenness",
         "cubes": "🧱 Cube wall",
@@ -536,7 +580,11 @@
         "heavenlyPath": "Heavenly Path",
         "spaceRupture": "Space Rupture",
         "backlight": "Backlight Burst",
-        "planes": "Planes"
+        "planes": "Planes",
+        "oldTv": "📺 Old TV",
+        "peephole": "🚪 Peephole",
+        "lensFlare": "Lens Flare",
+        "sorceryFamily": "🕯️ Dark sorcery"
       },
       "searchPlaceholder": "Search effects…",
       "visualAngle": "Effect angle",
@@ -547,7 +595,9 @@
         "classic": "Classic",
         "flutter": "Flutter",
         "float": "Float",
-        "fall": "Fall"
+        "fall": "Fall",
+        "hover": "Hover",
+        "volley": "Volley"
       },
       "particleSettingsScope": {
         "general": "General",
@@ -582,21 +632,85 @@
         "cosmicLightRemaining": "Remaining Star Field",
         "voidBreachLimit": "Max. open breaches",
         "astralParallax": "Mouse parallax",
-        "flashlightWidth": "Beam width"
+        "flashlightWidth": "Beam width",
+        "ruptureOffset": "Vertical Offset",
+        "ruptureTilt": "Cut Angle",
+        "stormLightning": "Lightning bolts",
+        "stormFlashRate": "Flash frequency",
+        "stormBoltSize": "Bolt size",
+        "oldTvFrame": "TV cabinet",
+        "tvFrameNone": "No cabinet",
+        "tvFrameWood": "Wood, 1970s",
+        "tvFramePlastic": "Plastic, 1980s",
+        "vhsInterface": "PLAY label",
+        "vhsNightInterface": "Viewfinder and camera labels",
+        "vhsChewedInterface": "TRACKING label",
+        "lensFlareX": "Sun horizontal position",
+        "lensFlareY": "Sun vertical position"
       },
       "visualSettingsScope": {
         "general": "General",
         "effect": "For this effect"
       },
       "flashlightSource": "Flashlight position",
-      "flashlightSourceHint": "Moves the flashlight along the edge of the screen. 0° is top centre and 45° is top right."
+      "flashlightSourceHint": "Moves the flashlight along the edge of the screen. 0° is top centre and 45° is top right.",
+      "particleView": {
+        "label": "View",
+        "side": "Side",
+        "top": "Top-down"
+      },
+      "particleSpecies": {
+        "label": "Breed",
+        "koi": "Koi",
+        "goldfish": "Goldfish",
+        "minnows": "Minnows",
+        "tropical": "Tropical"
+      },
+      "particleQuality": {
+        "label": "Grade",
+        "common": "Common",
+        "magic": "Magic",
+        "legendary": "Legendary"
+      },
+      "particleSpin": {
+        "label": "Spin",
+        "on": "On",
+        "off": "Off"
+      },
+      "particleAngle": {
+        "label": "Direction"
+      },
+      "particleTumble": {
+        "label": "Tumble",
+        "off": "Off",
+        "on": "On"
+      },
+      "particleLeaflets": {
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "label": "Number of leaflets"
+      },
+      "particleDeck": {
+        "label": "World deck",
+        "choose": "Choose a deck",
+        "empty": "No world decks available"
+      }
     },
     "sounds": {
-      "header": "Sounds",
-      "buttonTitle": "Scene sounds",
+      "header": "Music and sounds",
+      "buttonTitle": "Scene music and sounds",
       "untitled": "Untitled",
       "empty": "No sounds",
-      "trackNotFound": "Track not found"
+      "trackNotFound": "Track not found",
+      "play": "Play",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop and rewind",
+      "seek": "Playback position",
+      "private": "GM only · local audio controls",
+      "music": "Music",
+      "cues": "Sounds"
     },
     "bg": {
       "header": "Scene background",
@@ -621,7 +735,7 @@
       "currentClear": "Clear background",
       "outsideFolder": "outside the backgrounds folder",
       "pathPlaceholder": "Path to an image or video...",
-      "pickFolder": "Choose folder",
+      "pickFolder": "Library folder",
       "pickFolderTitle": "Choose a folder with images",
       "resetFolderTitle": "Restore the default folder",
       "back": "Back",
@@ -659,7 +773,10 @@
       "particleSolidTextureHint": "Makes the texture solid. Layer opacity and particle fades still apply.",
       "visualForeground": "Over portraits and particles",
       "visualForegroundHint": "Places scene effect layers over portraits and particles so light and textures blend over them.",
-      "visualColor": "Effect color"
+      "visualColor": "Effect color",
+      "pickFile": "Choose file…",
+      "openFolder": "Open folder",
+      "recent": "Recent backgrounds"
     },
     "io": {
       "loadError": "Failed to load presets from {moduleId}: {msg}",
@@ -677,6 +794,7 @@
       "stone": "Stone",
       "xray": "X-ray",
       "memory": "Memory",
+      "old_film": "Old Film",
       "dream": "Dream",
       "noir": "Noir",
       "neon": "Neon",
@@ -697,6 +815,7 @@
         "frozen": "Frozen",
         "mossy": "Mossy",
         "polished": "Polished",
+        "cracked": "Cracked",
         "terminal": "Terminal",
         "stable": "Stable",
         "smoke": "Smoky",
@@ -804,13 +923,13 @@
       "sortAZ": "A→Z",
       "sortZA": "Z→A",
       "deleteAllPresetsTitle": "Delete all presets",
-      "deleteAllPresetsConfirm": "Delete all <strong>{count}</strong> presets? This cannot be undone.",
+      "deleteAllPresetsConfirm": "Delete all presets in every folder, including those hidden by filters (<strong>{count}</strong>)? This cannot be undone.",
       "savedPresetsHeader": "Saved presets",
       "regenAllTitle": "Regenerate all presets (thumbnails, portraits, etc.)",
       "regenGroupTitle": "Regenerate group \"{label}\"",
       "deleteGroupTitle": "Delete group \"{label}\"",
       "deleteGroupDialogTitle": "Delete group",
-      "deleteGroupConfirm": "Delete all <strong>{count}</strong> presets in group \"<strong>{label}</strong>\"? This cannot be undone.",
+      "deleteGroupConfirm": "Presets to delete from “<strong>{label}</strong>” (<strong>{count}</strong>). This cannot be undone.",
       "deleteTagGlobalTitle": "Delete tag",
       "deleteTagGlobalConfirm": "Remove tag \"<strong>{tag}</strong>\" from all presets? This cannot be undone.",
       "presetCreatedUpdated": "Created: {created} · Updated: {updated}",
@@ -819,8 +938,8 @@
       "presetRegenerated": "Regenerated {count} presets",
       "presetRegeneratedOne": "Preset regenerated",
       "presetActionLaunch": "Launch scene",
-      "presetActionLoad": "Load into dialog",
-      "presetActionUpdate": "Update from dialog",
+      "presetActionLoad": "Open in editor",
+      "presetActionUpdate": "Save editor scene to preset",
       "presetActionRegen": "Regenerate preset",
       "presetActionMacro": "Generate macro",
       "presetActionTags": "Tags",
@@ -846,8 +965,8 @@
       "soundCuesLabel": "Scene sounds",
       "soundCuesHint": "Tracks the GM can trigger right from the scene (toolbar button).",
       "cueLabelPlaceholder": "Name...",
-      "musicLabel": "Scene music",
-      "clearMusic": "Remove music",
+      "musicLabel": "Automatic audio",
+      "clearMusic": "Remove track",
       "portraitSizeTitle": "Portrait size",
       "scaleLabel": "Scale",
       "tabCharacters": "Characters",
@@ -913,7 +1032,7 @@
       "ioGroupFolders": "By folder",
       "ioNoFolder": "No folder",
       "pickFromPlaylist": "Pick from playlist",
-      "pickSoundTitle": "Pick a track",
+      "pickSoundTitle": "Choose tracks",
       "pickSoundConfirm": "Select",
       "pickSoundNoPlaylists": "No playlists with tracks",
       "pickSoundSearch": "Search tracks and playlists…",
@@ -980,12 +1099,12 @@
       "ioExportTarget": "Export target",
       "ioStepSource": "Where to import from",
       "ioStepPresets": "Choose presets",
-      "ioImportEmpty": "Pick a source above and press “Load” — its presets will appear here.",
+      "ioImportEmpty": "Choose a JSON file or load a set from a module or the library.",
       "poolTabTokens": "Tokens",
       "poolTabFavorites": "Favorites",
       "btnBackgroundOnlyHint": "Start the scene with the background only, no characters",
       "btnRemoveCharactersHint": "Remove every character from the scene; background and effects stay",
-      "musicHint": "Background track: plays while the scene is open.",
+      "musicHint": "Volume starts at the playlist level and can be adjusted independently. Scene loops pause playing Foundry tracks until the last loop stops.",
       "cuesEmptyTitle": "No sounds yet",
       "cueMissing": "track not found",
       "presetLaunchShort": "Launch",
@@ -995,7 +1114,46 @@
       "presetActionDuplicate": "Duplicate",
       "presetActionDuplicateTitle": "Make a copy of this preset (a composite one with all its steps)",
       "presetCopyName": "{name} (copy)",
-      "presetDuplicated": "Copy created: “{name}”"
+      "presetDuplicated": "Copy created: “{name}”",
+      "tabOverlays": "Overlays",
+      "maximize": "Maximize window",
+      "restoreSize": "Restore window size",
+      "musicPlayback": "Playback mode",
+      "musicLoop": "Loop",
+      "musicOnce": "Once",
+      "layerVolume": "Scene track volume",
+      "castHint": "Drag an actor from the Foundry sidebar",
+      "unstar": "Remove from favorites",
+      "castOff": "Remove from scene",
+      "matches": "Matches",
+      "whole": "Whole group",
+      "allFolders": "All folders",
+      "ioJsonFile": "JSON file",
+      "ioAdventureModule": "Adventure module",
+      "ioFileLinks": "JSON contains links to resources. Transfer images, tracks and Foundry documents separately.",
+      "ioDownloadCount": "Download JSON ({count})",
+      "ioSummary": "{name} · {total} total · Selected {fresh} new, {dupes} matching IDs",
+      "ioReplaceCollection": "Replace the entire collection",
+      "ioReplaceHint": "Replace all world presets with the selected file entries. You can download a backup before replacing.",
+      "ioReviewReplace": "Review replacement…",
+      "ioReplaceSummary": "Of {total} current presets, {retained} IDs will remain with their contents overwritten. {removed} will be deleted. The resulting collection will contain {final} presets.",
+      "ioCollectionChanged": "The collection changed. Review your selection and try again.",
+      "ioBackup": "Back up and exit",
+      "ioChecking": "Checking…",
+      "ioMissing": "Unavailable resources ({count})",
+      "ioUnchecked": "Could not verify ({count})",
+      "ioImportSummary": "{fresh} new presets, {dupes} matching IDs.",
+      "ioWithOverwrite": "Include overwrites ({count})",
+      "ioImportError": "Import failed. {msg}",
+      "organize": "Move or add tags",
+      "keepFolder": "Keep current folders",
+      "addTags": "Add tags separated by commas",
+      "overridden": "My overrides apply",
+      "larger": "Enlarge portrait",
+      "smaller": "Shrink portrait",
+      "resumeLayer": "Resume on launch",
+      "pickCount": "Selected",
+      "publicAudience": "Everyone"
     },
     "folders": {
       "modeScenes": "By scene",
@@ -1048,7 +1206,7 @@
       "captionPlaceholder": "Text at the bottom of the screen (optional)",
       "autoAdvance": "Auto-advance, sec",
       "autoAdvanceHint": "Seconds before moving to the next step by itself. 0 means manual only",
-      "musicHint": "The step's music comes from the form. If a step has none, the previous music keeps playing.",
+      "musicHint": "Tracks come from the form. An empty step inherits the background tracks from earlier steps.",
       "secShort": "s",
       "metaCharacters": "Characters",
       "metaMusic": "Has its own music",
@@ -1070,7 +1228,7 @@
       "preloadHint": "After launch the images of every step are quietly loaded for the GM and the players, so switching does not stutter",
       "transitionDefault": "Same as the composite",
       "transitionIn": "Transition into step",
-      "transitionInHint": "How the background changes when moving to this step",
+      "transitionInHint": "Animation when moving to this step",
       "transitions": {
         "dissolve": "Dissolve",
         "zoom": "Zoom",
@@ -1093,7 +1251,7 @@
       "stepPlay": "Launch from this step",
       "inheritActors": "Keep the previous step's characters",
       "inheritActorsHint": "Only works if this step has no characters of its own: then the whole cast of the previous step is used, with its positions and settings",
-      "editBanner": "Editing step {n} of \"{name}\": change the scene, then save",
+      "editBanner": "Step {n} of “{name}”",
       "editSave": "Save to step",
       "editCancel": "Cancel editing",
       "editLost": "The step was not found — it may have been deleted",
@@ -1103,7 +1261,38 @@
       "btnEffectTestTitle": "Create a composite preset with every effect",
       "effectTestFailed": "Could not create the effect test preset",
       "testParticle": "Particles · {effect}",
-      "testVisual": "Scene effect · {effect}"
+      "testVisual": "Scene effect · {effect}",
+      "detached": "The current step was deleted. The scene is still running and is no longer linked to the preset.",
+      "conflict": "The preset has changed. Reopen it before saving.",
+      "editCurrent": "Edit current step",
+      "editText": "Caption and timing",
+      "insertLive": "Insert scene as next step",
+      "applyCurrent": "Apply step to scene",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "fromPreset": "From preset",
+      "chooseSource": "Choose a preset to copy",
+      "saved": "Saved",
+      "searchSteps": "Search by name or caption",
+      "inheritedCast": "Characters from step {n}",
+      "ownCast": "This step has its own characters. Remove them in the editor to use the characters from the previous step.",
+      "inheritedMusic": "Music from step {n}",
+      "onlySequences": "Composite presets only",
+      "undoSave": "Undo step save",
+      "pauseEdit": "Auto-advance is paused for editing. Resume it from the control bar.",
+      "preview": "Rehearsal",
+      "pending": "Preset changes are not yet visible on stage",
+      "stepOptions": "Playback settings",
+      "saveNext": "Save and go to next step",
+      "silence": "Silence",
+      "musicMode": "Step music",
+      "continueMusic": "Continue background music",
+      "ownMusic": "Tracks from editor",
+      "discard": "Discard step edits and continue?",
+      "autosave": "Autosave",
+      "noTracks": "Add tracks on the Music tab first.",
+      "replacePending": "The preset has changes that are not on stage yet. Replace them with the live scene?",
+      "savePrev": "Save and edit previous step"
     },
     "scenePresets": {
       "title": "Scene dialogs: {scene}",
@@ -1219,7 +1408,11 @@
       "types": {
         "fade": "Fade out",
         "teleport": "Teleport",
-        "burn": "Incinerate"
+        "burn": "Incinerate",
+        "rift": "Rift",
+        "ash": "Crumble to ash",
+        "shadow": "Dissolve into shadow",
+        "freeze": "Freeze"
       }
     },
     "frame": {
@@ -1253,7 +1446,154 @@
       "reset": "Reset frame settings",
       "resetFraming": "Reset framing",
       "tintColor": "Tint color",
-      "tintStrength": "Tint strength"
+      "tintStrength": "Tint strength",
+      "previewNote": "Preview uses window proportions. Player defaults depend on local camera settings and lite mode."
+    },
+    "overlay": {
+      "library": {
+        "title": "Ready-made",
+        "prison-bars": "Prison bars",
+        "porthole": "Porthole",
+        "tape-hazard": "Hazard tape",
+        "tape-sealed": "Sealed tape",
+        "binocular-view": "Binoculars",
+        "film-frame": "Film frame",
+        "jungle-foliage": "Jungle foliage",
+        "cobwebs": "Cobwebs",
+        "frost-corners": "Frost corners",
+        "smoke": "Smoke and fog",
+        "light-leak": "Film light leak",
+        "dust-scratches": "Dust and scratches",
+        "grunge-edges": "Grunge edges",
+        "chain": "Rusty chain",
+        "barbed-wire": "Barbed wire",
+        "rope-knot": "Rope with a knot",
+        "wax-seal": "Wax seal",
+        "pinned-note": "Pinned note",
+        "claw-marks": "Claw marks",
+        "groups": {
+          "frames": "Frames and masks",
+          "textures": "Full-frame textures",
+          "strips": "Strips and chains",
+          "items": "Items"
+        },
+        "cracked-glass": "Cracked glass",
+        "torn-parchment": "Torn parchment",
+        "rain-on-glass": "Rain on glass",
+        "water-caustics": "Underwater caustics",
+        "thorn-vines": "Thorn vines",
+        "arcane-sigil": "Arcane sigil",
+        "velvet-curtains": "Velvet curtains",
+        "blinds-shadows": "Shadows through blinds",
+        "festival-pennants": "Festival pennants",
+        "ghost-handprint": "Ghostly handprint"
+      },
+      "custom": "Your own file…",
+      "sceneTitle": "On stage: overlays {count}/{max}, lights {lights}/{maxLights}",
+      "empty": "Nothing here yet. Click a preset or drag it onto the frame.",
+      "stageHint": "Drag items around the stage. Gray silhouettes mark the portraits.",
+      "layer": "Layer",
+      "layers": {
+        "back": "Behind portraits",
+        "front": "In front of portraits"
+      },
+      "fit": "Placement",
+      "fits": {
+        "free": "Free",
+        "cover": "Full frame"
+      },
+      "width": "Size",
+      "rotation": "Rotation",
+      "opacity": "Opacity",
+      "blend": "Blend",
+      "blends": {
+        "normal": "Normal",
+        "multiply": "Multiply",
+        "screen": "Screen",
+        "overlay": "Overlay",
+        "soft-light": "Soft light"
+      },
+      "flip": "Flip horizontally",
+      "remove": "Remove from scene",
+      "limit": "You can place up to {max} images and text items.",
+      "up": "Move up (over the others)",
+      "down": "Move down",
+      "editEmpty": "Add overlays on the Overlays tab first.",
+      "lights": {
+        "title": "Light sources",
+        "sun": "Sun",
+        "moon": "Moon",
+        "lamp": "Shaded lamp",
+        "spotlight": "Spotlight",
+        "candle": "Candle",
+        "custom": "Custom light",
+        "limit": "You can place up to {max} lights.",
+        "shadow": "Darkness",
+        "beacon": "Beacon"
+      },
+      "color": "Colour",
+      "intensity": "Brightness",
+      "softness": "Edge softness",
+      "core": "Bright core",
+      "shade": "Darkness around",
+      "flicker": "Flicker",
+      "mode": "Light",
+      "modes": {
+        "add": "Clean",
+        "mix": "Mixed",
+        "dark": "Dark"
+      },
+      "add": "Add to scene",
+      "name": "Name",
+      "text": "Text",
+      "visibility": "Visibility",
+      "hide": "Hide",
+      "show": "Show",
+      "angle": "Beam angle",
+      "animation": "Animation",
+      "speed": "Speed",
+      "amount": "Animation strength",
+      "animations": {
+        "none": "None",
+        "pulse": "Pulse",
+        "flame": "Flame",
+        "wave": "Waves",
+        "chroma": "Colour cycle",
+        "sweep": "Sweep",
+        "mist": "Mist",
+        "rays": "Rays"
+      }
+    },
+    "portraitSettings": {
+      "effects": "Effects",
+      "reset": "Reset",
+      "color": "Effect color",
+      "strength": "Tint strength",
+      "hint": "Color applies to all effects on this portrait. At 0% each keeps its original palette.",
+      "x": "Horizontal offset",
+      "y": "Vertical offset",
+      "size": "Size",
+      "speed": "Speed",
+      "scan": "Scanlines",
+      "aura": "Glow",
+      "lift": "Float height",
+      "split": "Channel shift",
+      "frost": "Frost",
+      "shine": "Shine",
+      "relief": "Relief",
+      "rim": "Edge brightness",
+      "exposure": "Exposure",
+      "sepia": "Sepia",
+      "grain": "Grain",
+      "haze": "Bloom",
+      "contrast": "Contrast",
+      "width": "Outline width",
+      "opacity": "Opacity",
+      "shake": "Shake",
+      "smoke": "Smoke density",
+      "sway": "Sway",
+      "thread": "Thread width",
+      "hatch": "Hatch density"
     }
   },
   "settingsApp": {
@@ -1264,11 +1604,11 @@
         "desc": "The floating queue window on your screen"
       },
       "sounds": {
-        "title": "Sounds",
+        "title": "Queue sounds",
         "desc": "Alerts when someone raises a hand. This computer only"
       },
       "camera": {
-        "title": "Dialogue scenes",
+        "title": "Camera and editor",
         "desc": "Camera, parallax, and the scene editor on this computer"
       },
       "look": {
@@ -1280,8 +1620,8 @@
         "desc": "Lighten dialog scenes on a weak computer. This computer only"
       },
       "sceneDefaults": {
-        "title": "New scenes",
-        "desc": "Set the defaults for new dialogue scenes in this world."
+        "title": "My scene defaults",
+        "desc": "Your GM profile in this world. Click Save defaults in the editor."
       }
     },
     "groups": {
@@ -1295,7 +1635,7 @@
       "sceneEditor": "Scene editor",
       "nameplateMemory": "Remember nameplate styles"
     },
-    "autosave": "Changes are saved immediately",
+    "autosave": "Autosave except in the scene defaults editor",
     "saved": "Saved",
     "saveFailed": "Could not save the setting. See the browser console",
     "reset": "Reset",

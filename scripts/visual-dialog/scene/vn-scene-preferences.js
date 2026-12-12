@@ -9,7 +9,7 @@ export const OVERRIDE_PRESET_DEFAULTS = 'overridePresetsWithSceneDefaults';
 const DEFAULTS = 'vnSceneDefaults';
 const CAST = [...STAGE_FIELDS, 'presetActors'];
 const EDITOR_FIELDS = Object.keys(SCENE_FIELDS).filter(key =>
-    !['portraitScale', 'speakers', 'caption', 'captionStyle'].includes(key));
+    !['portraitScale', 'speakers', 'caption', 'captionStyle', 'overlays', 'lights'].includes(key));
 
 export function registerScenePreferences() {
     const key = OVERRIDE_PRESET_DEFAULTS;
@@ -34,6 +34,7 @@ function sceneOverrides(source) {
     const cast = {};
     for (const key of EDITOR_FIELDS) {
         const value = source?.[key];
+        if (key === 'musicTracks' && Array.isArray(value) && !value.length) continue;
         const field = SCENE_FIELDS[key];
         if (!field.check(value)
             || (key === 'particleEffect' && !isSupportedParticleEffect(value))
@@ -64,6 +65,7 @@ export function withPresetDefaults(payload) {
     const defaults = customSceneDefaults();
     if (!Object.keys(defaults).length) return payload;
     const result = { ...payload, ...defaults };
+    if (defaults.musicUuid && !defaults.musicTracks) result.musicTracks = null;
     if (defaults.frame) result.frame = { ...payload.frame, ...defaults.frame };
     if (defaults.particleEffectSettings) {
         result.particleEffectSettings = { ...payload.particleEffectSettings, ...defaults.particleEffectSettings };

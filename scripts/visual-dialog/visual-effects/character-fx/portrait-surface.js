@@ -1,12 +1,17 @@
 import { CanvasSource, Container, Mesh, MeshGeometry, RenderTexture, Shader, Sprite, Texture, WebGLRenderer } from '../../../../assets/vendor/pixi-8.23.0/pixi.min.mjs';
 import { teleportEntranceFragment, riftEntranceFragment } from './portrait-entrance-shaders.js';
-import { teleportExitFragment, burnExitFragment } from './portrait-exit-shaders.js';
+import { teleportExitFragment, burnExitFragment, riftExitFragment, ashExitFragment, shadowExitFragment,
+    freezeExitFragment } from './portrait-exit-shaders.js';
 
 const transitionFragments = {
     teleport: teleportEntranceFragment,
     rift: riftEntranceFragment,
     'teleport-out': teleportExitFragment,
     'burn-out': burnExitFragment,
+    'rift-out': riftExitFragment,
+    'ash-out': ashExitFragment,
+    'shadow-out': shadowExitFragment,
+    'freeze-out': freezeExitFragment,
 };
 
 const transitionVertex = `#version 300 es

@@ -1,6 +1,5 @@
-#vn-scene-overlay .vn-portrait-remove {
+#vn-scene-overlay .vn-portrait-control {
     position: absolute;
-    inset-inline-end: 5%;
     inset-block-start: max(7px, 3%);
     z-index: 24;
     display: grid;
@@ -19,21 +18,24 @@
     transition: opacity .16s ease, background-color .16s ease;
 }
 
-#vn-scene-overlay .vn-character:not(.vn-exiting):is(:hover, :focus-within) .vn-portrait-remove {
+#vn-scene-overlay .vn-character:not(.vn-exiting):is(:hover, :focus-within, :has(> .vn-portrait-fx[aria-expanded="true"])) .vn-portrait-control {
     opacity: 1;
     pointer-events: auto;
 }
 
-#vn-scene-overlay .vn-portrait-remove:is(:hover, :focus-visible) { background: #594031; }
-#vn-scene-overlay .vn-portrait-remove:focus-visible { outline: 2px solid #ffe3a6; outline-offset: 2px; }
-#vn-scene-overlay .vn-exiting .vn-portrait-remove { visibility: hidden; }
+#vn-scene-overlay .vn-portrait-control:is(:hover, :focus-visible) { background: #594031; }
+#vn-scene-overlay .vn-portrait-control:focus-visible { outline: 2px solid #ffe3a6; outline-offset: 2px; }
+#vn-scene-overlay .vn-exiting .vn-portrait-control { visibility: hidden; }
 
 @media (hover: none) {
-    #vn-scene-overlay .vn-character:not(.vn-exiting) .vn-portrait-remove {
+    #vn-scene-overlay .vn-character:not(.vn-exiting) .vn-portrait-control {
         opacity: 1;
         pointer-events: auto;
     }
 }
+
+#vn-scene-overlay .vn-portrait-fx { inset-inline-start: 5%; }
+#vn-scene-overlay .vn-portrait-remove { inset-inline-end: 5%; }
 
 .vn-portrait-exit-dialog .form-footer {
     display: grid;
@@ -46,7 +48,8 @@
     animation: vnExitFade var(--vn-tr-ms) ease-in both;
 }
 
-#vn-scene-overlay .vn-character:is(.vn-exiting-fade, .vn-exiting-teleport, .vn-exiting-burn)
+#vn-scene-overlay .vn-character:is(.vn-exiting-fade, .vn-exiting-teleport, .vn-exiting-burn, .vn-exiting-rift,
+    .vn-exiting-ash, .vn-exiting-shadow, .vn-exiting-freeze)
     > :is(.vn-speaking-indicator, .vn-queue-mark, .vn-character-nameplate, .vn-character-glow) {
     animation: vnExitFade min(280ms, var(--vn-tr-ms)) ease-in both;
 }
@@ -54,7 +57,8 @@
 @keyframes vnExitFade { to { opacity: 0; visibility: hidden; } }
 
 /* The fallback covers hidden portraits, animated images and clients without WebGL. */
-.vn-character:is(.vn-exiting-teleport, .vn-exiting-burn) > .vn-character-fx:not([data-portrait-exit-frame]) {
+.vn-character:is(.vn-exiting-teleport, .vn-exiting-burn, .vn-exiting-rift, .vn-exiting-ash, .vn-exiting-shadow,
+    .vn-exiting-freeze) > .vn-character-fx:not([data-portrait-exit-frame]) {
     animation: vnExitFallback var(--vn-tr-ms) both;
 }
 

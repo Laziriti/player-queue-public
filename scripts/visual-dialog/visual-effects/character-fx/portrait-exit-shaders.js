@@ -1,4 +1,9 @@
-import { portraitTransitionSource } from './portrait-entrance-shaders.js';
+import { portraitTransitionSource, riftTearSource } from './portrait-entrance-shaders.js';
+
+// The tear of the rift entrance played backwards: the figure walks into it and the lips close.
+export const riftExitFragment = portraitTransitionSource + riftTearSource + `
+    vec4 transition(vec2 p, float halfWidth, float t) { return rift(p, halfWidth, 1.0 - t); }
+`;
 
 export const teleportExitFragment = portraitTransitionSource + `
     const vec3 ice = vec3(.64, .94, 1.0);
@@ -149,5 +154,227 @@ export const burnExitFragment = portraitTransitionSource + `
         float wisps = smoothstep(.23, .81, noise(p * vec2(16.0, 6.0) + vec2(-t, t * 6.0)));
         vec4 air = paint(smokeGray, soot * wisps * power * .46);
         return over(cinders(p, wave, t, power), over(flames, over(figure, air)));
+    }
+`;
+
+export const ashExitFragment = portraitTransitionSource + `
+    const vec3 bone = vec3(.82, .79, .74);
+    const vec3 soot = vec3(.20, .19, .19);
+    const vec2 gust = vec2(.90, -.44);
+
+    // The crumbling front starts at the top left and follows the gust, with noise breaking up the line.
+    float ashStart(vec2 p, float halfWidth) {
+        float across = clamp(.5 + p.x / max(halfWidth * 2.0, .24), 0.0, 1.0);
+        float order = across * .62 + clamp(p.y, 0.0, 1.0) * .26
+            + noise(p * vec2(11.0, 8.0)) * .12 + hash(floor(p / .011)) * .10;
+        return .04 + order * .50;
+    }
+
+    vec4 grains(vec2 p, float halfWidth, float t, float power) {
+        vec4 flying = vec4(0.0);
+        for (int i = 0; i < 3; i++) {
+            float band = float(i);
+            float density = 34.0 + band * 14.0;
+            vec2 flow = gust * t * (.42 + band * .30);
+            vec2 id = floor((p - flow) * density);
+            float seed = hash(id + band * 17.3);
+            vec2 center = (id + .2 + .6 * vec2(hash(id + 3.1), hash(id - 8.7))) / density + flow;
+            vec2 source = center - gust * (.04 + seed * (.20 + band * .08));
+            vec4 origin = portrait(source);
+            float since = t - ashStart(source, halfWidth);
+            float emit = smoothstep(.0, .05, since) * (1.0 - smoothstep(.18, .36, since));
+            vec2 d = p - center;
+            float r = length(vec2(dot(d, gust) * .5, dot(d, vec2(-gust.y, gust.x)) * 1.4));
+            float flake = hair(r, .0014 + seed * .0030) + halo(r, 160.0) * .26;
+            vec3 hue = origin.rgb / max(origin.a, .05);
+            vec3 tone = mix(mix(soot, bone, hash(id + 5.5)), hue * .6 + .2, .22);
+            float alpha = flake * emit * smoothstep(.05, .5, origin.a) * smoothstep(.30, .70, seed) * power;
+            flying = over(paint(tone, alpha), flying);
+        }
+        return flying;
+    }
+
+    vec4 transition(vec2 p, float halfWidth, float t) {
+        vec4 figure = litPortrait(p);
+        float power = 1.0 - smoothstep(.90, 1.0, t);
+        float k = clamp((t - ashStart(p, halfWidth)) / .22, 0.0, 1.0);
+        float grain = hash(floor(p / .0036)) * .80 + .08;
+        float material = 1.0 - smoothstep(grain - .05, grain + .05, k);
+        float luma = dot(figure.rgb, vec3(.30, .59, .11));
+        figure.rgb = mix(figure.rgb, vec3(luma) * vec3(.94, .91, .87) + figure.a * .035, smoothstep(.0, .55, k) * .9);
+        figure.rgb += bone * figure.a * smoothstep(.02, .10, k) * (1.0 - smoothstep(.10, .38, k)) * .22;
+        figure *= material;
+
+        vec2 driftOrigin = p - gust * (.07 + noise(p * vec2(8.0, 6.0) + vec2(t * 2.0, -t)) * .20);
+        float since = t - ashStart(driftOrigin, halfWidth);
+        float window = smoothstep(.0, .06, since) * (1.0 - smoothstep(.16, .34, since));
+        float wisps = smoothstep(.30, .85, noise(p * vec2(13.0, 7.0) - gust * t * 3.0));
+        vec4 veil = paint(bone * .78, portrait(driftOrigin).a * window * wisps * power * .34);
+        return over(grains(p, halfWidth, t, power), over(veil, figure));
+    }
+`;
+
+export const shadowExitFragment = portraitTransitionSource + `
+    const vec3 ink = vec3(.012, .008, .030);
+    const vec3 gloom = vec3(.34, .22, .72);
+    const vec3 sheen = vec3(.62, .52, 1.0);
+
+    vec4 transition(vec2 p, float halfWidth, float t) {
+        float darken = smoothstep(.02, .46, t);
+        float melt = smoothstep(.24, .90, t);
+        float power = 1.0 - smoothstep(.86, 1.0, t);
+
+        // The body sags into the floor in uneven columns and spreads sideways like liquid.
+        float drip = noise(vec2(p.x * 41.0, 2.7)) * .6 + noise(vec2(p.x * 13.0, 8.1)) * .4;
+        float sink = clamp(melt * (.62 + .50 * drip), 0.0, .985);
+        float yy = 1.0 - (1.0 - p.y) / (1.0 - sink);
+        float xx = p.x / (1.0 + melt * .9) + (noise(vec2(p.y * 21.0, t * 5.0)) - .5) * .028 * melt;
+        vec2 body = vec2(xx, yy);
+        vec4 figure = litPortrait(body);
+
+        float climb = mix(1.12, -.10, darken);
+        float shade = smoothstep(-.02, .06, yy - climb + (noise(p * vec2(8.0, 5.0)) - .5) * .20);
+        shade = max(shade, smoothstep(.85, 1.0, darken));
+        float luma = dot(figure.rgb, vec3(.30, .59, .11));
+        figure.rgb = mix(figure.rgb, ink * figure.a + vec3(luma) * .10, shade);
+
+        float rimEdge = clamp(figure.a - portrait(body + vec2(.007, -.007)).a, 0.0, 1.0);
+        float around = (portrait(body + vec2(.016, .0)).a + portrait(body - vec2(.016, .0)).a
+            + portrait(body + vec2(.0, .02)).a + portrait(body - vec2(.0, .02)).a) * .25;
+        float aura = clamp(around - figure.a, 0.0, 1.0) * shade;
+        vec4 rim = paint(sheen, rimEdge * shade * (.9 - melt * .4));
+        figure *= smoothstep(.0, .12, power);
+
+        float poolPower = smoothstep(.16, .55, t) * (1.0 - smoothstep(.80, 1.0, t));
+        float radius = max(.15, halfWidth * mix(.7, 1.9, smoothstep(.2, .85, t)));
+        vec2 pq = vec2(p.x / radius + (noise(vec2(p.x * 9.0, t * 3.0)) - .5) * .18, (p.y - .975) / (.045 + .02 * melt));
+        float pr = length(pq);
+        float ripples = pow(max(0.0, sin(pr * 24.0 - t * 17.0)), 6.0) * (1.0 - smoothstep(.2, 1.0, pr));
+        vec3 poolColor = ink + gloom * (pow(noise(pq * vec2(5.0, 9.0) + t), 3.0) * .2 + ripples * .3);
+        vec4 puddle = over(paint(sheen, halo(pr - .9, 14.0) * poolPower * .45),
+            paint(poolColor, (1.0 - smoothstep(.80, 1.0, pr)) * poolPower));
+
+        float flow = noise(vec2(p.x * 17.0 + t * 1.4, p.y * 7.0 + t * 6.0));
+        vec2 smokeOrigin = body + vec2((flow - .5) * .09, .06 + flow * .20);
+        float wisps = smoothstep(.25, .8, noise(p * vec2(15.0, 6.0) + vec2(t * -1.5, t * 5.0)));
+        float smoke = portrait(smokeOrigin).a * wisps * shade * power * smoothstep(.1, .4, t) * .5;
+        vec4 fog = paint(mix(ink * 4.0, gloom * .5, flow * .5), smoke);
+
+        return over(rim * power, over(fog, over(figure, over(puddle, paint(gloom, aura * power * .55)))));
+    }
+`;
+
+export const freezeExitFragment = portraitTransitionSource + `
+    const vec3 frost = vec3(.86, .97, 1.0);
+    const vec3 glacier = vec3(.38, .76, 1.0);
+    const vec3 deep = vec3(.10, .32, .62);
+    const float cellSize = .085;
+    const vec2 impact = vec2(0.0, .34);
+
+    vec2 vertexAt(vec2 id) {
+        return (id + vec2(hash(id + 1.7), hash(id - 4.3)) * .62 - .31) * cellSize;
+    }
+
+    // One triangle of the jittered mesh. Neighbours share vertices, so the figure is whole until it breaks.
+    vec4 shardPiece(vec2 p, vec2 id, float side, float t, float expand, float fall, float front) {
+        vec2 center = (id + .5) * cellSize;
+        vec2 toward = impact + (center - impact) * (1.0 + expand) + vec2(0.0, fall);
+        if (length(p - toward) > cellSize * 2.2) return vec4(0.0);
+
+        vec2 a = vertexAt(id);
+        vec2 b = vertexAt(id + vec2(1.0, 0.0));
+        vec2 c = vertexAt(id + vec2(1.0, 1.0));
+        vec2 d = vertexAt(id + vec2(0.0, 1.0));
+        vec2 v0, v1, v2;
+        if (hash(id + 9.1) > .5) { v0 = a; v1 = side < .5 ? b : c; v2 = side < .5 ? c : d; }
+        else { v0 = side < .5 ? a : b; v1 = side < .5 ? b : c; v2 = d; }
+        vec2 mid = (v0 + v1 + v2) / 3.0;
+        float seed = hash(id * 2.0 + side + 31.0);
+        float fly = max(0.0, t - .58);
+        float launch = smoothstep(.0, .06, fly);
+        vec2 landing = impact + (mid - impact) * (1.0 + expand) + vec2(0.0, fall)
+            + (vec2(hash(id + side + 5.0), hash(id - side - 2.0)) - .5) * .09 * launch;
+        float turn = (seed - .5) * 9.0 * fly;
+        vec2 local = p - landing;
+        float cs = cos(turn), sn = sin(turn);
+        vec2 q = mid + vec2(cs * local.x + sn * local.y, -sn * local.x + cs * local.y);
+
+        vec2 e0 = v1 - v0, e1 = v2 - v0, w = q - v0;
+        float det = e0.x * e1.y - e0.y * e1.x;
+        float u = (w.x * e1.y - w.y * e1.x) / det;
+        float v = (e0.x * w.y - e0.y * w.x) / det;
+        float edge = min(min(u, v), 1.0 - u - v) * sqrt(abs(det)) * .8;
+        float bias = .003 * (1.0 - launch);
+        float cover = smoothstep(-bias - pixel * .7, -bias + pixel * .7, edge);
+        if (cover <= 0.0) return vec4(0.0);
+
+        vec4 f = litPortrait(q);
+        float jag = (noise(q * vec2(9.0, 5.0)) - .5) * .14;
+        float frozen = smoothstep(-.02, .06, q.y - front + jag);
+        float tone = clamp(dot(f.rgb, vec3(.30, .59, .11)) * 1.2 + f.a * .12, 0.0, 1.0);
+        float facet = .74 + .56 * hash(id * 3.0 + side + 5.0);
+        f.rgb = mix(f.rgb, mix(deep, frost, tone) * facet * f.a, frozen * .88);
+        float line = 1.0 - smoothstep(.0008, .005, abs(edge));
+        float crackle = smoothstep(.36, .56, t) * (.25 + .75 * smoothstep(.50, .60, t));
+        f.rgb += frost * f.a * line * frozen * (.20 + .60 * crackle);
+        float glint = halo(q.x * .7 + q.y * .5 - mix(-.7, 1.2, smoothstep(.46, .62, t)), 22.0)
+            * smoothstep(.46, .50, t) * (1.0 - smoothstep(.62, .66, t));
+        f.rgb += frost * f.a * glint * frozen * .45;
+        f.rgb += frost * f.a * halo(q.y - front + jag, 34.0) * (1.0 - smoothstep(.50, .58, t)) * .55;
+        return f * cover * (1.0 - smoothstep(.78, .98, t));
+    }
+
+    vec4 flakes(vec2 p, float t, float expand, float fall) {
+        float fly = max(0.0, t - .58);
+        float power = smoothstep(.0, .05, fly) * (1.0 - smoothstep(.84, 1.0, t));
+        vec4 light = vec4(0.0);
+        for (int i = 0; i < 2; i++) {
+            float layer = float(i);
+            float density = 38.0 + layer * 17.0;
+            vec2 drift = vec2((layer - .5) * fly * .22, fall * (.45 + layer * .3));
+            vec2 id = floor((p - drift) * density);
+            float seed = hash(id + layer * 12.9);
+            vec2 center = (id + .2 + .6 * vec2(hash(id + 2.2), hash(id - 6.6))) / density + drift;
+            vec2 source = impact + (center - drift - impact) / (1.0 + expand);
+            float attached = smoothstep(.1, .6, portrait(source).a);
+            float twinkle = .45 + .55 * sin(seed * 70.0 + t * (18.0 + 8.0 * layer));
+            vec2 d = p - center;
+            float glint = hair(length(d * vec2(1.0, .5)), .0012 + seed * .0016) + halo(length(d), 170.0) * .3;
+            light = over(paint(mix(glacier, frost, seed), glint * attached * twinkle * smoothstep(.55, .9, seed) * power), light);
+        }
+        return light;
+    }
+
+    vec4 frostPatch(vec2 p, float halfWidth, float t) {
+        float grow = smoothstep(.0, .42, t);
+        float fade = 1.0 - smoothstep(.80, 1.0, t);
+        vec2 q = vec2(p.x / max(halfWidth * 1.3, .15), (p.y - .968) / .07);
+        float r = length(q);
+        float angle = atan(q.y, q.x);
+        float arms = pow(abs(sin(angle * 7.0 + 1.3)), 6.0) * .5 + pow(abs(sin(angle * 13.0)), 8.0) * .3;
+        float reach = grow * (.62 + arms + (noise(vec2(angle * 4.0, 1.7)) - .5) * .2);
+        float body = 1.0 - smoothstep(reach - .10, reach, r);
+        float sparkle = smoothstep(.72, .96, hash(floor(p * 190.0)));
+        vec4 ground = paint(glacier, body * .26 + halo(r - reach, 12.0) * .22 * grow);
+        ground = over(paint(frost, (hair(r - reach + .03, .012) * .5 + body * sparkle * .55) * grow), ground);
+        return ground * fade;
+    }
+
+    vec4 transition(vec2 p, float halfWidth, float t) {
+        float fly = max(0.0, t - .58);
+        float expand = fly * 1.6;
+        float fall = 2.1 * fly * fly;
+        float front = mix(1.16, -.14, smoothstep(.02, .52, t));
+        vec2 origin = impact + (p - vec2(0.0, fall) - impact) / (1.0 + expand);
+        vec2 base = floor(origin / cellSize);
+        vec4 pieces = vec4(0.0);
+        for (int j = -1; j <= 1; j++) {
+            for (int i = -1; i <= 1; i++) {
+                for (int s = 0; s < 2; s++) {
+                    pieces = over(shardPiece(p, base + vec2(float(i), float(j)), float(s), t, expand, fall, front), pieces);
+                }
+            }
+        }
+        return over(flakes(p, t, expand, fall), over(pieces, frostPatch(p, halfWidth, t)));
     }
 `;

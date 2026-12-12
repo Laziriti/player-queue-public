@@ -371,7 +371,8 @@ class QueueWidget {
         el.style.border = `3px solid ${pd.color}`;
         el.style.setProperty('--queue-color', pd.color);
         el.dataset.priority = player.priority;
-        el.title = priorityTooltip(`${player.name} (${index + 1})`, player.priority);
+        el.title = priorityTooltip(`${player.name} (${index + 1})`, player.priority)
+            + (game.user.isGM ? '\n' + game.i18n.localize('playerQueue.widget.gmActions') : '');
         el.setAttribute('aria-label', queueItemLabel(player, index));
         el.classList.toggle('is-next', index === 0);
 

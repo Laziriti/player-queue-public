@@ -8,8 +8,8 @@ import { normalizeVisualEffect } from '../visual-effects/atmosphere/config/visua
 import { escapeHtml } from '../../utils/text.js';
 import { effectPickerLabel, renderEffectTiles, setVariantGroupOpen, syncEffectVariants,
     toggleVariantGroup } from '../effect-controls/vn-effect-picker.js';
-import { withParticleMotion } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
-import { renderParticleEffectSettings, syncParticleEffectSettings } from '../effect-controls/vn-particle-effect-settings-ui.js';
+import { withParticleOption } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
+import { renderParticleEffectSettings, syncParticleEffectSettings, updateParticleOptionRange } from '../effect-controls/vn-particle-effect-settings-ui.js';
 import { VISUAL_SETTINGS_DEFAULTS, resolveParticlesLayer, resolveVisualAngle } from '../scene/vn-scene-contract.js';
 import { SCENE_EDITOR_DEFAULTS } from '../scene/vn-scene-preferences.js';
 import { renderParticleSettings, readParticleSettings, syncParticleSettings, updateParticleRange,
@@ -46,6 +46,14 @@ export class VNEffectsManager {
         return JSON.parse(root.querySelector('.vn-particle-effect-settings-data')?.value || '{}');
     }
 
+    _storeParticleOption(root, control) {
+        const field = root.querySelector('.vn-particle-effect-settings-data');
+        const effect = root.querySelector('#particle-effect')?.value;
+        const settings = withParticleOption(this._readParticleEffectSettings(root), effect, control.dataset.particleOption, control.value);
+        field.value = JSON.stringify(settings);
+        syncParticleEffectSettings(root, effect, settings);
+    }
+
     _updateCurrent(root) {
         for (const axis of ['particle', 'visual']) {
             const el = root.querySelector(`.vn-effects-current[data-axis="${axis}"]`);
@@ -56,7 +64,8 @@ export class VNEffectsManager {
     _applySearch(root, query) {
         const q = query.trim().toLowerCase();
         root.querySelectorAll('.vn-effects-inline-grid').forEach(grid => {
-            let header = null, shown = 0;
+            grid.querySelector('.vn-search-empty')?.remove();
+            let header = null, shown = 0, total = 0;
             const flush = () => { if (header) header.style.display = shown ? '' : 'none'; };
             for (const el of grid.children) {
                 if (el.classList.contains('vn-atmo-group-header')) {
@@ -68,9 +77,17 @@ export class VNEffectsManager {
                 const hit = !q || (btn?.title || '').toLowerCase().includes(q)
                     || [...el.querySelectorAll('.vn-variant-option')].some(option => option.textContent.toLowerCase().includes(q));
                 el.style.display = hit ? '' : 'none';
-                if (hit) shown++;
+                if (hit) { shown++; total++; }
+                if (el.matches('.vn-atmo-item-group')) {
+                    const options = [...el.querySelectorAll('.vn-variant-option')];
+                    const matches = options.filter(option => option.textContent.toLowerCase().includes(q));
+                    const byVariant = !!q && matches.length && !btn.title.toLowerCase().includes(q);
+                    for (const option of options) option.hidden = !!byVariant && !matches.includes(option);
+                    setVariantGroupOpen(el, !!byVariant);
+                }
             }
             flush();
+            if (!total) grid.insertAdjacentHTML('beforeend', `<div class="vn-search-empty">${escapeHtml(game.i18n.localize('vn.dialog.nothingFound'))}</div>`);
         });
     }
 
@@ -155,14 +172,6 @@ export class VNEffectsManager {
                 const group = axisItem.closest('.vn-atmo-item-group');
 
                 if (group) {
-                    // A first click on an inactive type selects it (base variant) and opens the variant list; later clicks only fold/unfold it
-                    const base = group.dataset.variantBase;
-                    const current = root.querySelector(`#${axis}-effect`)?.value.split(':')[0];
-                    if (current !== base) {
-                        this._applyAxisValue(root, axis, base);
-                        setVariantGroupOpen(group, true);
-                        return;
-                    }
                     toggleVariantGroup(group, grid);
                     return;
                 }
@@ -180,16 +189,13 @@ export class VNEffectsManager {
             }
             if (e.target.classList.contains('vn-effects-search-input')) this._applySearch(root, e.target.value);
             if (e.target.matches('input[type="range"][data-particle-setting]')) updateParticleRange(e.target);
+            if (e.target.matches('input[type="range"][data-particle-option]')) updateParticleOptionRange(e.target);
         });
         root.addEventListener('change', e => {
             if (e.target.matches('.vn-visual-settings-switch input')) {
                 syncVisualSettingsScope(root, root.querySelector('#visual-effect')?.value);
             }
-            if (e.target.matches('[data-particle-motion]')) {
-                const field = root.querySelector('.vn-particle-effect-settings-data');
-                const effect = root.querySelector('#particle-effect')?.value;
-                field.value = JSON.stringify(withParticleMotion(this._readParticleEffectSettings(root), effect, e.target.value));
-            }
+            if (e.target.matches('[data-particle-option]')) this._storeParticleOption(root, e.target);
             if (e.target.matches('input[data-particle-setting="particleTintColor"]')) {
                 syncParticleSettings(root, { ...readParticleSettings(root), ...particleSettingPatch(e.target) });
             }

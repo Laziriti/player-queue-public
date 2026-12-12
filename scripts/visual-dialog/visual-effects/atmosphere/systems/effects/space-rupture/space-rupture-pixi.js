@@ -4,7 +4,7 @@ import { VISUAL_EFFECT_SETTINGS } from '../../../config/visual-effect-settings.j
 import { FRACTURE, ruptureMotion, ruptureVariant } from './rupture-geometry.js';
 import { sceneIntroClock } from '../../../../scene-intro.js';
 
-const { ruptureLength, ruptureAperture, ruptureRefraction } = VISUAL_EFFECT_SETTINGS;
+const { ruptureLength, ruptureAperture, ruptureOffset, ruptureTilt, ruptureRefraction } = VISUAL_EFFECT_SETTINGS;
 
 export class PixiSpaceRuptureEffect extends PixiSceneEffect {
     #material;
@@ -39,10 +39,14 @@ export class PixiSpaceRuptureEffect extends PixiSceneEffect {
     setSettings(settings = {}) {
         const span = (settings.ruptureLength ?? ruptureLength.initial) / 100;
         const opening = (settings.ruptureAperture ?? ruptureAperture.initial) / 100;
+        const offset = (settings.ruptureOffset ?? ruptureOffset.initial) / 100;
+        const tilt = (settings.ruptureTilt ?? ruptureTilt.initial) * Math.PI / 180;
         const power = (settings.visualLayerStrength ?? 100) * (settings.ruptureRefraction ?? ruptureRefraction.initial) / 10000;
-        const resized = span !== this.#dimensions?.span || opening !== this.#dimensions?.opening;
+        const previous = this.#dimensions;
+        const resized = span !== previous?.span || opening !== previous?.opening
+            || offset !== previous?.offset || tilt !== previous?.tilt;
         const powerChanged = power !== this.#power;
-        this.#dimensions = { span, opening };
+        this.#dimensions = { span, opening, offset, tilt };
         this.#power = power;
         if (!this.overlay) return;
         if (this.#variant === FRACTURE) {

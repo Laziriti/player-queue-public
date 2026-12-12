@@ -2,7 +2,9 @@
 import { VNSceneState } from '../scene/vn-scene-state.js';
 import { stripDupSuffix, parseActorId, FALLBACK_AVATAR } from '../scene/vn-id-utils.js';
 import { escapeHtml } from '../../utils/text.js';
-import { CHAR_FX, CHAR_FX_GROUPS, CHAR_FX_ICONS, CHAR_FX_VARIANTS, charFxBase, charFxLabelKey, VNCharFx } from '../visual-effects/character-fx/vn-character-fx.js';
+import { CHAR_FX, VNCharFx } from '../visual-effects/character-fx/vn-character-fx.js';
+import { normalizeCharFxSettings } from '../visual-effects/character-fx/portrait-effect-settings.js';
+import { openPortraitEffectPicker, portraitEffectButton, updatePortraitEffectButton } from '../effect-controls/vn-portrait-effect-picker.js';
 import { cardNameplate, collectCharacterForm, setCardNameplate } from './vn-character-form.js';
 import { promptNameplate } from './vn-nameplate-dialog.js';
 import { nameplatePreferences, rememberedNameplate, remembersNameplate, rememberNameplate } from '../scene/vn-nameplate-preferences.js';
@@ -10,11 +12,6 @@ import { nameplatePreferences, rememberedNameplate, remembersNameplate, remember
 const VIS_ICON  = { visible: 'fa-eye', hidden: 'fa-eye-slash', 'name-hidden': 'fa-user-secret' };
 const VIS_TITLE = { visible: 'vn.dialog.vis.visible', hidden: 'vn.dialog.vis.hidden', 'name-hidden': 'vn.dialog.vis.nameHidden' };
 
-const CHAR_FX_GROUP_ICONS = { stylization: 'fa-palette', signal: 'fa-wave-square' };
-
-function charFxButton() {
-    return `<button type="button" class="vn-token-fx-btn" title="${game.i18n.format('vn.dialog.charFxTitle', { name: game.i18n.localize('vn.charFx.none') })}" draggable="false"><i class="fas ${CHAR_FX_ICONS.none}"></i></button>`;
-}
 
 function nameplateButton() {
     const label = escapeHtml(game.i18n.localize('vn.nameplates.edit'));
@@ -124,7 +121,7 @@ export class VNCharactersManager {
             this._applyVisIcon(el, vis);
         }
         root.querySelectorAll('.vn-token-option').forEach(el => this._applyCharFxIcon(el, 'none'));
-        this._restoreCharFx(root, preset.charFx);
+        this._restoreCharFx(root, preset.charFx, preset.charFxSettings);
         this._restoreNameplates(root, preset.portraitNameplates);
     }
 
@@ -137,7 +134,7 @@ export class VNCharactersManager {
             used.add(el);
             this._applyVisIcon(el, vis);
         }
-        this._restoreCharFx(root, state.charFx);
+        this._restoreCharFx(root, state.charFx, state.charFxSettings);
         this._restoreNameplates(root, state.portraitNameplates);
     }
 
@@ -149,7 +146,7 @@ export class VNCharactersManager {
         const favHTML = favActors.map(a => VNCharactersManager.generateActorToken(a)).join('');
         const tokensHTML = tokens.map(t => `<div class="vn-token-option" draggable="true" title="${escapeHtml(t.name)}" data-token-id="${escapeHtml(t.id)}" data-actor-id="${escapeHtml(t.actor.id)}" data-type="token" data-visibility="visible" data-name="${escapeHtml(t.name.toLowerCase())}">
             <button type="button" class="vn-token-hide-btn" title="${game.i18n.localize(VIS_TITLE.visible)}" draggable="false"><i class="fas fa-eye"></i></button>
-            ${charFxButton()}
+            ${portraitEffectButton('vn-token-fx-btn')}
             ${nameplateButton()}
             <div class="vn-token-preview"><img src="${escapeHtml(t.actor.img || t.document.texture.src)}" alt="${escapeHtml(t.name)}" loading="lazy"><div class="vn-token-name">${escapeHtml(t.name)}</div></div></div>`).join('');
 
@@ -262,10 +259,7 @@ export class VNCharactersManager {
         const id = CHAR_FX.includes(fx) ? fx : 'none';
         if (id === 'none') delete tokenOpt.dataset.charFx;
         else tokenOpt.dataset.charFx = id;
-        const btn = tokenOpt.querySelector('.vn-token-fx-btn');
-        if (!btn) return;
-        btn.querySelector('i').className = `fas ${CHAR_FX_ICONS[id] ?? CHAR_FX_ICONS[charFxBase(id)]}`;
-        btn.title = game.i18n.format('vn.dialog.charFxTitle', { name: game.i18n.localize(charFxLabelKey(id)) });
+        updatePortraitEffectButton(tokenOpt.querySelector('.vn-token-fx-btn'), id);
     }
 
     _setupNameplateButtons(root, saveNameplatePreferences) {
@@ -304,83 +298,24 @@ export class VNCharactersManager {
         }, { signal });
     }
 
-    // One top-layer popover serves every card without being clipped by the dialog's scroll containers.
     _setupCharFxMenu(root) {
         const host = root.querySelector('.vn-scene-dialog');
         if (!host) return;
-        const menu = document.createElement('div');
-        menu.className = 'vn-fx-menu';
-        menu.popover = 'auto';
-        // Группы с липкими заголовками: видно, что выбираешь — лёгкие CSS-эффекты или тяжёлые SVG-фильтры.
-        // Тип с подвариантами (CHAR_FX_VARIANTS) — пункт со стрелкой: клик раскрывает под ним список вариантов
-        // на всю ширину меню (как у подтем частиц), выбор — по варианту
-        const item = id => {
-            const variants = CHAR_FX_VARIANTS[id];
-            const btn = `<button type="button" class="vn-fx-menu-item${variants ? ' vn-fx-menu-expandable' : ''}" data-fx="${id}">
-            <i class="fas ${CHAR_FX_ICONS[id]}"></i><span>${game.i18n.localize(`vn.charFx.${id}`)}</span>`
-                + (variants ? '<small class="vn-atmo-item-variant-tag"></small><i class="fas fa-chevron-down vn-atmo-item-caret"></i>' : '')
-                + '</button>';
-            if (!variants) return btn;
-            return btn + `<div class="vn-variant-list vn-fx-menu-variants" data-variant-base="${id}" hidden>`
-                + variants.map(v => `<button type="button" class="vn-variant-option" data-fx="${v.id}"><i class="fas fa-check"></i><span>${game.i18n.localize(v.label)}</span></button>`).join('')
-                + '</div>';
-        };
-        menu.innerHTML = CHAR_FX_GROUPS.map(group => `<div class="vn-fx-menu-group" data-group="${group.id}">
-            <i class="fas ${CHAR_FX_GROUP_ICONS[group.id]}"></i><span>${game.i18n.localize(`vn.charFx.groups.${group.id}`)}</span></div>`
-            + group.fx.map(item).join('')).join('');
-        host.append(menu);
-
-        const setVariantsOpen = (list, open) => {
-            list.hidden = !open;
-            list.previousElementSibling?.classList.toggle('vn-variant-open', open);
-        };
-
-        let target = null;
-        root.addEventListener('click', (e) => {
-            const btn = e.target.closest('.vn-token-fx-btn');
-            if (!btn) return;
-            e.stopPropagation();
-            e.preventDefault();
-            const tokenOpt = btn.closest('.vn-token-option');
-            if (!tokenOpt || !tokenOpt.closest('.vn-token-selector')) return;
-            target = tokenOpt;
-            const current = tokenOpt.dataset.charFx ?? 'none';
-            const currentBase = charFxBase(current);
-            menu.querySelectorAll('.vn-fx-menu-item').forEach(item => item.classList.toggle('current', item.dataset.fx === currentBase));
-            // Списки вариантов свёрнуты; у типа выбранного варианта — подсвечен вариант и бейдж на пункте (кроме базового)
-            menu.querySelectorAll('.vn-fx-menu-variants').forEach(list => {
-                setVariantsOpen(list, false);
-                const own = list.dataset.variantBase === currentBase;
-                list.querySelectorAll('.vn-variant-option').forEach(o => o.classList.toggle('active', own && o.dataset.fx === current));
-                const tag = list.previousElementSibling?.querySelector('.vn-atmo-item-variant-tag');
-                const v = own && current !== currentBase ? CHAR_FX_VARIANTS[currentBase].find(x => x.id === current) : null;
-                if (tag) tag.textContent = v ? game.i18n.localize(v.label) : '';
+        root.addEventListener('click', event => {
+            const button = event.target.closest('.vn-token-fx-btn');
+            const card = button?.closest('.vn-token-option');
+            if (!card?.closest('.vn-token-selector')) return;
+            event.preventDefault();
+            event.stopPropagation();
+            openPortraitEffectPicker(host, button, card.dataset.charFx, fx => this._applyCharFxIcon(card, fx), {
+                image: card.querySelector('.vn-token-preview img'),
+                settings: JSON.parse(card.dataset.charFxSettings ?? '{}'),
+                onChange: settings => {
+                    if (Object.keys(settings).length) card.dataset.charFxSettings = JSON.stringify(settings);
+                    else delete card.dataset.charFxSettings;
+                },
             });
-
-            const r = btn.getBoundingClientRect();
-            menu.showPopover();
-            const left = Math.max(8, Math.min(r.left, window.innerWidth - menu.offsetWidth - 8));
-            const below = r.bottom + 4;
-            const top = below + menu.offsetHeight > window.innerHeight - 8 ? Math.max(8, r.top - menu.offsetHeight - 4) : below;
-            menu.style.left = `${left}px`;
-            menu.style.top = `${top}px`;
-        });
-
-        menu.addEventListener('click', (e) => {
-            const expandable = e.target.closest('.vn-fx-menu-expandable');
-            if (expandable) {
-                const list = expandable.nextElementSibling;
-                const open = list.hidden;
-                menu.querySelectorAll('.vn-fx-menu-variants').forEach(l => setVariantsOpen(l, false));
-                setVariantsOpen(list, open);
-                return;
-            }
-            const item = e.target.closest('.vn-fx-menu-item, .vn-fx-menu-variants .vn-variant-option');
-            if (!item || !target) return;
-            this._applyCharFxIcon(target, item.dataset.fx);
-            target = null;
-            menu.hidePopover();
-        });
+        }, { signal: this._signal });
     }
 
     _showPool(root, name) {
@@ -451,7 +386,7 @@ export class VNCharactersManager {
 
             zone.addEventListener('dragover', (e) => {
                 e.preventDefault();
-                e.dataTransfer.dropEffect = 'move';
+                e.dataTransfer.dropEffect = this._draggedEl ? 'move' : 'copy';
                 zone.classList.add('drag-over');
                 if (this._draggedEl?.classList.contains('vn-token-option')) {
                     pendingX = e.clientX;
@@ -477,7 +412,10 @@ export class VNCharactersManager {
                 zone.classList.remove('drag-over');
                 try {
                     const data = JSON.parse(e.dataTransfer.getData('text/plain'));
-                    if (!data.internal) return;
+                    if (!data.internal || !this._draggedEl) return;
+                    const after = getAfter(zone, e.clientX);
+                    zone.insertBefore(this._draggedEl, after ?? null);
+                    this._origin = null;
                     root.querySelectorAll('.vn-token-option').forEach(el => el.classList.remove('selected'));
                     root.querySelectorAll('.vn-token-selector .vn-token-option').forEach(el => el.classList.add('selected'));
                     if (zone.classList.contains('vn-favorites-section') && data.actorId) {
@@ -493,6 +431,7 @@ export class VNCharactersManager {
         this._dragEls?.add(el);
         const signal = this._signal;
         el.addEventListener('dragstart', (e) => {
+            this._origin = { parent: el.parentElement, next: el.nextSibling };
             this._draggedEl = el;
             el.classList.add('dragging');
             document.body.classList.add('vn-dragging');
@@ -500,6 +439,11 @@ export class VNCharactersManager {
             e.dataTransfer.setData('text/plain', JSON.stringify({ internal: true, actorId: el.dataset.actorId, tokenId: el.dataset.tokenId }));
         }, { signal });
         el.addEventListener('dragend', () => {
+            if (this._origin) {
+                const { parent, next } = this._origin;
+                parent.insertBefore(el, next?.parentElement === parent ? next : null);
+                this._origin = null;
+            }
             el.classList.remove('dragging');
             document.body.classList.remove('vn-dragging');
             this._draggedEl = null;
@@ -517,7 +461,6 @@ export class VNCharactersManager {
 
     _setupActorsDragAndDrop(root) {
         root.querySelectorAll('.vn-token-selector, .vn-favorites-section, .vn-scene-participants').forEach(zone => {
-            zone.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
             zone.addEventListener('drop', async (e) => {
                 e.preventDefault(); e.stopPropagation();
                 try {
@@ -564,6 +507,41 @@ export class VNCharactersManager {
     }
 
     _setupFavoriteHandlers(root) {
+        root.addEventListener('click', event => {
+            const card = event.target.closest('.vn-token-option');
+            if (!card || event.target.closest('button') || this._draggedEl) return;
+            const menu = document.createElement('div');
+            menu.className = 'vn-cast-actions';
+            menu.popover = 'auto';
+            const add = (label, run) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'vn-btn vn-btn-xs';
+                button.textContent = label;
+                button.onclick = () => { menu.hidePopover(); run(); };
+                menu.append(button);
+            };
+            const move = zone => {
+                zone.append(card);
+                card.classList.toggle('selected', zone.matches('.vn-token-selector'));
+                this._syncParticipantsBadge(root);
+            };
+            for (const zone of root.querySelectorAll('.vn-token-selector')) {
+                if (!zone.contains(card)) add(zone.parentElement.querySelector('.vn-position-header span').textContent, () => move(zone));
+            }
+            if (card.closest('.vn-token-selector')) {
+                add(game.i18n.localize('vn.dialog.castOff'), () => move(root.querySelector('#scene-participants')));
+                for (const btn of card.querySelectorAll('button[title]')) add(btn.title, () => btn.click());
+            }
+            if (card.closest('.vn-favorites-section')) add(game.i18n.localize('vn.dialog.unstar'), () =>
+                card.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true })));
+            root.append(menu);
+            menu.addEventListener('toggle', () => { if (!menu.matches(':popover-open')) menu.remove(); });
+            menu.showPopover();
+            const rect = card.getBoundingClientRect();
+            menu.style.left = Math.max(0, Math.min(rect.left, innerWidth - menu.offsetWidth - 8)) + 'px';
+            menu.style.top = Math.min(rect.bottom, innerHeight - menu.offsetHeight - 8) + 'px';
+        }, { signal: this._signal });
         root.addEventListener('contextmenu', async (e) => {
             const tokenOpt = e.target.closest('.vn-favorites-section .vn-token-option');
             if (!tokenOpt) return;
@@ -645,7 +623,13 @@ export class VNCharactersManager {
         }
     }
 
-    _restoreCharFx(root, charFx) {
+    _restoreCharFx(root, charFx, charFxSettings) {
+        root.querySelectorAll('.vn-token-option[data-char-fx-settings]').forEach(card => delete card.dataset.charFxSettings);
+        const { records, remap } = collectCharacterForm(root, { backgroundOnly: true });
+        const settings = remap(normalizeCharFxSettings(charFxSettings));
+        for (const { element, instanceId } of records) if (Object.hasOwn(settings, instanceId)) {
+            element.dataset.charFxSettings = JSON.stringify(settings[instanceId]);
+        }
         const used = new Set();
         for (const [tokenId, fx] of Object.entries(VNCharFx.normalize(charFx))) {
             const el = this._findTokenElement(root, tokenId, used, true);
@@ -667,7 +651,7 @@ export class VNCharactersManager {
     _positionSection(position, title, icon, orderInfo = '') {
         return `<div class="vn-position-slot">
             <div class="vn-position-header"><i class="fas ${icon}"></i><span>${title}</span>${orderInfo ? `<span class="vn-order-info">${orderInfo}</span>` : ''}</div>
-            <div class="vn-token-selector" id="${position}-tokens" data-position="${position}"><div class="vn-drop-hint"><i class="fas fa-hand-pointer"></i></div></div>
+            <div class="vn-token-selector" id="${position}-tokens" data-position="${position}"><div class="vn-drop-hint"><i class="fas fa-hand-pointer"></i> ${game.i18n.localize('vn.dialog.castHint')}</div></div>
         </div>`;
     }
 
@@ -676,7 +660,7 @@ export class VNCharactersManager {
         const img = actor.img || actor.prototypeToken?.texture?.src || FALLBACK_AVATAR;
         return `<div class="vn-token-option" draggable="true" title="${escapeHtml(actor.name)}" data-actor-id="${escapeHtml(id)}" data-token-id="" data-type="actor" data-visibility="visible" data-name="${escapeHtml(actor.name.toLowerCase())}">
             <button type="button" class="vn-token-hide-btn" title="${game.i18n.localize(VIS_TITLE.visible)}" draggable="false"><i class="fas fa-eye"></i></button>
-            ${charFxButton()}
+            ${portraitEffectButton('vn-token-fx-btn')}
             ${nameplateButton()}
             <div class="vn-token-preview"><img src="${escapeHtml(img)}" alt="${escapeHtml(actor.name)}" loading="lazy"><div class="vn-token-name">${escapeHtml(actor.name)}</div></div></div>`;
     }

@@ -306,3 +306,18 @@
     transition: border-color var(--vn-transition), color var(--vn-transition);
 }
 .vn-seqed-steps.--drop-empty .vn-seqed-drop-hint { border-color: var(--vn-accent); color: var(--vn-accent); }
+
+.vn-seqed-launch .vn-panel-action--launch { grid-column: auto; }
+.vn-seqed-launch .vn-panel-action { justify-content: center; min-height: 36px; }
+.vn-seqed-source[hidden], .vn-edit-banner-prev[hidden], .vn-edit-banner-next[hidden] { display: none; }
+.vn-seqed-defaults { border-block: 1px solid var(--vn-border); padding: 10px 0; }
+.vn-seqed-defaults > summary { cursor: pointer; color: var(--vn-accent); font-weight: 600; }
+.vn-seqed-defaults .vn-panel-section { margin: 10px 0; }
+.vn-seqed-status { color: var(--vn-accent); font-size: 0.8em; }
+.vn-seqed-status:empty { display: none; }
+.vn-seqed-add > button { flex: 1; white-space: nowrap; }
+.vn-seqed-step:focus-within { border-color: var(--vn-accent); }
+.vn-only-sequences.active { color: var(--vn-accent); border-color: var(--vn-accent); background: var(--vn-accent-dim); }
+
+.vn-seqed-launch, .vn-seqed-defaults { margin-bottom: 12px; }
+.vn-seqed-status { align-self: flex-end; }

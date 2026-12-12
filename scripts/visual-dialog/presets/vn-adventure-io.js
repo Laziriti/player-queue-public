@@ -5,10 +5,69 @@
 import { MODULE_ID } from '../vn-constants.js';
 import { VNFolders } from './vn-folders.js';
 import { VNPresets } from './vn-presets.js';
-import { applyMigrations } from './vn-migrations.js';
 import { groupPresetsByScene } from './vn-preset-utils.js';
+import { parsePlaylistUuid, sceneMusicTracks } from '../media/vn-audio-utils.js';
+import { parseActorId, stripDupSuffix } from '../scene/vn-id-utils.js';
 const PRESETS_FILE = 'vn-presets.json';
 const INTEGRATION_SUBPATH = 'integrations/player-queue';
+
+export function selectedFolders(presets, folders) {
+    const byId = new Map(folders.filter(f => f?.id).map(f => [f.id, f]));
+    const needed = new Set();
+    for (const preset of presets) {
+        let id = preset.folderId;
+        while (id && byId.has(id) && !needed.has(id)) {
+            needed.add(id);
+            id = byId.get(id).parentId;
+        }
+    }
+    return [...byId.values()].filter(f => needed.has(f.id));
+}
+
+// Check linked documents and local files without downloading audio or contacting third-party hosts.
+export async function inspectImportResources(presets) {
+    const paths = new Set(), missing = new Set(), unknown = new Set();
+    const addPath = path => {
+        if (path && path !== 'none' && !path.startsWith('data:')) paths.add(path);
+    };
+    for (const preset of presets) {
+        for (const scene of [preset, ...(preset.steps ?? [])]) {
+            addPath(scene.background);
+            for (const path of Object.values(scene.portraitImages ?? {})) addPath(path);
+            for (const overlay of scene.overlays ?? []) if (overlay.type !== 'text') addPath(overlay.src);
+            for (const id of [...(scene.leftIds ?? []), ...(scene.centerIds ?? []), ...(scene.rightIds ?? []), ...(scene.presetActors ?? [])]) {
+                const base = stripDupSuffix(id);
+                const actorId = parseActorId(base);
+                const actor = actorId ? game.actors.get(actorId) : globalThis.canvas?.tokens?.get(base)?.actor;
+                if (!actor) missing.add(actorId ? `Actor.${actorId}` : `Token.${base}`);
+                else addPath(actor.img || actor.prototypeToken?.texture?.src);
+            }
+            for (const { uuid } of [...sceneMusicTracks(scene), ...(scene.soundCues ?? [])]) {
+                const entry = parsePlaylistUuid(uuid);
+                if (!entry) missing.add(uuid);
+                else addPath(entry.sound.path);
+            }
+        }
+    }
+    const queue = paths.values();
+    const signal = AbortSignal.timeout(5000);
+    async function checkFiles() {
+        for (const path of queue) {
+            try {
+                const url = new URL(path, document.baseURI);
+                if (url.origin !== location.origin || signal.aborted) {
+                    unknown.add(path);
+                    continue;
+                }
+                const response = await fetch(url, { method: 'HEAD', mode: 'same-origin', signal, redirect: 'error' });
+                if ([403, 404, 410].includes(response.status)) missing.add(path);
+                else if (!response.ok || response.headers.get('Content-Type')?.startsWith('text/html')) unknown.add(path);
+            } catch { unknown.add(path); }
+        }
+    }
+    await Promise.all(Array.from({ length: Math.min(6, paths.size) }, checkFiles));
+    return { missing: [...missing], unknown: [...unknown] };
+}
 
 export function groupIOPresets(presets, groupBy, folderPaths) {
     if (groupBy !== 'folders') {
@@ -43,7 +102,7 @@ export class VNAdventureIO {
         const sets = this.normalizeSets(JSON.parse(await file.text()));
         return {
             presets: VNPresets.sanitizeImport(sets.flatMap(set => set.presets)),
-            folders: [...new Map(sets.flatMap(set => set.folders).map(f => [f.id, f])).values()],
+            folders: [...new Map(sets.flatMap(set => set.folders).filter(f => f?.id).map(f => [f.id, f])).values()],
         };
     }
 
@@ -114,12 +173,13 @@ export class VNAdventureIO {
     // Write the presets as the set `setName` of modules/<moduleId>/integrations/player-queue/vn-presets.json.
     // The other sets in the file are kept; a set with the same name (case-insensitive) is replaced in place.
     // Returns { created, sets } — created=false means an existing set was updated.
-    static async exportToModule(presets, moduleId, setName) {
+    static async exportToModule(presets, moduleId, setName, { full = false } = {}) {
+        if (!presets.length) throw new Error(game.i18n.localize('vn.dialog.selectAtLeastOnePreset'));
         const name = String(setName ?? '').trim().slice(0, 80) || game.i18n.localize('vn.io.defaultSetName');
         const base = `modules/${moduleId}`;
         const sets = await VNAdventureIO.readSets(moduleId, `${INTEGRATION_SUBPATH}/${PRESETS_FILE}`, { strict: true });
 
-        const folders = Object.values(VNFolders.getAll());
+        const folders = this.exportFolders(presets, full);
         const at = sets.findIndex(s => VNAdventureIO.sameSetName(s.name, name));
         // An update keeps the stored spelling of the name
         const set = { name: at >= 0 ? sets[at].name : name, presets, folders };
@@ -248,7 +308,7 @@ export class VNAdventureIO {
     //             { importFolders: false } = set all folderIds to null
     // tags: strings added to every imported preset (e.g. module and set names)
     static async mergeImport(presets, overwrite = false, folderOpts = null,
-        { overwriteIds = [], replace = false, tags = [] } = {}) {
+        { overwriteIds = [], replace = false, tags = [], expectedCollection } = {}) {
         if (!presets.length && !replace) return 0;
         const folderIdMap = folderOpts?.importFolders && folderOpts.folders?.length
             ? await VNFolders.importTree(folderOpts.folders)
@@ -263,7 +323,7 @@ export class VNAdventureIO {
         const transform = (moveToFolder || tags.length)
             ? (p) => VNAdventureIO.withTags(moveToFolder ? moveToFolder(p) : p, tags)
             : null;
-        return VNPresets.importMany(presets, { overwrite, overwriteIds, replace, transform });
+        return VNPresets.importMany(presets, { overwrite, overwriteIds, replace, transform, expectedCollection });
     }
 
     // Split presets into fresh (new) and dupes (id already in world)
@@ -274,10 +334,16 @@ export class VNAdventureIO {
         return { fresh, dupes };
     }
 
-    // Download presets as a JSON file to the user's downloads folder
-    static exportToFile(presets) {
-        const filename = `vn-presets-${new Date().toISOString().slice(0, 10)}.json`;
+    static exportFolders(presets, full) {
         const folders = Object.values(VNFolders.getAll());
+        return full ? folders : selectedFolders(presets, folders);
+    }
+
+    // Download presets as a JSON file to the user's downloads folder
+    static exportToFile(presets, { full = false } = {}) {
+        if (!presets.length) return;
+        const filename = `vn-presets-${new Date().toISOString().slice(0, 10)}.json`;
+        const folders = this.exportFolders(presets, full);
         const payload = JSON.stringify({ version: 2, presets, folders }, null, 2);
         const blob = new Blob([payload], { type: 'application/json' });
         const url = URL.createObjectURL(blob);

@@ -9,6 +9,10 @@ export const PORTRAIT_EXITS = {
     fade: { duration: 400, icon: 'fa-ghost' },
     teleport: { duration: 1480, icon: 'fa-wand-sparkles', motion: 'teleport-out' },
     burn: { duration: 1960, icon: 'fa-fire', motion: 'burn-out' },
+    rift: { duration: 1800, icon: 'fa-burst', motion: 'rift-out' },
+    ash: { duration: 1800, icon: 'fa-wind', motion: 'ash-out' },
+    shadow: { duration: 1800, icon: 'fa-moon', motion: 'shadow-out' },
+    freeze: { duration: 1900, icon: 'fa-snowflake', motion: 'freeze-out' },
 };
 const pixiExitMotions = new Set(Object.values(PORTRAIT_EXITS).flatMap(exit => exit.motion ? [exit.motion] : []));
 export const isPixiExit = type => pixiExitMotions.has(type);

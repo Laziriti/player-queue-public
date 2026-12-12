@@ -4,7 +4,7 @@ import { CAST_FIELDS, LAYOUT_FIELDS, VISUAL_SETTINGS_DEFAULTS, readScenePatch } 
 import { VNTransitions } from '../visual-effects/vn-transitions.js';
 import { VNPreloader } from '../media/vn-preload.js';
 import { fitNameplates } from '../overlay/vn-nameplate.js';
-import { particleMotion } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
+import { particleOptions } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
 import { waitForBackgroundEffects } from '../visual-effects/atmosphere/systems/effects/background/pixi-background-effect.js';
 
 export function particleSettingsChanges(previous, state) {
@@ -13,8 +13,8 @@ export function particleSettingsChanges(previous, state) {
         intensityChanged: changed('particleIntensity'), depthChanged: changed('particleDepth'),
         windChanged: changed('particleWind'), gustsChanged: changed('particleGusts'),
         wrapChanged: changed('particleWrap'), tempoChanged: changed('particleTempo'),
-        motionChanged: particleMotion(state.particleEffect, previous.particleEffectSettings)
-            !== particleMotion(state.particleEffect, state.particleEffectSettings),
+        motionChanged: JSON.stringify(particleOptions(state.particleEffect, previous.particleEffectSettings))
+            !== JSON.stringify(particleOptions(state.particleEffect, state.particleEffectSettings)),
         appearanceChanged: changed('particleScale') || changed('particleOpacity')
             || changed('particleTintColor') || changed('particleTintStrength') || changed('particleSolidTexture'),
         layerChanged: changed('particlesLayer'),
@@ -50,9 +50,9 @@ export function applySceneLayoutPayload(state, payload, normalizePortraitMap = v
 
 export class VNSceneLayout {
     constructor({ state, getOverlay, html, resolveTokens, atmosphere, background, effectsUI,
-        particleLook, applyLayerUI, applyCharFx, settlePortraits, applyCaption, applyFrame, applyVignette }) {
+        particleLook, applyLayerUI, applyCharFx, settlePortraits, applyCaption, applyOverlays, applyFrame, applyVignette }) {
         Object.assign(this, { state, getOverlay, html, resolveTokens, atmosphere, background, effectsUI,
-            particleLook, applyLayerUI, applyCharFx, settlePortraits, applyCaption, applyFrame, applyVignette });
+            particleLook, applyLayerUI, applyCharFx, settlePortraits, applyCaption, applyOverlays, applyFrame, applyVignette });
         this._revision = 0;
         this._loading = new AbortController();
         this._entrances = new Map();
@@ -201,13 +201,14 @@ export class VNSceneLayout {
         layerChanged, mixChanged, wrapChanged, appearanceChanged, tempoChanged, motionChanged }) {
         const { particleEffect, particleIntensity, particlesLayer, particleWind, particleGusts,
             particleScale, particleOpacity, particleTempo, particleTintColor, particleTintStrength, particleSolidTexture } = this.state;
-        if (particleChanged || intensityChanged || depthChanged || mixChanged || wrapChanged || motionChanged) {
+        if (particleChanged || depthChanged || mixChanged || wrapChanged || motionChanged) {
             this.atmosphere.setParticles(particleEffect, particleIntensity, particlesLayer, this.particleLook());
         } else {
             if (windChanged || gustsChanged) this.atmosphere.setWind(particleWind, particleGusts);
             if (appearanceChanged) this.atmosphere.setParticleAppearance(
                 particleScale, particleOpacity, particleTintColor, particleTintStrength, particleSolidTexture);
             if (tempoChanged) this.atmosphere.setParticleTempo(particleTempo);
+            if (intensityChanged) this.atmosphere.setParticleIntensity(particleIntensity);
         }
         if (layerChanged) this.applyLayerUI();
     }
@@ -240,14 +241,14 @@ export class VNSceneLayout {
             || changes.particleChanged || changes.frameChanged || changes.dimmingChanged;
         const captureLook = lookChanged && VNTransitions.LOOK_TYPES.includes(timing.type);
         const stage = captureLook || VNTransitions.STAGE_TYPES.includes(timing.type);
-        const cover = timing.cover && ((bgChanged && castChanged) || lookChanged);
+        const cover = timing.cover && ((bgChanged && castChanged) || lookChanged || (timing.type === 'sweep' && !bgChanged));
+        const overlaysReady = VNPreloader.readyOverlays(this.state.overlays, signal);
 
         // Whole-stage transitions swap the cast and background while the outgoing scene is captured or covered.
         if (stage || cover) {
             // Decode before the browser freezes rendering for its old/new snapshots.
-            if (stage) await Promise.all(VNPreloader.stepUrls([this.state.toPayload()])
-                .map(url => VNPreloader.ready(url, null, signal)));
-            else await VNPreloader.ready(this.state.background, null, signal);
+            const images = stage ? VNPreloader.stepUrls([{ ...this.state.toPayload(), overlays: [] }]) : [this.state.background];
+            await Promise.all([overlaysReady, ...images.map(url => VNPreloader.ready(url, null, signal))]);
             if (!this.isCurrent(revision)) return;
             const video = bgChanged && VNPreloader.isVideo(this.state.background)
                 ? await VNTransitions.prepareVideo(this.state.background, signal) : null;
@@ -259,6 +260,7 @@ export class VNSceneLayout {
                     this._applyAtmosphere(changes);
                     this.background.applyBackgroundInstant(this.getOverlay(), this.state.background, this.state.backgroundOverlay, video);
                     this.applyCaption();
+                    this.applyOverlays?.(false);
                     await updateSides({ ...timing, exit: 0, enter: 0, stagger: 0 });
                     settle();
                     if (this.isCurrent(revision)) {
@@ -275,6 +277,8 @@ export class VNSceneLayout {
             return;
         }
 
+        if (overlaysReady) await Promise.all([overlaysReady, bgChanged && VNPreloader.ready(this.state.background, null, signal)]);
+        if (!this.isCurrent(revision)) return;
         let sidesDone;
         const start = () => {
             if (!this.isCurrent(revision)) return;
@@ -283,6 +287,7 @@ export class VNSceneLayout {
             this.applyCharFx();
             this.background.fadeOverlay(this.getOverlay(), this.state.backgroundOverlay, this.state.background);
             this.applyCaption();
+            this.applyOverlays?.();
             sidesDone = updateSides().then(settle);
         };
         if (bgChanged) {

@@ -3,6 +3,7 @@
 // ============================================================
 
 import { R, RD } from '../utils.js';
+import { CARD_ASPECT } from '../systems/canvas/card-sprites.js';
 
 /**
  * Формат конфигурации (где и как быстро частицы стартуют; как они выглядят и движутся — config/particle-canvas.js):
@@ -12,13 +13,26 @@ import { R, RD } from '../utils.js';
  *   sizeRange: number,        — диапазон размера (px)
  *   spawn: (size) => {…}      — параметры старта частицы: left, top|bottom (% контейнера), delay, duration (с), drift, driftY (px),
  *                                rotation (градусы), rise (vh), w/h (если не size×size)
- *   images?: string[],        — опционально: 1+ путей к картинкам; каждая частица берёт одну случайную и рисуется ею
+ *   images?: string[] | (options) => string[], — пути к картинкам (или набор по настройкам эффекта); частица берёт одну случайную
  *   variants?: { [id]: {…} }  — поля, которые вариант переопределяет у базового типа (см. PARTICLE_VARIANTS в config/particle-types.js)
  * }
  *
  * Дождь (drop — диапазоны), конфетти (mode) и призраки (count, images) строятся отдельно в ParticleSystem.
  */
 const PARTICLES_PATH = 'modules/player-queue/assets/effects/particles';
+
+/** Config of a weapon type: a stream across the scene (fall, volley) or a hover around a point; durations in seconds */
+function weaponStream({ count, sizeMin, sizeRange, ratio, fall, volley, variants }) {
+    const body = (s, spawn) => ({ w: s * ratio, h: s, ...spawn });
+    return {
+        count, sizeMin, sizeRange, variants,
+        spawn: s => body(s, { left: R(100), top: R(100), delay: R(9), duration: fall + R(2) }),
+        motionSpawns: {
+            hover: s => body(s, { left: 8 + R(84), top: 14 + R(66), delay: R(12), duration: 22 + R(16) }),
+            volley: s => body(s, { left: R(100), top: R(100), delay: R(8), duration: volley + R(1.2) }),
+        },
+    };
+}
 
 // Раздельные пулы спрайтов для перьев и обрывков страниц — используются
 // и в общем (смешанном) массиве images, и в variants (см. PARTICLE_VARIANTS
@@ -29,6 +43,7 @@ const pageFragmentImages = [1, 2, 3, 4].map(n => `${PARTICLES_PATH}/page_fragmen
 const parchmentScrapImages = [1, 2, 3, 4].map(n => `${PARTICLES_PATH}/parchment_scraps/parchment_scrap_${n}.webp`);
 const snowflakeImages = [1, 2, 3].map(n => `${PARTICLES_PATH}/snowflakes/snowflake_${n}.webp`);
 const leafImages = [1, 2, 3, 4, 5, 6].map(n => `${PARTICLES_PATH}/leaves/leaf_${n}.webp`);
+const cloverImages = style => ({ leaflets }) => [`${PARTICLES_PATH}/clover/${style}_${leaflets}.webp`];
 const fluffImages = [1, 2, 3].map(n => `${PARTICLES_PATH}/fluff/fluff_${n}.webp`);
 
 export const PARTICLE_CONFIGS = {
@@ -151,6 +166,31 @@ export const PARTICLE_CONFIGS = {
         },
     },
 
+    cards: {
+        count: 18,
+        sizeMin: 48,
+        sizeRange: 24,
+        spawn: h => ({ w: h * CARD_ASPECT, h, left: R(100), top: -8, delay: -R(12),
+            duration: 9 + R(6), drift: RD(160), rotation: RD(425) }),
+    },
+
+    clover: {
+        count: 18,
+        sizeMin: 30,
+        sizeRange: 18,
+        spawn: () => ({ left: R(100), top: -6, delay: -R(16), duration: 12 + R(8), drift: RD(110), rotation: RD(360) }),
+        images: cloverImages('common'),
+        variants: {
+            magic: {
+                count: 14,
+                sizeMin: 38,
+                sizeRange: 20,
+                spawn: () => ({ left: R(100), top: 10 + R(90), delay: -R(18), duration: 12 + R(8), drift: RD(70), rotation: RD(210) }),
+                images: cloverImages('magic'),
+            },
+        },
+    },
+
     // Пух и пыльца парят: почти не падают, чуть поднимаются, качаются и медленно поворачиваются
     fluff: {
         count: 18,
@@ -209,6 +249,82 @@ export const PARTICLE_CONFIGS = {
         variants: { blue: {}, amber: {} },
     },
 
+    // Fish are drawn by code (systems/canvas/fish-sprites.js). Both views swim along a straight course; only the top view uses all directions.
+    fish: {
+        count: 9,
+        sizeMin: 20,
+        sizeRange: 14,
+        spawn: s => ({ w: s * 2.5, h: s, left: R(100), top: 12 + R(76), delay: R(12), duration: 16 + R(14),
+            drift: (Math.random() < 0.5 ? -1 : 1) * (380 + R(520)), driftY: RD(90) }),
+        viewSpawns: {
+            top: s => ({ w: s * 2.8, h: s * 1.12, left: R(100), top: R(100), delay: R(12), duration: 18 + R(16),
+                drift: RD(1300), driftY: RD(800) }),
+        },
+        variants: {
+            goldfish: { count: 6, sizeMin: 18, sizeRange: 10 },
+            minnows: { count: 22, sizeMin: 9, sizeRange: 6 },
+            tropical: { count: 8, sizeMin: 14, sizeRange: 9 },
+        },
+    },
+
+    // Insects hover around their spawn point (systems/canvas/particle-motion.js: insect). Durations are long so a cycle holds many legs.
+    midges: {
+        count: 34,
+        sizeMin: 24,
+        sizeRange: 8,
+        spawn: s => {
+            const [x, y] = [[24, 62], [52, 40], [80, 66]][Math.floor(Math.random() * 3)];
+            return { w: s * 1.5, h: s, left: x + RD(14), top: y + RD(16), delay: R(20), duration: 36 + R(24) };
+        },
+    },
+    mosquitoes: {
+        count: 8,
+        sizeMin: 34,
+        sizeRange: 10,
+        spawn: s => ({ w: s * 1.5, h: s, left: 8 + R(84), top: 10 + R(70), delay: R(20), duration: 30 + R(24) }),
+    },
+    flies: {
+        count: 6,
+        sizeMin: 30,
+        sizeRange: 8,
+        spawn: s => ({ w: s * 1.5, h: s, left: 10 + R(80), top: 12 + R(70), delay: R(20), duration: 30 + R(24) }),
+    },
+
+    // Weapons are drawn by code (systems/canvas/weapon-sprites.js). Fall and volley are streams centred on the spawn point and
+    // turned by the angle option (systems/canvas/particle-motion.js: weapon), so they spawn anywhere on the scene; hover keeps its own spawn.
+    swords: {
+        count: 7,
+        sizeMin: 34,
+        sizeRange: 18,
+        spawn: s => ({ w: s * 3, h: s, left: R(100), top: R(100), delay: R(10), duration: 5 + R(3) }),
+        motionSpawns: {
+            hover: s => ({ w: s * 3, h: s, left: 8 + R(84), top: 14 + R(66), delay: R(12), duration: 22 + R(16) }),
+            volley: s => ({ w: s * 3, h: s, left: R(100), top: R(100), delay: R(9), duration: 2.4 + R(1.6) }),
+        },
+        variants: {
+            magic: { count: 6 },
+            legendary: { count: 4, sizeMin: 40, sizeRange: 20 },
+        },
+    },
+    arrows: {
+        count: 12,
+        sizeMin: 26,
+        sizeRange: 12,
+        spawn: s => ({ w: s * 4, h: s, left: R(100), top: R(100), delay: R(8), duration: 3.2 + R(2) }),
+        motionSpawns: {
+            hover: s => ({ w: s * 4, h: s, left: 8 + R(84), top: 14 + R(66), delay: R(12), duration: 22 + R(16) }),
+            volley: s => ({ w: s * 4, h: s, left: R(100), top: R(100), delay: R(7), duration: 1.6 + R(1.1) }),
+        },
+        variants: {
+            magic: { count: 10 },
+            legendary: { count: 8 },
+        },
+    },
+    // The w:h ratio of each weapon is that of its baked frame (weapon-sprites.js SIZE)
+    spears: weaponStream({ count: 8, sizeMin: 38, sizeRange: 14, ratio: 224 / 48, fall: 3.6, volley: 1.8, variants: { magic: { count: 7 }, legendary: { count: 5 } } }),
+    daggers: weaponStream({ count: 12, sizeMin: 42, sizeRange: 16, ratio: 128 / 48, fall: 3.4, volley: 1.7, variants: { magic: { count: 10 }, legendary: { count: 7 } } }),
+    axes: weaponStream({ count: 6, sizeMin: 56, sizeRange: 20, ratio: 160 / 96, fall: 5.5, volley: 2.8, variants: { magic: { count: 5 }, legendary: { count: 4 } } }),
+
     divine_motes: {
         count: 35,
         sizeMin: 2,
@@ -227,10 +343,10 @@ export const PARTICLE_CONFIGS = {
     },
 
     eldritch_spores: {
-        count: 20,
-        sizeMin: 2,
-        sizeRange: 4,
-        spawn: () => ({ left: R(100), top: R(100), delay: R(15), duration: 10 + R(20), drift: RD(160), driftY: RD(120) }),
+        count: 12,
+        sizeMin: 28,
+        sizeRange: 52,
+        spawn: () => ({ left: R(100), top: R(100), startPhase: R(1), duration: 12 + R(8), drift: RD(110), driftY: 105 + R(155) }),
     },
 
     bubbles: {
@@ -400,7 +516,7 @@ export const PARTICLE_CONFIGS = {
         images: Array.from({ length: 15 }, (_, i) => `${PARTICLES_PATH}/confetti/confetti_${i + 1}.webp`),
     },
 
-    // Призраки — ParticleSystem._fillGhosts, здесь число душ и картинки для головы
+    // Призраки — ParticleSystem._configureGhosts, здесь число душ и картинки для головы
     // (хвост и туман рисует canvas/ghosts.js)
     ghosts: {
         count: 42,
@@ -442,27 +558,17 @@ export const PARTICLE_CONFIGS = {
         images: [1, 2, 3, 4, 5, 6].map(n => `${PARTICLES_PATH}/balloons/balloon_${n}.webp`),
     },
 
-    // The sprite rotation and travel direction use the same displacement.
     meteors: {
-        count: 16,
-        sizeMin: 60,
-        sizeRange: 50,
-        spawn: (s) => {
-            const dx = 900 + R(600);
-            const dy = 650 + R(400);
-            const rotation = Math.atan2(dy, dx) * 180 / Math.PI - 180;
-            return { w: s, h: s * 0.45, left: R(55), top: -8 + R(12), delay: R(9), duration: 1.2 + R(1), drift: dx, driftY: dy, rotation };
-        },
-        images: [1, 2, 3].map(n => `${PARTICLES_PATH}/stars/star_with_trail_to_left_${n}.webp`),
+        count: 8,
+        sizeMin: 100,
+        sizeRange: 110,
+        spawn: (s) => ({ h: s * 0.46, left: 18 + R(63), top: 13 + R(59), delay: R(4), duration: 3.8 + R(3.2) }),
         variants: {
             comets: {
-                spawn: (s) => {
-                    const dx = -(900 + R(600));
-                    const dy = 650 + R(400);
-                    const rotation = Math.atan2(dy, dx) * 180 / Math.PI;
-                    return { w: s, h: s * 0.45, left: 45 + R(55), top: -8 + R(12), delay: R(9), duration: 1.2 + R(1), drift: dx, driftY: dy, rotation };
-                },
-                images: [1, 2].map(n => `${PARTICLES_PATH}/comets/comet_with_trail_to_right_${n}.webp`),
+                count: 5,
+                sizeMin: 180,
+                sizeRange: 122,
+                spawn: (s) => ({ h: s * 0.46, left: 18 + R(63), top: 13 + R(59), delay: R(5), duration: 5.8 + R(3.8) }),
             },
         },
     },

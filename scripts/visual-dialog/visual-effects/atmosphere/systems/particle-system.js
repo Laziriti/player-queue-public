@@ -7,7 +7,8 @@
 import { R, RD } from '../utils.js';
 import { PARTICLE_CONFIGS } from '../config/particles.js';
 import { normalizeParticleEffect } from '../config/particle-types.js';
-import { particleMotion } from '../config/particle-effect-settings.js';
+import { creatureSpec, particleMotion, particleOptions } from '../config/particle-effect-settings.js';
+import { worldCardSprites } from '../config/world-card-decks.js';
 import { particleIntensityCap } from '../../fx-performance.js';
 import { resolveCanvasSpec } from '../config/particle-canvas.js';
 import { CanvasParticles } from './canvas/particle-canvas.js';
@@ -17,6 +18,7 @@ import { resolveParticleWind } from '../../../scene/vn-scene-contract.js';
 const DEPTH_STRENGTH = { flat: 0, soft: 0.6, deep: 1 };
 // Порог «близкой» частицы: при раздельных слоях она рисуется над персонажами
 const NEAR_DEPTH = 0.72;
+const cappedIntensity = value => Math.min(Math.max(value, 1), 20, particleIntensityCap());
 
 /** { depth, wind, gusts } из внешнего мира → допустимые значения (нет или мусор — плоско, штиль, порывы) */
 function normalizeLook(look) {
@@ -52,6 +54,7 @@ export class ParticleSystem {
     constructor() {
         this._type = 'none';
         this._engine = null;
+        this._resizePool = null;
     }
 
     /**
@@ -71,25 +74,37 @@ export class ParticleSystem {
         if (this._type === 'none') return;
         look = normalizeLook(look);
 
-        const [type, variant] = this._type.split(':');
-        // Интенсивность ведущего (1–20) дополнительно ограничена клиентским потолком — настройка particleIntensityMax
-        const safeIntensity = Math.min(Math.max(intensity, 1), 20, particleIntensityCap());
-
+        let [type, variant] = this._type.split(':');
         if (type === 'ghosts') {
-            this._fillGhosts(container, upperContainer, safeIntensity, variant, look);
+            this._configureGhosts(container, upperContainer, variant, look);
+            this._startPool(intensity);
             return;
         }
 
+        // Group tiles (animals, insects) stand for one creature chosen in the per-effect options
+        const creature = creatureSpec(this._type, look.effectSettings);
+        const view = creature?.view ?? 'side';
+        if (creature) ({ type, variant } = creature);
         const base = PARTICLE_CONFIGS[type];
-        const movement = particleMotion(type, look.effectSettings);
-        const spec = resolveCanvasSpec(type, variant, movement);
+        const movement = particleMotion(this._type, look.effectSettings);
+        let spec = resolveCanvasSpec(type, variant, movement, view, creature);
         if (!base || !spec) return;
+        if (type === 'cards' && variant === 'custom') {
+            const sprites = worldCardSprites(look.effectSettings?.cards?.deck);
+            if (sprites) spec = { ...spec, ...sprites };
+        }
 
         // Вариант (config.variants[id]) переопределяет поля базового конфига
         const override = variant && variant !== 'all' ? base.variants?.[variant] : null;
         const config = { ...base, ...override };
-        config.spawn = config.motionSpawns?.[movement] ?? config.spawn;
-        this._fillSprites(type, variant, spec, config, container, upperContainer, safeIntensity, look);
+        config.spawn = config.viewSpawns?.[view] ?? config.motionSpawns?.[movement] ?? config.spawn;
+        if (typeof config.images === 'function') config.images = config.images(particleOptions(this._type, look.effectSettings));
+        this._configureSprites(type, variant, spec, config, container, upperContainer, look);
+        this._startPool(intensity);
+    }
+
+    setIntensity(intensity) {
+        this._resizePool?.(cappedIntensity(intensity), true);
     }
 
     /** Сменить ветер без пересоздания частиц (-5…5) */
@@ -112,6 +127,7 @@ export class ParticleSystem {
     clear() {
         this._engine?.destroy();
         this._engine = null;
+        this._resizePool = null;
         this._type = 'none';
     }
 
@@ -124,6 +140,11 @@ export class ParticleSystem {
 
     // ─── Private ─────────────────────────────────────────────
 
+    _startPool(intensity) {
+        this._resizePool(cappedIntensity(intensity), false);
+        this._engine.start();
+    }
+
     _newEngine(container, upper, look) {
         // Эффект сцены «сон» (класс на оверлее) замедляет все частицы до 20 с на круг
         const overlay = container.closest('#vn-scene-overlay');
@@ -135,31 +156,36 @@ export class ParticleSystem {
     }
 
     /** Обычные частицы: у каждой параметры старта (spawn), глубина и ветер и, если у типа есть images, номер картинки */
-    _fillSprites(type, variant, spec, config, container, upper, intensity, look) {
+    _configureSprites(type, variant, spec, config, container, upper, look) {
         const engine = this._newEngine(container, upper, look);
         const baseId = `${type}:${variant ?? 'all'}`;
-        const count = Math.round((config.count || 80) * intensity);
         const images = config.images;
         const strength = spec.depth === false ? 0 : DEPTH_STRENGTH[look.depth];
         const windK = spec.wind ?? 1;
 
-        for (let i = 0; i < count; i++) {
+        if (spec.parts) {
+            for (const [part, partSpec] of Object.entries(spec.parts)) {
+                if (config.mode && config.mode !== `${part}s`) continue;
+                engine.setSpriteKind(`${baseId}:${part}`, partSpec, part === 'streamer' ? null : images);
+            }
+        } else engine.setSpriteKind(baseId, spec, images);
+
+        const append = live => {
             const dp = strength ? depthLook(strength) : null;
-            let params, kindId = baseId, kindSpec = spec, kindImages = images;
+            let params, kindId = baseId;
             if (type === 'rain' || type === 'hail') {
                 const d = this._rainParams(config, dp);
                 params = { w: d.width, h: d.height, left: d.left, top: -5, delay: d.delay, duration: d.duration, drift: d.dx, rot: d.tilt };
             } else if (type === 'confetti') {
                 const d = this._confettiParams(config);
                 kindId = `${baseId}:${d.streamer ? 'streamer' : 'piece'}`;
-                kindSpec = spec.parts[d.streamer ? 'streamer' : 'piece'];
-                kindImages = d.streamer ? null : images;
                 params = { w: d.w, h: d.h, left: d.left, top: -5, delay: d.delay, duration: d.duration, drift: d.drift, rotation: d.rotation, img: d.img };
             } else {
                 const size = (config.sizeMin + Math.random() * config.sizeRange) * (dp?.size ?? 1);
                 params = { w: size, h: size, ...config.spawn(size) };
                 if (dp && params.duration) params.duration /= dp.speed;
                 if (images?.length) params.img = Math.floor(Math.random() * images.length);
+                else if (spec.creature) params.img = Math.floor(Math.random() * spec.creature.palettes.length);
             }
             // Ветер сносит дальние слабее ближних; без глубины все как «средние» (0.5)
             const mid = dp ? 0.5 + (dp.d - 0.5) * strength : 0.5;
@@ -168,31 +194,33 @@ export class ParticleSystem {
             params.ph2 = Math.random();
             if (dp) Object.assign(params, { alpha: dp.alpha, xb: dp.blur, dd: dp.d, pd: dp.d * strength });
             const layer = !engine.split ? 'back' : dp ? (dp.near ? 'front' : 'back') : (Math.random() < 0.5 ? 'front' : 'back');
-            engine.addSprite(kindId, kindSpec, params, layer, kindImages);
-        }
-        engine.start();
+            if (live) params.startPhase = Math.random();
+            engine.addSprite(kindId, params, layer);
+        };
+        this._resizePool = (intensity, live) =>
+            engine.resizeItems(Math.round((config.count || 80) * intensity), () => append(live));
     }
 
     /** Призраки со своим распределением глубины и траекториями, независимыми от ветра. */
-    _fillGhosts(container, upper, intensity, variant, look) {
+    _configureGhosts(container, upper, variant, look) {
         const config = PARTICLE_CONFIGS.ghosts;
         const engine = this._newEngine(container, upper, { ...look, depth: 'flat', wind: 0, gusts: true });
         const atTwo = config.count * 2;
-        const souls = Math.round(intensity <= 2
-            ? config.count * intensity
-            : atTwo + (config.maxCount - atTwo) * (intensity - 2) / 18);
-        engine.setGhosts(config.images, variant, souls);
-
-        for (let n = 0; n < 8; n++) engine.addVapor(n);
-
+        const vapors = 8;
+        engine.setGhosts(config.images, variant, config.maxCount);
+        for (let n = 0; n < vapors; n++) engine.addVapor(n);
         // Номер среди душ слоя определяет путь и глубину (ghosts.js)
-        const placed = { back: 0, front: 0 };
-        for (let n = 0; n < souls; n++) {
+        const append = i => {
             const head = Math.floor(Math.random() * config.images.length);
             const layer = engine.split && Math.random() < (variant === 'vortex_center' ? 0.28 : 0.5) ? 'front' : 'back';
-            engine.addSoul(n, ++placed[layer], head, layer);
-        }
-        engine.start();
+            engine.addSoul(i - vapors, head, layer);
+        };
+        this._resizePool = intensity => {
+            const souls = Math.round(intensity <= 2
+                ? config.count * intensity
+                : atTwo + (config.maxCount - atTwo) * (intensity - 2) / 18);
+            engine.resizeItems(vapors + souls, append);
+        };
     }
 
     /** Параметры одной капли */

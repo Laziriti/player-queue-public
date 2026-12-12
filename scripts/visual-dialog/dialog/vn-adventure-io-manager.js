@@ -5,7 +5,7 @@
 import { promptDialog } from '../../utils/dialog.js';
 import { VNPresets } from '../presets/vn-presets.js';
 import { MODULE_ID } from '../vn-constants.js';
-import { VNAdventureIO } from '../presets/vn-adventure-io.js';
+import { VNAdventureIO, selectedFolders, inspectImportResources } from '../presets/vn-adventure-io.js';
 import { applyNameplateImage } from '../overlay/vn-nameplate.js';
 import { decodePath } from '../../utils/paths.js';
 import { buildIOPresetGroups, buildIOTab, buildModulesList, buildSetHint, buildImportSets, buildLibraryList,
@@ -24,7 +24,9 @@ export class VNAdventureIOManager {
         this.modulePresets = [];     // presets / folders of the selected set
         this.moduleFolders = [];
         this.existingSets = [];      // sets already stored in the export target module (for the name hint)
-        this.importSource = null;    // what the loaded sets came from: { kind: 'module' | 'library', id, title }
+        this.importSource = null;    // what the loaded sets came from: { kind: 'module' | 'library' | 'file', id, title }
+        this.loadVersion = 0;
+        this.importing = false;
         this.library = null;         // adventures of the built-in library (null = not opened yet)
         this.libraryQuery = '';
         this.libraryActiveOnly = false;
@@ -80,12 +82,27 @@ export class VNAdventureIOManager {
         }
         const label = root.querySelector('#vn-io-export-label');
         if (label) label.textContent = checked > 0 ? game.i18n.format('vn.dialog.exportSelectedCount', {count: checked}) : game.i18n.localize('vn.dialog.exportSelected');
+        const fileLabel = root.querySelector('#vn-io-file-label');
+        if (fileLabel) fileLabel.textContent = game.i18n.format('vn.dialog.ioDownloadCount', { count: checked });
+        root.querySelectorAll('#vn-io-export-btn, #vn-io-export-file-btn').forEach(button => { button.disabled = !checked; });
     }
 
-    _updateIOImportCounter(root) {
-        const checked = root.querySelectorAll('#vn-io-import-presets .vn-io-preset-cb:checked').length;
+    async _updateIOImportCounter(root) {
+        const ids = [...root.querySelectorAll('#vn-io-import-presets .vn-io-preset-cb:checked')].map(cb => cb.value);
+        const checked = ids.length;
         const label = root.querySelector('#vn-io-import-label');
-        if (label) label.textContent = checked > 0 ? game.i18n.format('vn.dialog.importSelectedCount', {count: checked}) : game.i18n.localize('vn.dialog.importSelected');
+        if (label) label.textContent = this.importing ? game.i18n.localize('vn.dialog.ioChecking')
+            : checked > 0 ? game.i18n.format('vn.dialog.importSelectedCount', {count: checked}) : game.i18n.localize('vn.dialog.importSelected');
+        root.querySelectorAll('#vn-io-import-btn, #vn-io-replace-btn').forEach(button => { button.disabled = this.importing || !checked; });
+        const summary = root.querySelector('#vn-io-import-summary');
+        if (summary && this.importSource) {
+            const existing = await VNPresets.getAll();
+            if (!this.importSource) return;
+            const dupes = ids.filter(id => Object.hasOwn(existing, id)).length;
+            summary.textContent = game.i18n.format('vn.dialog.ioSummary', {
+                name: this.importSource.title, total: this.modulePresets.length, fresh: checked - dupes, dupes,
+            });
+        }
     }
 
     _renderModulesList(root) {
@@ -135,20 +152,32 @@ export class VNAdventureIOManager {
     _selectImportSet(index) {
         this.selectedSetIndex = index;
         const set = this.moduleSets[index];
-        this.modulePresets = set?.presets ?? [];
+        // The last occurrence of an ID wins, matching overwrite semantics in the store.
+        const valid = VNPresets.sanitizeImport(set?.presets ?? []);
+        this.modulePresets = [...new Map(valid.map(p => [p.id, p])).values()];
         this.moduleFolders = set?.folders ?? [];
     }
 
-    _renderImportPresets(root) {
+    _renderImportPresets(root, preserve = false) {
         const listEl = root.querySelector('#vn-io-import-presets');
         const footer = root.querySelector('#vn-io-import-footer');
         if (!listEl) return;
+        const file = this.importSource?.kind === 'file';
+        const replacement = root.querySelector('#vn-io-replace');
+        replacement.hidden = !file || !this.modulePresets.length;
+        replacement.open = false;
+        root.querySelector('#vn-io-import-summary').textContent = '';
         if (!this.modulePresets.length) {
-            listEl.innerHTML = buildEmptyHint('vn.dialog.noPresetsInModule');
+            listEl.innerHTML = this.importSource ? buildEmptyHint('vn.dialog.noPresetsInModule') : '';
             if (footer) footer.hidden = true;
             return;
         }
-        listEl.innerHTML = this._buildIOPresetGroups(this.modulePresets, 'imp', false);
+        const selected = preserve ? new Set([...listEl.querySelectorAll('.vn-io-preset-cb:checked')].map(cb => cb.value)) : null;
+        listEl.innerHTML = this._buildIOPresetGroups(this.modulePresets, 'imp', file);
+        if (selected) {
+            listEl.querySelectorAll('.vn-io-preset-cb').forEach(cb => { cb.checked = selected.has(cb.value); });
+            this._syncAllGroupCbs(listEl);
+        }
         if (footer) footer.hidden = false;
         this._renderImportTagsLabel(root);
         this._updateIOImportCounter(root);
@@ -213,9 +242,12 @@ export class VNAdventureIOManager {
         if (!adv) return;
         btn.disabled = true;
         btn.innerHTML = IO_SPINNER;
+        const version = ++this.loadVersion;
+        const sets = await VNAdventureIO.fetchLibrarySets(adv);
+        if (version !== this.loadVersion) return;
         this.importSource = { kind: 'library', id: adv.id, title: adv.title };
         this.selectedModuleId = null;
-        this.moduleSets = await VNAdventureIO.fetchLibrarySets(adv);
+        this.moduleSets = sets;
         this._selectImportSet(0);
         if (this.foundModules.length) this._renderModulesList(root);
         this._renderLibrary(root);
@@ -248,9 +280,12 @@ export class VNAdventureIOManager {
                 if (!mod) return;
                 btn.disabled = true;
                 btn.innerHTML = IO_SPINNER;
+                const version = ++this.loadVersion;
+                const sets = await VNAdventureIO.fetchSets(moduleId, mod.presetsFile);
+                if (version !== this.loadVersion) return;
                 this.selectedModuleId = moduleId;
                 this.importSource = { kind: 'module', id: moduleId, title: mod.title };
-                this.moduleSets = await VNAdventureIO.fetchSets(moduleId, mod.presetsFile);
+                this.moduleSets = sets;
                 this._selectImportSet(0);
                 this._renderModulesList(root);
                 this._renderLibrary(root);
@@ -301,9 +336,15 @@ export class VNAdventureIOManager {
         if (!listEl) return;
         VNPresets.getSorted().then(sorted => {
             if (!listEl.isConnected) return;
+            const previous = [...listEl.querySelectorAll('.vn-io-preset-cb')];
+            const selected = new Set(previous.filter(cb => cb.checked).map(cb => cb.value));
             listEl.innerHTML = sorted.length
                 ? this._buildIOPresetGroups(sorted, 'exp', true, this.groupMode)
                 : buildEmptyHint('vn.dialog.noPresetsToExport');
+            if (selected.size !== previous.length) {
+                listEl.querySelectorAll('.vn-io-preset-cb').forEach(cb => { cb.checked = selected.has(cb.value); });
+                this._syncAllGroupCbs(listEl);
+            }
             this._updateIOExportCounter(root);
         });
     }
@@ -371,6 +412,7 @@ export class VNAdventureIOManager {
             e.preventDefault();
             return this._importSelected(root);
         });
+        root.querySelector('#vn-io-replace-btn')?.addEventListener('click', () => this._importSelected(root, true));
     }
 
     _attachSelectionListeners(root) {
@@ -395,7 +437,7 @@ export class VNAdventureIOManager {
                 root.querySelectorAll('.vn-io-view-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 this.refreshExportList(root);
-                if (this.modulePresets.length) this._renderImportPresets(root);
+                if (this.modulePresets.length) this._renderImportPresets(root, true);
             });
         });
 
@@ -470,6 +512,9 @@ export class VNAdventureIOManager {
     }
 
     _attachTargetListeners(root) {
+        root.querySelector('#vn-io-target')?.addEventListener('change', e => {
+            e.target.closest('.vn-io-export-footer').dataset.target = e.target.value;
+        });
         // Folder picker for export section
         root.querySelector('#vn-io-pick-folder-btn')?.addEventListener('click', (e) => {
             e.preventDefault();
@@ -537,21 +582,34 @@ export class VNAdventureIOManager {
 
     }
 
+    async _exportSelection(root) {
+        const ids = [...root.querySelectorAll('#vn-io-export-list .vn-io-preset-cb:checked')].map(cb => cb.value);
+        if (!ids.length) {
+            ui.notifications.warn(game.i18n.localize('vn.dialog.selectAtLeastOnePreset'));
+            return null;
+        }
+        const all = await VNPresets.getAll();
+        if (ids.some(id => !Object.hasOwn(all, id))) {
+            ui.notifications.warn(game.i18n.localize('vn.dialog.ioCollectionChanged'));
+            this.refreshExportList(root);
+            return null;
+        }
+        return { presets: ids.map(id => all[id]), full: ids.length === Object.keys(all).length };
+    }
+
     async _exportModule(root) {
         const moduleId = root.querySelector('#vn-io-module-id')?.value?.trim();
         if (!moduleId) { ui.notifications.warn(game.i18n.localize('vn.dialog.specifyModuleId')); return; }
-        const ids = [...root.querySelectorAll('#vn-io-export-list .vn-io-preset-cb:checked')].map(cb => cb.value);
-        if (!ids.length) { ui.notifications.warn(game.i18n.localize('vn.dialog.selectAtLeastOnePreset')); return; }
-        const all = await VNPresets.getAll();
-        const toExport = ids.map(id => all[id]).filter(Boolean);
+        const selection = await this._exportSelection(root);
+        if (!selection) return;
         const nameplate = root.querySelector('#vn-io-nameplate')?.value || '';
         const backgroundFolder = this._folderValue(root.querySelector('#vn-io-export-folder'));
         const setName = root.querySelector('#vn-io-set-name')?.value?.trim() || game.i18n.localize('vn.io.defaultSetName');
         try {
-            const { created, sets } = await VNAdventureIO.exportToModule(toExport, moduleId, setName);
+            const { created, sets } = await VNAdventureIO.exportToModule(selection.presets, moduleId, setName, { full: selection.full });
             this.existingSets = sets;
             this._renderSetHint(root);
-            ui.notifications.info(game.i18n.format(created ? 'vn.dialog.exportSetCreated' : 'vn.dialog.exportSetUpdated', {count: toExport.length, moduleId, set: setName}));
+            ui.notifications.info(game.i18n.format(created ? 'vn.dialog.exportSetCreated' : 'vn.dialog.exportSetUpdated', {count: selection.presets.length, moduleId, set: setName}));
             this._showExportInstructions(moduleId, { nameplate, backgroundFolder, setName, created, setsTotal: sets.length });
         } catch (err) {
             ui.notifications.error(game.i18n.format('vn.dialog.exportError', {msg: err.message}));
@@ -559,97 +617,121 @@ export class VNAdventureIOManager {
     }
 
     async _exportFile(root) {
-        const ids = [...root.querySelectorAll('#vn-io-export-list .vn-io-preset-cb:checked')].map(cb => cb.value);
-        const all = await VNPresets.getAll();
-        const sorted = await VNPresets.getSorted();
-        const toExport = ids.length > 0 ? ids.map(id => all[id]).filter(Boolean) : sorted;
-        if (!toExport.length) { ui.notifications.warn(game.i18n.localize('vn.dialog.noPresetsToDownload')); return; }
-        VNAdventureIO.exportToFile(toExport);
-        ui.notifications.info(game.i18n.format('vn.dialog.downloadingPresets', {count: toExport.length}));
+        const selection = await this._exportSelection(root);
+        if (!selection) return;
+        VNAdventureIO.exportToFile(selection.presets, { full: selection.full });
+        ui.notifications.info(game.i18n.format('vn.dialog.downloadingPresets', {count: selection.presets.length}));
     }
 
     async _importFile(root, file) {
+        const version = ++this.loadVersion;
+        this._clearImport(root);
         try {
             const { presets, folders } = await VNAdventureIO.readImportFile(file);
+            if (version !== this.loadVersion) return;
             if (!presets.length) { ui.notifications.warn(game.i18n.localize('vn.dialog.noPresetsInFile')); return; }
-
-            const { fresh, dupes } = await VNAdventureIO.classifyImport(presets);
-            const hasDupes = dupes.length > 0;
-            const msg = hasDupes
-                ? game.i18n.format('vn.dialog.fileImportWithDupes', {total: presets.length, fresh: fresh.length, dupes: dupes.length})
-                : game.i18n.format('vn.dialog.fileImportNoDupes', {total: presets.length});
-
-            const buttons = [
-                { action: 'fresh', label: game.i18n.localize('vn.dialog.btnImportFreshOnly'), icon: 'fas fa-plus', default: true },
-                ...(hasDupes ? [{ action: 'overwrite', label: game.i18n.localize('vn.dialog.btnOverwriteDupes'), icon: 'fas fa-sync' }] : []),
-                { action: 'replace', label: game.i18n.localize('vn.dialog.btnReplaceAll'), icon: 'fas fa-trash' },
-            ];
-            const choice = await promptDialog({
-                window: { title: game.i18n.localize('vn.dialog.importFromFileTitle') },
-                classes: ['vn-confirm-dialog'],
-                content: buildImportMessage([msg], true),
-                buttons,
-            }, { cancelValue: 'cancel' });
-
-            if (!choice || choice === 'cancel') return;
-
-            if (choice === 'replace') {
-                await this._commitImport(root, presets, folders, { overwrite: true, replace: true });
-            } else if (choice === 'overwrite') {
-                await this._commitImport(root, [...fresh, ...dupes], folders, { overwriteIds: dupes.map(p => p.id) });
-            } else {
-                await this._commitImport(root, fresh, folders);
-            }
+            this.importSource = { kind: 'file', title: file.name };
+            this.selectedModuleId = null;
+            this.moduleSets = [{ presets, folders, implicit: true }];
+            this._selectImportSet(0);
+            if (this.foundModules.length) this._renderModulesList(root);
+            this._renderLibrary(root);
+            this._renderImportSets(root);
+            this._renderImportWarn(root);
+            this._renderImportPresets(root);
         } catch (err) {
             ui.notifications.error(game.i18n.format('vn.dialog.fileReadError', {msg: err.message}));
         }
     }
 
-    async _importSelected(root) {
-        const ids = [...root.querySelectorAll('#vn-io-import-presets .vn-io-preset-cb:checked')].map(cb => cb.value);
-        if (!ids.length) { ui.notifications.warn(game.i18n.localize('vn.dialog.selectAtLeastOnePreset')); return; }
-        const toImport = this.modulePresets.filter(p => ids.includes(p.id));
-
-        const { fresh, dupes } = await VNAdventureIO.classifyImport(toImport);
-
-        let choice = 'new-only';
-        if (dupes.length) {
-            const bodyLines = [
-                fresh.length ? game.i18n.format('vn.dialog.freshPresetsAdded', {count: fresh.length}) : null,
-                game.i18n.format('vn.dialog.dupesExist', {count: dupes.length}),
-            ];
-
-            const buttons = [
-                ...(fresh.length ? [{ action: 'new-only', label: game.i18n.format('vn.dialog.btnImportFreshCount', {count: fresh.length}), icon: 'fas fa-plus', default: true }] : []),
-                { action: 'overwrite', label: game.i18n.format('vn.dialog.btnOverwriteAllCount', {count: toImport.length}), icon: 'fas fa-sync', default: !fresh.length },
-                { action: 'cancel', label: game.i18n.localize('vn.dialog.btnCancel'), icon: 'fas fa-times' },
-            ];
-
-            choice = await promptDialog({
-                window: { title: game.i18n.localize('vn.dialog.importPresetsDialogTitle') },
-                classes: ['vn-confirm-dialog'],
-                content: buildImportMessage(bodyLines),
-                buttons,
-            }, { cancelValue: 'cancel' });
-            if (!choice || choice === 'cancel') return;
-        }
-
-        const presetsToImport = choice === 'new-only' ? fresh : toImport;
-        const tags = root.querySelector('#vn-io-import-tags')?.checked ? this._importTags() : [];
-        await this._commitImport(root, presetsToImport, this.moduleFolders, { overwrite: choice === 'overwrite', tags });
+    async _confirmReplacement(presets, resources) {
+        const all = await VNPresets.getAll();
+        const current = Object.values(all);
+        const expectedCollection = JSON.stringify(all);
+        const retained = presets.filter(p => Object.hasOwn(all, p.id)).length;
+        const summary = game.i18n.format('vn.dialog.ioReplaceSummary', {
+            total: current.length, retained, removed: current.length - retained, final: presets.length,
+        });
+        const choice = await promptDialog({
+            window: { title: game.i18n.localize('vn.dialog.ioReplaceCollection') },
+            classes: ['vn-confirm-dialog', 'vn-io-confirm'],
+            content: buildImportMessage([summary, game.i18n.localize('vn.dialog.ioFileLinks')], resources),
+            buttons: [
+                { action: 'cancel', label: game.i18n.localize('vn.dialog.btnCancel'), default: true },
+                ...(current.length ? [{ action: 'backup', label: game.i18n.localize('vn.dialog.ioBackup'), icon: 'fas fa-download' }] : []),
+                { action: 'replace', label: game.i18n.localize('vn.dialog.btnReplaceAll'), icon: 'fas fa-trash' },
+            ],
+        });
+        if (choice === 'backup') VNAdventureIO.exportToFile(current, { full: true });
+        return choice === 'replace' ? expectedCollection : null;
     }
 
-    async _commitImport(root, presets, folders, { overwrite = false, ...options } = {}) {
-        const folderOpts = await this._promptFolderImportChoice(folders);
+    async _importSelected(root, replace = false) {
+        if (this.importing || (replace && this.importSource?.kind !== 'file')) return;
+        const ids = new Set([...root.querySelectorAll('#vn-io-import-presets .vn-io-preset-cb:checked')].map(cb => cb.value));
+        const presets = this.modulePresets.filter(p => ids.has(p.id));
+        if (!presets.length) { ui.notifications.warn(game.i18n.localize('vn.dialog.selectAtLeastOnePreset')); return; }
+        const folders = this.moduleFolders;
+        const tags = root.querySelector('#vn-io-import-tags')?.checked ? this._importTags() : [];
+        const source = this.importSource;
+        const set = this.modulePresets;
+        const pane = root.querySelector('.vn-io-pane-import');
+        this.importing = true;
+        pane.inert = true;
+        this._updateIOImportCounter(root);
+        try {
+            const resources = await inspectImportResources(presets);
+            if (!root.isConnected || source !== this.importSource || set !== this.modulePresets) return;
+            if (replace) {
+                const expectedCollection = await this._confirmReplacement(presets, resources);
+                if (expectedCollection === null) return;
+                await this._commitImport(root, presets, folders, { replace: true, expectedCollection, tags });
+                return;
+            }
+            const { fresh, dupes } = await VNAdventureIO.classifyImport(presets);
+            let choice = 'new-only';
+            if (dupes.length || resources.missing.length || resources.unknown.length) {
+                const summary = game.i18n.format('vn.dialog.ioImportSummary', { fresh: fresh.length, dupes: dupes.length });
+                choice = await promptDialog({
+                    window: { title: game.i18n.localize('vn.dialog.importPresetsDialogTitle') },
+                    classes: ['vn-confirm-dialog', 'vn-io-confirm'],
+                    content: buildImportMessage([summary], resources),
+                    buttons: [
+                        ...(fresh.length ? [{ action: 'new-only', label: game.i18n.format('vn.dialog.btnImportFreshCount', { count: fresh.length }), icon: 'fas fa-plus', default: true }] : []),
+                        ...(dupes.length ? [{ action: 'overwrite', label: game.i18n.format('vn.dialog.ioWithOverwrite', { count: dupes.length }), icon: 'fas fa-sync' }] : []),
+                        { action: 'cancel', label: game.i18n.localize('vn.dialog.btnCancel'), default: !fresh.length },
+                    ],
+                });
+                if (!choice || choice === 'cancel') return;
+            }
+            const overwriteIds = choice === 'overwrite' ? dupes.map(p => p.id) : [];
+            await this._commitImport(root, choice === 'new-only' ? fresh : presets, folders, { overwriteIds, tags });
+        } catch (err) {
+            ui.notifications.error(game.i18n.format('vn.dialog.ioImportError', { msg: err.message }));
+        } finally {
+            pane.inert = false;
+            this.importing = false;
+            this._updateIOImportCounter(root);
+        }
+    }
+
+    async _commitImport(root, presets, folders, options) {
+        const full = presets.length === this.modulePresets.length;
+        const folderOpts = await this._promptFolderImportChoice(full ? folders : selectedFolders(presets, folders));
         if (folderOpts === null) return;
-        const added = await VNAdventureIO.mergeImport(presets, overwrite, folderOpts, options);
+        const added = await VNAdventureIO.mergeImport(presets, false, folderOpts, options);
         ui.notifications.info(game.i18n.format('vn.dialog.importedPresets', {count: added}));
         this._hooks.onImported?.(root);
         this.refreshExportList(root);
     }
 
     _scanModules(root) {
+        this.loadVersion++;
         this.foundModules = VNAdventureIO.scanModules();
+        this._clearImport(root);
+    }
+
+    _clearImport(root) {
         this.selectedModuleId = null;
         this.importSource = null;
         this.moduleSets = [];
@@ -658,10 +740,7 @@ export class VNAdventureIOManager {
         this._renderLibrary(root);
         this._renderImportSets(root);
         this._renderImportWarn(root);
-        const importPresets = root.querySelector('#vn-io-import-presets');
-        if (importPresets) importPresets.innerHTML = '';
-        const footer = root.querySelector('#vn-io-import-footer');
-        if (footer) footer.hidden = true;
+        this._renderImportPresets(root);
     }
 
     _showExportInstructions(moduleId, opts = {}) {

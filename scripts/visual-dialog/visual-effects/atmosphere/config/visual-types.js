@@ -78,6 +78,14 @@ const VISUAL_CATALOG = [
             },
         },
         heat: { label: 'vn.atmosphere.visual.heat', icon: 'fa-temperature-high', tier: 'medium' },
+        lens_flare: {
+            label: 'vn.atmosphere.visual.lensFlare', icon: 'fa-sun-bright', tier: 'light',
+            variants: {
+                all: 'vn.atmosphere.visualVariants.goldenHour',
+                anamorphic: 'vn.atmosphere.visualVariants.anamorphic',
+                noon: 'vn.atmosphere.visualVariants.noonSun',
+            },
+        },
         // Базовый вид — случайные толчки: ближайший к прежнему поведению (серии толчков с паузами)
         earthquake: {
             label: 'vn.atmosphere.visual.earthquake', icon: 'fa-house-crack', tier: 'heavy',
@@ -146,6 +154,14 @@ const VISUAL_CATALOG = [
             variants: {
                 all: 'vn.atmosphere.visual.eldritch',
                 abyss: 'vn.atmosphere.visual.abyss',
+            },
+        },
+        dark_sorcery: {
+            label: 'vn.atmosphere.visual.sorceryFamily', icon: 'fa-skull', tier: 'medium',
+            variants: {
+                all: 'vn.atmosphere.visualVariants.necroticMist',
+                flame: 'vn.atmosphere.visualVariants.blackFlame',
+                circle: 'vn.atmosphere.visualVariants.ritualCircle',
             },
         },
     } },
@@ -270,6 +286,23 @@ const VISUAL_CATALOG = [
                 all: 'vn.atmosphere.visualVariants.tape',
                 night: 'vn.atmosphere.visualVariants.nightCam',
                 chewed: 'vn.atmosphere.visualVariants.chewed',
+            },
+        },
+        old_tv: {
+            label: 'vn.atmosphere.visual.oldTv', icon: 'fa-tv', tier: 'medium',
+            variants: {
+                all: 'vn.atmosphere.visualVariants.tvTube',
+                mono: 'vn.atmosphere.visualVariants.tvMono',
+                weak: 'vn.atmosphere.visualVariants.tvWeak',
+            },
+        },
+        peephole: { label: 'vn.atmosphere.visual.peephole', icon: 'fa-door-closed', tier: 'light' },
+        old_film: {
+            label: 'vn.atmosphere.visual.oldFilm', icon: 'fa-clapperboard', tier: 'medium',
+            variants: {
+                all: 'vn.atmosphere.visualVariants.filmReel',
+                silent: 'vn.atmosphere.visualVariants.silentFilm',
+                damaged: 'vn.atmosphere.visualVariants.damagedFilm',
             },
         },
     } },

@@ -4,7 +4,8 @@
 
 import { VNSceneState } from '../../scene/vn-scene-state.js';
 import { VNPresets } from '../../presets/vn-presets.js';
-import { hasActors, retainInheritedStage, resolveStep, inheritedMusic } from '../../presets/vn-sequence-model.js';
+import { hasActors, retainInheritedStage, resolveStep } from '../../presets/vn-sequence-model.js';
+import { sceneMusicTracks } from '../../media/vn-audio-utils.js';
 import { VNTransitions } from '../../visual-effects/vn-transitions.js';
 import { buildActorPipsHtml } from './vn-preset-card-html.js';
 import { escapeHtml } from '../../../utils/text.js';
@@ -66,11 +67,13 @@ export class VNSequenceEditor {
         return `<div class="vn-panel-section vn-seqed">
                 <label class="vn-panel-label">${loc('vn.sequence.stepsLabel')} <span class="vn-badge">${steps.length}</span></label>
                 <div class="vn-seqed-add">
+                    <button type="button" class="vn-btn vn-btn-sm" data-seqed="choose"><i class="fas fa-bookmark"></i> ${loc('vn.sequence.fromPreset')}</button>
                     <button type="button" class="vn-btn vn-btn-sm vn-btn-accent" data-seqed="add-form" title="${loc('vn.sequence.addFromFormTitle')}"><i class="fas fa-plus"></i> ${loc('vn.sequence.addFromForm')}</button>
                     <button type="button" class="vn-btn vn-btn-sm" data-seqed="add-live" title="${loc(liveOk ? 'vn.sequence.addLiveTitle' : 'vn.sequence.noLiveScene')}"${liveOk ? '' : ' disabled'}><i class="fas fa-plus"></i> ${loc('vn.sequence.addLive')}</button>
                 </div>
+                <select class="vn-seqed-source" hidden aria-label="${loc('vn.sequence.chooseSource')}"></select>
                 <div class="vn-seqed-steps">
-                    ${steps.map((step, i) => this._stepHtml(step, i, resolveStep(steps, i), preset.captionStyle ?? {})).join('')}
+                    ${steps.map((step, i) => this._stepHtml(step, i, resolveStep(steps, i), preset.captionStyle ?? {}, steps)).join('')}
                     <div class="vn-seqed-drop-hint"><i class="fas fa-arrow-down-long"></i> ${loc('vn.sequence.dropHint')}</div>
                 </div>
             </div>`;
@@ -92,14 +95,14 @@ export class VNSequenceEditor {
         const count = stepIds(step).length;
         const parts = [];
         if (count) parts.push(`<span title="${loc('vn.sequence.metaCharacters')}"><i class="fas fa-users"></i> ${count}</span>`);
-        if (step.musicUuid) parts.push(`<span title="${loc('vn.sequence.metaMusic')}"><i class="fas fa-music"></i></span>`);
+        if (sceneMusicTracks(step).length) parts.push(`<span title="${loc('vn.sequence.metaMusic')}"><i class="fas fa-music"></i></span>`);
         if ((step.caption || '').trim()) parts.push(`<span title="${loc('vn.sequence.metaCaption')}"><i class="fas fa-closed-captioning"></i></span>`);
         if (Number(step.autoAdvance) > 0) parts.push(`<span title="${loc('vn.sequence.metaAutoAdvance')}"><i class="fas fa-clock"></i> ${Number(step.autoAdvance)}${loc('vn.sequence.secShort')}</span>`);
         return parts.join('');
     }
 
     /** `shown` is the step as it is displayed (cast inherited from the previous step, if enabled); `step` is the stored one. */
-    _stepHtml(step, index, shown = step, captionStyle = {}) {
+    _stepHtml(step, index, shown = step, captionStyle = {}, steps = []) {
         const thumb = step.thumbnailData || (step.background && step.background !== 'none' ? step.background : null);
         const thumbHtml = thumb
             ? `<img src="${escapeHtml(thumb)}" alt="" loading="lazy" decoding="async" draggable="false">`
@@ -128,20 +131,30 @@ export class VNSequenceEditor {
                         <div class="vn-menu-body">
                             ${menuItem('save', 'fa-floppy-disk', 'vn.sequence.stepSave')}
                             ${menuItem('duplicate', 'fa-clone', 'vn.sequence.stepDuplicate')}
+                            ${index ? menuItem('up', 'fa-arrow-up', 'vn.sequence.moveUp') : ''}
+                            ${index < steps.length - 1 ? menuItem('down', 'fa-arrow-down', 'vn.sequence.moveDown') : ''}
                             ${menuItem('delete', 'fa-trash', 'vn.sequence.stepDelete', 'vn-menu-item--danger')}
                         </div>
                     </details>
                 </div>
             </div>
-            <div class="vn-seqed-settings"${open ? '' : ' hidden'}>${this._settingsHtml(step, index, shown, captionStyle)}</div>
+            <div class="vn-seqed-settings"${open ? '' : ' hidden'}>${this._settingsHtml(step, index, shown, captionStyle, steps)}</div>
         </div>`;
     }
 
-    _settingsHtml(step, index, shown = step, captionStyle = {}) {
+    _settingsHtml(step, index, shown = step, captionStyle = {}, steps = []) {
+        let cast = index;
+        while (cast > 0 && steps[cast].inheritActors && !hasActors(steps[cast])) cast--;
+        let music = index;
+        while (music > 0 && steps[music].musicTracks == null && !steps[music].musicUuid) music--;
+        const tracks = sceneMusicTracks(step).length > 0;
+        const muted = step.musicTracks?.length === 0;
+        const inherited = music < index && sceneMusicTracks(steps[music]).some(track => track.loop);
         const transitionOptions = ['', ...VNTransitions.TRANSITION_TYPES]
             .map(v => `<option value="${v}"${v === (step.transition || '') ? ' selected' : ''}>${loc(v ? `vn.sequence.transitions.${v}` : 'vn.sequence.transitionDefault')}</option>`)
             .join('');
-        return `<label class="vn-seqed-field">
+        return `<span class="vn-seqed-status" role="status">${loc('vn.sequence.autosave')}</span>
+            <label class="vn-seqed-field">
                 <span>${loc('vn.sequence.stepName')}</span>
                 <input type="text" maxlength="80" data-field="title" value="${escapeHtml(step.title || '')}" placeholder="${escapeHtml(this._autoTitleOf(shown, index))}" title="${loc('vn.sequence.stepNameHint')}">
             </label>
@@ -160,10 +173,17 @@ export class VNSequenceEditor {
                     <select data-field="transition" title="${loc('vn.sequence.transitionInHint')}">${transitionOptions}</select>
                 </label>
             </div>
-            ${index > 0 ? `<label class="vn-seqed-check" title="${loc('vn.sequence.inheritActorsHint')}">
-                <input type="checkbox" data-field="inheritActors"${step.inheritActors ? ' checked' : ''}> ${loc('vn.sequence.inheritActors')}
+            ${index > 0 ? hasActors(step) ? `<p class="vn-seqed-hint">${loc('vn.sequence.ownCast')}</p>` : `<label class="vn-seqed-check" title="${loc('vn.sequence.inheritActorsHint')}">
+                <input type="checkbox" data-field="inheritActors"${step.inheritActors ? ' checked' : ''}> ${cast < index ? fmt('vn.sequence.inheritedCast', { n: cast + 1 }) : loc('vn.sequence.inheritActors')}
             </label>` : ''}
-            <p class="vn-seqed-hint"><i class="fas fa-music"></i> ${loc('vn.sequence.musicHint')}</p>`;
+            <label class="vn-seqed-field">
+                <span>${loc('vn.sequence.musicMode')}</span>
+                <select data-field="musicMode">
+                    <option value="inherit"${!tracks && !muted ? ' selected' : ''}>${inherited ? fmt('vn.sequence.inheritedMusic', { n: music + 1 }) : loc('vn.sequence.continueMusic')}</option>
+                    <option value="mute"${muted ? ' selected' : ''}>${loc('vn.sequence.silence')}</option>
+                    <option value="form"${tracks ? ' selected' : ''}>${tracks ? loc('vn.sequence.metaMusic') : loc('vn.sequence.ownMusic')}</option>
+                </select>
+            </label>`;
     }
 
     // ══════════════════════════════════════════════════════════
@@ -180,6 +200,10 @@ export class VNSequenceEditor {
             panel.querySelectorAll('.vn-seqed-menu[open]').forEach(menu => {
                 if (e.target.closest('.vn-menu-item') || !menu.contains(e.target)) menu.removeAttribute('open');
             });
+        });
+        panel.addEventListener('input', e => {
+            const status = e.target.closest('.vn-seqed-settings')?.querySelector('.vn-seqed-status');
+            if (status) status.textContent = loc('vn.sequence.autosave');
         });
         panel.addEventListener('change', (e) => this._onChange(e, panel, root));
         panel.addEventListener('keydown', (e) => {
@@ -242,20 +266,31 @@ export class VNSequenceEditor {
         return VNPresets.isSequence(preset) ? preset : null;
     }
 
-    /** A step whose music equals what it would inherit anyway stores "nothing", so it keeps following the sequence. */
-    _normalizeMusic(step, steps, index) {
-        if (step.musicUuid && step.musicUuid === inheritedMusic(steps, index)) step.musicUuid = null;
+    async _save(panel, preset, steps, field) {
+        const saved = await VNPresets.setSteps(preset.id, steps, preset.steps);
+        if (!saved) ui.notifications.warn(loc('vn.sequence.conflict'));
+        else {
+            const status = field?.closest('.vn-seqed-settings')?.querySelector('.vn-seqed-status');
+            if (status) status.textContent = loc('vn.sequence.saved');
+        }
+        return saved;
     }
 
-    async _commit(root, panel, presetId, steps) {
+    async _commit(root, panel, preset, steps, focusId) {
         const scroller = () => panel.querySelector('.vn-panel-body');
         const top = scroller()?.scrollTop ?? 0;
-        const saved = await VNPresets.setSteps(presetId, steps);
+        const saved = await this._save(panel, preset, steps);
         if (!saved) return;
         this._hooks.onSequenceChanged?.(saved);
         await this._refresh(root);
         const body = scroller();
         if (body) body.scrollTop = top;
+        if (focusId) {
+            const row = [...panel.querySelectorAll('.vn-seqed-step')].find(el => el.dataset.stepId === focusId);
+            row?.scrollIntoView({ block: 'nearest' });
+            row?.querySelector('[data-step-action="load"]')?.focus({ preventScroll: true });
+        }
+        return true;
     }
 
     /**
@@ -277,22 +312,27 @@ export class VNSequenceEditor {
         });
         updated.id = step.id;
         retainInheritedStage(steps, index, updated);
+        if (!updated.musicTracks?.length && step.musicTracks?.length !== 0) updated.musicTracks = null;
         steps[index] = updated;
-        this._normalizeMusic(updated, steps, index);
         this._loadedStepId = updated.id;
-        await this._commit(root, panel, preset.id, steps);
+        return this._commit(root, panel, preset, steps);
     }
 
     /** "Save to step" of the edit banner: the step being edited is replaced by the current form. */
     async saveFormToStep(root, edit) {
         const preset = await VNPresets.load(edit?.presetId);
-        if (!VNPresets.isSequence(preset)) return false;
+        if (!VNPresets.isSequence(preset)) {
+            ui.notifications.warn(loc('vn.sequence.editLost'));
+            return false;
+        }
         const steps = [...(preset.steps ?? [])];
         const index = steps.findIndex(step => step.id === edit.stepId);
         const panel = root.querySelector('.vn-preset-detail-panel');
-        if (index < 0 || !panel) return false;
-        await this._writeFormToStep(root, panel, preset, steps, index);
-        ui.notifications.info(fmt('vn.sequence.stepUpdated', { n: index + 1 }));
+        if (index < 0 || !panel) {
+            ui.notifications.warn(loc('vn.sequence.editLost'));
+            return false;
+        }
+        if (!await this._writeFormToStep(root, panel, preset, steps, index)) return false;
         return true;
     }
 
@@ -312,6 +352,14 @@ export class VNSequenceEditor {
 
         if (addBtn) {
             let source;
+            if (addBtn.dataset.seqed === 'choose') {
+                const select = panel.querySelector('.vn-seqed-source');
+                const sources = (await VNPresets.getSorted()).filter(p => !VNPresets.isSequence(p));
+                select.replaceChildren(new Option(loc('vn.sequence.chooseSource'), ''), ...sources.map(p => new Option(p.name, p.id)));
+                select.hidden = !select.hidden;
+                if (!select.hidden) select.focus();
+                return;
+            }
             if (addBtn.dataset.seqed === 'add-form') {
                 source = this._hooks.gatherState(root).toPayload();
             } else {
@@ -320,9 +368,9 @@ export class VNSequenceEditor {
                 source = live.toPayload();
             }
             const step = await VNPresets.makeStep(source);
-            this._normalizeMusic(step, steps, steps.length);
+            if (!step.musicTracks?.length) step.musicTracks = null;
             steps.push(step);
-            await this._commit(root, panel, preset.id, steps);
+            await this._commit(root, panel, preset, steps, step.id);
             return;
         }
 
@@ -339,10 +387,15 @@ export class VNSequenceEditor {
                 const box = cell.querySelector('.vn-seqed-settings');
                 box.hidden = !box.hidden;
                 if (box.hidden) this._openSettings.delete(step.id);
-                else this._openSettings.add(step.id);
+                else {
+                    this._openSettings.add(step.id);
+                    box.scrollIntoView({ block: 'nearest' });
+                    box.querySelector('textarea')?.focus({ preventScroll: true });
+                }
                 break;
             }
             case 'load': {
+                if (!await this._hooks.canLoadStep?.()) return;
                 this._loadedStepId = step.id;
                 this._hooks.beginStepEdit(root, { preset, step: resolveStep(steps, index), stepId: step.id, index });
                 this._renderPanel(root, preset);
@@ -355,15 +408,22 @@ export class VNSequenceEditor {
                     loc('vn.dialog.btnUpdate'), 'fas fa-floppy-disk'
                 );
                 if (!confirmed) return;
-                await this._writeFormToStep(root, panel, preset, steps, index);
+                if (!await this._writeFormToStep(root, panel, preset, steps, index)) return;
                 ui.notifications.info(fmt('vn.sequence.stepUpdated', { n: index + 1 }));
                 break;
+            }
+            case 'up':
+            case 'down': {
+                const target = index + (stepBtn.dataset.stepAction === 'up' ? -1 : 1);
+                if (!steps[target]) return;
+                [steps[target], steps[index]] = [step, steps[target]];
+                return this._commit(root, panel, preset, steps, step.id);
             }
             case 'duplicate': {
                 const copy = foundry.utils.deepClone(step);
                 copy.id = foundry.utils.randomID();
                 steps.splice(index + 1, 0, copy);
-                await this._commit(root, panel, preset.id, steps);
+                await this._commit(root, panel, preset, steps, copy.id);
                 break;
             }
             case 'delete': {
@@ -376,7 +436,7 @@ export class VNSequenceEditor {
                 steps.splice(index, 1);
                 this._openSettings.delete(step.id);
                 if (this._loadedStepId === step.id) this._loadedStepId = null;
-                await this._commit(root, panel, preset.id, steps);
+                await this._commit(root, panel, preset, steps);
                 break;
             }
         }
@@ -384,6 +444,13 @@ export class VNSequenceEditor {
 
     /** Caption / timer / transition edits are saved in place without re-rendering, so typing focus is not lost. */
     async _onChange(e, panel, root) {
+        if (e.target.matches('.vn-seqed-source')) {
+            const preset = await this._load(panel);
+            const source = await VNPresets.load(e.target.value);
+            if (!preset || !source || VNPresets.isSequence(source)) return;
+            const step = await VNPresets.makeStep(source);
+            return this._commit(root, panel, preset, [...preset.steps, step], step.id);
+        }
         const captionControl = e.target.closest?.('[data-caption-key]');
         if (captionControl) {
             const editor = captionControl.closest('[data-caption-scope]');
@@ -396,7 +463,7 @@ export class VNSequenceEditor {
             } else {
                 const stepId = editor.closest('.vn-seqed-step').dataset.stepId;
                 const steps = preset.steps.map(step => step.id === stepId ? { ...step, captionStyle: style } : step);
-                saved = await VNPresets.setSteps(preset.id, steps);
+                saved = await this._save(panel, preset, steps, captionControl);
             }
             if (saved) {
                 this._hooks.onSequenceChanged?.(saved);
@@ -442,22 +509,35 @@ export class VNSequenceEditor {
                 if (field.value && VNTransitions.TRANSITION_TYPES.includes(field.value)) step.transition = field.value;
                 else delete step.transition;
                 break;
+            case 'musicMode': {
+                const tracks = field.value === 'form' ? sceneMusicTracks(this._hooks.gatherState(root)) : [];
+                if (field.value === 'form' && !tracks.length) {
+                    field.value = step.musicTracks?.length === 0 ? 'mute' : 'inherit';
+                    ui.notifications.warn(loc('vn.sequence.noTracks'));
+                    return;
+                }
+                step.musicUuid = null;
+                step.musicTracks = field.value === 'inherit' ? null : tracks;
+                steps[index] = step;
+                return this._commit(root, panel, preset, steps);
+            }
             case 'inheritActors':
                 // The cast shown for this step (and the ones after it) changes, so the whole list is redrawn
                 if (field.checked) step.inheritActors = true;
                 else delete step.inheritActors;
                 steps[index] = step;
-                await this._commit(root, panel, preset.id, steps);
+                await this._commit(root, panel, preset, steps);
                 return;
             default:
                 return;
         }
         steps[index] = step;
-        const saved = await VNPresets.setSteps(preset.id, steps);
+        const saved = await this._save(panel, preset, steps, field);
         if (!saved) return;
         this._hooks.onSequenceChanged?.(saved);
-        cell.querySelector('.vn-seqed-step-title').textContent = this._titleOf(step, index);
-        cell.querySelector('.vn-seqed-step-meta').innerHTML = this._metaHtml(step);
+        const shown = resolveStep(saved.steps, index);
+        cell.querySelector('.vn-seqed-step-title').textContent = this._titleOf(shown, index);
+        cell.querySelector('.vn-seqed-step-meta').innerHTML = this._metaHtml(shown);
         refreshCaptionPreviews(panel, saved);
     }
 
@@ -489,6 +569,6 @@ export class VNSequenceEditor {
         } else {
             return;
         }
-        await this._commit(root, panel, preset.id, steps);
+        await this._commit(root, panel, preset, steps, steps[target]?.id);
     }
 }

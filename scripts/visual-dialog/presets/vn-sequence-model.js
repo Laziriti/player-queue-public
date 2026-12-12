@@ -1,6 +1,7 @@
 // Sequence data operations shared by the editor and runtime; no playback, DOM or Foundry reads.
 import { STAGE_FIELDS, CAST_FIELDS } from '../scene/vn-scene-contract.js';
 import { NAMEPLATE_STYLE_FIELDS } from '../overlay/vn-nameplate.js';
+import { sceneMusicTracks } from '../media/vn-audio-utils.js';
 export { STAGE_FIELDS } from '../scene/vn-scene-contract.js';
 
 export function hasActors(step) {
@@ -50,8 +51,20 @@ export function retainInheritedStage(steps, index, edited) {
     if (!sameStyles) edited.portraitNameplates = styles;
 }
 
-/** Empty music means the latest explicit track before this step. */
+/** Compatibility accessor for callers expecting one inherited UUID. */
 export function inheritedMusic(steps, index) {
-    for (let i = index - 1; i >= 0; i--) if (steps[i]?.musicUuid) return steps[i].musicUuid;
-    return null;
+    return inheritedMusicTracks(steps, index)[0]?.uuid ?? null;
+}
+
+export function inheritedMusicTracks(steps, index) {
+    for (let i = index - 1; i >= 0; i--) {
+        const step = steps[i];
+        if (step.musicTracks != null || step.musicUuid) return sceneMusicTracks(step).filter(track => track.loop);
+    }
+    return [];
+}
+
+export function musicForStep(steps, index) {
+    const step = steps[index];
+    return step.musicTracks != null || step.musicUuid ? sceneMusicTracks(step) : inheritedMusicTracks(steps, index);
 }

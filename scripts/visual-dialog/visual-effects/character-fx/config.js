@@ -5,7 +5,7 @@ export const CHAR_FX_GROUPS = [
         id: 'stylization',
         fx: [
             'none', 'hologram', 'shadow', 'ghost', 'glitch',
-            'fire', 'ice', 'gold', 'stone', 'cracked', 'glass', 'xray', 'memory', 'dream',
+            'fire', 'ice', 'gold', 'stone', 'glass', 'xray', 'memory', 'old_film', 'dream',
             'noir', 'neon', 'invisible', 'rage', 'possessed', 'drunk', 'holy', 'arcane',
             'archmage', 'astral_orbits', 'binding_seal', 'orbs', 'psionic', 'reality_rift', 'marionette', 'living_engraving',
         ],
@@ -45,6 +45,7 @@ export const CHAR_FX_VARIANTS = {
         { id: 'stone', label: 'vn.charFx.variants.normal' },
         { id: 'stone:mossy', label: 'vn.charFx.variants.mossy' },
         { id: 'stone:polished', label: 'vn.charFx.variants.polished' },
+        { id: 'cracked', label: 'vn.charFx.variants.cracked' },
     ],
     hologram: [
         { id: 'hologram', label: 'vn.charFx.variants.normal' },
@@ -110,6 +111,7 @@ export const CHAR_FX_ICONS = {
     glass: 'fa-gem',
     xray: 'fa-x-ray',
     memory: 'fa-clock-rotate-left',
+    old_film: 'fa-clapperboard',
     dream: 'fa-cloud',
     noir: 'fa-film',
     neon: 'fa-lightbulb',

@@ -6,9 +6,23 @@ export const VOID_BREACH_LIMIT_SETTINGS = Object.freeze({
     planes: 'voidBreachPlanesLimit',
 });
 
+export const VHS_INTERFACE_SETTINGS = Object.freeze({
+    vhs: 'vhsInterface', 'vhs:night': 'vhsNightInterface', 'vhs:chewed': 'vhsChewedInterface',
+});
+
 export const VISUAL_EFFECT_SETTINGS = {
+    stormLightning: { effect: 'storm', control: 'toggle', initial: false,
+        label: 'vn.atmosphere.visualSettings.stormLightning', icon: 'fa-bolt' },
+    stormFlashRate: { effect: 'storm', control: 'range', initial: 100, max: 200,
+        label: 'vn.atmosphere.visualSettings.stormFlashRate', icon: 'fa-clock' },
+    stormBoltSize: { effect: 'storm', control: 'range', initial: 100, min: 50, max: 150,
+        label: 'vn.atmosphere.visualSettings.stormBoltSize', icon: 'fa-expand' },
     astralParallax: { effect: 'planes:astral', control: 'toggle', initial: true,
         label: 'vn.atmosphere.visualSettings.astralParallax', icon: 'fa-arrows-up-down-left-right' },
+    lensFlareX: { effect: 'lens_flare', includeVariants: true, control: 'range', initial: 72, min: -20, max: 120,
+        label: 'vn.atmosphere.visualSettings.lensFlareX', icon: 'fa-arrows-left-right' },
+    lensFlareY: { effect: 'lens_flare', includeVariants: true, control: 'range', initial: 22, min: -20, max: 120,
+        label: 'vn.atmosphere.visualSettings.lensFlareY', icon: 'fa-arrows-up-down' },
     flashlightTilt: { effect: 'flashlight', control: 'range', initial: 0, min: -90, max: 90, unit: '°',
         label: 'vn.atmosphere.visualSettings.flashlightTilt', icon: 'fa-location-arrow' },
     flashlightWidth: { effect: 'flashlight', control: 'range', initial: 0,
@@ -27,6 +41,18 @@ export const VISUAL_EFFECT_SETTINGS = {
             medium: 'vn.atmosphere.visualSettings.glassShardMedium',
             large: 'vn.atmosphere.visualSettings.glassShardLarge',
         } },
+    oldTvFrame: { effect: 'old_tv', includeVariants: true, control: 'select', initial: 'none',
+        label: 'vn.atmosphere.visualSettings.oldTvFrame', icon: 'fa-tv', choices: {
+            none: 'vn.atmosphere.visualSettings.tvFrameNone',
+            wood: 'vn.atmosphere.visualSettings.tvFrameWood',
+            plastic: 'vn.atmosphere.visualSettings.tvFramePlastic',
+        } },
+    vhsInterface: { effect: 'vhs', control: 'toggle', initial: true,
+        label: 'vn.atmosphere.visualSettings.vhsInterface', icon: 'fa-play' },
+    vhsNightInterface: { effect: 'vhs:night', control: 'toggle', initial: true,
+        label: 'vn.atmosphere.visualSettings.vhsNightInterface', icon: 'fa-camera' },
+    vhsChewedInterface: { effect: 'vhs:chewed', control: 'toggle', initial: true,
+        label: 'vn.atmosphere.visualSettings.vhsChewedInterface', icon: 'fa-play' },
     ...Object.fromEntries(Object.entries(VOID_BREACH_LIMIT_SETTINGS).map(([variant, setting]) => [setting, {
         effect: variant === 'all' ? 'void_breach' : `void_breach:${variant}`,
         control: 'range', ...VOID_BREACH_LIMIT, unit: '',
@@ -40,8 +66,12 @@ export const VISUAL_EFFECT_SETTINGS = {
         label: 'vn.atmosphere.visualSettings.gravityRingColor', icon: 'fa-palette' },
     ruptureLength: { effect: 'space_rupture', includeVariants: true, control: 'range', initial: 100, min: 35, max: 160,
         label: 'vn.atmosphere.visualSettings.ruptureLength', icon: 'fa-arrows-left-right' },
-    ruptureAperture: { effect: 'space_rupture', includeVariants: true, control: 'range', initial: 100, min: 35, max: 180,
+    ruptureAperture: { effect: 'space_rupture', includeVariants: true, control: 'range', initial: 100, min: 35, max: 320,
         label: 'vn.atmosphere.visualSettings.ruptureAperture', icon: 'fa-arrows-up-down' },
+    ruptureOffset: { effect: 'space_rupture', includeVariants: true, control: 'range', initial: 0, min: -50, max: 50,
+        label: 'vn.atmosphere.visualSettings.ruptureOffset', icon: 'fa-up-down' },
+    ruptureTilt: { effect: 'space_rupture', includeVariants: true, control: 'range', initial: 0, min: -60, max: 60, unit: '°',
+        label: 'vn.atmosphere.visualSettings.ruptureTilt', icon: 'fa-rotate' },
     ruptureRefraction: { effect: 'space_rupture:fracture', control: 'range', initial: 100,
         label: 'vn.atmosphere.visualSettings.ruptureRefraction', icon: 'fa-wand-sparkles' },
     cosmicHorizonOffset: { effect: 'cosmic_horror', control: 'range', initial: 0, min: -35, max: 55,

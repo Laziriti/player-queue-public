@@ -12,6 +12,18 @@ const loc = (key, data) => data ? game.i18n.format(key, data) : game.i18n.locali
 const NATURAL = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
 
 export class VNBackgroundManager {
+    _recent = [];
+
+    _remember(root, path) {
+        if (!path || path === 'none') return;
+        this._recent = [path, ...this._recent.filter(p => p !== path)].slice(0, 5);
+        const recent = root.querySelector('.vn-bg-recent');
+        if (!recent) return;
+        recent.replaceChildren(new Option(loc('vn.bg.recent'), ''),
+            ...this._recent.map(p => new Option(VNBackgroundManager._fileLabel(p), p)));
+        recent.hidden = false;
+    }
+
     static IMAGE_EXTENSIONS = [...IMAGE_EXTENSIONS];
     static VIDEO_EXTENSIONS = [...VIDEO_EXTENSIONS];
     static get ALL_EXTENSIONS() {
@@ -388,6 +400,7 @@ export class VNBackgroundManager {
                 <div class="vn-bg-top">
                     <div class="vn-bg-current">
                         ${holder}<div class="vn-bg-current-body">${this._currentBarHtml(currentBg, inGallery ? '' : VNBackgroundManager._fileLabel(currentBg))}</div>
+                        <button type="button" class="vn-btn vn-btn-sm vn-bg-file"><i class="fas fa-file-image"></i> ${loc('vn.bg.pickFile')}</button>
                         ${sceneBg ? `<button type="button" class="vn-btn vn-btn-sm vn-use-scene-btn"><i class="fas fa-map"></i> ${loc('vn.bg.currentScene')}</button>` : ''}
                     </div>
                 </div>
@@ -407,6 +420,7 @@ export class VNBackgroundManager {
                     </div>
                     <div class="vn-background-gallery" style="--vn-bg-thumb-w: ${thumbSize}px">${this.generateGalleryContent(currentBg)}</div>
                 </div>
+                <select class="vn-bg-recent" aria-label="${loc('vn.bg.recent')}" hidden></select>
                 <details class="vn-bg-source"${customPath ? ' open' : ''}>
                     <summary><i class="fas fa-link"></i> ${loc('vn.bg.otherSource')} <i class="fas fa-chevron-down vn-bg-source-chevron"></i></summary>
                     <div class="vn-bg-source-body">
@@ -461,6 +475,7 @@ export class VNBackgroundManager {
                     <span class="vn-bg-current-where"><i class="fas fa-folder"></i> ${esc(where)}</span>
                 </div>
             </div>
+            ${canLocate ? `<button type="button" class="vn-btn vn-btn-xs vn-bg-open" title="${loc('vn.bg.openFolder')}"><i class="fas fa-folder-open"></i></button>` : ''}
             <button type="button" class="vn-bg-current-clear" title="${loc('vn.bg.currentClear')}"><i class="fas fa-xmark"></i></button>`;
     }
 
@@ -512,6 +527,22 @@ export class VNBackgroundManager {
     // ══════════════════════════════════════════════════════════
 
     attachListeners(root) {
+        if (this._recent.length) this._remember(root, this._recent[0]);
+        root.querySelector('.vn-bg-recent')?.addEventListener('change', e => {
+            if (e.target.value) {
+                this.select(root, e.target.value);
+                this._remember(root, e.target.value);
+            }
+        });
+        root.querySelector('.vn-bg-file')?.addEventListener('click', () => {
+            const Picker = filePickerImplementation();
+            const current = this._checkedValue(root);
+            new Picker({ type: 'imagevideo', current: current === 'none' ? '' : current,
+                callback: path => { this.select(root, path); this._remember(root, path); } }).browse();
+        });
+        root.querySelector('.vn-bg-current-body')?.addEventListener('click', e => {
+            if (e.target.closest('.vn-bg-open')) this.locateCurrent(root);
+        });
         if (!root || root._vnBgDelegated) return;
         root._vnBgDelegated = true;
 
@@ -520,7 +551,10 @@ export class VNBackgroundManager {
             if (opt) {
                 e.preventDefault(); e.stopPropagation();
                 const radio = opt.querySelector('input[type="radio"]');
-                if (radio) radio.checked = true;
+                if (radio) {
+                    radio.checked = true;
+                    this._remember(root, radio.value);
+                }
                 this._syncSelectionUI(root);
                 return;
             }

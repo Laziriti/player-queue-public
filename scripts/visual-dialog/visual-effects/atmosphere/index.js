@@ -8,6 +8,7 @@ import { isFxDisabled } from '../fx-performance.js';
 import { ParticleSystem } from './systems/particle-system.js';
 import { VisualFXSystem } from './systems/visual-fx.js';
 import { ParallaxSystem } from './systems/parallax.js';
+import { VNLightSystem } from './systems/light-system.js';
 import { VNCameraSystem } from './systems/camera.js';
 import { VNLightAngle, resolveVisualAngle } from '../vn-light-angle.js';
 import { VISUAL_SETTINGS_DEFAULTS } from '../../scene/vn-scene-contract.js';
@@ -40,6 +41,8 @@ class VNAtmosphere {
         this._visualFX = new VisualFXSystem();
         this._parallax = new ParallaxSystem();
         this._camera = new VNCameraSystem();
+        this._lights = new VNLightSystem();
+        this._lightList = [];
         this._lightAngle = new VNLightAngle();
         this._visualAngle = 0;
 
@@ -69,6 +72,8 @@ class VNAtmosphere {
 
         this.setParticles(particle, particleIntensity, particlesLayer, look);
         this.setVisual(visual, visualSettings);
+        // Lights set before the scene started (the scene hands them over with its overlays) are drawn now.
+        this.setLights(this._lightList);
 
         const parallaxEnabled = game.settings.get('player-queue', 'parallaxEnabled');
         const parallaxDepth = game.settings.get('player-queue', 'parallaxDepth');
@@ -84,6 +89,14 @@ class VNAtmosphere {
             depth: parallaxDepth,
             kenBurns: { enabled: kenBurnsDir !== 'none', direction: kenBurnsDir }
         });
+    }
+
+    /** Light sources of the scene (two GPU canvases at most). The lite mode, like the other effects, draws none. */
+    setLights(lights) {
+        this._lightList = lights;
+        if (!this._active || !this._overlayEl) return;
+        if (game.settings.get('player-queue', 'liteMode')) this._lights.destroy();
+        else this._lights.apply(this._overlayEl, lights);
     }
 
     setFrameMotion(frame) {
@@ -148,6 +161,10 @@ class VNAtmosphere {
         this._particles.fill(container, particle, particleIntensity, upper, this._look);
     }
 
+    setParticleIntensity(intensity) {
+        this._particles.setIntensity(intensity);
+    }
+
     /** Сменить только ветер (-5…5, порывами или ровный): частицы не пересоздаются, рисовальщик плавно переходит к новому значению */
     setWind(level, gusts = true) {
         this._look = { ...this._look, wind: level, gusts };
@@ -173,6 +190,7 @@ class VNAtmosphere {
 
         this._particles.clear();
         this._visualFX.destroy();
+        this._lights.destroy();
         this._parallax.stop();
         this._camera.reset();
 

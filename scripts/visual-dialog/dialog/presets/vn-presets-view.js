@@ -1,5 +1,6 @@
 // Preset list presentation: cards, rows, folders, sorting and DOM filtering.
 import { VNPresets } from '../../presets/vn-presets.js';
+import { sceneMusicTracks } from '../../media/vn-audio-utils.js';
 import { VNFolders } from '../../presets/vn-folders.js';
 import { MODULE_ID } from '../../vn-constants.js';
 import { countPendingMigrations } from '../../presets/vn-migrations.js';
@@ -65,6 +66,7 @@ export class VNPresetsView {
                             <option value="az"${this.state.sortMode === 'az' ? ' selected' : ''}>${game.i18n.localize('vn.dialog.sortAZ')}</option>
                             <option value="za"${this.state.sortMode === 'za' ? ' selected' : ''}>${game.i18n.localize('vn.dialog.sortZA')}</option>
                         </select>
+                        <button type="button" class="vn-btn vn-btn-sm vn-only-sequences" title="${game.i18n.localize('vn.sequence.onlySequences')}" aria-label="${game.i18n.localize('vn.sequence.onlySequences')}" aria-pressed="false"><i class="fas fa-film"></i></button>
                         <button type="button" class="vn-btn vn-btn-sm vn-preset-scene-filter${this.state.sceneFilter ? ' active' : ''}" title="${game.i18n.format('vn.dialog.filterBySceneTitle', {sceneName: currentSceneName || game.i18n.localize('vn.dialog.thisSceneDefault')})}" data-scene-id="${currentSceneId || ''}">
                             <i class="fas fa-map"></i><span class="vn-preset-scene-filter-label">${game.i18n.localize('vn.dialog.thisScene')}</span>
                         </button>
@@ -94,7 +96,8 @@ export class VNPresetsView {
                                 </div>
                             </div>
                         </div>
-                        <span class="vn-badge vn-preset-count" title="${game.i18n.localize('vn.dialog.savedPresetsHeader')}">${sorted.length}</span>
+                        <button type="button" class="vn-btn vn-btn-xs vn-organize" title="${game.i18n.localize('vn.dialog.organize')}"><i class="fas fa-list-check"></i></button>
+                        <span class="vn-badge vn-preset-count" data-total="${sorted.length}" title="${game.i18n.localize('vn.dialog.savedPresetsHeader')}">${sorted.length}</span>
                         <details class="vn-menu vn-preset-menu">
                             <summary class="vn-btn vn-btn-xs" title="${game.i18n.localize('vn.dialog.presetsMenu')}"><i class="fas fa-ellipsis"></i></summary>
                             <div class="vn-menu-body">
@@ -110,6 +113,12 @@ export class VNPresetsView {
                 <div class="vn-preset-detail-panel" hidden></div>
             </div>
         </div>`;
+    }
+
+    _searchPath(p) {
+        if (!this._acrossFolders() || this.state.groupMode !== 'folders') return '';
+        const path = VNFolders.getPath(this._folderOf(p)).map(f => f.name).join(' / ');
+        return `<small> · ${esc(path || game.i18n.localize('vn.folders.breadcrumbRoot'))}</small>`;
     }
 
     _folderOf(p) {
@@ -141,6 +150,11 @@ export class VNPresetsView {
         return [...groups].sort((a, b) => (!a.key) - (!b.key) || cmp(a, b));
     }
 
+    _acrossFolders() {
+        const { searchQuery, tagFilters, sceneFilter } = this.state;
+        return !!(searchQuery || tagFilters.size || sceneFilter);
+    }
+
     folderHTML(allPresets) {
         const favorites = VNFolders.getFavorites();
         const currentId = this.state.currentFolderId || null;
@@ -170,17 +184,16 @@ export class VNPresetsView {
         </div>`;
 
         // When search is active — show flat list of all matching presets across all folders
-        if (this.state.searchQuery) {
+        if (this._acrossFolders()) {
             const q = this.state.searchQuery.toLowerCase();
-            const matched = allPresets.filter(p =>
-                (p.name || '').toLowerCase().includes(q) || (p.tags || []).some(t => t.toLowerCase().includes(q))
-            );
+            const matched = allPresets.filter(p => !q || (p.name || '').toLowerCase().includes(q)
+                || (p.tags || []).some(t => t.toLowerCase().includes(q)));
             const presetsHtml = matched.length
                 ? (isCards
                     ? `<div class="vn-preset-cards">${matched.map(p => this._buildPresetCardHtml(p, true)).join('')}</div>`
                     : matched.map(p => this._buildPresetListItemHtml(p, false, true)).join(''))
                 : `<div class="vn-empty-hint">${game.i18n.localize('vn.dialog.nothingFound')}</div>`;
-            return `<div class="vn-folder-bar"><div class="vn-folder-breadcrumb">${breadcrumbSegs.join('')}</div>${favStrip}${toolbar}</div>
+            return `<div class="vn-folder-bar"><div class="vn-folder-breadcrumb">${game.i18n.localize('vn.dialog.allFolders')}</div>${favStrip}${toolbar}</div>
                 ${presetsHtml}`;
         }
 
@@ -264,6 +277,7 @@ export class VNPresetsView {
                     <i class="fas fa-map-pin"></i> ${label}
                     <span class="vn-badge">${group.length}</span>
                     <div class="vn-preset-group-actions">
+                        <select class="vn-group-scope" hidden></select>
                         <button type="button" class="vn-btn vn-btn-xs vn-preset-group-regen" data-group-key="${esc(key)}" title="${game.i18n.format('vn.dialog.regenGroupTitle', {label})}"><i class="fas fa-camera"></i></button>
                         <button type="button" class="vn-btn vn-btn-xs vn-btn-danger vn-preset-group-delete" data-group-key="${esc(key)}" title="${game.i18n.format('vn.dialog.deleteGroupTitle', {label})}"><i class="fas fa-trash-can"></i></button>
                     </div>
@@ -310,7 +324,7 @@ export class VNPresetsView {
         return `<div class="vn-preset-item${isSeq ? ' vn-preset-item--seq' : ''}" data-preset="${p.id}" data-preset-name="${esc(p.name)}" data-scene-ids="${this._sceneIdsAttr(p)}" data-tags="${esc((p.tags || []).join(','))}"${draggable ? ' draggable="true"' : ''}>
             <div class="vn-preset-thumb">${thumbHtml}</div>
             <div class="vn-preset-info">
-                <span class="vn-preset-name" title="${esc(p.name)}">${esc(p.name)}</span>
+                <span class="vn-preset-name" title="${esc(p.name)}">${esc(p.name)}${this._searchPath(p)}</span>
                 <div class="vn-preset-sub">${metaHtml}${tagsHtml}</div>
             </div>
             <div class="vn-preset-actions">${this._presetActionButtons(p.id)}</div>
@@ -329,7 +343,7 @@ export class VNPresetsView {
         const hints = [];
         if (visual !== 'none' && VISUAL_LABELS[visual]) hints.push(one('--visual', VISUAL_ICONS[visual] || 'fa-wand-magic-sparkles', loc(VISUAL_LABELS[visual])));
         if (particle !== 'none' && PARTICLE_LABELS[particle]) hints.push(one('--particle', PARTICLE_ICONS[particle] || 'fa-circle', loc(PARTICLE_LABELS[particle])));
-        if (p.musicUuid) hints.push(one('--music', 'fa-music', loc('vn.dialog.hintMusic')));
+        if (sceneMusicTracks(p).length) hints.push(one('--music', 'fa-music', loc('vn.dialog.hintMusic')));
         return hints.length ? `<span class="vn-preset-hints">${hints.join('')}</span>` : '';
     }
 
@@ -422,7 +436,7 @@ export class VNPresetsView {
                 ${seqHtml}
                 ${verHtml}
                 <div class="vn-preset-card-footer">
-                    <div class="vn-preset-card-name" title="${esc(p.name)}">${esc(p.name)}</div>
+                    <div class="vn-preset-card-name" title="${esc(p.name)}">${esc(p.name)}${this._searchPath(p)}</div>
                 </div>
                 <div class="vn-preset-card-overlay">
                     <button type="button" class="vn-preset-card-launch vn-preset-action" data-action="launch" data-preset="${p.id}" title="${game.i18n.localize('vn.dialog.presetActionLaunch')}" aria-label="${game.i18n.localize('vn.dialog.presetActionLaunch')}"><i class="fas fa-play"></i></button>
@@ -436,9 +450,11 @@ export class VNPresetsView {
     applyFilters(root) {
         const q = this.state.searchQuery.toLowerCase();
         const filterScene = this.state.sceneFilter;
+        const sequences = !!root.querySelector('.vn-only-sequences.active');
         const pickedTags = [...this.state.tagFilters];
         const currentSceneId = root.querySelector('.vn-preset-scene-filter')?.dataset.sceneId || null;
         let anyVisible = false;
+        const matches = new Set();
 
         root.querySelectorAll('.vn-preset-item, .vn-preset-card').forEach(item => {
             const name = (item.dataset.presetName || '').toLowerCase();
@@ -447,17 +463,26 @@ export class VNPresetsView {
             const matchScene = !filterScene || (item.dataset.sceneIds || '').split(',').includes(currentSceneId);
             const matchTag = !pickedTags.length
                 || (this.state.tagMatch === 'all' ? pickedTags.every(t => itemTags.includes(t)) : pickedTags.some(t => itemTags.includes(t)));
-            const visible = matchSearch && matchScene && matchTag;
+            const visible = matchSearch && matchScene && matchTag
+                && (!sequences || item.matches('.vn-preset-item--seq') || !!item.querySelector('.vn-preset-card-seq'));
             item.style.display = visible ? '' : 'none';
-            if (visible) anyVisible = true;
+            if (visible) { anyVisible = true; matches.add(item.dataset.preset); }
         });
 
         // Hide scene groups where all items are filtered out (both list and card mode)
         root.querySelectorAll('.vn-preset-scene-group').forEach(group => {
             const hasVisible = [...group.querySelectorAll('.vn-preset-item, .vn-preset-card')].some(c => c.style.display !== 'none');
+            const scope = group.querySelector('.vn-group-scope');
+            const cards = [...group.querySelectorAll('.vn-preset-item, .vn-preset-card')];
+            const count = cards.filter(el => el.style.display !== 'none').length;
+            scope.hidden = count === cards.length;
+            scope.replaceChildren(new Option(game.i18n.localize('vn.dialog.matches') + ' (' + count + ')', 'matches'),
+                new Option(game.i18n.localize('vn.dialog.whole') + ' (' + cards.length + ')', 'all'));
             group.style.display = hasVisible ? '' : 'none';
         });
 
+        const badge = root.querySelector('.vn-preset-count');
+        if (badge) badge.textContent = (q || filterScene || pickedTags.length || sequences ? matches.size + ' / ' : '') + badge.dataset.total;
         this.fitTags(root);
 
         const list = root.querySelector('.vn-preset-list');

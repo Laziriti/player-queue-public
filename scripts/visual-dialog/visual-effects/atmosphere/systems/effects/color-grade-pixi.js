@@ -7,10 +7,10 @@ export const COLOR_GRADE_EFFECTS = [
     'warm', 'cold', 'dawn', 'day', 'sunset', 'dusk', 'overcast', 'heat',
     'candlelit', 'torchlit', 'windowlight', 'forest', 'cave',
     'moonlight', 'sandstorm', 'frost', 'fog', 'dark', 'abyss',
-    'noir', 'memory', 'neon', 'carnival', 'blood_moon', 'sacred:lunar',
+    'noir', 'memory', 'old_film', 'neon', 'carnival', 'blood_moon', 'sacred:lunar',
     'fire', 'apocalypse', 'hologram', 'storm', 'dream', 'underwater', 'eldritch',
     'planes', 'corruption', 'shadow_intrigue', 'cosmic_horror', 'ghosts',
-    'void_breach', 'earthquake'
+    'void_breach', 'earthquake', 'dark_sorcery'
 ];
 
 const gradeAnimations = new Set(['vnCosmicBgWarp', 'vnCorruptionDistort', 'vnIntrigueBgBreath',

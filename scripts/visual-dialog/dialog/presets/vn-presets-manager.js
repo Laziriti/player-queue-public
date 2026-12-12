@@ -32,7 +32,7 @@ export class VNPresetsManager {
         this._currentFolderId = null;
         this._hooks = null;
         this._tags = new VNPresetsTags({
-            onFilter: root => this._view.applyFilters(root),
+            onFilter: root => this.groupMode === 'folders' ? this.refresh(root) : this._view.applyFilters(root),
             onRefresh: (root, sorted) => this.refresh(root, sorted),
             confirm: (...args) => this._confirmDialog(...args),
         });
@@ -99,6 +99,17 @@ export class VNPresetsManager {
         return this._view.render(sorted);
     }
 
+    async showStep(root, presetId, stepId, action) {
+        await this._panel.select(root, presetId);
+        const row = [...root.querySelectorAll('.vn-seqed-step')].find(el => el.dataset.stepId === stepId);
+        if (!row) return ui.notifications.warn(game.i18n.localize('vn.sequence.editLost'));
+        row.scrollIntoView({ block: 'nearest' });
+        if (action === 'settings') {
+            if (row.querySelector('.vn-seqed-settings').hidden) row.querySelector('[data-step-action="settings"]').click();
+        } else if (action === 'load') row.querySelector('[data-step-action="load"]').click();
+        else row.querySelector('[data-step-action="load"]').focus({ preventScroll: true });
+    }
+
     saveFormToStep(root, edit) { return this._panel.sequenceEditor.saveFormToStep(root, edit); }
 
     dispose(root) {
@@ -120,6 +131,7 @@ export class VNPresetsManager {
     _attachControlListeners(root) {
         if (root._presetControlsAttached) return;
         root._presetControlsAttached = true;
+        root.querySelector('.vn-organize')?.addEventListener('click', () => this._organize(root));
 
         root.querySelector('.vn-preset-search')?.addEventListener('input', (e) => {
             this.searchQuery = e.target.value.trim();
@@ -130,15 +142,22 @@ export class VNPresetsManager {
             }
         });
 
+        root.querySelector('.vn-only-sequences')?.addEventListener('click', e => {
+            const active = e.currentTarget.classList.toggle('active');
+            e.currentTarget.setAttribute('aria-pressed', String(active));
+            this._view.applyFilters(root);
+        });
         const filterBtn = root.querySelector('.vn-preset-scene-filter');
         filterBtn?.addEventListener('click', () => {
             this.sceneFilter = !this.sceneFilter;
             filterBtn.classList.toggle('active', this.sceneFilter);
-            this._view.applyFilters(root);
+            if (this.groupMode === 'folders') this.refresh(root);
+            else this._view.applyFilters(root);
         });
 
         this._tags.attachListeners(root);
         this._tags.refresh(root);
+        this._view.applyFilters(root);
 
         // The tag rows depend on the list width (window resize, panel open/close, switching to the tab, list <-> cards)
         const listEl = root.querySelector('.vn-preset-list');
@@ -183,7 +202,9 @@ export class VNPresetsManager {
 
         root.querySelector('.vn-preset-clear-all')?.addEventListener('click', async (e) => {
             e.preventDefault();
-            const count = root.querySelectorAll('.vn-preset-item, .vn-preset-card').length;
+            const collection = await VNPresets.getAll();
+            const count = Object.keys(collection).length;
+            const expected = JSON.stringify(collection);
             if (!count) return;
             const confirmed = await this._confirmDialog(
                 game.i18n.localize('vn.dialog.deleteAllPresetsTitle'),
@@ -191,7 +212,7 @@ export class VNPresetsManager {
                 game.i18n.localize('vn.dialog.btnDeleteAll'), 'fas fa-trash-can'
             );
             if (!confirmed) return;
-            await VNPresets.clearAll();
+            if (!await VNPresets.clearAll(expected)) ui.notifications.warn(game.i18n.localize('vn.dialog.ioCollectionChanged'));
             this.refresh(root);
             this._hooks.onChanged?.(root);
         });
@@ -308,6 +329,7 @@ export class VNPresetsManager {
         listEl._presetItemListenerAttached = true;
 
         listEl.addEventListener('click', async (e) => {
+            if (e.target.closest('.vn-group-scope')) return;
             e.preventDefault();
             e.stopPropagation();
 
@@ -471,9 +493,10 @@ export class VNPresetsManager {
 
     async _handlePresetAction(action, presetId, btn, root) {
         switch (action) {
+            case 'preview':
             case 'launch': {
                 const preset = await VNPresets.load(presetId);
-                if (preset) this._hooks.launchScene(preset);
+                if (preset) this._hooks.launchScene(preset, null, action === 'preview');
                 break;
             }
             case 'load': {
@@ -626,31 +649,70 @@ export class VNPresetsManager {
         input.addEventListener('blur', commit);
     }
 
+    async _organize(root) {
+        const loc = key => game.i18n.localize(key);
+        const entries = new Map([...root.querySelectorAll('.vn-preset-item, .vn-preset-card')]
+            .filter(el => el.style.display !== 'none').map(el => [el.dataset.preset, el.dataset.presetName]));
+        if (!entries.size) return;
+        const folders = Object.values(VNFolders.getAll()).map(f =>
+            `<option value="${esc(f.id)}">${esc(VNFolders.getPath(f.id).map(p => p.name).join(' / '))}</option>`).join('');
+        let form;
+        const result = await promptDialog({
+            window: { title: loc('vn.dialog.organize') }, classes: ['vn-confirm-dialog'],
+            content: `<div style="max-height:40vh;overflow:auto">${[...entries].map(([id, name]) =>
+                `<label style="display:flex"><input type="checkbox" class="vn-bulk-id" value="${esc(id)}">${esc(name)}</label>`).join('')}</div>
+                <select class="vn-bulk-folder"><option value="">${loc('vn.dialog.keepFolder')}</option><option value="/">${loc('vn.folders.breadcrumbRoot')}</option>${folders}</select>
+                <input type="text" class="vn-bulk-tags" placeholder="${loc('vn.dialog.addTags')}">`,
+            buttons: [{ action: 'save', label: loc('vn.dialog.btnSavePreset') }, { action: 'cancel', label: loc('vn.dialog.btnCancel') }],
+        }, {
+            onRender: dlg => { form = dlg.element; },
+            onSubmit: action => action === 'save' && {
+                ids: [...form.querySelectorAll('.vn-bulk-id:checked')].map(el => el.value),
+                folder: form.querySelector('.vn-bulk-folder').value,
+                tags: form.querySelector('.vn-bulk-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+            },
+        });
+        if (!result?.ids.length || (!result.folder && !result.tags.length)) return;
+        await VNPresets.organize(result.ids, result.folder === '/' ? null : result.folder || undefined, result.tags);
+        await this.refresh(root);
+        this._hooks.onChanged?.(root);
+    }
+
+    _groupIds(btn) {
+        const group = btn.closest('.vn-preset-scene-group');
+        const all = group.querySelector('.vn-group-scope')?.value === 'all';
+        return new Set([...group.querySelectorAll('.vn-preset-item, .vn-preset-card')]
+            .filter(el => all || el.style.display !== 'none').map(el => el.dataset.preset));
+    }
+
     async _handleGroupDelete(btn, root) {
         const groupKey = btn.dataset.groupKey;
         const label = groupKey || game.i18n.localize('vn.dialog.noScene');
         // A preset linked to other scenes too is not deleted with this group, it only loses this scene
+        const ids = this._groupIds(btn);
         const members = Object.values(await VNPresets.getAll()).filter(p => {
+            if (!ids.has(p.id)) return false;
             const names = presetSceneNames(p);
             return groupKey ? names.includes(groupKey) : !names.length;
         });
         const shared = members.filter(p => presetSceneNames(p).length > 1).length;
         const count = members.length - shared;
+        const names = unlink => members.filter(p => (presetSceneNames(p).length > 1) === unlink).map(p => esc(p.name)).join(', ');
         const confirmed = await this._confirmDialog(
             game.i18n.localize('vn.dialog.deleteGroupDialogTitle'),
-            `<p>${game.i18n.format('vn.dialog.deleteGroupConfirm', {count, label: esc(label)})}</p>${shared ? `<p>${game.i18n.format('vn.dialog.deleteGroupShared', { count: shared })}</p>` : ''}`,
+            `<p>${game.i18n.format('vn.dialog.deleteGroupConfirm', {count, label: esc(label)})}</p><p>${names(false)}</p>${shared ? `<p>${game.i18n.format('vn.dialog.deleteGroupShared', { count: shared })}</p><p>${names(true)}</p>` : ''}`,
             game.i18n.localize('vn.dialog.btnDeleteGroup'), 'fas fa-trash-can'
         );
         if (!confirmed) return;
-        await VNPresets.deleteGroup(groupKey);
+        await VNPresets.deleteGroup(groupKey, new Map(members.map(p => [p.id, JSON.stringify(presetSceneNames(p))])));
         this.refresh(root);
         this._hooks.onChanged?.(root);
     }
 
     async _handleGroupRegen(btn, root) {
         btn.disabled = true;
-        const ids = [...(btn.closest('.vn-preset-scene-group')?.querySelectorAll('.vn-preset-item, .vn-preset-card') || [])]
-            .map(el => el.dataset.preset).filter(Boolean);
+        const ids = [...this._groupIds(btn)];
+        if (!ids.length) { btn.disabled = false; return; }
         const count = await VNPresets.regenerate(ids);
         ui.notifications.info(game.i18n.format('vn.dialog.presetRegenerated', {count}));
         this.refresh(root);
@@ -715,7 +777,7 @@ export class VNPresetsManager {
         if (!listEl) return;
 
         const badge = root.querySelector('.vn-preset-count');
-        if (badge) badge.textContent = sorted.length;
+        if (badge) badge.dataset.total = sorted.length;
 
         const isFolder = this.groupMode === 'folders';
         listEl.classList.toggle('vn-preset-list--cards', this.viewMode === 'cards');

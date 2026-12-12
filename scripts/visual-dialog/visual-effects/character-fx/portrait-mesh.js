@@ -98,6 +98,8 @@ export class PortraitMesh {
                 uPadding: { value: new Float32Array(2), type: 'vec2<f32>' },
                 uImage: { value: new Float32Array(4), type: 'vec4<f32>' },
                 uTime: { value: 0, type: 'f32' },
+                uAccent: { value: new Float32Array(4), type: 'vec4<f32>' },
+                uAdjust: { value: new Float32Array(4), type: 'vec4<f32>' },
                 uGlow: { value: 1, type: 'f32' },
                 uDecorations: { value: 1, type: 'f32' },
                 uMotion: { value: 1, type: 'f32' },
@@ -110,6 +112,10 @@ export class PortraitMesh {
             this.cracks = new CrackTexture(url);
             resources.uCracks = this.cracks.source;
         }
+        if (hasConstructs(base)) {
+            resources.effect.uLight = { value: new Float32Array(4), type: 'vec4<f32>' };
+            resources.effect.uLightColor = { value: new Float32Array(4), type: 'vec4<f32>' };
+        }
         if (base === 'living_engraving' || base === 'marionette') {
             resources.effect.uCue = { value: 0, type: 'f32' };
         }
@@ -118,7 +124,7 @@ export class PortraitMesh {
                 resources.effect[name] = { value: new Float32Array(2), type: 'vec2<f32>' };
             }
         }
-        const effect = hasConstructs(base) ? 'plain' : this.base;
+        const effect = hasConstructs(base) ? 'lit' : this.base;
         this.shader = Shader.from({
             gl: { vertex: portraitVertex, fragment: portraitFragment(effect), name: `vn-portrait-${effect}`,
                 preferredFragmentPrecision: 'highp' },
@@ -131,16 +137,20 @@ export class PortraitMesh {
             shader: this.shader,
         });
         this.root = new Container();
-        if (effect === 'plain') {
+        if (effect === 'lit') {
             this.constructs = new PortraitConstructs(base, variant);
             this.inactivePlaybackRate = 1;
             this.root.addChild(this.constructs.back, this.mesh, this.constructs.front);
         } else this.root.addChild(this.mesh);
     }
 
-    padding(width, height) {
-        if (this.base === 'holy') return [Math.ceil(width * .58), Math.ceil(height * .63)];
-        if (this.constructs) return [Math.ceil(width * .23 + 28), Math.ceil(width * .15 + height * .08 + 16)];
+    padding(width, height, { x, y, size }) {
+        if (this.base === 'holy' || this.constructs) {
+            const [px, py] = this.constructs?.padding(width, height) ?? [width * .58, height * .63];
+            const extra = Math.max(0, size - 1);
+            return [Math.ceil(px + width * Math.abs(x) + extra * (width / 2 + px)),
+                Math.ceil(py + height * Math.abs(y) + extra * (height / 2 + py))];
+        }
         if (this.base === 'fire') return [36, 66, 24];
         if (this.base === 'ghost' || this.base === 'shadow' || this.base === 'possessed') {
             return [Math.ceil(Math.max(40, width * .22)), Math.ceil(Math.max(60, height * .24))];
@@ -170,12 +180,25 @@ export class PortraitMesh {
     update(frame) {
         const { seconds, active, transitioning, motion, dirty, lite } = frame;
         const wasAnimated = this.animated;
+        const { x, y, size, amount, rgb } = frame.options;
+        this.uniforms.uAdjust.set([x, y, size, amount]);
+        this.uniforms.uAccent.set(rgb ? [...rgb, frame.options.strength] : [0, 0, 0, 0]);
         this.uniforms.uTime = seconds;
         this.uniforms.uGlow = active ? 1 : .45;
         this.uniforms.uDecorations = transitioning ? 0 : 1;
         this.uniforms.uMotion = motion ? 1 : 0;
         this.uniforms.uLite = lite ? 1 : 0;
-        this.constructs?.update(frame);
+        if (this.constructs) {
+            frame.image = this.uniforms.uImage;
+            this.constructs.update(frame);
+            const light = this.constructs.light;
+            if (light) {
+                const { back } = this.constructs;
+                this.uniforms.uLight.set([back.x - frame.padX + light.x * size,
+                    back.y - frame.padY + light.y * size, light.rx * size, light.ry * size]);
+                this.uniforms.uLightColor.set([...light.color, light.amount]);
+            } else this.uniforms.uLightColor.fill(0);
+        }
         if (this.base === 'living_engraving') {
             if (this.cueStart == null || (frame.entering && !this.entering)) this.cueStart = frame.now;
             this.entering = frame.entering;

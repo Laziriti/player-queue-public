@@ -1,12 +1,16 @@
 import { SCENE_SOURCE } from './vn-scene-changes.js';
 import { isScenePayload, isParticleSettingsPatch, isVisualSettingsPatch, isFrameSettingsPatch, SCENE_CHECKS, SCENE_POSITIONS } from './vn-scene-contract.js';
-import { isString, isBoolean } from '../../utils/validation.js';
+import { isString, isBoolean, isRecord } from '../../utils/validation.js';
+import { CHAR_FX } from '../visual-effects/character-fx/config.js';
 
 // ============================================================
 // vn-socket-handler.js — сетевой слой VN-сцены
 // ============================================================
 
 const ACTION_FIELDS = {
+    offset: v => Number.isFinite(v) && v >= 0, paused: isBoolean,
+    level: v => Number.isFinite(v) && v >= 0 && v <= 1,
+    uuid: isString, cue: isBoolean, playing: isBoolean,
     tokenId: isString, position: v => v == null || SCENE_POSITIONS.includes(v), active: isBoolean,
     scale: SCENE_CHECKS.portraitScale, enabled: isBoolean, flip: isBoolean,
     particle: SCENE_CHECKS.particleEffect, visual: SCENE_CHECKS.visualEffect,
@@ -16,12 +20,16 @@ const ACTION_FIELDS = {
     wrap: SCENE_CHECKS.particleWrap,
     settings: isParticleSettingsPatch,
     visualSettings: isVisualSettingsPatch,
+    portraitSettings: isRecord,
     frameSettings: isFrameSettingsPatch,
-    visibility: isString, urls: Array.isArray,
+    visibility: isString, fx: value => CHAR_FX.includes(value), urls: Array.isArray,
 };
 
 export class VNSocketHandler {
     static SCHEMA = {
+        sceneTransport:       { gmOnly: true, required: ['uuid', 'offset', 'paused'] },
+        sceneVolume:          { gmOnly: true, required: ['uuid', 'level'] },
+        sceneAudio:           { gmOnly: true, required: ['uuid', 'cue', 'playing'] },
         open:                 { gmOnly: true,  required: ['leftIds', 'centerIds', 'rightIds'] },
         close:                { gmOnly: true },
         setSpeaker:           { gmOnly: true,  required: ['tokenId'] },
@@ -49,6 +57,7 @@ export class VNSocketHandler {
         setParticleWrap:      { gmOnly: true,  required: ['wrap'] },
         setParticleSettings:  { gmOnly: true,  required: ['settings'] },
         setVisibility:        { gmOnly: true,  required: ['tokenId', 'visibility'] },
+        setPortraitEffect:    { gmOnly: true,  required: ['tokenId', 'fx'] },
         preload:              { gmOnly: true,  required: ['urls'] },
     };
 
@@ -129,6 +138,9 @@ export class VNSocketHandler {
     _execute(action, p) {
         const s = this._scene;
         switch (action) {
+            case 'sceneTransport': s._audio.transport(p); break;
+            case 'sceneVolume': s._audio.volume(p.uuid, p.level); break;
+            case 'sceneAudio': s._audio.control(p); break;
             case 'open':
                 s.createScene(p, SCENE_SOURCE.SOCKET);
                 break;
@@ -141,7 +153,7 @@ export class VNSocketHandler {
                 }
                 break;
             case 'updateScene':
-                s.updateSceneLayout(p, SCENE_SOURCE.SOCKET);
+                s.updateSceneLayout(p, SCENE_SOURCE.SOCKET, { replaySceneSounds: p.replaySceneSounds === true });
                 if (p.portraitScale != null) s.setPortraitScale(Number(p.portraitScale), SCENE_SOURCE.SOCKET);
                 break;
             case 'minimize':             s.setMinimized(true, SCENE_SOURCE.SOCKET, true, true); break;
@@ -167,6 +179,7 @@ export class VNSocketHandler {
             case 'setParticleWrap':      s.setParticleWrap(p.wrap, SCENE_SOURCE.SOCKET); break;
             case 'setParticleSettings':  s.setParticleSettings(p.settings, SCENE_SOURCE.SOCKET); break;
             case 'setVisibility':        s.applyVisibility(p.tokenId, p.visibility, SCENE_SOURCE.SOCKET); break;
+            case 'setPortraitEffect':    s.setPortraitEffect(p.tokenId, p.fx, SCENE_SOURCE.SOCKET, p.portraitSettings); break;
             case 'preload':
                 s.preloadImages(p.urls.filter(isString).slice(0, 200));
                 break;

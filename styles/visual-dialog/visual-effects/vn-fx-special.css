@@ -528,7 +528,7 @@
     z-index: 2;
 }
 
-#vn-scene-overlay .vn-bg-layer:has(> :is(.vn-grade-pixi, .vn-drunk-pixi, .vn-vhs-pixi)) {
+#vn-scene-overlay .vn-bg-layer:has(> :is(.vn-grade-pixi, .vn-drunk-pixi, .vn-vhs-pixi, .vn-crt-pixi, .vn-peephole-pixi)) {
     filter: none !important;
 }
 

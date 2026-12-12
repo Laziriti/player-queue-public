@@ -7,11 +7,11 @@
  */
 export const PARTICLE_GROUPS = [
     { id: 'basic',   label: 'vn.atmosphere.groups.basic',   types: ['none', 'particles', 'snow', 'rain', 'embers', 'fireflies', 'sparks'] },
-    { id: 'nature',  label: 'vn.atmosphere.groups.nature',  types: ['bubbles', 'ash', 'sakura', 'sand_grains', 'bokeh', 'hail', 'leaves', 'fluff', 'smoke'] },
+    { id: 'nature',  label: 'vn.atmosphere.groups.nature',  types: ['animals', 'insects', 'bubbles', 'ash', 'sakura', 'sand_grains', 'bokeh', 'hail', 'leaves', 'clover', 'fluff', 'smoke'] },
     { id: 'magic',   label: 'vn.atmosphere.groups.magic',   types: ['divine_motes'] },
     { id: 'dark',    label: 'vn.atmosphere.groups.dark',    types: ['eldritch_spores', 'glass_dust'] },
     { id: 'chaos',   label: 'vn.atmosphere.groups.chaos',   types: ['apocalypse_debris', 'void_shards'] },
-    { id: 'special', label: 'vn.atmosphere.groups.special', types: ['confetti', 'ghosts', 'feathers', 'page_scraps', 'balloons', 'meteors'] },
+    { id: 'special', label: 'vn.atmosphere.groups.special', types: ['confetti', 'ghosts', 'feathers', 'page_scraps', 'cards', 'balloons', 'meteors', 'weapons'] },
 ];
 
 /**
@@ -29,6 +29,8 @@ export const PARTICLE_LABELS = {
     rain:               'vn.atmosphere.particles.rain',
     embers:             'vn.atmosphere.particles.embers',
     fireflies:          'vn.atmosphere.particles.fireflies',
+    animals:            'vn.atmosphere.particles.animals',
+    insects:            'vn.atmosphere.particles.insects',
     sparks:             'vn.atmosphere.particles.sparks',
     bubbles:            'vn.atmosphere.particles.bubbles',
     ash:                'vn.atmosphere.particles.ash',
@@ -37,6 +39,8 @@ export const PARTICLE_LABELS = {
     bokeh:              'vn.atmosphere.particles.bokeh',
     hail:               'vn.atmosphere.particles.hail',
     leaves:             'vn.atmosphere.particles.leaves',
+    clover:             'vn.atmosphere.particles.clover',
+    cards:              'vn.atmosphere.particles.cards',
     fluff:              'vn.atmosphere.particles.fluff',
     smoke:              'vn.atmosphere.particles.smoke',
     divine_motes:       'vn.atmosphere.particles.divine_motes',
@@ -50,6 +54,7 @@ export const PARTICLE_LABELS = {
     page_scraps:        'vn.atmosphere.particles.page_scraps',
     balloons:           'vn.atmosphere.particles.balloons',
     meteors:            'vn.atmosphere.particles.meteors',
+    weapons:            'vn.atmosphere.particles.weapons',
 };
 
 /**
@@ -63,6 +68,21 @@ export const PARTICLE_LABELS = {
  * (например "feathers:black"); отсутствие суффикса == 'all'.
  */
 export const PARTICLE_VARIANTS = {
+    animals: [
+        { id: 'all', label: 'vn.atmosphere.particleVariants.fish' },
+    ],
+    insects: [
+        { id: 'all',       label: 'vn.atmosphere.particleVariants.midges' },
+        { id: 'mosquitoes', label: 'vn.atmosphere.particleVariants.mosquitoes' },
+        { id: 'flies',      label: 'vn.atmosphere.particleVariants.flies' },
+    ],
+    weapons: [
+        { id: 'all',    label: 'vn.atmosphere.particleVariants.swords' },
+        { id: 'arrows', label: 'vn.atmosphere.particleVariants.arrows' },
+        { id: 'spears',  label: 'vn.atmosphere.particleVariants.spears' },
+        { id: 'daggers', label: 'vn.atmosphere.particleVariants.daggers' },
+        { id: 'axes',    label: 'vn.atmosphere.particleVariants.axes' },
+    ],
     ghosts: [
         { id: 'all', label: 'vn.atmosphere.particleVariants.ghostVortex' },
         { id: 'vortex_center', label: 'vn.atmosphere.particleVariants.ghostVortexCenter' },
@@ -80,6 +100,10 @@ export const PARTICLE_VARIANTS = {
         { id: 'all',       label: 'vn.atmosphere.particleVariants.all' },
         { id: 'pages',     label: 'vn.atmosphere.particleVariants.pages' },
         { id: 'parchment', label: 'vn.atmosphere.particleVariants.parchment' },
+    ],
+    cards: [
+        { id: 'all', label: 'vn.atmosphere.particleVariants.standardCards' },
+        { id: 'custom', label: 'vn.atmosphere.particleVariants.customDeck' },
     ],
     // Дальше — варианты без новых картинок: другие размеры, количество, траектория или цвет (см. variants в config/particles.js)
     rain: [
@@ -155,6 +179,10 @@ export const PARTICLE_VARIANTS = {
         { id: 'all',  label: 'vn.atmosphere.particleVariants.fallingLeaves' },
         { id: 'gale', label: 'vn.atmosphere.particleVariants.windblownLeaves' },
     ],
+    clover: [
+        { id: 'all',   label: 'vn.atmosphere.particleVariants.commonClover' },
+        { id: 'magic', label: 'vn.atmosphere.particleVariants.magicClover' },
+    ],
 };
 
 export const PARTICLE_ICONS = {
@@ -164,6 +192,8 @@ export const PARTICLE_ICONS = {
     rain: 'fa-cloud-rain',
     embers: 'fa-fire',
     fireflies: 'fa-bug',
+    animals: 'fa-paw',
+    insects: 'fa-bugs',
     sparks: 'fa-bolt',
     bubbles: 'fa-water',
     ash: 'fa-smog',
@@ -172,6 +202,8 @@ export const PARTICLE_ICONS = {
     bokeh: 'fa-circle-dot',
     hail: 'fa-cloud-meatball',
     leaves: 'fa-leaf',
+    clover: 'fa-clover',
+    cards: 'fa-clone',
     fluff: 'fa-seedling',
     smoke: 'fa-cloud',
     divine_motes: 'fa-sun',
@@ -185,6 +217,7 @@ export const PARTICLE_ICONS = {
     page_scraps: 'fa-scroll',
     balloons: 'fa-gift',
     meteors: 'fa-meteor',
+    weapons: 'fa-khanda',
 };
 
 // Legacy scene and client filter IDs used before these became variants.
@@ -200,6 +233,7 @@ const LEGACY_PARTICLES = new Map([
 ]);
 
 export function normalizeParticleEffect(value) {
+    if (value === 'cards:endless_wonders' || value === 'cards:many_more_things') return 'cards';
     const id = LEGACY_PARTICLES.get(value.split(':')[0]) ?? value;
     if (id === 'meteors:all') return 'meteors';
     if (id === 'ghosts:all') return 'ghosts';

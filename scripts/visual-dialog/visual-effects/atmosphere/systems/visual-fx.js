@@ -6,6 +6,8 @@ import { PixiGlassEffect, PixiGlassBackgroundEffect } from './effects/glass/glas
 import { PixiEarthquakeEffect } from './effects/earthquake-pixi.js';
 import { PixiVoidBreachEffect } from './effects/void-breach-pixi.js';
 import { PixiVhsEffect } from './effects/vhs-pixi.js';
+import { PixiOldTvEffect } from './effects/old-tv-pixi.js';
+import { PixiPeepholeEffect } from './effects/peephole-pixi.js';
 import { PixiDrunkEffect } from './effects/drunk-pixi.js';
 import { PixiRainGlassEffect } from './effects/rain-glass-pixi.js';
 import { PixiAdjustableLook, PixiCinematicLook } from './effects/cinematic-look-pixi.js';
@@ -19,8 +21,10 @@ import { PixiCosmicHorrorEffect } from './effects/cosmic-horror/cosmic-horror-pi
 import { PixiHeavenlyPathEffect } from './effects/heavenly-path/heavenly-path-pixi.js';
 import { PixiSpaceRuptureEffect } from './effects/space-rupture/space-rupture-pixi.js';
 import { PixiBacklightEffect } from './effects/backlight-pixi.js';
+import { PixiLensFlareEffect } from './effects/lens-flare-pixi.js';
 import { PixiPlanesEffect } from './effects/planes-pixi.js';
-import { VISUAL_EFFECT_SETTINGS } from '../config/visual-effect-settings.js';
+import { PixiDarkFlameEffect } from './effects/dark-flame-pixi.js';
+import { VHS_INTERFACE_SETTINGS, VISUAL_EFFECT_SETTINGS } from '../config/visual-effect-settings.js';
 import { normalizeVisualEffect, resolveVisualStyleEffect, supportsVisualForeground } from '../config/visual-types.js';
 
 const FX_LAYERS = ['vn-fx-tint', 'vn-fx-rays', 'vn-fx-edges', 'vn-fx-flash', 'vn-fx-scan'];
@@ -30,7 +34,7 @@ const STRENGTH_LAYERS = [...FX_LAYERS, 'vn-fx-bloom', 'vn-ambient-light', 'vn-fx
 const BACKGROUND_EFFECTS = new Map([
     ['flood', PixiAdjustableLook], ['eclipse:phase', PixiAdjustableLook],
     ['cubes', PixiCubesEffect], ['kaleidoscope', PixiKaleidoscopeEffect],
-    ['vhs', PixiVhsEffect], ['drunk', PixiDrunkEffect],
+    ['vhs', PixiVhsEffect], ['old_tv', PixiOldTvEffect], ['peephole', PixiPeepholeEffect], ['drunk', PixiDrunkEffect],
     ['rain_glass', PixiRainGlassEffect], ['mirror_world', PixiCinematicLook], ['eclipse', PixiCinematicLook],
     ['paper_map', PixiCinematicLook], ['stained_glass', PixiStainedGlassEffect],
     ['glass_shatter:background', PixiGlassBackgroundEffect], ['gravity_collapse', PixiGravityCollapseEffect]
@@ -42,7 +46,9 @@ const SCENE_EFFECTS = new Map([
     ['heavenly_path', PixiHeavenlyPathEffect],
     ['space_rupture', PixiSpaceRuptureEffect],
     ['backlight', PixiBacklightEffect],
+    ['lens_flare', PixiLensFlareEffect],
     ['planes', PixiPlanesEffect],
+    ['dark_sorcery:flame', PixiDarkFlameEffect],
 ]);
 const COLOR_GRADES = new Set(COLOR_GRADE_EFFECTS);
 
@@ -83,6 +89,7 @@ export class VisualFXSystem {
         this._syncMonochrome(settings);
         this._syncHologramScan(settings);
         this._syncFlashlight(settings);
+        this._syncVhsInterface(settings);
         this.setLayerAppearance(settings);
         this.setBackgroundEnabled(settings.visualBackground !== false);
         const Effect = SCENE_EFFECTS.get(styleEffect) ?? (BACKGROUND_EFFECTS.has(styleEffect) ? null : SCENE_EFFECTS.get(styleType));
@@ -91,7 +98,7 @@ export class VisualFXSystem {
             this._effect.start(overlayEl, styleVariant, styleType, settings);
         }
 
-        this._cues.start(overlayEl, styleType, styleVariant);
+        this._cues.start(overlayEl, styleType, styleVariant, settings);
     }
 
     setEffectSettings(settings) {
@@ -100,6 +107,8 @@ export class VisualFXSystem {
         this._syncMonochrome(settings);
         this._syncHologramScan(settings);
         this._syncFlashlight(settings);
+        this._syncVhsInterface(settings);
+        this._cues.setSettings(settings);
         this._effect?.setSettings?.(settings);
         this._backgroundEffect?.setSettings?.(settings);
         this._grade?.setSettings(settings);
@@ -124,6 +133,12 @@ export class VisualFXSystem {
         classList.toggle('vn-vfx-hologram-custom-scan', custom);
         if (custom) style.setProperty('--vn-hologram-scan-color', hologramScanColor);
         else style.removeProperty('--vn-hologram-scan-color');
+    }
+
+    _syncVhsInterface(settings) {
+        if (!Object.hasOwn(VHS_INTERFACE_SETTINGS, this._visual)) return;
+        const key = VHS_INTERFACE_SETTINGS[this._visual];
+        this._overlayEl.classList.toggle('vn-vfx-vhs-hide-ui', (settings[key] ?? VISUAL_EFFECT_SETTINGS[key].initial) === false);
     }
 
     _syncFlashlight({

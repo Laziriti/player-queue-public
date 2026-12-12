@@ -1,6 +1,5 @@
 // GM effect pickers: controls, variant groups and synchronization with scene state.
-import { VNAtmosphere } from '../visual-effects/atmosphere/index.js';
-import { syncEffectVariants, toggleVariantGroup } from '../effect-controls/vn-effect-picker.js';
+import { effectButtonIcon, effectPickerLabel, syncEffectVariants, toggleVariantGroup } from '../effect-controls/vn-effect-picker.js';
 import { FRAME_SETTINGS_DEFAULTS, PARTICLE_SETTINGS_DEFAULTS, VISUAL_SETTINGS_DEFAULTS } from '../scene/vn-scene-contract.js';
 import { applyFrameControls, frameControlPatch, updateFrameRange } from '../scene/vn-frame-controls.js';
 import { FRAMING_DEFAULTS } from '../scene/vn-frame-settings.js';
@@ -8,8 +7,8 @@ import { applySceneFrame } from '../scene/vn-scene-frame.js';
 import { particleSettingPatch, syncParticleSettings, updateParticleRange } from '../effect-controls/vn-particle-settings-ui.js';
 import { syncVisualSettings, syncVisualControlVisibility, syncVisualSettingsScope, updateVisualRange, visualSettingPatch } from '../effect-controls/vn-visual-settings-ui.js';
 import { VNOverlayPickers } from './vn-overlay-pickers.js';
-import { withParticleMotion } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
-import { syncLiveParticleSettingsScope, syncParticleEffectSettings } from '../effect-controls/vn-particle-effect-settings-ui.js';
+import { withParticleOption } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
+import { syncLiveParticleSettingsScope, syncParticleEffectSettings, updateParticleOptionRange } from '../effect-controls/vn-particle-effect-settings-ui.js';
 
 export class VNSceneEffectsUI {
     constructor(scene) {
@@ -23,7 +22,7 @@ export class VNSceneEffectsUI {
         syncParticleSettings(overlay, this._scene.state);
         const { particleEffect, particleEffectSettings } = this._scene.state;
         syncParticleEffectSettings(overlay, particleEffect, particleEffectSettings);
-        syncLiveParticleSettingsScope(overlay, particleEffect);
+        syncLiveParticleSettingsScope(overlay, particleEffect, particleEffectSettings);
         syncVisualSettings(overlay, this._scene.state);
         applyFrameControls(overlay?.querySelector('.vn-frame-picker'), this._scene.state);
     }
@@ -34,10 +33,15 @@ export class VNSceneEffectsUI {
         const [particleType, particleVariant = 'all'] = (this._scene.state.particleEffect || 'particles').split(':');
         const [visual, visualVariant = 'all'] = (this._scene.state.visualEffect || 'none').split(':');
 
+        for (const label of overlay.querySelectorAll('.vn-effects-current')) {
+            const axis = label.dataset.axis;
+            label.textContent = effectPickerLabel(axis, this._scene.state[axis + 'Effect']);
+        }
         const particleBtn = overlay.querySelector('.vn-particle-cycle-btn');
         if (particleBtn) {
-            particleBtn.querySelector('i').className = `fas ${VNAtmosphere.PARTICLE_ICONS[particleType]}`;
-            particleBtn.title = game.i18n.format('vn.atmosphere.particleButtonTitle', { effect: game.i18n.localize(VNAtmosphere.PARTICLE_LABELS[particleType]) });
+            particleBtn.classList.toggle('active', particleType !== 'none');
+            particleBtn.querySelector('i').className = 'fas ' + effectButtonIcon('particle', particleType);
+            particleBtn.title = game.i18n.format('vn.atmosphere.particleButtonTitle', { effect: effectPickerLabel('particle', this._scene.state.particleEffect) });
         }
         overlay.querySelectorAll('.vn-atmo-item[data-particle]').forEach(item =>
             item.classList.toggle('active', item.dataset.particle === particleType));
@@ -45,8 +49,9 @@ export class VNSceneEffectsUI {
 
         const visualBtn = overlay.querySelector('.vn-visual-cycle-btn');
         if (visualBtn) {
-            visualBtn.querySelector('i').className = `fas ${VNAtmosphere.VISUAL_ICONS[visual]}`;
-            visualBtn.title = game.i18n.format('vn.atmosphere.visualButtonTitle', { effect: game.i18n.localize(VNAtmosphere.VISUAL_LABELS[visual]) });
+            visualBtn.classList.toggle('active', visual !== 'none');
+            visualBtn.querySelector('i').className = 'fas ' + effectButtonIcon('visual', visual);
+            visualBtn.title = game.i18n.format('vn.atmosphere.visualButtonTitle', { effect: effectPickerLabel('visual', this._scene.state.visualEffect) });
         }
         overlay.querySelectorAll('.vn-atmo-item[data-visual]').forEach(item =>
             item.classList.toggle('active', item.dataset.visual === visual));
@@ -82,10 +87,13 @@ export class VNSceneEffectsUI {
             if (control.dataset.particleSetting === 'particleWind') applyParticleSetting(control);
         });
         $(document).on(`change${ns}`, '#vn-scene-overlay input[data-particle-setting]', e => applyParticleSetting(e.currentTarget));
-        $(document).on(`change${ns}`, '#vn-scene-overlay [data-particle-motion]', e => {
+        $(document).on(`input${ns}`, '#vn-scene-overlay input[type="range"][data-particle-option]', e =>
+            updateParticleOptionRange(e.currentTarget));
+        $(document).on(`change${ns}`, '#vn-scene-overlay [data-particle-option]', e => {
             const { particleEffect, particleEffectSettings } = this._scene.state;
             this._scene.setParticleSettings({
-                particleEffectSettings: withParticleMotion(particleEffectSettings, particleEffect, e.currentTarget.value),
+                particleEffectSettings: withParticleOption(particleEffectSettings, particleEffect,
+                    e.currentTarget.dataset.particleOption, e.currentTarget.value),
             });
         });
         $(document).on(`click${ns}`, '#vn-scene-overlay .vn-particle-settings-reset', () => {
@@ -97,7 +105,7 @@ export class VNSceneEffectsUI {
             const control = e.currentTarget;
             updateVisualRange(control);
             const setting = control.dataset.visualSetting;
-            if (setting === 'flashlightTilt' || setting === 'flashlightWidth') this._scene.setVisualSettings(visualSettingPatch(control));
+            if (['flashlightTilt', 'flashlightWidth', 'lensFlareX', 'lensFlareY'].includes(setting)) this._scene.setVisualSettings(visualSettingPatch(control));
         });
         $(document).on(`change${ns}`, '#vn-scene-overlay [data-visual-setting]', e =>
             this._scene.setVisualSettings(visualSettingPatch(e.currentTarget)));

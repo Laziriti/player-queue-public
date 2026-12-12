@@ -1,5 +1,6 @@
 import { PixiPuffBatch } from './pixi-puff-batch.js';
 import { PixiGhostTrails } from './pixi-ghost-trails.js';
+import { PixiMeteorBatch } from './pixi-meteor-batch.js';
 import { solidParticleTexture } from './sprites.js';
 
 const inWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
@@ -60,6 +61,7 @@ export class PixiParticleSurface {
     clearRect() {
         this.used = 0;
         if (this.ghostTrails) this.ghostTrails.used = 0;
+        if (this.meteors) this.meteors.count = 0;
         for (const batch of this.puffs.values()) batch.count = 0;
     }
     setGhostTrailCapacity(capacity) {
@@ -142,6 +144,14 @@ export class PixiParticleSurface {
         batch.add(this.transform, this.globalAlpha, first, next, blend, x, y, width, height);
     }
 
+    drawMeteor(width, height, flight, seed, comet) {
+        if (!this.meteors) {
+            this.meteors = new PixiMeteorBatch(pixi);
+            this.stage.addChild(this.meteors.mesh);
+        }
+        this.meteors.add(this.transform, width, height, this.globalAlpha, flight, seed, comet);
+    }
+
     #drawTexture(texture, x, y, width, height) {
         let sprite = this.sprites[this.used];
         if (!sprite) {
@@ -163,6 +173,7 @@ export class PixiParticleSurface {
     present() {
         for (let i = this.used; i < this.sprites.length; i++) this.sprites[i].visible = false;
         this.ghostTrails?.upload();
+        this.meteors?.upload();
         for (const batch of this.puffs.values()) batch.upload();
         this.renderer.render({ container: this.stage });
     }
@@ -180,6 +191,7 @@ export class PixiParticleSurface {
         this.destroyed = true;
         this.abort?.abort();
         this.ghostTrails?.destroy();
+        this.meteors?.destroy();
         this.resetTextures();
         this.stage?.destroy({ children: true });
         this.tintFilter?.destroy();

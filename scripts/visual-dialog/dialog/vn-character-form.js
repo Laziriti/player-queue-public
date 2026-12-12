@@ -1,4 +1,5 @@
 import { parseActorId } from '../scene/vn-id-utils.js';
+import { normalizePortraitSettings } from '../visual-effects/character-fx/portrait-effect-settings.js';
 
 export const cardNameplate = new WeakMap();
 
@@ -13,7 +14,7 @@ export function collectCharacterForm(root, { backgroundOnly = false } = {}) {
     const records = [];
     const ids = { left: [], center: [], right: [] };
     const portraitImages = {}, portraitNames = {}, visibility = {}, charFx = {};
-    const portraitNameplates = {};
+    const portraitNameplates = {}, charFxSettings = {};
     const canvasToActorId = new Map();
     const cards = root.querySelectorAll('#left-tokens .vn-token-option, #center-tokens .vn-token-option, #right-tokens .vn-token-option');
     for (const element of cards) {
@@ -36,6 +37,10 @@ export function collectCharacterForm(root, { backgroundOnly = false } = {}) {
         if (vis !== 'visible') visibility[instanceId] = vis;
         const fx = element.dataset.charFx;
         if (fx && fx !== 'none') charFx[instanceId] = fx;
+        if (element.dataset.charFxSettings) {
+            const settings = normalizePortraitSettings(JSON.parse(element.dataset.charFxSettings));
+            if (Object.keys(settings).length) charFxSettings[instanceId] = settings;
+        }
         const style = cardNameplate.get(element);
         if (style && Object.keys(style).length) portraitNameplates[instanceId] = style;
     }
@@ -50,5 +55,5 @@ export function collectCharacterForm(root, { backgroundOnly = false } = {}) {
         }
         return mapped;
     };
-    return { records, ids, portraitImages, portraitNames, visibility, charFx, portraitNameplates, remap };
+    return { records, ids, portraitImages, portraitNames, visibility, charFx, charFxSettings, portraitNameplates, remap };
 }

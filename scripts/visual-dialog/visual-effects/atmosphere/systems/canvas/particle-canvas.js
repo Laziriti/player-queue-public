@@ -76,17 +76,40 @@ export class CanvasParticles {
     // ─── Описание сцены ──────────────────────────────────────
 
     /**
-     * Спрайтовая частица: kindId — вид (тип:вариант), spec — его описание из config/particle-canvas.js, p — параметры старта,
-     * images — адреса картинок вида (частица выбирает одну по p.img). К p добавляется idx — номер среди частиц слоя (для :nth-child-палитр).
+     * Регистрирует описание вида до запуска рисовальщика. Частица выбирает картинку по p.img.
      */
-    addSprite(kindId, spec, p, layer = 'back', images = null) {
+    setSpriteKind(kindId, spec, images = spec.images) {
         this.scene.kinds[kindId] ??= images?.length ? { ...spec, images: images.map(absolute) } : spec;
-        this.counts[layer] = (this.counts[layer] ?? 0) + 1;
-        p.idx = this.counts[layer];
+    }
+
+    addSprite(kindId, p, layer = 'back') {
+        p.idx = this.#nextIndex(layer);
         this.scene.items.push({ t: 's', k: kindId, p, l: layer });
     }
 
-    setGhosts(images, variant, count) { this.scene.ghost = { images: images.map(absolute), variant, count }; }
+    #nextIndex(layer) {
+        this.counts[layer] = (this.counts[layer] ?? 0) + 1;
+        return this.counts[layer];
+    }
+
+    setGhosts(images, variant, capacity) { this.scene.ghost = { images: images.map(absolute), variant, capacity }; }
+
+    /** Keep the existing prefix and send only the new particles to the running renderer. */
+    resizeItems(count, append) {
+        const { items } = this.scene;
+        if (count === items.length) return;
+        const from = Math.min(count, items.length);
+        if (count < items.length) {
+            items.length = count;
+            this.counts = {};
+            for (const { t, l } of items) {
+                if (t !== 'v') this.#nextIndex(l);
+            }
+        } else {
+            for (let i = from; i < count; i++) append(i);
+        }
+        this.#post({ type: 'items', from, added: items.slice(from) });
+    }
 
     /** Ветер -5…5 (плюс — вправо), порывами или ровный: рисовальщик плавно переходит к новому значению */
     setWind(level, gusts = true) {
@@ -125,7 +148,9 @@ export class CanvasParticles {
     addVapor(n) { this.scene.items.push({ t: 'v', n, l: 'back' }); }
 
     /** n — сквозной номер, pos — номер среди душ слоя (от него зависят путь и глубина), head — индекс картинки головы или -1 */
-    addSoul(n, pos, head, layer = 'back') { this.scene.items.push({ t: 'g', n, pos, head, l: layer }); }
+    addSoul(n, head, layer = 'back') {
+        this.scene.items.push({ t: 'g', n, pos: this.#nextIndex(layer), head, l: layer });
+    }
 
     // ─── Запуск ──────────────────────────────────────────────
 
@@ -159,7 +184,8 @@ export class CanvasParticles {
 
     #init(canvases) {
         return {
-            type: 'init', scene: this.scene, res: this.res, vh: window.innerHeight / 100, vw: window.innerWidth / 100,
+            type: 'init', scene: { ...this.scene, items: this.scene.items.slice() },
+            res: this.res, vh: window.innerHeight / 100, vw: window.innerWidth / 100,
             sizes: this.#sizes(), override: this.#override(), wind: this.wind, gusts: this.gusts, wrap: this.wrap,
             scale: this.scale, tempo: this.tempo, solidTexture: this.solidTexture,
             tintColor: this.tintColor, tintStrength: this.tintStrength, canvases,

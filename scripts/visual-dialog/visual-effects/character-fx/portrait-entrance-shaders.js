@@ -146,7 +146,7 @@ export const teleportEntranceFragment = portraitTransitionSource + `
     }
 `;
 
-export const riftEntranceFragment = portraitTransitionSource + `
+export const riftTearSource = `
     const vec3 violet = vec3(.60, .25, .96);
     const vec3 cold = vec3(.69, .70, 1.0);
 
@@ -173,7 +173,7 @@ export const riftEntranceFragment = portraitTransitionSource + `
             * smoothstep(-.23, -.025, p.y) * (1.0 - smoothstep(1.0, 1.18, p.y));
     }
 
-    vec4 transition(vec2 p, float halfWidth, float t) {
+    vec4 rift(vec2 p, float halfWidth, float t) {
         float travel = smoothstep(.29, .74, t);
         float emerge = smoothstep(.45, .72, t);
         float opening = smoothstep(.12, .42, t) * (1.0 - smoothstep(.68, .92, t));
@@ -183,7 +183,7 @@ export const riftEntranceFragment = portraitTransitionSource + `
         vec2 q = p - vec2(center, .475);
         float depth = mix(.56, 1.0, travel);
         vec2 anchor = vec2(center * (1.0 - travel), mix(.83, 1.0, travel));
-        vec4 figure = portrait((p - anchor) / depth + vec2(0.0, 1.0));
+        vec4 figure = litPortrait((p - anchor) / depth + vec2(0.0, 1.0));
         if (abs(q.x) > max(.32, width * 1.86) || abs(q.y) > .72) {
             return figure * (smoothstep(.63, .77, t) * emerge);
         }
@@ -241,4 +241,8 @@ export const riftEntranceFragment = portraitTransitionSource + `
         float sparks = smoothstep(.18, .32, t) * (1.0 - smoothstep(.76, .99, t));
         return over(splinters(p - vec2(center, 0.0), width, t, sparks * .69), space);
     }
+`;
+
+export const riftEntranceFragment = portraitTransitionSource + riftTearSource + `
+    vec4 transition(vec2 p, float halfWidth, float t) { return rift(p, halfWidth, t); }
 `;

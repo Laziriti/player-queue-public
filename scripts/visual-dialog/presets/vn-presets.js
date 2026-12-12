@@ -166,9 +166,11 @@ export class VNPresets {
         return p;
     }
 
-    static async setSteps(id, steps) {
+    static async setSteps(id, steps, expectedSteps = null) {
         const { result } = await VNStore.mutate(this.SETTING_KEY, draft => {
             if (!this.isSequence(draft[id])) return VNStore.SKIP;
+            // A thumbnail or confirmation can take long enough for another edit to land.
+            if (expectedSteps && JSON.stringify(draft[id].steps) !== JSON.stringify(expectedSteps)) return VNStore.SKIP;
             const p = { ...draft[id], steps, version: this._modVersion(), updatedAt: Date.now() };
             this._applyCover(p);
             draft[id] = p;
@@ -201,11 +203,25 @@ export class VNPresets {
      * Deletes a scene group of the list. A preset linked to other scenes as well is not deleted: it only loses this scene.
      * Returns { deleted, unlinked }.
      */
-    static async deleteGroup(groupKey) {
+    static async organize(ids, folderId, tags) {
+        const updatedAt = Date.now();
+        await VNStore.mutate(this.SETTING_KEY, draft => {
+            for (const id of ids) {
+                if (!Object.hasOwn(draft, id)) continue;
+                const preset = draft[id];
+                if (folderId !== undefined) preset.folderId = folderId;
+                if (tags.length) preset.tags = [...new Set([...(preset.tags ?? []), ...tags])];
+                preset.updatedAt = updatedAt;
+            }
+        });
+    }
+
+    static async deleteGroup(groupKey, confirmed = null) {
         const key = groupKey || '';
         const { result } = await VNStore.mutate(this.SETTING_KEY, draft => {
             const out = { deleted: 0, unlinked: 0 };
             for (const id of Object.keys(draft)) {
+                if (confirmed && (!confirmed.has(id) || confirmed.get(id) !== JSON.stringify(presetSceneNames(draft[id])))) continue;
                 const names = presetSceneNames(draft[id]);
                 if (key ? !names.includes(key) : names.length) continue;
                 if (names.length > 1) {
@@ -225,8 +241,13 @@ export class VNPresets {
     }
 
     /** Wipes every preset in one write. */
-    static async clearAll() {
-        await VNStore.mutate(this.SETTING_KEY, draft => { for (const id of Object.keys(draft)) delete draft[id]; });
+    static async clearAll(expectedCollection) {
+        const { result } = await VNStore.mutate(this.SETTING_KEY, draft => {
+            if (expectedCollection !== undefined && JSON.stringify(draft) !== expectedCollection) return false;
+            for (const id of Object.keys(draft)) delete draft[id];
+            return true;
+        });
+        return result;
     }
 
     // Compatibility aliases; media work belongs to VNPresetMedia.
@@ -378,11 +399,14 @@ export class VNPresets {
      * `overwriteIds` permits overwrites for specific IDs confirmed by the GM.
      * `transform(p)` adjusts each entry (folder mapping); migrations always run.
      */
-    static async importMany(entries, { overwrite = false, overwriteIds = [], replace = false, transform = null } = {}) {
+    static async importMany(entries, { overwrite = false, overwriteIds = [], replace = false, transform = null, expectedCollection } = {}) {
         const clean = this.sanitizeImport(entries);
         if (replace && !clean.length) throw new Error('no valid presets in the data');
         const confirmed = new Set(overwriteIds);
         const { result } = await VNStore.mutate(this.SETTING_KEY, draft => {
+            if (replace && expectedCollection !== undefined && JSON.stringify(draft) !== expectedCollection) {
+                throw new Error(game.i18n.localize('vn.dialog.ioCollectionChanged'));
+            }
             if (replace) for (const key of Object.keys(draft)) delete draft[key];
             let added = 0;
             for (const p of clean) {

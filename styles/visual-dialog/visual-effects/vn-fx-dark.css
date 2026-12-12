@@ -633,3 +633,258 @@
 .vn-vfx-corruption      .vn-fx-grain { opacity: 0.11; }
 
 .vn-vfx-shadow_intrigue .vn-fx-grain { opacity: 0.10; }
+
+
+/* ══════════════════════════════════════════════════════════
+   DARK SORCERY (Тёмное колдовство)
+   Некротический туман, чёрное пламя и ритуальный круг на полу.
+   Туман и пламя — маски на плитках из vn-fx-base.css, круг — SVG-плитки, которые вращает scale/rotate слоя.
+   ══════════════════════════════════════════════════════════ */
+
+#vn-scene-overlay {
+    /* RITUAL-TEX:START */
+    --vn-tex-ritual-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000'%3E%3Cdefs%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%239a35ff' opacity='0.85' filter='url(%23b)'%3E%3Ccircle cx='500' cy='500' r='482' stroke-width='19.200000000000003'/%3E%3Ccircle cx='500' cy='500' r='466' stroke-width='6.4'/%3E%3Ccircle cx='500' cy='500' r='380' stroke-width='12.8'/%3E%3Ccircle cx='500' cy='500' r='366' stroke-width='5.120000000000001'/%3E%3Cpath d='M880 500L966 500' stroke-width='9.600000000000001'/%3E%3Cpath d='M867.1 598.4L950.1 620.6' stroke-width='4.4799999999999995'/%3E%3Cpath d='M829.1 690L903.6 733' stroke-width='4.4799999999999995'/%3E%3Cpath d='M768.7 768.7L829.5 829.5' stroke-width='9.600000000000001'/%3E%3Cpath d='M690 829.1L733 903.6' stroke-width='4.4799999999999995'/%3E%3Cpath d='M598.4 867.1L620.6 950.1' stroke-width='4.4799999999999995'/%3E%3Cpath d='M500 880L500 966' stroke-width='9.600000000000001'/%3E%3Cpath d='M401.6 867.1L379.4 950.1' stroke-width='4.4799999999999995'/%3E%3Cpath d='M310 829.1L267 903.6' stroke-width='4.4799999999999995'/%3E%3Cpath d='M231.3 768.7L170.5 829.5' stroke-width='9.600000000000001'/%3E%3Cpath d='M170.9 690L96.4 733' stroke-width='4.4799999999999995'/%3E%3Cpath d='M132.9 598.4L49.9 620.6' stroke-width='4.4799999999999995'/%3E%3Cpath d='M120 500L34 500' stroke-width='9.600000000000001'/%3E%3Cpath d='M132.9 401.6L49.9 379.4' stroke-width='4.4799999999999995'/%3E%3Cpath d='M170.9 310L96.4 267' stroke-width='4.4799999999999995'/%3E%3Cpath d='M231.3 231.3L170.5 170.5' stroke-width='9.600000000000001'/%3E%3Cpath d='M310 170.9L267 96.4' stroke-width='4.4799999999999995'/%3E%3Cpath d='M401.6 132.9L379.4 49.9' stroke-width='4.4799999999999995'/%3E%3Cpath d='M500 120L500 34' stroke-width='9.600000000000001'/%3E%3Cpath d='M598.4 132.9L620.6 49.9' stroke-width='4.4799999999999995'/%3E%3Cpath d='M690 170.9L733 96.4' stroke-width='4.4799999999999995'/%3E%3Cpath d='M768.7 231.3L829.5 170.5' stroke-width='9.600000000000001'/%3E%3Cpath d='M829.1 310L903.6 267' stroke-width='4.4799999999999995'/%3E%3Cpath d='M867.1 401.6L950.1 379.4' stroke-width='4.4799999999999995'/%3E%3Cg stroke-width='9.600000000000001'%3E%3Cpath d='M0 -23V23M0 -14.3L13.4 -23.7M0 -3L13.4 -12.4' transform='translate(919.4 555.2) rotate(97.5)'/%3E%3Cpath d='M0 -23V23M0 -13.1L17.2 8M0 -18.5L-11.4 5.3M0 -7.4L8.8 16.3' transform='translate(890.8 661.9) rotate(112.5)'/%3E%3Cpath d='M0 -23V23M0 -9.2L12.7 -20.4M0 4.2L12.7 -7M0 -0.6L9.5 24.2' transform='translate(835.6 757.5) rotate(127.5)'/%3E%3Cpath d='M0 -23V23M0 3.5L-10.8 25.7' transform='translate(757.5 835.6) rotate(142.5)'/%3E%3Cpath d='M0 -23V23M0 -22.4L-9.8 0.4M0 -10.9L12.6 6' transform='translate(661.9 890.8) rotate(157.5)'/%3E%3Cpath d='M0 -23V23M0 -3.1L-8.5 -14.4M0 10.4L-8.5 -0.9' transform='translate(555.2 919.4) rotate(172.5)'/%3E%3Cpath d='M0 -23V23M0 -6.2L16 11.2M0 -5.7L15.9 -16.2M0 7L15.9 -3.6' transform='translate(444.8 919.4) rotate(187.5)'/%3E%3Cpath d='M0 -23V23M0 -10L12.6 -21.4M0 3.7L12.6 -7.7M0 -11.4L-13.8 13.1' transform='translate(338.1 890.8) rotate(202.5)'/%3E%3Cpath d='M0 -23V23M0 -3.6L9.6 20.8M0 -10.9L15.6 9.5' transform='translate(242.5 835.6) rotate(217.5)'/%3E%3Cpath d='M0 -23V23M0 -1L9.9 15.3M0 -16L-10.8 -23.1M0 -7.4L-10.8 -14.5' transform='translate(164.4 757.5) rotate(232.5)'/%3E%3Cpath d='M0 -23V23M0 -7.9L15.6 -14.8M0 0.3L15.6 -6.6M0 0.7L-8.6 -9.5M0 12.9L-8.6 2.7M0 3.3L15.4 -5.7M0 14L15.4 5.1' transform='translate(109.2 661.9) rotate(247.5)'/%3E%3Cpath d='M0 -23V23M0 -18.6L15.8 -28.2M0 -7.1L15.8 -16.7M0 -16.4L-12.6 -25.3M0 -5.7L-12.6 -14.6' transform='translate(80.6 555.2) rotate(262.5)'/%3E%3Cpath d='M0 -23V23M0 0.7L-14.6 24.1' transform='translate(80.6 444.8) rotate(277.5)'/%3E%3Cpath d='M0 -23V23M0 -3.2L13.3 16.1' transform='translate(109.2 338.1) rotate(292.5)'/%3E%3Cpath d='M0 -23V23M0 -6.5L-13.8 5.9M0 -16L-15.9 -25.9M0 -4.2L-15.9 -14.1M0 -17L-9.1 -4.2' transform='translate(164.4 242.5) rotate(307.5)'/%3E%3Cpath d='M0 -23V23M0 2.3L12.1 20.7' transform='translate(242.5 164.4) rotate(322.5)'/%3E%3Cpath d='M0 -23V23M0 4.2L14.1 22.4M0 1.8L-11.2 14.8' transform='translate(338.1 109.2) rotate(337.5)'/%3E%3Cpath d='M0 -23V23M0 -9.4L-8.8 6.1M0 -19.9L-11.6 -30.9M0 -6.8L-11.6 -17.7' transform='translate(444.8 80.6) rotate(352.5)'/%3E%3Cpath d='M0 -23V23M0 -6.1L9 -13.2M0 2.3L9 -4.7M0 0.1L13.6 -8.9M0 10.9L13.6 1.9' transform='translate(555.2 80.6) rotate(367.5)'/%3E%3Cpath d='M0 -23V23M0 -16L9.9 -26.9M0 -2.9L9.9 -13.8' transform='translate(661.9 109.2) rotate(382.5)'/%3E%3Cpath d='M0 -23V23M0 -1.3L11.1 14.5M0 -18.3L16.8 -2.4' transform='translate(757.5 164.4) rotate(397.5)'/%3E%3Cpath d='M0 -23V23M0 -5.6L-16.2 15' transform='translate(835.6 242.5) rotate(412.5)'/%3E%3Cpath d='M0 -23V23M0 -4.3L-17.1 -13.8M0 7.1L-17.1 -2.4M0 -1.1L10.1 13.9M0 -3.8L13.3 -15.4M0 10.1L13.3 -1.5' transform='translate(890.8 338.1) rotate(427.5)'/%3E%3Cpath d='M0 -23V23M0 -10.2L-10.3 5.6' transform='translate(919.4 444.8) rotate(442.5)'/%3E%3C/g%3E%3Ccircle cx='982' cy='500' r='14' stroke-width='9.600000000000001'/%3E%3Ccircle cx='982' cy='500' r='5' stroke-width='9.600000000000001'/%3E%3Ccircle cx='500' cy='982' r='14' stroke-width='9.600000000000001'/%3E%3Ccircle cx='500' cy='982' r='5' stroke-width='9.600000000000001'/%3E%3Ccircle cx='18' cy='500' r='14' stroke-width='9.600000000000001'/%3E%3Ccircle cx='18' cy='500' r='5' stroke-width='9.600000000000001'/%3E%3Ccircle cx='500' cy='18' r='14' stroke-width='9.600000000000001'/%3E%3Ccircle cx='500' cy='18' r='5' stroke-width='9.600000000000001'/%3E%3C/g%3E%3Cg stroke='%23f1dcff'%3E%3Ccircle cx='500' cy='500' r='482' stroke-width='6'/%3E%3Ccircle cx='500' cy='500' r='466' stroke-width='2'/%3E%3Ccircle cx='500' cy='500' r='380' stroke-width='4'/%3E%3Ccircle cx='500' cy='500' r='366' stroke-width='1.6'/%3E%3Cpath d='M880 500L966 500' stroke-width='3'/%3E%3Cpath d='M867.1 598.4L950.1 620.6' stroke-width='1.4'/%3E%3Cpath d='M829.1 690L903.6 733' stroke-width='1.4'/%3E%3Cpath d='M768.7 768.7L829.5 829.5' stroke-width='3'/%3E%3Cpath d='M690 829.1L733 903.6' stroke-width='1.4'/%3E%3Cpath d='M598.4 867.1L620.6 950.1' stroke-width='1.4'/%3E%3Cpath d='M500 880L500 966' stroke-width='3'/%3E%3Cpath d='M401.6 867.1L379.4 950.1' stroke-width='1.4'/%3E%3Cpath d='M310 829.1L267 903.6' stroke-width='1.4'/%3E%3Cpath d='M231.3 768.7L170.5 829.5' stroke-width='3'/%3E%3Cpath d='M170.9 690L96.4 733' stroke-width='1.4'/%3E%3Cpath d='M132.9 598.4L49.9 620.6' stroke-width='1.4'/%3E%3Cpath d='M120 500L34 500' stroke-width='3'/%3E%3Cpath d='M132.9 401.6L49.9 379.4' stroke-width='1.4'/%3E%3Cpath d='M170.9 310L96.4 267' stroke-width='1.4'/%3E%3Cpath d='M231.3 231.3L170.5 170.5' stroke-width='3'/%3E%3Cpath d='M310 170.9L267 96.4' stroke-width='1.4'/%3E%3Cpath d='M401.6 132.9L379.4 49.9' stroke-width='1.4'/%3E%3Cpath d='M500 120L500 34' stroke-width='3'/%3E%3Cpath d='M598.4 132.9L620.6 49.9' stroke-width='1.4'/%3E%3Cpath d='M690 170.9L733 96.4' stroke-width='1.4'/%3E%3Cpath d='M768.7 231.3L829.5 170.5' stroke-width='3'/%3E%3Cpath d='M829.1 310L903.6 267' stroke-width='1.4'/%3E%3Cpath d='M867.1 401.6L950.1 379.4' stroke-width='1.4'/%3E%3Cg stroke-width='3'%3E%3Cpath d='M0 -23V23M0 -14.3L13.4 -23.7M0 -3L13.4 -12.4' transform='translate(919.4 555.2) rotate(97.5)'/%3E%3Cpath d='M0 -23V23M0 -13.1L17.2 8M0 -18.5L-11.4 5.3M0 -7.4L8.8 16.3' transform='translate(890.8 661.9) rotate(112.5)'/%3E%3Cpath d='M0 -23V23M0 -9.2L12.7 -20.4M0 4.2L12.7 -7M0 -0.6L9.5 24.2' transform='translate(835.6 757.5) rotate(127.5)'/%3E%3Cpath d='M0 -23V23M0 3.5L-10.8 25.7' transform='translate(757.5 835.6) rotate(142.5)'/%3E%3Cpath d='M0 -23V23M0 -22.4L-9.8 0.4M0 -10.9L12.6 6' transform='translate(661.9 890.8) rotate(157.5)'/%3E%3Cpath d='M0 -23V23M0 -3.1L-8.5 -14.4M0 10.4L-8.5 -0.9' transform='translate(555.2 919.4) rotate(172.5)'/%3E%3Cpath d='M0 -23V23M0 -6.2L16 11.2M0 -5.7L15.9 -16.2M0 7L15.9 -3.6' transform='translate(444.8 919.4) rotate(187.5)'/%3E%3Cpath d='M0 -23V23M0 -10L12.6 -21.4M0 3.7L12.6 -7.7M0 -11.4L-13.8 13.1' transform='translate(338.1 890.8) rotate(202.5)'/%3E%3Cpath d='M0 -23V23M0 -3.6L9.6 20.8M0 -10.9L15.6 9.5' transform='translate(242.5 835.6) rotate(217.5)'/%3E%3Cpath d='M0 -23V23M0 -1L9.9 15.3M0 -16L-10.8 -23.1M0 -7.4L-10.8 -14.5' transform='translate(164.4 757.5) rotate(232.5)'/%3E%3Cpath d='M0 -23V23M0 -7.9L15.6 -14.8M0 0.3L15.6 -6.6M0 0.7L-8.6 -9.5M0 12.9L-8.6 2.7M0 3.3L15.4 -5.7M0 14L15.4 5.1' transform='translate(109.2 661.9) rotate(247.5)'/%3E%3Cpath d='M0 -23V23M0 -18.6L15.8 -28.2M0 -7.1L15.8 -16.7M0 -16.4L-12.6 -25.3M0 -5.7L-12.6 -14.6' transform='translate(80.6 555.2) rotate(262.5)'/%3E%3Cpath d='M0 -23V23M0 0.7L-14.6 24.1' transform='translate(80.6 444.8) rotate(277.5)'/%3E%3Cpath d='M0 -23V23M0 -3.2L13.3 16.1' transform='translate(109.2 338.1) rotate(292.5)'/%3E%3Cpath d='M0 -23V23M0 -6.5L-13.8 5.9M0 -16L-15.9 -25.9M0 -4.2L-15.9 -14.1M0 -17L-9.1 -4.2' transform='translate(164.4 242.5) rotate(307.5)'/%3E%3Cpath d='M0 -23V23M0 2.3L12.1 20.7' transform='translate(242.5 164.4) rotate(322.5)'/%3E%3Cpath d='M0 -23V23M0 4.2L14.1 22.4M0 1.8L-11.2 14.8' transform='translate(338.1 109.2) rotate(337.5)'/%3E%3Cpath d='M0 -23V23M0 -9.4L-8.8 6.1M0 -19.9L-11.6 -30.9M0 -6.8L-11.6 -17.7' transform='translate(444.8 80.6) rotate(352.5)'/%3E%3Cpath d='M0 -23V23M0 -6.1L9 -13.2M0 2.3L9 -4.7M0 0.1L13.6 -8.9M0 10.9L13.6 1.9' transform='translate(555.2 80.6) rotate(367.5)'/%3E%3Cpath d='M0 -23V23M0 -16L9.9 -26.9M0 -2.9L9.9 -13.8' transform='translate(661.9 109.2) rotate(382.5)'/%3E%3Cpath d='M0 -23V23M0 -1.3L11.1 14.5M0 -18.3L16.8 -2.4' transform='translate(757.5 164.4) rotate(397.5)'/%3E%3Cpath d='M0 -23V23M0 -5.6L-16.2 15' transform='translate(835.6 242.5) rotate(412.5)'/%3E%3Cpath d='M0 -23V23M0 -4.3L-17.1 -13.8M0 7.1L-17.1 -2.4M0 -1.1L10.1 13.9M0 -3.8L13.3 -15.4M0 10.1L13.3 -1.5' transform='translate(890.8 338.1) rotate(427.5)'/%3E%3Cpath d='M0 -23V23M0 -10.2L-10.3 5.6' transform='translate(919.4 444.8) rotate(442.5)'/%3E%3C/g%3E%3Ccircle cx='982' cy='500' r='14' stroke-width='3'/%3E%3Ccircle cx='982' cy='500' r='5' stroke-width='3'/%3E%3Ccircle cx='500' cy='982' r='14' stroke-width='3'/%3E%3Ccircle cx='500' cy='982' r='5' stroke-width='3'/%3E%3Ccircle cx='18' cy='500' r='14' stroke-width='3'/%3E%3Ccircle cx='18' cy='500' r='5' stroke-width='3'/%3E%3Ccircle cx='500' cy='18' r='14' stroke-width='3'/%3E%3Ccircle cx='500' cy='18' r='5' stroke-width='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    --vn-tex-ritual-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000'%3E%3Cdefs%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23d11a5a' opacity='0.85' filter='url(%23b)'%3E%3Ccircle cx='500' cy='500' r='342' stroke-width='12.8'/%3E%3Ccircle cx='500' cy='500' r='330' stroke-width='5.120000000000001'/%3E%3Ccircle cx='500' cy='500' r='128' stroke-width='11.200000000000001'/%3E%3Ccircle cx='500' cy='500' r='114' stroke-width='4.4799999999999995'/%3E%3Cpath d='M500 165L696.9 771L181.4 396.5L818.6 396.5L303.1 771Z' stroke-width='16'/%3E%3Ccircle cx='500' cy='165' r='22' stroke-width='9.600000000000001'/%3E%3Ccircle cx='500' cy='165' r='8' stroke-width='9.600000000000001'/%3E%3Ccircle cx='696.9' cy='771' r='22' stroke-width='9.600000000000001'/%3E%3Ccircle cx='696.9' cy='771' r='8' stroke-width='9.600000000000001'/%3E%3Ccircle cx='181.4' cy='396.5' r='22' stroke-width='9.600000000000001'/%3E%3Ccircle cx='181.4' cy='396.5' r='8' stroke-width='9.600000000000001'/%3E%3Ccircle cx='818.6' cy='396.5' r='22' stroke-width='9.600000000000001'/%3E%3Ccircle cx='818.6' cy='396.5' r='8' stroke-width='9.600000000000001'/%3E%3Ccircle cx='303.1' cy='771' r='22' stroke-width='9.600000000000001'/%3E%3Ccircle cx='303.1' cy='771' r='8' stroke-width='9.600000000000001'/%3E%3Cpath d='M617.6 316.2L631.6 338.2L617.6 360.2L603.6 338.2Z' stroke-width='7.68'/%3E%3Cpath d='M690.2 539.8L704.2 561.8L690.2 583.8L676.2 561.8Z' stroke-width='7.68'/%3E%3Cpath d='M500 678L514 700L500 722L486 700Z' stroke-width='7.68'/%3E%3Cpath d='M309.8 539.8L323.8 561.8L309.8 583.8L295.8 561.8Z' stroke-width='7.68'/%3E%3Cpath d='M382.4 316.2L396.4 338.2L382.4 360.2L368.4 338.2Z' stroke-width='7.68'/%3E%3C/g%3E%3Cg stroke='%23ffe3e8'%3E%3Ccircle cx='500' cy='500' r='342' stroke-width='4'/%3E%3Ccircle cx='500' cy='500' r='330' stroke-width='1.6'/%3E%3Ccircle cx='500' cy='500' r='128' stroke-width='3.5'/%3E%3Ccircle cx='500' cy='500' r='114' stroke-width='1.4'/%3E%3Cpath d='M500 165L696.9 771L181.4 396.5L818.6 396.5L303.1 771Z' stroke-width='5'/%3E%3Ccircle cx='500' cy='165' r='22' stroke-width='3'/%3E%3Ccircle cx='500' cy='165' r='8' stroke-width='3'/%3E%3Ccircle cx='696.9' cy='771' r='22' stroke-width='3'/%3E%3Ccircle cx='696.9' cy='771' r='8' stroke-width='3'/%3E%3Ccircle cx='181.4' cy='396.5' r='22' stroke-width='3'/%3E%3Ccircle cx='181.4' cy='396.5' r='8' stroke-width='3'/%3E%3Ccircle cx='818.6' cy='396.5' r='22' stroke-width='3'/%3E%3Ccircle cx='818.6' cy='396.5' r='8' stroke-width='3'/%3E%3Ccircle cx='303.1' cy='771' r='22' stroke-width='3'/%3E%3Ccircle cx='303.1' cy='771' r='8' stroke-width='3'/%3E%3Cpath d='M617.6 316.2L631.6 338.2L617.6 360.2L603.6 338.2Z' stroke-width='2.4'/%3E%3Cpath d='M690.2 539.8L704.2 561.8L690.2 583.8L676.2 561.8Z' stroke-width='2.4'/%3E%3Cpath d='M500 678L514 700L500 722L486 700Z' stroke-width='2.4'/%3E%3Cpath d='M309.8 539.8L323.8 561.8L309.8 583.8L295.8 561.8Z' stroke-width='2.4'/%3E%3Cpath d='M382.4 316.2L396.4 338.2L382.4 360.2L368.4 338.2Z' stroke-width='2.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    /* RITUAL-TEX:END */
+}
+
+.vn-vfx-dark_sorcery .vn-bg-layer {
+    --vn-bg-color-grade: saturate(0.5) brightness(0.58) contrast(1.2) sepia(0.4) hue-rotate(45deg);
+}
+
+.vn-vfx-dark_sorcery .vn-fx-tint {
+    opacity: 1;
+    background: radial-gradient(ellipse at 50% 70%, rgba(40, 110, 50, 0.2) 0%, rgba(8, 35, 16, 0.45) 60%, rgba(0, 10, 4, 0.72) 100%);
+    animation: vnSorceryBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes vnSorceryBreath {
+    0%   { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+.vn-vfx-dark_sorcery .vn-vignette {
+    background: radial-gradient(ellipse at center, transparent 28%, rgba(2, 20, 8, 0.55) 68%, rgba(0, 6, 2, 0.92) 100%);
+}
+
+/* Светлая зеленоватая дымка (screen) */
+.vn-vfx-dark_sorcery .vn-fx-rays {
+    opacity: 1;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.25) 100%);
+    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.vn-vfx-dark_sorcery .vn-fx-rays > .vn-fx-before,
+.vn-vfx-dark_sorcery .vn-fx-rays > .vn-fx-after,
+.vn-vfx-dark_sorcery .vn-fx-edges > .vn-fx-before,
+.vn-vfx-dark_sorcery .vn-fx-edges > .vn-fx-after {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% + 1024px);
+    height: 100%;
+    -webkit-mask: var(--vn-tex-fog) 0 0 / 1024px 460px;
+    mask: var(--vn-tex-fog) 0 0 / 1024px 460px;
+    animation: vnFogSlide1024 70s linear infinite;
+}
+
+.vn-vfx-dark_sorcery .vn-fx-rays > .vn-fx-before { background: rgba(120, 210, 100, 0.3); }
+
+.vn-vfx-dark_sorcery .vn-fx-rays > .vn-fx-after {
+    width: calc(100% + 1536px);
+    background: rgba(170, 230, 120, 0.22);
+    -webkit-mask-size: 1536px 700px;
+    mask-size: 1536px 700px;
+    animation: vnFogSlide1536 110s linear infinite reverse;
+}
+
+/* Чёрно-зелёная мгла поверх (обычное смешивание) гуще у низа */
+.vn-vfx-dark_sorcery .vn-fx-edges {
+    opacity: 1;
+    overflow: hidden;
+    background: none;
+    -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.8) 35%, transparent 80%);
+    mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.8) 35%, transparent 80%);
+}
+
+.vn-vfx-dark_sorcery .vn-fx-edges > .vn-fx-before {
+    background: rgba(1, 10, 4, 0.85);
+    animation-duration: 90s;
+    animation-direction: reverse;
+}
+
+.vn-vfx-dark_sorcery .vn-fx-edges > .vn-fx-after {
+    width: calc(100% + 1536px);
+    background: rgba(2, 16, 6, 0.7);
+    -webkit-mask-size: 1536px 620px;
+    mask-size: 1536px 620px;
+    animation: vnFogSlide1536 140s linear infinite;
+}
+
+.vn-vfx-dark_sorcery .vn-ground-fog {
+    background: linear-gradient(to top, rgba(10, 50, 20, 0.7) 0%, rgba(5, 30, 12, 0.3) 22%, transparent 50%);
+}
+
+.vn-vfx-dark_sorcery .vn-fx-bloom {
+    opacity: 0.5;
+    background: radial-gradient(ellipse at 50% 100%, rgba(70, 255, 110, 0.55) 0%, transparent 55%);
+    animation: vnSorceryBloom 5s ease-in-out infinite alternate;
+}
+
+@keyframes vnSorceryBloom {
+    0%   { opacity: 0.3; }
+    100% { opacity: 0.6; }
+}
+
+.vn-vfx-dark_sorcery .vn-character.active .vn-character-img {
+    filter: brightness(0.85) contrast(1.15) saturate(0.6)
+    drop-shadow(0 0 22px rgba(80, 220, 110, 0.4))
+    drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85)) !important;
+}
+
+.vn-vfx-dark_sorcery .vn-character-glow {
+    background: radial-gradient(ellipse at center, rgba(70, 200, 100, 0.4) 0%, rgba(20, 90, 40, 0.15) 40%, transparent 70%) !important;
+}
+
+
+/* ── DARK SORCERY · Чёрное пламя (.vn-vfx-dark_sorcery-flame) ──
+   Огонь рисует шейдер (dark-flame-pixi.js) на канвасе за портретами. Здесь только цвет сцены вокруг него и запасной
+   вид без WebGL: фиолетовое зарево у нижней кромки. */
+
+.vn-pixi-background.vn-dark-flame-pixi { z-index: 4; }
+
+.vn-vfx-dark_sorcery-flame .vn-bg-layer {
+    --vn-bg-color-grade: saturate(0.45) brightness(0.55) contrast(1.22);
+}
+
+.vn-vfx-dark_sorcery-flame .vn-fx-tint {
+    background: radial-gradient(ellipse at 50% 100%, rgba(120, 40, 220, 0.3) 0%, rgba(30, 5, 70, 0.5) 60%, rgba(8, 0, 22, 0.75) 100%);
+}
+
+.vn-vfx-dark_sorcery-flame .vn-vignette {
+    background: radial-gradient(ellipse at 50% 100%, transparent 25%, rgba(20, 0, 45, 0.55) 68%, rgba(4, 0, 12, 0.92) 100%);
+}
+
+.vn-vfx-dark_sorcery-flame .vn-fx-rays > .vn-fx-before,
+.vn-vfx-dark_sorcery-flame .vn-fx-rays > .vn-fx-after,
+.vn-vfx-dark_sorcery-flame .vn-fx-edges > .vn-fx-before,
+.vn-vfx-dark_sorcery-flame .vn-fx-edges > .vn-fx-after {
+    display: none;
+}
+
+.vn-vfx-dark_sorcery-flame .vn-fx-edges {
+    background: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.vn-vfx-dark_sorcery-flame .vn-fx-rays {
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: radial-gradient(ellipse 70% 38% at 50% 100%, rgba(150, 60, 255, 0.55) 0%, transparent 100%);
+    animation: vnFlameFlicker 1.9s linear infinite;
+}
+
+.vn-vfx-dark_sorcery-flame.vn-dark-flame-rendered :is(.vn-fx-rays, .vn-fx-edges) { display: none; }
+
+.vn-vfx-dark_sorcery-flame .vn-fx-bloom {
+    opacity: 0.4;
+    background: radial-gradient(ellipse at 50% 100%, rgba(150, 60, 255, 0.6) 0%, transparent 50%);
+    animation: vnFireBloom 3.5s ease-in-out infinite;
+}
+
+.vn-vfx-dark_sorcery-flame .vn-ground-fog {
+    background: linear-gradient(to top, rgba(40, 8, 90, 0.5) 0%, rgba(20, 4, 50, 0.2) 22%, transparent 48%);
+}
+
+.vn-vfx-dark_sorcery-flame .vn-character.active .vn-character-img {
+    filter: brightness(0.85) contrast(1.18) saturate(0.7)
+    drop-shadow(0 0 24px rgba(160, 70, 255, 0.55))
+    drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85)) !important;
+}
+
+.vn-vfx-dark_sorcery-flame .vn-character-glow {
+    background: radial-gradient(ellipse at center, rgba(150, 60, 255, 0.5) 0%, rgba(70, 20, 150, 0.18) 40%, transparent 70%) !important;
+}
+
+
+/* ── DARK SORCERY · Ритуальный круг (.vn-vfx-dark_sorcery-circle) ──
+   Круг рун на полу за ногами героев: слой rays наклонён в перспективе, кольцо и звезда вращаются в своей плоскости
+   (rotate — собственное свойство обёрток, наклон — у родительского слоя). Мгла остаётся только тёмная, по низу. */
+
+.vn-vfx-dark_sorcery-circle .vn-bg-layer {
+    --vn-bg-color-grade: saturate(0.45) brightness(0.55) contrast(1.2);
+}
+
+.vn-vfx-dark_sorcery-circle .vn-fx-tint {
+    background: radial-gradient(ellipse at 50% 84%, rgba(110, 30, 200, 0.28) 0%, rgba(28, 6, 60, 0.5) 60%, rgba(6, 0, 18, 0.75) 100%);
+}
+
+.vn-vfx-dark_sorcery-circle .vn-vignette {
+    background: radial-gradient(ellipse at 50% 80%, transparent 28%, rgba(16, 0, 36, 0.55) 68%, rgba(3, 0, 10, 0.92) 100%);
+}
+
+.vn-vfx-dark_sorcery-circle .vn-fx-rays {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    transform-origin: 50% 84%;
+    transform: perspective(1000px) rotateX(64deg);
+    animation: vnRitualBreath 4.5s ease-in-out infinite alternate;
+}
+
+.vn-vfx-dark_sorcery-circle .vn-fx-rays > .vn-fx-before,
+.vn-vfx-dark_sorcery-circle .vn-fx-rays > .vn-fx-after {
+    width: 118vh;
+    height: 118vh;
+    top: calc(84% - 59vh);
+    left: calc(50% - 59vh);
+    background: var(--vn-tex-ritual-ring) 0 0 / 100% 100% no-repeat;
+    -webkit-mask: none;
+    mask: none;
+    animation: vnRitualSpin 120s linear infinite;
+}
+
+.vn-vfx-dark_sorcery-circle .vn-fx-rays > .vn-fx-after {
+    background-image: var(--vn-tex-ritual-star);
+    animation-duration: 80s;
+    animation-direction: reverse;
+}
+
+.vn-vfx-dark_sorcery-circle .vn-fx-edges > .vn-fx-before { background: rgba(14, 2, 30, 0.8); }
+.vn-vfx-dark_sorcery-circle .vn-fx-edges > .vn-fx-after { background: rgba(10, 0, 22, 0.65); }
+
+@keyframes vnRitualSpin { to { rotate: 360deg; } }
+
+@keyframes vnRitualBreath {
+    0%   { opacity: 0.72; }
+    100% { opacity: 1; }
+}
+
+.vn-vfx-dark_sorcery-circle .vn-ground-fog {
+    background: linear-gradient(to top, rgba(50, 10, 100, 0.55) 0%, rgba(25, 5, 55, 0.22) 22%, transparent 48%);
+}
+
+.vn-vfx-dark_sorcery-circle .vn-fx-bloom {
+    background: radial-gradient(ellipse at 50% 88%, rgba(170, 80, 255, 0.7) 0%, transparent 50%);
+}
+
+.vn-vfx-dark_sorcery-circle .vn-character.active .vn-character-img {
+    filter: brightness(0.85) contrast(1.18) saturate(0.7)
+    drop-shadow(0 0 24px rgba(170, 80, 255, 0.5))
+    drop-shadow(0 6px 18px rgba(0, 0, 0, 0.85)) !important;
+}
+
+.vn-vfx-dark_sorcery-circle .vn-character-glow {
+    background: radial-gradient(ellipse at center, rgba(160, 70, 255, 0.45) 0%, rgba(70, 20, 150, 0.16) 40%, transparent 70%) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vn-vfx-dark_sorcery :is(.vn-fx-rays, .vn-fx-edges) > :is(.vn-fx-before, .vn-fx-after) { animation: none; }
+}
+
+
+/* Зерно */
+.vn-vfx-dark_sorcery .vn-fx-grain { opacity: 0.12; }

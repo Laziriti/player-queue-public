@@ -334,3 +334,26 @@
 #vn-scene-overlay.minimized .vn-seq-bar {
     display: none;
 }
+
+.vn-seq-picker.vn-seq-commands { width: max-content; max-width: calc(100vw - 32px); }
+.vn-seq-commands button, .vn-seq-bar .vn-seq-pending {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    background: transparent;
+    border: 0;
+    padding: 8px 12px;
+    color: #eee;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.vn-seq-commands button i { color: var(--vn-accent); width: 16px; }
+.vn-seq-bar .vn-seq-pending { background: var(--vn-bg-deep); color: var(--vn-accent); }
+.vn-seq-commands button:hover { background: rgba(255,255,255,.1); }
+.vn-seq-bar .vn-seq-pending[hidden], .vn-seq-picker .vn-seq-pick[hidden] { display: none; }
+.vn-seq-picker .vn-seq-search { flex-shrink: 0; color: #fff; background: rgba(0,0,0,.4); }
+
+.vn-seq-seconds { color: var(--vn-accent); font-size: 13px; font-variant-numeric: tabular-nums; }
+.vn-seq-seconds:empty { display: none; }

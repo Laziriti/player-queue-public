@@ -2,15 +2,19 @@
 import { isRecord, isString, isBoolean, isNumber, arrayOf, recordOf, optionalFields } from '../../utils/validation.js';
 import { clamp } from '../../utils/math.js';
 import { normalizeParticleEffect, PARTICLE_TYPES, PARTICLE_VARIANTS } from '../visual-effects/atmosphere/config/particle-types.js';
-import { particleMotionModes } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
+import { isParticleOptions } from '../visual-effects/atmosphere/config/particle-effect-settings.js';
 import { DEFAULT_ENTRANCE, PORTRAIT_EXITS, resolveEntrance } from '../visual-effects/vn-transition-config.js';
 import { normalizeCharFx } from '../visual-effects/character-fx/config.js';
+import { normalizeCharFxSettings } from '../visual-effects/character-fx/portrait-effect-settings.js';
 import { isCaptionStyle, normalizeCaptionStyle } from '../overlay/vn-caption.js';
+import { isOverlayList, normalizeOverlays } from '../overlay/vn-overlays.js';
+import { isLightList, normalizeLights } from '../overlay/vn-lights.js';
 import { isNameplateStyle } from '../overlay/vn-nameplate.js';
 import { VISUAL_EFFECT_SETTINGS } from '../visual-effects/atmosphere/config/visual-effect-settings.js';
 import { VISUAL_COLOR_CONTROLS } from '../visual-effects/atmosphere/config/visual-color-controls.js';
 import { normalizeVisualEffect, VISUAL_TYPES, VISUAL_VARIANTS } from '../visual-effects/atmosphere/config/visual-types.js';
 import { FRAME_DEFAULTS, FRAME_TOGGLES, isFrameSettings, normalizeFrameSettings } from './vn-frame-settings.js';
+import { normalizeMusicTracks } from '../media/vn-audio-utils.js';
 
 export { isRecord, isString, isBoolean, isNumber, arrayOf, recordOf, optionalFields } from '../../utils/validation.js';
 
@@ -21,7 +25,7 @@ export function resolveVisualAngle(value) {
 
 export const SCENE_POSITIONS = ['left', 'center', 'right'];
 export const SCALE_LIMITS = { MIN: 0.5, MAX: 2.0 };
-export const PARTICLE_TEMPO_LIMITS = { MIN: 0.5, MAX: 2 };
+export const PARTICLE_TEMPO_LIMITS = { MIN: 0, MAX: 2 };
 export const PARTICLE_LAYERS = ['back', 'front', 'mix'];
 export const PARTICLE_LAYER_ICONS = { back: 'fa-arrow-down', mix: 'fa-shuffle', front: 'fa-arrow-up' };
 export const PARTICLE_DEPTHS = ['flat', 'soft', 'deep'];
@@ -48,9 +52,8 @@ const visualControls = {
 };
 const strings = () => field([], arrayOf(isString));
 const map = (check, normalize) => field({}, recordOf(check), normalize);
-const isParticleEffectSettings = value => isRecord(value) && Object.entries(value).every(([type, options]) =>
-    isRecord(options) && Object.keys(options).length === 1
-    && Object.hasOwn(options, 'motion') && particleMotionModes(type).includes(options.motion));
+const isParticleEffectSettings = value => isRecord(value) && Object.entries(value)
+    .every(([type, options]) => isRecord(options) && isParticleOptions(type, options));
 
 // The only list of persisted scene fields. Defaults are cloned for every scene.
 export const SCENE_FIELDS = {
@@ -85,10 +88,15 @@ export const SCENE_FIELDS = {
     speakers: field({ left: null, center: null, right: null }, recordOf(v => v === null || isString(v)),
         v => Object.fromEntries(SCENE_POSITIONS.map(pos => [pos, v[pos] ?? null]))),
     flipped: map(isBoolean), visibility: map(isString), charFx: map(isString, normalizeCharFx),
+    charFxSettings: map(isRecord, normalizeCharFxSettings),
     musicUuid: field(null, isString),
+    musicTracks: field(null, arrayOf(v => isRecord(v) && isString(v.uuid) && isBoolean(v.loop)
+        && optionalFields(v, { volume: isNumber, muted: isBoolean })), normalizeMusicTracks),
     soundCues: field([], arrayOf(v => isRecord(v) && isString(v.uuid)
         && optionalFields(v, { id: isString, label: isString }))),
     caption: field('', isString), captionStyle: field({}, isCaptionStyle, normalizeCaptionStyle),
+    overlays: field([], isOverlayList, normalizeOverlays),
+    lights: field([], isLightList, normalizeLights),
     portraitImages: map(isString), portraitNames: map(isString), portraitScales: map(isNumber),
     portraitNameplates: map(isNameplateStyle),
 };
@@ -121,8 +129,9 @@ export const LEGACY_SCENE_CHECKS = {
     atmosphereEffect: isString, particlesForeground: isBoolean, hidden: recordOf(isBoolean),
 };
 export const CAST_FIELDS = ['leftIds', 'centerIds', 'rightIds'];
-export const STAGE_FIELDS = [...CAST_FIELDS, 'portraitImages', 'portraitNames', 'portraitScales', 'portraitNameplates', 'flipped', 'visibility', 'charFx'];
-export const LAYOUT_FIELDS = Object.keys(SCENE_FIELDS).filter(k => !['portraitScale', 'musicUuid', 'soundCues'].includes(k));
+export const STAGE_FIELDS = [...CAST_FIELDS, 'portraitImages', 'portraitNames', 'portraitScales', 'portraitNameplates',
+    'flipped', 'visibility', 'charFx', 'charFxSettings'];
+export const LAYOUT_FIELDS = Object.keys(SCENE_FIELDS).filter(k => !['portraitScale', 'musicUuid', 'musicTracks', 'soundCues'].includes(k));
 
 export function isScenePayload(value) {
     const exit = value?.transition?.portraitExit;

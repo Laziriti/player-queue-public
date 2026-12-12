@@ -83,13 +83,13 @@
 /* The optional shared foreground mode composites scene layers over portraits and both particle canvases. */
 #vn-scene-overlay.vn-visual-fg :is(.vn-fx-tint, .vn-fx-rays, .vn-fx-edges, .vn-fx-flash, .vn-fx-scan,
     .vn-fx-bloom, .vn-fx-grain, .vn-vignette, .vn-ground-fog, .vn-ambient-light) { z-index: 20; }
-#vn-scene-overlay.vn-visual-fg :is(.vn-glass-pixi, .vn-quake-pixi, .vn-void-pixi, .vn-cosmic-entity-pixi, .vn-cosmic-horror-pixi, .vn-heavenly-path-pixi, .vn-space-rupture-pixi, .vn-planes-pixi) { z-index: 20; }
+#vn-scene-overlay.vn-visual-fg :is(.vn-glass-pixi, .vn-quake-pixi, .vn-void-pixi, .vn-cosmic-entity-pixi, .vn-cosmic-horror-pixi, .vn-heavenly-path-pixi, .vn-space-rupture-pixi, .vn-planes-pixi, .vn-lens-flare-pixi, .vn-dark-flame-pixi) { z-index: 20; }
 
-#vn-scene-overlay :is(.vn-glass-pixi, .vn-quake-pixi, .vn-void-pixi, .vn-cosmic-entity-pixi, .vn-cosmic-horror-pixi, .vn-heavenly-path-pixi, .vn-space-rupture-pixi, .vn-planes-pixi) {
+#vn-scene-overlay :is(.vn-glass-pixi, .vn-quake-pixi, .vn-void-pixi, .vn-cosmic-entity-pixi, .vn-cosmic-horror-pixi, .vn-heavenly-path-pixi, .vn-space-rupture-pixi, .vn-planes-pixi, .vn-lens-flare-pixi, .vn-dark-flame-pixi) {
     opacity: var(--vn-visual-layer-strength, 1);
 }
 :is(.vn-fx-tint, .vn-fx-rays, .vn-fx-edges, .vn-fx-flash, .vn-fx-scan, .vn-fx-bloom, .vn-ambient-light, .vn-fx-grain) .vn-fx-pixi-layer,
-#vn-scene-overlay :is(.vn-glass-pixi, .vn-quake-pixi, .vn-void-pixi, .vn-cosmic-entity-pixi, .vn-cosmic-horror-pixi, .vn-heavenly-path-pixi, .vn-space-rupture-pixi, .vn-planes-pixi) {
+#vn-scene-overlay :is(.vn-glass-pixi, .vn-quake-pixi, .vn-void-pixi, .vn-cosmic-entity-pixi, .vn-cosmic-horror-pixi, .vn-heavenly-path-pixi, .vn-space-rupture-pixi, .vn-planes-pixi, .vn-lens-flare-pixi, .vn-dark-flame-pixi) {
     filter: var(--vn-visual-layer-grade,) var(--vn-visual-layer-tint,);
 }
 .vn-pixi-background.vn-heavenly-path-pixi { z-index: 2; }

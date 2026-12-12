@@ -127,6 +127,8 @@ const fragment = `#version 300 es
     uniform vec2 uSize;
     uniform vec4 uImage;
     uniform float uGlint;
+    uniform vec4 uAccent;
+    uniform float uRim;
     uniform float uOpacity;
     out vec4 color;
 
@@ -140,9 +142,9 @@ const fragment = `#version 300 es
         float edgeDistance = abs(dot(vPoint - vEdge.xy, vec2(-edgeDirection.y, edgeDirection.x)));
         float rim = 0.6 * (1.0 - smoothstep(0.0, 0.9, edgeDistance));
         // Paint the gloss and rim at the sampled alpha, including translucent portrait edges.
-        vec3 lit = mix(sampleColor.rgb, vec3(sampleColor.a), glint);
+        vec3 lit = mix(sampleColor.rgb, mix(vec3(1), uAccent.rgb, .55 * uAccent.a) * sampleColor.a, glint);
         lit = mix(lit, vTint.rgb * sampleColor.a, vTint.a);
-        lit = mix(lit, vec3(0.922, 0.973, 1.0) * sampleColor.a, rim);
+        lit = mix(lit, mix(vec3(0.922, 0.973, 1.0), uAccent.rgb, uAccent.a) * sampleColor.a, min(1.0, rim * uRim));
         color = vec4(lit, sampleColor.a) * uOpacity;
     }
 `;
@@ -160,6 +162,8 @@ export class GlassPortraitMesh {
                     uImage: { value: new Float32Array(4), type: 'vec4<f32>' },
                     uPadding: { value: 0, type: 'f32' },
                     uWobbleTime: { value: -1, type: 'f32' },
+                    uAccent: { value: new Float32Array(4), type: 'vec4<f32>' },
+                    uRim: { value: 1, type: 'f32' },
                     uGlint: { value: -1.8, type: 'f32' },
                     ...portraitMotionUniforms(),
                 }
@@ -181,7 +185,9 @@ export class GlassPortraitMesh {
         return [pad, pad];
     }
 
-    update({ seconds, motion, active, transitioning, width, height, now, dirty }) {
+    update({ options, seconds, motion, active, transitioning, width, height, now, dirty }) {
+        this.uniforms.uRim = options.amount;
+        this.uniforms.uAccent.set(options.rgb ? [...options.rgb, options.strength] : [0, 0, 0, 0]);
         const wobble = motion && active && !transitioning;
         if (wobble) this.wobbleStart ??= now;
         else this.wobbleStart = null;

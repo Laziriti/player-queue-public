@@ -5,6 +5,7 @@
 import { resolveActorImg, stripDupSuffix, FALLBACK_AVATAR } from '../scene/vn-id-utils.js';
 import { isVideoSource } from './vn-media-utils.js';
 import { waitForAnimationAssets } from '../visual-effects/animation-readiness.js';
+import { overlaySources } from '../overlay/vn-overlays.js';
 
 const MAX_CACHED = 80;
 const CONCURRENCY = 2;
@@ -35,6 +36,7 @@ export class VNPreloader {
         for (const i of rotated) {
             const step = steps[i];
             if (step.background) urls.add(step.background);
+            for (const src of overlaySources(step.overlays)) urls.add(src);
             for (const id of [...(step.leftIds ?? []), ...(step.centerIds ?? []), ...(step.rightIds ?? [])]) {
                 // Same source the overlay renders from: the live actor first, the stored copy as a fallback
                 let img = resolveActorImg(stripDupSuffix(id), step.portraitImages ?? {});
@@ -66,6 +68,11 @@ export class VNPreloader {
     static ready(url, timeoutMs = 1500, signal) {
         if (!this.isPreloadable(url)) return Promise.resolve();
         return waitForAnimationAssets(this.load(url), { signal, timeout: timeoutMs });
+    }
+
+    static readyOverlays(overlays, signal) {
+        const urls = new Set(overlaySources(overlays).filter(url => this.isPreloadable(url)));
+        return urls.size ? Promise.all([...urls].map(url => this.ready(url, undefined, signal))) : null;
     }
 
     static decodedImage(url) {

@@ -1,3 +1,5 @@
+import { frameGrade } from '../scene/vn-scene-frame.js';
+import { temperatureFilter } from '../visual-effects/vn-color-correction.js';
 // ============================================================
 // vn-dialog-builder.js — UI диалога настроек сцены
 // ============================================================
@@ -10,9 +12,11 @@ import { collectCharacterForm } from './vn-character-form.js';
 import { renderFrameControls, applyFrameControls, readFrameControls, updateFrameRange, frameControlPatch } from '../scene/vn-frame-controls.js';
 import { FRAMING_DEFAULTS } from '../scene/vn-frame-settings.js';
 import { SCENE_EDITOR_DEFAULTS, customSceneDefaults, saveSceneDefaults, withPresetDefaults } from '../scene/vn-scene-preferences.js';
+import { sceneMusicTracks } from '../media/vn-audio-utils.js';
 import { VNCharactersManager } from './vn-characters-manager.js';
 import { VNBackgroundManager } from './vn-background-manager.js';
 import { VNEffectsManager } from './vn-effects-manager.js';
+import { VNOverlaysManager } from './vn-overlays-manager.js';
 import { VNMusicManager } from './vn-music-manager.js';
 import { VNPresetsManager } from './presets/vn-presets-manager.js';
 import { VNAdventureIOManager } from './vn-adventure-io-manager.js';
@@ -31,6 +35,7 @@ export class VNDialogBuilder {
         this.tabs = {
             background: tabs.background ?? new VNBackgroundManager(MODULE_ID),
             effects: tabs.effects ?? new VNEffectsManager(),
+            overlays: tabs.overlays ?? new VNOverlaysManager(),
             music: tabs.music ?? new VNMusicManager(),
             presets: tabs.presets ?? new VNPresetsManager(),
             adventureIO: tabs.adventureIO ?? new VNAdventureIOManager(),
@@ -53,6 +58,25 @@ export class VNDialogBuilder {
 
     openSceneDialog() { return this._show(false); }
     editSceneDialog() { return this.state.isActive ? this._show(true) : undefined; }
+    async openStep(presetId, stepId, settings) {
+        if (!this._dialog) {
+            await this.editSceneDialog();
+            // The edit form populates its live cast in the first frame after rendering.
+            await new Promise(resolve => requestAnimationFrame(resolve));
+        }
+        const dialog = this._dialog;
+        if (!dialog) return;
+        await dialog.maximize?.();
+        dialog.bringToFront?.();
+        if (this._stepEdit?.stepId === stepId && !settings) {
+            dialog.element.querySelector('.vn-tab-btn[data-tab="characters"]')?.click();
+            return;
+        }
+        const root = dialog.element;
+        root.querySelector('.vn-tab-btn[data-tab="presets"]')?.click();
+        await this.tabs.presets.showStep(root, presetId, stepId, settings ? 'settings' : 'load');
+    }
+
     openDefaultsDialog() { return this._show(false, true); }
 
     static forDefaults() {
@@ -117,7 +141,9 @@ export class VNDialogBuilder {
         });
 
         dialog.addEventListener('render', () => {
-            if (this._dialog === dialog) this._setupInteractions(dialog.element, isEdit, defaults, isDefaults);
+            if (this._dialog !== dialog) return;
+            this._attachMaximizeButton(dialog.element);
+            this._setupInteractions(dialog.element, isEdit, defaults, isDefaults);
         });
         dialog.addEventListener('close', () => {
             const { width, height } = dialog.position ?? {};
@@ -125,20 +151,21 @@ export class VNDialogBuilder {
             // A dialog that was replaced by a newer one closes late: it must not drop the newer one's reference and listeners
             if (this._dialog !== dialog) return;
             this.tabs.presets.dispose(dialog.element);
+            this.tabs.overlays.dispose();
             this._dialog = null;
             this._dialogAbortCtrl?.abort();
             this._dialogAbortCtrl = null;
             this._characters.reset();
         });
         this._dialog = dialog;
-        dialog.render({ force: true });
+        await dialog.render({ force: true });
     }
 
     close() {
         this._showToken = (this._showToken ?? 0) + 1;
         const dialog = this._dialog;
         this._dialog = null;
-        if (dialog) this.tabs.presets.dispose(dialog.element);
+        if (dialog) { this.tabs.presets.dispose(dialog.element); this.tabs.overlays.dispose(); }
         this._dialogAbortCtrl?.abort();
         this._dialogAbortCtrl = null;
         this._characters.reset();
@@ -212,16 +239,54 @@ export class VNDialogBuilder {
     // Dialog Interactions Setup
     // ══════════════════════════════════════════════════════════
 
+    _attachMaximizeButton(root) {
+        const header = root.querySelector('.window-header');
+        if (!header || header.querySelector('[data-action="vn-toggle-maximize"]')) return;
+
+        const button = root.ownerDocument.createElement('button');
+        button.type = 'button';
+        button.dataset.action = 'vn-toggle-maximize';
+        const syncButton = maximized => {
+            const label = game.i18n.localize(maximized ? 'vn.dialog.restoreSize' : 'vn.dialog.maximize');
+            button.className = `header-control icon fa-solid ${maximized ? 'fa-compress' : 'fa-expand'}`;
+            button.dataset.tooltip = label;
+            button.setAttribute('aria-label', label);
+        };
+        syncButton(false);
+        header.querySelector('[data-action="close"]').before(button);
+
+        const signal = this._dialogAbortCtrl.signal;
+        button.addEventListener('click', () => syncButton(root.classList.toggle('vn-scene-window--maximized')), { signal });
+
+        // Keep Foundry's drag and double-click minimize handlers from changing the windowed geometry.
+        const blockWindowGestures = event => {
+            if (root.classList.contains('vn-scene-window--maximized') && !event.target.closest('.header-control')) {
+                event.stopImmediatePropagation();
+            }
+        };
+        header.addEventListener('pointerdown', blockWindowGestures, { capture: true, signal });
+        header.addEventListener('dblclick', blockWindowGestures, { capture: true, signal });
+    }
+
     _setupInteractions(root, isEdit, defaults = {}, isDefaults = false) {
         this._characters.attachListeners(root, { saveNameplatePreferences: !isDefaults });
         this.tabs.background.attachListeners(root);
+        const create = root.querySelector('.form-footer button[data-action=create]');
+        if (create && !isDefaults) {
+            create.insertAdjacentHTML('beforeend', `<small class="vn-private-label"> · ${game.i18n.localize('vn.dialog.gmOnlyLabel')}</small>
+                <small class="vn-public-label"> · ${game.i18n.localize('vn.dialog.publicAudience')}</small>`);
+        }
         const framePanel = root.querySelector('.vn-tab-panel[data-tab="frame"]');
         framePanel?.addEventListener('input', event => updateFrameRange(event.target));
         framePanel?.querySelector('[data-frame-control="tintColor"]')?.addEventListener('change', event => frameControlPatch(event.target));
         framePanel?.querySelector('.vn-frame-reset')?.addEventListener('click', () => applyFrameControls(framePanel, FRAME_SETTINGS_DEFAULTS));
         framePanel?.querySelector('.vn-framing-reset')?.addEventListener('click', event =>
             applyFrameControls(event.currentTarget.closest('[data-frame-group="framing"]'), { frame: FRAMING_DEFAULTS }));
+        for (const type of ['change', 'input', 'click']) {
+            framePanel?.addEventListener(type, () => this._previewFrame(root));
+        }
         this.tabs.effects.attachListeners(root);
+        this.tabs.overlays.attachListeners(root, { getBackground: () => this.tabs.background.readState(root).background });
         this.tabs.music.attachListeners(root);
         this._setupTabs(root);
         if (!isEdit && defaults.leftIds) {
@@ -232,10 +297,17 @@ export class VNDialogBuilder {
         if (isDefaults) return;
         this.tabs.presets.attachListeners(root, {
             gatherState: (root) => this._gatherDialogState(root),
-            applyPreset: (root, preset) => this.applyPreset(root, withPresetDefaults(preset)),
-            launchScene: async (preset, stepIndex = null) => {
+            applyPreset: async (root, preset) => {
+                if (!await this._canReplaceStep()) return;
+                this.endStepEdit(root);
+                this.applyPreset(root, withPresetDefaults(preset));
+            },
+            launchScene: async (preset, stepIndex = null, preview = false) => {
                 const dialog = this._dialog;
-                if (!await this._actions.launchPreset(preset, { stepIndex }) || this._dialog !== dialog) return;
+                if (!await this._canReplaceStep()) return;
+                const gmOnly = preview || !!root.querySelector('#vn-gm-only-toggle')?.checked;
+                if (!await this._actions.launchPreset(preset, { stepIndex, gmOnly }) || this._dialog !== dialog) return;
+                this.endStepEdit(root);
                 if (dialog.options.form.closeOnSubmit) return dialog.close();
                 this.applyPreset(root, this.state.toPayload());
                 this._pendingFlipped = this._pendingScales = this._pendingSpeakers = null;
@@ -247,6 +319,7 @@ export class VNDialogBuilder {
             onPresetCreated: (preset) => {
                 if (root.querySelector('.vn-scene-dialog--tabs').dataset.mode === 'edit') this._actions.bindPreset(preset);
             },
+            canLoadStep: () => this._canReplaceStep(),
             beginStepEdit: (root, edit) => this.beginStepEdit(root, edit),
             syncPresetActors: ids => this._actions.syncPresetActors(ids),
             onChanged: (root) => this.tabs.adventureIO.refreshExportList(root),
@@ -285,6 +358,8 @@ export class VNDialogBuilder {
                 // The active tab is mirrored on the dialog root so CSS can adapt the footer to it
                 const dialogRoot = root.querySelector('.vn-scene-dialog--tabs');
                 if (dialogRoot) dialogRoot.dataset.tab = tab;
+                if (tab === 'frame') this._previewFrame(root);
+                if (tab === 'overlays') this.tabs.overlays.refreshBackdrop(root);
                 this._syncTitle(tab);
                 this._syncFooter(root, tab);
             });
@@ -297,10 +372,40 @@ export class VNDialogBuilder {
     // Cancel turns into "Close" since nothing is being cancelled on those tabs.
     static _NO_APPLY_TABS = new Set(['presets', 'adventure-io']);
 
+    _previewFrame(root) {
+        const screen = root.querySelector('.vn-frame-screen');
+        if (!screen) return;
+        const { background } = this.tabs.background.readState(root);
+        const { frame, backgroundOverlay, vignette } = readFrameControls(root);
+        screen.style.aspectRatio = innerWidth + ' / ' + innerHeight;
+        screen.style.backgroundColor = frame.matte;
+        screen.style.setProperty('--vn-frame-bars', frame.bars + '%');
+        const image = screen.querySelector('.vn-frame-image');
+        const video = VNBackgroundManager.isVideo(background || '');
+        if (video) {
+            let media = image.querySelector('video');
+            if (!media) {
+                media = document.createElement('video');
+                media.muted = true;
+                media.preload = 'metadata';
+                image.append(media);
+            }
+            if (media.getAttribute('src') !== background) media.src = background;
+            media.style.objectFit = frame.fit;
+        } else image.replaceChildren();
+        image.style.backgroundImage = !video && background && background !== 'none' ? 'url(' + JSON.stringify(background) + ')' : 'none';
+        image.style.backgroundSize = frame.fit;
+        image.style.transform = `translate(${frame.x}%, ${frame.y}%) scale(${frame.scale / 100})`;
+        const blur = frame.blur * screen.clientWidth / innerWidth;
+        const grade = frameGrade({ ...frame, blur }, temperatureFilter(frame.temperature));
+        image.style.filter = backgroundOverlay ? (grade === 'none' ? '' : grade) + ' brightness(.55)' : grade;
+        screen.classList.toggle('has-vignette', !!vignette);
+    }
+
     _syncFooter(root, tab) {
         const footer = root.querySelector('.form-footer');
         if (!footer) return;
-        const off = VNDialogBuilder._NO_APPLY_TABS.has(tab);
+        const off = !!this._stepEdit || VNDialogBuilder._NO_APPLY_TABS.has(tab);
         for (const action of ['create', 'background-only']) {
             const btn = footer.querySelector(`button[data-action="${action}"]`);
             if (btn) { btn.hidden = off; btn.disabled = off; }
@@ -318,17 +423,35 @@ export class VNDialogBuilder {
     // The step is loaded into the form, a banner says what is being edited, and "Save to step" writes the form back
     // and returns to the presets tab — instead of hopping between tabs to find the right button.
 
+    _canReplaceStep() {
+        return !this._stepEdit || foundry.applications.api.DialogV2.confirm({
+            window: { title: game.i18n.localize('vn.sequence.editCurrent') },
+            classes: ['vn-confirm-dialog'],
+            content: `<p>${game.i18n.localize('vn.sequence.discard')}</p>`,
+        });
+    }
+
     beginStepEdit(root, { preset, step, stepId, index }) {
+        const draft = this._stepEdit?.draft ?? this._gatherDialogPayload(root);
+        const transforms = [this._pendingFlipped, this._pendingScales, this._pendingSpeakers];
         this.applyPreset(root, step);
-        this._stepEdit = { presetId: preset.id, stepId, index, name: preset.name };
+        this._stepEdit = { presetId: preset.id, stepId, index, name: preset.name, draft,
+            transforms: this._stepEdit?.transforms ?? transforms };
+        root.querySelector('.vn-edit-banner-prev').hidden = index === 0;
+        root.querySelector('.vn-edit-banner-next').hidden = index === preset.steps.length - 1;
         const banner = root.querySelector('.vn-edit-banner');
         if (banner) {
-            banner.querySelector('.vn-edit-banner-text').textContent = game.i18n.format('vn.sequence.editBanner', { n: index + 1, name: preset.name });
+            banner.querySelector('.vn-edit-banner-text').textContent = game.i18n.format('vn.sequence.editBanner', { n: index + 1, name: preset.name }) + (step.title ? ` · ${step.title}` : '');
             banner.hidden = false;
         }
         const dialogRoot = root.querySelector('.vn-scene-dialog--tabs');
         if (dialogRoot) dialogRoot.dataset.editing = 'step';
-        root.querySelector('.vn-tab-btn[data-tab="characters"]')?.click();
+        const tab = dialogRoot?.dataset.tab;
+        if (!tab || VNDialogBuilder._NO_APPLY_TABS.has(tab)) {
+            root.querySelector('.vn-tab-btn[data-tab="characters"]')?.click();
+        } else if (tab === 'overlays') {
+            this.tabs.overlays.refreshBackdrop(root);
+        }
     }
 
     endStepEdit(root) {
@@ -339,21 +462,42 @@ export class VNDialogBuilder {
     }
 
     _setupStepEditBanner(root) {
-        root.querySelector('.vn-edit-banner-save')?.addEventListener('click', async (e) => {
+        root.querySelector('.vn-edit-banner')?.addEventListener('click', async (e) => {
+            const button = e.target.closest('.vn-edit-banner-save, .vn-edit-banner-prev, .vn-edit-banner-next');
+            if (!button) return;
             e.preventDefault();
             if (!this._stepEdit) return;
-            const saved = await this.tabs.presets.saveFormToStep(root, this._stepEdit);
-            if (!saved) {
-                ui.notifications.warn(game.i18n.localize('vn.sequence.editLost'));
-                this.endStepEdit(root);
+            const edit = this._stepEdit;
+            const delta = Number(button.dataset.offset || 0);
+            const buttons = root.querySelectorAll('.vn-edit-banner button');
+            buttons.forEach(btn => btn.disabled = true);
+            let saved;
+            try { saved = await this.tabs.presets.saveFormToStep(root, edit); }
+            finally { buttons.forEach(btn => btn.disabled = false); }
+            if (edit !== this._stepEdit || !saved) return;
+            const preset = await VNPresets.load(edit.presetId);
+            const index = preset?.steps?.findIndex(step => step.id === edit.stepId) ?? -1;
+            if (!delta && index >= 0) ui.notifications.info(game.i18n.format('vn.sequence.stepUpdated', { n: index + 1 }));
+            const next = index >= 0 && delta && preset.steps[index + delta];
+            this.endStepEdit(root);
+            if (next) {
+                this.applyPreset(root, edit.draft);
+                [this._pendingFlipped, this._pendingScales, this._pendingSpeakers] = edit.transforms;
+                await this.tabs.presets.showStep(root, edit.presetId, next.id, 'load');
                 return;
             }
-            this.endStepEdit(root);
             root.querySelector('.vn-tab-btn[data-tab="presets"]')?.click();
+            await this.tabs.presets.showStep(root, edit.presetId, edit.stepId);
         });
         root.querySelector('.vn-edit-banner-cancel')?.addEventListener('click', (e) => {
             e.preventDefault();
+            const edit = this._stepEdit;
+            if (!edit) return;
+            this.applyPreset(root, edit.draft);
+            [this._pendingFlipped, this._pendingScales, this._pendingSpeakers] = edit.transforms;
             this.endStepEdit(root);
+            root.querySelector('.vn-tab-btn[data-tab="presets"]')?.click();
+            this.tabs.presets.showStep(root, edit.presetId, edit.stepId);
         });
     }
 
@@ -375,6 +519,7 @@ export class VNDialogBuilder {
         this.tabs.background.applyState(root, state);
         applyFrameControls(root, state);
         this.tabs.effects.applyState(root, state);
+        this.tabs.overlays.applyState(root, state);
         this._characters.applyDefaults(root, state);
         this.tabs.music.applyState(root, state);
     }
@@ -389,6 +534,7 @@ export class VNDialogBuilder {
         this.tabs.background.applyState(root, preset);
         applyFrameControls(root, preset);
         this.tabs.effects.applyState(root, preset);
+        this.tabs.overlays.applyState(root, preset);
         this.tabs.music.applyState(root, preset);
     }
 
@@ -413,7 +559,7 @@ export class VNDialogBuilder {
 
     _gatherDialogPayload(root, { backgroundOnly = false } = {}) {
         const characters = collectCharacterForm(root, { backgroundOnly });
-        const { ids, portraitImages, portraitNames, visibility, charFx, portraitNameplates } = characters;
+        const { ids, portraitImages, portraitNames, visibility, charFx, charFxSettings, portraitNameplates } = characters;
         const rawScales = this._pendingScales ?? (this.state.isActive ? this.state.portraitScales : {});
         const rawFlipped = this._pendingFlipped ?? this.state.flipped;
         const remappedScales = characters.remap(rawScales);
@@ -427,11 +573,13 @@ export class VNDialogBuilder {
             ...readFrameControls(root),
             ...this._gatherEntrances(root),
             ...this.tabs.effects.readState(root),
+            ...this.tabs.overlays.readState(root),
             portraitScale: this.state.portraitScale,
             portraitScales: remappedScales,
             speakers: this._gatherSpeakers(ids),
             visibility,
             charFx,
+            charFxSettings,
             portraitNameplates,
             ...this.tabs.music.readState(root),
             flipped: Object.fromEntries(Object.entries(remappedFlipped).filter(([, value]) => value)),
@@ -536,7 +684,7 @@ export class VNDialogBuilder {
         const currentBg = defaults.background || null;
         const currentParticle = defaults.particleEffect || 'none';
         const currentVisual = defaults.visualEffect || 'none';
-        const currentMusicUuid = defaults.musicUuid || null;
+        const currentMusicTracks = sceneMusicTracks(defaults);
         const currentSoundCues = defaults.soundCues || [];
 
         return `<div class="vn-scene-dialog vn-scene-dialog--tabs" data-tab="characters" data-mode="${isDefaults ? 'defaults' : sceneState ? 'edit' : 'create'}">
@@ -544,6 +692,8 @@ export class VNDialogBuilder {
                 <i class="fas fa-pen-to-square"></i>
                 <span class="vn-edit-banner-text"></span>
                 <button type="button" class="vn-btn vn-btn-sm vn-btn-accent vn-edit-banner-save"><i class="fas fa-floppy-disk"></i> ${game.i18n.localize('vn.sequence.editSave')}</button>
+                <button type="button" class="vn-btn vn-btn-sm vn-edit-banner-prev" data-offset="-1" title="${game.i18n.localize('vn.sequence.savePrev')}" aria-label="${game.i18n.localize('vn.sequence.savePrev')}"><i class="fas fa-backward-step"></i></button>
+                <button type="button" class="vn-btn vn-btn-sm vn-edit-banner-next" data-offset="1" title="${game.i18n.localize('vn.sequence.saveNext')}" aria-label="${game.i18n.localize('vn.sequence.saveNext')}"><i class="fas fa-forward-step"></i></button>
                 <button type="button" class="vn-btn vn-btn-sm vn-edit-banner-cancel">${game.i18n.localize('vn.sequence.editCancel')}</button>
             </div>`}
             <div class="vn-tabs">
@@ -551,12 +701,14 @@ export class VNDialogBuilder {
                 <button type="button" class="vn-tab-btn" data-tab="background" title="${game.i18n.localize('vn.dialog.tabBackground')}"><i class="fas fa-image"></i><span class="vn-tab-label">${game.i18n.localize('vn.dialog.tabBackground')}</span></button>
                 <button type="button" class="vn-tab-btn" data-tab="frame" title="${game.i18n.localize('vn.frame.title')}"><i class="fas fa-film"></i><span class="vn-tab-label">${game.i18n.localize('vn.frame.title')}</span></button>
                 <button type="button" class="vn-tab-btn" data-tab="effects" title="${game.i18n.localize('vn.dialog.tabEffects')}"><i class="fas fa-wand-magic-sparkles"></i><span class="vn-tab-label">${game.i18n.localize('vn.dialog.tabEffects')}</span></button>
+                ${isDefaults ? '' : `<button type="button" class="vn-tab-btn" data-tab="overlays" title="${game.i18n.localize('vn.dialog.tabOverlays')}"><i class="fas fa-layer-group"></i><span class="vn-tab-label">${game.i18n.localize('vn.dialog.tabOverlays')}</span></button>`}
                 <button type="button" class="vn-tab-btn" data-tab="music" title="${game.i18n.localize('vn.dialog.tabMusic')}"><i class="fas fa-music"></i><span class="vn-tab-label">${game.i18n.localize('vn.dialog.tabMusic')}</span></button>
                 ${isDefaults ? '' : `<button type="button" class="vn-tab-btn" data-tab="presets" title="${game.i18n.localize('vn.dialog.tabPresets')}"><i class="fas fa-bookmark"></i><span class="vn-tab-label">${game.i18n.localize('vn.dialog.tabPresets')}</span></button>
                 <button type="button" class="vn-tab-btn" data-tab="adventure-io" title="${game.i18n.localize('vn.dialog.tabAdventures')}"><i class="fas fa-boxes-stacked"></i><span class="vn-tab-label">${game.i18n.localize('vn.dialog.tabAdventures')}</span></button>
                 <label class="vn-gm-only-toggle" title="${game.i18n.localize('vn.dialog.gmOnlyToggleTitle')}">
                     <input type="checkbox" id="vn-gm-only-toggle"><span class="vn-toggle-track"></span>
-                    <i class="fas fa-eye-slash"></i><span class="vn-gm-label">${game.i18n.localize('vn.dialog.gmOnlyLabel')}</span>
+                    <span class="vn-gm-label"><span class="vn-private-label"><i class="fas fa-eye-slash"></i> ${game.i18n.localize('vn.dialog.gmOnlyLabel')}</span>
+                    <span class="vn-public-label"><i class="fas fa-users"></i> ${game.i18n.localize('vn.dialog.publicAudience')}</span></span>
                 </label>`}
             </div>
             <div class="vn-tab-panel active" data-tab="characters">
@@ -566,13 +718,21 @@ export class VNDialogBuilder {
                 ${this.tabs.background.generateSelector(currentBg, { manageFolders: !isDefaults })}
             </div>
             <div class="vn-tab-panel" data-tab="frame">
-                ${renderFrameControls(defaults)}
+                <div class="vn-frame-editor">
+                    <div class="vn-frame-sample"><div class="vn-frame-screen"><div class="vn-frame-image"></div><div class="vn-frame-bars"></div></div>
+                        <p>${game.i18n.localize('vn.frame.previewNote')}</p>
+                    </div>
+                    ${renderFrameControls(defaults)}
+                </div>
             </div>
             <div class="vn-tab-panel" data-tab="effects">
                 ${this.tabs.effects.generateTab(currentParticle, currentVisual, defaults)}
             </div>
+            ${isDefaults ? '' : `<div class="vn-tab-panel" data-tab="overlays">
+                ${this.tabs.overlays.generateTab(defaults.overlays, defaults.lights)}
+            </div>`}
             <div class="vn-tab-panel" data-tab="music">
-                ${this.tabs.music.generateTab(currentMusicUuid, currentSoundCues)}
+                ${this.tabs.music.generateTab(currentMusicTracks, currentSoundCues)}
             </div>
             ${isDefaults ? '' : `<div class="vn-tab-panel" data-tab="presets">${presetsHTML}</div>
             <div class="vn-tab-panel" data-tab="adventure-io">${ioHTML}</div>`}

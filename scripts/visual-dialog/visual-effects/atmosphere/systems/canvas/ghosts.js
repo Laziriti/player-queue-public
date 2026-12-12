@@ -145,7 +145,7 @@ export class GhostVapor extends GhostTrack {
 }
 
 export class GhostSoul extends GhostTrack {
-    constructor(n, position, headIndex, sprites, { variant, count }) {
+    constructor(n, position, headIndex, sprites, { variant, capacity }) {
         super(n, position, variant);
         this.sprites = sprites;
         this.headIndex = headIndex;
@@ -154,15 +154,16 @@ export class GhostSoul extends GhostTrack {
         this.brightness = 0.47 + this.orbit * 0.49;
         this.duration = 12 - this.orbit * 4.5;
         if (this.inside) {
-            // Keep jittered slots in each band at the same angular speed so they cannot bunch up.
-            // Vary speeds between bands so neighbouring streams keep overtaking each other.
+            // Spread every prefix of the pool across the band, with phases independent of its current size.
             const band = n % centerBands;
             const slot = Math.floor(n / centerBands);
-            const slots = Math.ceil((count - band) / centerBands);
+            const slots = Math.ceil((capacity - band) / centerBands);
+            // A stride of 11 visits the 30 slots in each band and spreads smaller pools around the orbit.
+            const phaseSlot = (slot * 11) % slots;
             const offset = (this.orbit - 0.5) * 0.64;
             const height = fraction(0.44 + slot * 0.61803398875 + band * 0.41421356237);
             this.lane = (band + height) / centerBands;
-            this.phase = (slot + 0.5 + offset) / slots + band * 0.61803398875;
+            this.phase = (phaseSlot + 0.5 + offset) / slots + band * 0.61803398875;
             this.duration = 4.2 + fraction(0.13 + band * 0.61803398875) * 2.4;
         }
     }

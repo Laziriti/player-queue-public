@@ -5,14 +5,15 @@
 import { QueueBridge } from '../scene/vn-queue-bridge.js';
 import { VNSceneState } from '../scene/vn-scene-state.js';
 import { renderLiveParticleSettings } from '../effect-controls/vn-particle-effect-settings-ui.js';
-import { renderEffectTiles } from '../effect-controls/vn-effect-picker.js';
-import { VNAtmosphere } from '../visual-effects/atmosphere/index.js';
+import { renderEffectTiles, effectButtonIcon, effectPickerLabel } from '../effect-controls/vn-effect-picker.js';
+import { portraitEffectButton } from '../effect-controls/vn-portrait-effect-picker.js';
 import { VNCharFx } from '../visual-effects/character-fx/vn-character-fx.js';
 import { renderVisualSettings } from '../effect-controls/vn-visual-settings-ui.js';
 import { FALLBACK_AVATAR } from '../scene/vn-id-utils.js';
 import { escapeHtml } from '../../utils/text.js';
 import { renderFrameControls } from '../scene/vn-frame-controls.js';
 import { renderFrameLayers } from '../scene/vn-scene-frame.js';
+import { overlayLayerHTML } from './vn-overlays.js';
 
 const esc = escapeHtml;
 
@@ -97,7 +98,8 @@ class VNSceneHTML {
             ${VNCharFx.wrapHTML(imgHTML)}
             <div class="vn-character-nameplate"><span class="vn-nameplate-text">${esc(displayName)}</span></div>
             <div class="vn-character-glow"></div>${this.queueMark(pd?.priority)}
-            ${removeLabel ? `<button type="button" class="vn-portrait-remove" aria-haspopup="dialog" title="${removeLabel}" aria-label="${removeLabel}"><i class="fas fa-person-walking-arrow-right" aria-hidden="true"></i></button>` : ''}</div>`;
+            ${game.user.isGM ? portraitEffectButton('vn-portrait-control vn-portrait-fx', state.charFx[tokenId]) : ''}
+            ${removeLabel ? `<button type="button" class="vn-portrait-control vn-portrait-remove" aria-haspopup="dialog" title="${removeLabel}" aria-label="${removeLabel}"><i class="fas fa-person-walking-arrow-right" aria-hidden="true"></i></button>` : ''}</div>`;
     }
 
     /** Exclamation badge (request0..2.webp) over the portrait of a character whose player is in the queue. */
@@ -159,6 +161,7 @@ class VNSceneHTML {
         const state = this._scene.state;
         const qd = QueueBridge.getQueue();
         const isGM = game.user.isGM;
+        const loc = key => game.i18n.localize(key);
 
         const sides = VNSceneState.POSITIONS.map(side => {
             const t = tokens[side] || [];
@@ -173,22 +176,31 @@ class VNSceneHTML {
             <button type="button" class="vn-size-button" id="size-dialog" title="${game.i18n.localize('vn.toolbar.sizeSettings')}"><i class="fas fa-sliders-h"></i></button>
         ` : '';
 
-        const mkHint = (k, d) => `<div class="vn-help-hint"><span class="vn-help-key">${k}</span><span>${d}</span></div>`;
+        const mkHint = (key, detail) => `<div class="vn-help-hint"><kbd class="vn-help-key">${key}</kbd><span>${loc(detail)}</span></div>`;
         const helpHints = isGM
-            ? mkHint(game.i18n.localize('vn.help.k_click'),      game.i18n.localize('vn.help.d_click'))
-            + mkHint(game.i18n.localize('vn.help.k_ctrlClick'),  game.i18n.localize('vn.help.d_ctrlClick'))
-            + mkHint(game.i18n.localize('vn.help.k_shiftClick'), game.i18n.localize('vn.help.d_shiftClick'))
-            + mkHint(game.i18n.localize('vn.help.k_midClick'),   game.i18n.localize('vn.help.d_midClick'))
-            + mkHint(game.i18n.localize('vn.help.k_rightClick'), game.i18n.localize('vn.help.d_rightClick'))
-            + mkHint(game.i18n.localize('vn.help.k_altWheel'),   game.i18n.localize('vn.help.d_altWheel'))
-            : mkHint(game.i18n.localize('vn.help.k_close'), game.i18n.localize('vn.help.d_close'))
-            + mkHint(game.i18n.localize('vn.help.k_chat'),  game.i18n.localize('vn.help.d_chat'));
+            ? mkHint(loc('vn.help.k_click'), 'vn.help.d_click')
+            + mkHint(loc('vn.help.k_ctrlClick'), 'vn.help.d_ctrlClick')
+            + mkHint(loc('vn.help.k_shiftClick'), 'vn.help.d_shiftClick')
+            + mkHint(loc('vn.help.k_midClick'), 'vn.help.d_midClick')
+            + mkHint(loc('vn.help.k_rightClick'), 'vn.help.d_rightClick')
+            + mkHint(loc('vn.help.k_altWheel'), 'vn.help.d_altWheel')
+            : mkHint(loc('vn.help.k_close'), 'vn.help.d_close')
+            + mkHint(loc('vn.help.k_chat'), 'vn.help.d_chat');
+        const overlayHelp = isGM ? `<section class="vn-help-section vn-help-overlays" aria-labelledby="vn-help-overlays-title">
+            <div class="vn-help-popup-title" id="vn-help-overlays-title">${loc('vn.help.overlays.title')}</div>
+            <p class="vn-help-note"><i class="fas fa-layer-group" aria-hidden="true"></i> ${loc('vn.help.overlays.enable')}</p>
+            ${mkHint(loc('vn.help.overlays.shiftWheel'), 'vn.help.overlays.scale')}
+            ${mkHint(loc('vn.help.k_altWheel'), 'vn.help.overlays.rotate')}
+            ${mkHint('V', 'vn.help.overlays.visibility')}
+            ${mkHint('Delete', 'vn.help.overlays.remove')}
+        </section>` : '';
 
-        const controls = `<div class="vn-size-controls">${sizeButtons}<div class="vn-help-wrap">
+        const controls = `<div class="vn-size-controls" data-private-label="${loc('vn.dialog.gmOnlyLabel')}">${sizeButtons}<div class="vn-help-wrap">
             <button type="button" class="vn-size-button" title="${game.i18n.localize('vn.help.btnTitle')}"><i class="fas fa-question"></i></button>
             <div class="vn-help-popup">
-                <div class="vn-help-popup-title">${game.i18n.localize(isGM ? 'vn.help.titleGM' : 'vn.help.titlePlayer')}</div>
+                <div class="vn-help-popup-title">${loc(isGM ? 'vn.help.titleGM' : 'vn.help.titlePlayer')}</div>
                 ${helpHints}
+                ${overlayHelp}
             </div>
         </div></div>`;
 
@@ -202,7 +214,6 @@ class VNSceneHTML {
 
         const btn = (cls, icon, title) => `<button type="button" class="vn-toolbar-btn ${cls}" title="${title}"><i class="fas ${icon}"></i></button>`;
 
-        const loc = key => game.i18n.localize(key);
         const frameSettings = `<div class="vn-atmo-wrap vn-frame-wrap">
                     ${btn('vn-frame-btn', 'fa-film', loc('vn.frame.title'))}
                     <div class="vn-atmosphere-picker vn-frame-picker" hidden>
@@ -217,7 +228,7 @@ class VNSceneHTML {
                     <div class="vn-atmosphere-picker vn-${axis}-picker vn-atmo-settings-picker" hidden>
                         <div class="vn-atmo-settings-columns">
                             <div class="vn-atmo-settings-list">
-                                <div class="vn-atmosphere-picker-header"><i class="fas ${icon}"></i> ${loc(heading)}</div>
+                                <div class="vn-atmosphere-picker-header"><i class="fas ${icon}"></i> ${loc(heading)} <span class="vn-effects-current" data-axis="${axis}">${esc(effectPickerLabel(axis, axis === 'particle' ? particleEffect : visualEffect))}</span></div>
                                 <div class="vn-atmosphere-picker-grid">${items}</div>
                             </div>
                             <div class="vn-atmo-settings-panel">
@@ -231,15 +242,16 @@ class VNSceneHTML {
         const toolbar = isGM
             ? `<div class="vn-toolbar">
                 ${btn('vn-settings-button', 'fa-cog', game.i18n.localize('vn.toolbar.settings'))}
-                ${picker('particle', btn('vn-particle-cycle-btn', VNAtmosphere.PARTICLE_ICONS[particleType],
-                    game.i18n.format('vn.atmosphere.particleButtonTitle', { effect: loc(VNAtmosphere.PARTICLE_LABELS[particleType]) })),
+                ${picker('particle', btn('vn-particle-cycle-btn' + (particleType === 'none' ? '' : ' active'), effectButtonIcon('particle', particleType),
+                    game.i18n.format('vn.atmosphere.particleButtonTitle', { effect: effectPickerLabel('particle', particleEffect) })),
                     'fa-star', 'vn.atmosphere.particlesHeader', particlePickerItems, 'vn.bg.particleSettings',
                     renderLiveParticleSettings(state))}
-                ${picker('visual', btn('vn-visual-cycle-btn', VNAtmosphere.VISUAL_ICONS[visualType],
-                    game.i18n.format('vn.atmosphere.visualButtonTitle', { effect: loc(VNAtmosphere.VISUAL_LABELS[visualType]) })),
+                ${picker('visual', btn('vn-visual-cycle-btn' + (visualType === 'none' ? '' : ' active'), effectButtonIcon('visual', visualType),
+                    game.i18n.format('vn.atmosphere.visualButtonTitle', { effect: effectPickerLabel('visual', visualEffect) })),
                     'fa-wand-sparkles', 'vn.atmosphere.visualHeader', visualPickerItems, 'vn.bg.visualSettings', renderVisualSettings(state, { scope: 'live' }))}
                 ${frameSettings}
                 ${btn('vn-frame-shake-now', 'fa-wave-square', loc('vn.frame.shakeNow'))}
+                ${btn('vn-overlays-edit-button', 'fa-layer-group', loc('vn.toolbar.editOverlays'))}
                 ${this._scene._generateSoundsWrapHTML()}
                 ${btn('vn-minimize-all-button', 'fa-window-minimize', game.i18n.localize('vn.toolbar.minimizeAll'))}
                 ${btn('vn-minimize-self-button', 'fa-eye-slash', game.i18n.localize('vn.toolbar.minimizeSelf'))}
@@ -268,10 +280,10 @@ class VNSceneHTML {
             ${renderFrameLayers()}<div class="vn-background-overlay"></div>
             <div class="vn-fx-tint"></div><div class="vn-fx-rays"></div><div class="vn-fx-edges"></div><div class="vn-fx-scan"></div><div class="vn-fx-flash"></div>
             <div class="vn-vignette"></div><div class="vn-ambient-light"></div><div class="vn-particles"></div><div class="vn-particles vn-particles-upper"></div><div class="vn-ground-fog"></div>
-            <div class="vn-fx-bloom"></div>
+            <div class="vn-fx-bloom"></div>${overlayLayerHTML('back')}
             ${controls}
             <div class="vn-queue-display">${this.queueDisplay(qd)}</div>
-            ${sides}<div class="vn-caption" hidden><div class="vn-caption-text"></div></div><div class="vn-fx-grain"></div>${toolbar}
+            ${sides}${overlayLayerHTML('front')}<div class="vn-caption" hidden><div class="vn-caption-text"></div></div><div class="vn-fx-grain"></div>${toolbar}
             <div class="vn-maximized-bar"><span class="vn-scene-title"><i class="fas fa-theater-masks"></i> ${game.i18n.localize('vn.scene.title')}</span>${maxBar}</div>
             <div class="vn-chat-panel" hidden>
                 <div class="vn-chat-panel-header"><i class="fas fa-comments"></i> ${game.i18n.localize('vn.chat.header')}</div>

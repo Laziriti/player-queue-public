@@ -74,7 +74,7 @@ class VNTransitions {
     static STEP_ENTER_MS = 600;
     static STEP_STAGGER_MS = 70;
 
-    /** Spec `{ type, speed }` (it also arrives over the socket) → concrete durations; anything missing or invalid falls back to dissolve / normal. */
+    /** Spec `{ type, speed, direction }` (it also arrives over the socket) → concrete timings. */
     static timing(spec, entrance) {
         if (!spec || typeof spec !== 'object') spec = {};
         const type = this.TRANSITION_TYPES.includes(spec.type) ? spec.type : 'dissolve';
@@ -237,7 +237,7 @@ class VNTransitions {
     }
 
     static async switchBackground(overlayEl, newImageUrl, type = 'dissolve', duration = null, isCurrent = () => true,
-        { start } = {}) {
+        { start, direction = 1 } = {}) {
         if (!overlayEl || !newImageUrl) return;
 
         const run = this._start(overlayEl);
@@ -276,17 +276,21 @@ class VNTransitions {
             }, { once: true });
             try {
                 const { playPixiBackground } = await import('./vn-pixi-transitions.js');
-                if (!signal.aborted) await playPixiBackground(newBg, newImageUrl, video, type, duration, signal, reveal);
+                if (!signal.aborted) await playPixiBackground(newBg, newImageUrl, video, type, duration, signal, reveal, direction);
             } catch (error) {
                 if (!signal.aborted) console.error('VN: Pixi background transition failed', error);
             }
             if (!revealed && !signal.aborted && isCurrent()) {
-                // Keep native playback for animated images and use a fade when Pixi fails to start.
-                const fade = newBg.animate([{ opacity: 0 }, { opacity: 1 }], { duration, fill: 'both' });
+                // Keep native playback for animated images and preserve the wipe direction without Pixi.
+                const closed = direction === -1 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+                const animation = type === 'sweep'
+                    ? newBg.animate([{ clipPath: closed }, { clipPath: 'inset(0)' }],
+                        { duration, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'both' })
+                    : newBg.animate([{ opacity: 0 }, { opacity: 1 }], { duration, fill: 'both' });
                 newBg.style.visibility = '';
                 reveal();
-                await waitForAnimationAssets(fade.finished, { signal });
-                fade.cancel();
+                await waitForAnimationAssets(animation.finished, { signal });
+                animation.cancel();
             }
             if (!signal.aborted && isCurrent()) {
                 promote();
@@ -330,7 +334,7 @@ class VNTransitions {
                 if (!signal.aborted) console.error('VN: Pixi curtain failed to load', error);
             });
             if (signal.aborted || !overlayEl.isConnected) return;
-            if (pixi) await pixi.playPixiCover(overlayEl, timing.type, msIn, msOut, swap, signal);
+            if (pixi) await pixi.playPixiCover(overlayEl, timing, msIn, msOut, swap, signal);
             else await swap();
         } finally { this._finish(overlayEl, run); }
     }

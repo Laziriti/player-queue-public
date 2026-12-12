@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 200">
+  <defs>
+    <filter id="lift" x="-2%" y="-30%" width="104%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <g filter="url(#lift)">
+    <rect y="40" width="1600" height="120" fill="#f2efe6"/>
+    <rect y="40" width="1600" height="14" fill="#b3201d"/>
+    <rect y="146" width="1600" height="14" fill="#b3201d"/>
+  </g>
+  <g font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="64" fill="#b3201d" text-anchor="middle" letter-spacing="6">
+    <text x="270" y="124">ОПЕЧАТАНО</text>
+    <text x="800" y="124">ОПЕЧАТАНО</text>
+    <text x="1330" y="124">ОПЕЧАТАНО</text>
+  </g>
+  <g fill="#17140b">
+    <circle cx="535" cy="100" r="9"/><circle cx="1065" cy="100" r="9"/>
+  </g>
+</svg>

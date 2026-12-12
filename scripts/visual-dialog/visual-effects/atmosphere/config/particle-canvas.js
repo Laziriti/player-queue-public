@@ -21,6 +21,8 @@
 //          (translate / rotate / scale) промежуточные кадры интерполируются мимо.
 // ============================================================
 
+import { CARD_FACES } from '../systems/canvas/card-sprites.js';
+
 const radial = (stops, opts = {}) => ({ type: 'radial', shape: 'circle', stops, ...opts });
 const solid = color => ({ type: 'linear', stops: [[0, color], [1, color]] });
 const rainSprite = (top, bottom) => ({ round: false, unit: [2, 64], gradient: { type: 'linear', stops: [[0, top], [1, bottom]] } });
@@ -32,7 +34,7 @@ const SAND_DRIFT = {
     x: [[0, 0], [1, { vw: 115 }]],
     o: [[0, 0], [0.08, 0.65], [0.92, 0.35], [1, 0]],
 };
-// Плавный дрейф к (drift, driftY) с промежуточными долями — споры, эфир
+// Плавный дрейф к (drift, driftY) с промежуточными долями
 const drift = (...fr) => fr.map(f => [f, { drift: f }]);
 const driftY = (...fr) => fr.map(f => [f, { driftY: f }]);
 
@@ -164,6 +166,45 @@ export const CANVAS_PARTICLES = {
                     r: [[0, 0], [1, { rot: 1 }]],
                     flip: { min: 0.4, cycles: 5 },
                     o: [[0, 0], [0.05, 0.95], [0.93, 0.85], [1, 0]],
+                },
+            },
+        },
+    },
+
+    cards: {
+        wind: 1.15,
+        creature: { kind: 'card', palettes: CARD_FACES },
+        motion: {
+            ...FALL,
+            y: [[0, 0], [1, { vh: 118 }]],
+            r: [[0, 0], [1, { rot: 1 }]],
+            sway: { amp: 45, cycles: 1.7 },
+            flight: { type: 'card', turns: 2.4, sway: 0.19 },
+            o: [[0, 0], [0.09, 1], [0.92, 0.95], [1, 0]],
+        },
+    },
+
+    clover: {
+        wind: 1.4,
+        motion: {
+            x: [[0, 0], [1, { drift: 1 }]],
+            y: [[0, 0], [1, { vh: 115 }]],
+            sway: { amp: 30, cycles: 2 },
+            r: [[0, 0], [1, { rot: 1 }]],
+            flip: { min: 0.55, cycles: 2 },
+            o: [[0, 0], [0.07, 0.95], [0.92, 0.9], [1, 0]],
+        },
+        variants: {
+            magic: {
+                wind: 0.8,
+                motion: {
+                    x: [[0, 0], [1, { drift: 1 }]],
+                    y: [[0, 0], [1, { vh: -32 }]],
+                    sway: { amp: 23, cycles: 1.5 },
+                    r: [[0, 0], [1, { rot: 1 }]],
+                    flip: { min: 0.72, cycles: 1.5 },
+                    s: [[0, 0.8], [0.45, 1], [1, 0.9]],
+                    o: [[0, 0], [0.16, 1], [0.44, 0.72], [0.68, 0.98], [1, 0]],
                 },
             },
         },
@@ -311,6 +352,70 @@ export const CANVAS_PARTICLES = {
         },
     },
 
+    // Both views share one swim; the sprite frames come from fish-sprites.js. The view is chosen in resolveCanvasSpec.
+    fish: {
+        depth: false, wind: 0,
+        creature: { kind: 'fish', palettes: ['koi_orange', 'koi_white', 'koi_gold'] },
+        motion: {
+            flight: { type: 'swim', amp: 38, cycles: 2.4 },
+            o: [[0, 0], [0.1, 1], [0.9, 1], [1, 0]],
+        },
+        variants: {
+            goldfish: { creature: { kind: 'fish', palettes: ['goldfish'] } },
+            minnows: { creature: { kind: 'fish', palettes: ['minnow'] }, motion: { flight: { type: 'swim', amp: 22, cycles: 3.4 }, o: [[0, 0], [0.1, 0.9], [0.9, 0.9], [1, 0]] } },
+            tropical: { creature: { kind: 'fish', palettes: ['tropical'] }, motion: { flight: { type: 'swim', amp: 30, cycles: 2.8 }, o: [[0, 0], [0.1, 1], [0.9, 1], [1, 0]] } },
+        },
+    },
+
+    midges: {
+        depth: false, wind: 0.05,
+        creature: { kind: 'insect', palettes: ['midge'] },
+        motion: {
+            flight: { type: 'insect', swarm: true, rx: 26, ry: 20, rate: 30 },
+            o: [[0, 0], [0.05, 0.85], [0.95, 0.85], [1, 0]],
+        },
+    },
+    mosquitoes: {
+        depth: false, wind: 0.05,
+        creature: { kind: 'insect', palettes: ['mosquito'] },
+        motion: {
+            flight: { type: 'insect', legs: 16, move: 0.7, rx: 150, ry: 100, rate: 26 },
+            o: [[0, 0], [0.04, 0.95], [0.96, 0.95], [1, 0]],
+        },
+    },
+    flies: {
+        depth: false, wind: 0.05,
+        creature: { kind: 'insect', palettes: ['fly'] },
+        motion: {
+            flight: { type: 'insect', legs: 26, move: 0.16, rx: 190, ry: 120, rate: 24 },
+            o: [[0, 0], [0.04, 1], [0.96, 1], [1, 0]],
+        },
+    },
+
+    // Frames come from weapon-sprites.js; resolveCanvasSpec fills in the flight mode and direction from the effect options.
+    swords: {
+        depth: false, wind: 0,
+        creature: { kind: 'weapon', palettes: ['sword_steel', 'sword_iron'] },
+        motion: { flight: { type: 'weapon' }, o: [[0, 0], [0.05, 1], [0.95, 1], [1, 0]] },
+        variants: {
+            magic: { creature: { kind: 'weapon', palettes: ['sword_magic'] } },
+            legendary: { creature: { kind: 'weapon', palettes: ['sword_legend'] } },
+        },
+    },
+    arrows: {
+        depth: false, wind: 0,
+        creature: { kind: 'weapon', palettes: ['arrow_wood'] },
+        motion: { flight: { type: 'weapon' }, o: [[0, 0], [0.05, 1], [0.95, 1], [1, 0]] },
+        variants: {
+            magic: { creature: { kind: 'weapon', palettes: ['arrow_magic'] } },
+            legendary: { creature: { kind: 'weapon', palettes: ['arrow_golden'] } },
+        },
+    },
+
+    spears: weaponKind(['spear_wood'], ['spear_magic'], ['spear_golden']),
+    daggers: weaponKind(['dagger_steel'], ['dagger_magic'], ['dagger_legend']),
+    axes: weaponKind(['axe_iron'], ['axe_magic'], ['axe_legend']),
+
     divine_motes: {
         sprite: {
             gradient: radial([[0, 'rgba(255,255,220,1)'], [0.4, 'rgba(255,215,100,0.8)'], [0.7, 'rgba(255,180,60,0.3)'], [1, 'transparent']]),
@@ -390,14 +495,11 @@ export const CANVAS_PARTICLES = {
 
     // ── Магия и мистика ──────────────────────────────────────
     eldritch_spores: {
-        sprite: {
-            gradient: radial([[0, 'rgba(100,255,180,0.9)'], [0.4, 'rgba(0,200,100,0.5)'], [0.7, 'rgba(0,100,60,0.2)'], [1, 'transparent']]),
-            glow: { blur: 6, color: 'rgba(0,200,100,0.7)' }, blur: 0.5,
-        },
+        creature: { kind: 'spore', palettes: ['iris', 'bud'] },
         motion: {
-            x: drift(0, 0.5, 1), y: driftY(0, 0.5, 1),
-            s: [[0, 0.8], [0.5, 1.2], [1, 0.6]],
-            o: [[0, 0], [0.2, 0.7], [0.5, 0.5], [0.8, 0.6], [1, 0]],
+            flight: { type: 'spore' },
+            s: [[0, 0.5], [0.24, 1], [0.8, 1], [1, 0.65]],
+            o: [[0, 0], [0.14, 0.95], [0.82, 0.95], [1, 0]],
         },
     },
 
@@ -552,7 +654,10 @@ export const CANVAS_PARTICLES = {
     },
 
     // Хвост нарисован в картинке; поворот (--rotation) задан вместе с направлением полёта
-    meteors: { depth: false, wind: 0, motion: starStreak() },
+    meteors: {
+        depth: false, wind: 0, meteor: 'star', motion: meteorMotion(0.53, 0.55, 0.91),
+        variants: { comets: { meteor: 'comet', motion: meteorMotion(Math.PI - 0.61, 0.48, 1.21) } },
+    },
 
     confetti: {
         depth: false, wind: 0.5,
@@ -632,25 +737,53 @@ function classicMotion(spec, tracks) {
     return { ...spec, motion: { ...motion, ...tracks } };
 }
 
+/** Spec of a weapon type with one palette list per grade (common, magic, legendary); the flight comes from resolveCanvasSpec */
+function weaponKind(common, magic, legendary) {
+    const creature = palettes => ({ kind: 'weapon', palettes });
+    return {
+        depth: false, wind: 0,
+        creature: creature(common),
+        motion: { flight: { type: 'weapon' }, o: [[0, 0], [0.05, 1], [0.95, 1], [1, 0]] },
+        variants: { magic: { creature: creature(magic) }, legendary: { creature: creature(legendary) } },
+    };
+}
+
+// Roll speed and tumble speed (turns per second), path length (scene diagonals) and arch height (vh) of each weapon motion
+const WEAPON_MODES = {
+    fall: { turns: 0.6, tumble: 0.5, reach: 1.5, arc: 0 },
+    hover: { turns: 0.2, tumble: 0.15, reach: 0, arc: 0 },
+    volley: { turns: 0.9, tumble: 0.8, reach: 1.25, arc: 5 },
+};
+
 function bokehSprite(stops, borderColor, glowColor) {
     return { gradient: radial(stops), border: { width: 1, color: borderColor }, glow: { blur: 14, color: glowColor }, blur: 0.5 };
 }
 
-function starStreak() {
+function meteorMotion(angle, reach, sweep) {
     return {
-        x: [[0, 0], [1, { drift: 1 }]], y: [[0, 0], [1, { driftY: 1 }]],
-        r: [[0, { rot: 1 }], [1, { rot: 1 }]],
-        s: [[0, 0.7], [1, 0.85]],
-        o: [[0, 0], [0.08, 1], [0.75, 0.85], [1, 0]],
+        flight: { type: 'meteor', angle, reach, sweep },
+        o: [[0, 1]],
     };
 }
 
 /** Описание вида частиц (тип + вариант) или null, если тип ещё рисуется через DOM */
-export function resolveCanvasSpec(type, variant, movement = 'classic') {
+export function resolveCanvasSpec(type, variant, movement = 'classic', view = 'side', options) {
     const base = CANVAS_PARTICLES[type];
     if (!base) return null;
     const override = variant && variant !== 'all' ? base.variants?.[variant] : null;
-    const spec = override ? { ...base, ...override } : base;
+    let spec = override ? { ...base, ...override } : base;
+    if (spec.creature?.kind === 'weapon') {
+        const { spin = true, tumble = false, angle = 0 } = options ?? {};
+        const mode = Object.hasOwn(WEAPON_MODES, movement) ? movement : 'fall';
+        const { turns, tumble: tumbleTurns, ...path } = WEAPON_MODES[mode];
+        const flight = { ...spec.motion.flight, mode, angle, spin: spin ? turns : 0, tumble: tumble ? tumbleTurns : 0, ...path };
+        return { ...spec, creature: { ...spec.creature, view: 'side' }, motion: { ...spec.motion, flight } };
+    }
+    if (spec.creature) {
+        const side = view !== 'top';
+        return { ...spec, creature: { ...spec.creature, view: side ? 'side' : 'top' },
+            motion: { ...spec.motion, flight: { ...spec.motion.flight, side } } };
+    }
     if (type === 'glass_dust' && movement === 'fall') return { ...spec, motion: GLASS_FALL_MOTION };
     if (movement === 'flutter') return spec;
     if (type === 'confetti') {

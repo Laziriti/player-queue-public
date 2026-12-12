@@ -3,8 +3,11 @@ export class VNSceneLifetime {
     constructor(overlay) {
         this.overlay = overlay;
         this.active = true;
+        this._abort = new AbortController();
         this._tasks = new Map();
     }
+
+    get signal() { return this._abort.signal; }
 
     timeout(fn, ms, onCancel = () => {}) {
         if (!this.active) return;
@@ -18,6 +21,7 @@ export class VNSceneLifetime {
 
     dispose() {
         this.active = false;
+        this._abort.abort();
         for (const [id, onCancel] of this._tasks) {
             clearTimeout(id);
             onCancel();

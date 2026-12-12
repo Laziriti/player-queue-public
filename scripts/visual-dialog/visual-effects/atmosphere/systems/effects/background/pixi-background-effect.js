@@ -63,6 +63,12 @@ export class PixiBackgroundEffect {
         this.#requestFrame();
     }
 
+    // Re-runs `prepare` and resizes the meshes after a setting changed without a layout change.
+    refresh() {
+        for (const entry of this.#layers.values()) entry.layout = null;
+        this.#syncLayers();
+    }
+
     start(overlay) {
         this.overlay = overlay;
         this.mutations = new MutationObserver(records => {

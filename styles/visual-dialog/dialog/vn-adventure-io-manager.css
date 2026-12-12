@@ -342,18 +342,26 @@
     background: var(--vn-surface);
     border: 1px solid var(--vn-border);
     border-radius: var(--vn-radius);
+    max-height: 60%;
+    overflow-y: auto;
 }
 
-.vn-io-panel-title {
-    display: none;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--vn-accent);
-    align-items: center;
-    gap: 6px;
-}
+#vn-io-target { flex: none; width: 100%; }
+.vn-io-export-footer[data-target="file"] .vn-io-fields,
+.vn-io-export-footer[data-target="file"] #vn-io-export-btn,
+.vn-io-export-footer[data-target="module"] .vn-io-file-hint,
+.vn-io-export-footer[data-target="module"] #vn-io-export-file-btn { display: none; }
+.vn-io-tab .vn-btn:disabled { opacity: .48; cursor: default; }
+.vn-io-tab .vn-io-export-btns .vn-btn { white-space: normal; height: auto; min-height: 30px; }
+.vn-io-file-hint, #vn-io-import-summary { line-height: 1.4; overflow-wrap: anywhere; }
+#vn-io-import-summary:empty { display: none; }
+#vn-io-replace { border-top: 1px solid var(--vn-border); padding-top: 10px; font-size: .82rem; }
+#vn-io-replace summary, .vn-io-resource-list summary { cursor: pointer; }
+#vn-io-replace summary, #vn-io-replace-btn { color: var(--vn-danger); }
+.vn-io-resource-list ul { max-height: 14vh; overflow: auto; overflow-wrap: anywhere; font-size: .82rem; }
+.application.vn-io-confirm { max-width: min(94vw, 610px); }
+.application.vn-io-confirm button[data-action="replace"] { color: var(--vn-danger); border-color: var(--vn-danger); }
+.vn-io-import-footer .vn-io-tag-option { overflow-wrap: anywhere; }
 
 /* Narrow: the form is a footer under the grid, fields in two columns (module | set, hint, nameplate | folder) */
 .vn-io-fields {
@@ -374,11 +382,10 @@
 
 /* Wide: preset grid on the left, the form is a side panel on the right */
 @container vn-io (min-width: 900px) {
-    .vn-io-panel-title { display: flex; }
     .vn-io-export-layout { flex-direction: row; align-items: stretch; gap: 12px; }
     .vn-io-export-footer {
         flex: 0 0 300px;
-        overflow-y: auto;
+        max-height: none;
         scrollbar-width: thin;
     }
     .vn-io-fields { grid-template-columns: minmax(0, 1fr); }

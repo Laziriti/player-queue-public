@@ -15,7 +15,7 @@ export class VNCharFx {
     }
 
     /** Keep the original image in the layout and use it as the plain portrait fallback. */
-    static apply(charEl, fx) {
+    static apply(charEl, fx, settings) {
         let layer = charEl.querySelector(`:scope > .${CLASS}`);
         if (!enabled(fx)) {
             if (layer) {
@@ -32,6 +32,6 @@ export class VNCharFx {
         layer.dataset.fx = base;
         if (variant) layer.dataset.fxVariant = variant;
         else delete layer.dataset.fxVariant;
-        applyPortraitEffect(layer, img, base, variant);
+        applyPortraitEffect(layer, img, base, variant, settings);
     }
 }

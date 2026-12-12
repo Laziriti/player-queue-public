@@ -1,22 +1,28 @@
 // ============================================================
-// vn-music-manager.js — вкладка "Музыка": фоновый трек + звуковые реплики
+// vn-music-manager.js — вкладка "Музыка": автозапуск и звуковые реплики
 // ============================================================
 
 import { promptDialog } from '../../utils/dialog.js';
-import { parsePlaylistUuid } from '../media/vn-audio-utils.js';
+import { volumePercent, volumeFromPercent, parsePlaylistUuid, sceneMusicTracks } from '../media/vn-audio-utils.js';
 import { escapeHtml } from '../../utils/text.js';
 
 const loc = (key) => game.i18n.localize(key);
 
 export class VNMusicManager {
     applyState(root, state) {
-        this.setMusic(root, state.musicUuid || null);
+        const list = root.querySelector('#vn-music-list');
+        if (list) list.innerHTML = sceneMusicTracks(state).map(track => this._buildTrackHtml(track)).join('');
         this.applyCues(root, state.soundCues || []);
     }
 
     readState(root) {
         return {
-            musicUuid: root.querySelector('#vn-music-uuid')?.value || null,
+            musicTracks: Array.from(root.querySelectorAll('#vn-music-list .vn-music-selected'), row => ({
+                uuid: row.dataset.uuid,
+                loop: row.querySelector('select').value === 'loop',
+                volume: Number(row.dataset.volume),
+                ...(row.dataset.muted === 'true' ? { muted: true } : {}),
+            })),
             soundCues: this.gatherCues(root),
         };
     }
@@ -40,11 +46,11 @@ export class VNMusicManager {
             const sounds = [...pl.sounds].sort((a, b) => a.name.localeCompare(b.name));
             return `<section class="vn-pick-group" data-hay="${escapeHtml(pl.name.toLowerCase())}">
                 <header class="vn-pick-group-hdr"><i class="fas fa-list-music"></i><span>${escapeHtml(pl.name)}</span><span class="vn-badge">${sounds.length}</span></header>
-                ${sounds.map(s => `<button type="button" class="vn-pick-item" data-uuid="${escapeHtml(s.uuid)}" data-hay="${escapeHtml(s.name.toLowerCase())}"><i class="fas fa-music"></i><span>${escapeHtml(s.name)}</span></button>`).join('')}
+                ${sounds.map(s => `<button type="button" class="vn-pick-item" title="${escapeHtml(s.name)}" data-uuid="${escapeHtml(s.uuid)}" data-hay="${escapeHtml(s.name.toLowerCase())}"><i class="fas fa-music"></i><span>${escapeHtml(s.name)}</span></button>`).join('')}
             </section>`;
         }).join('');
 
-        let picked = null;
+        const picked = new Set();
         return promptDialog({
             window: { title: loc('vn.dialog.pickSoundTitle') },
             classes: ['vn-confirm-dialog', 'vn-pick-dialog'],
@@ -62,7 +68,7 @@ export class VNMusicManager {
                 { action: 'cancel', label: loc('vn.dialog.btnCancel'), icon: 'fas fa-times' },
             ],
         }, {
-            onSubmit: action => action === 'select' ? picked : null,
+            onSubmit: action => action === 'select' ? [...picked] : null,
             onRender: dlg => {
                 const el = dlg.element;
                 const input = el.querySelector('.vn-pick-search-input');
@@ -71,12 +77,16 @@ export class VNMusicManager {
                 const countEl = el.querySelector('.vn-pick-count');
                 okBtn.disabled = true;
 
-                const select = (item) => {
-                    list.querySelectorAll('.vn-pick-item.selected').forEach(i => i.classList.remove('selected'));
-                    item?.classList.add('selected');
-                    picked = item?.dataset.uuid ?? null;
-                    okBtn.disabled = !picked;
-                    item?.scrollIntoView({ block: 'nearest' });
+                const select = (item, toggle = false) => {
+                    if (!item) return;
+                    const id = item.dataset.uuid;
+                    if (toggle && picked.has(id)) picked.delete(id);
+                    else picked.add(id);
+                    item.classList.toggle('selected', picked.has(id));
+                    item.setAttribute('aria-pressed', String(picked.has(id)));
+                    okBtn.disabled = !picked.size;
+                    countEl.textContent = loc('vn.dialog.pickCount') + ' ' + picked.size;
+                    item.scrollIntoView({ block: 'nearest' });
                 };
                 const visibleItems = () => [...list.querySelectorAll('.vn-pick-item:not([hidden])')];
 
@@ -95,29 +105,32 @@ export class VNMusicManager {
                         shown += any;
                     });
                     list.querySelector('.vn-pick-empty').hidden = shown > 0;
-                    countEl.textContent = q ? `${shown} / ${total}` : total;
-                    const sel = list.querySelector('.vn-pick-item.selected');
-                    if (sel?.hidden) select(null);
+                    list.querySelector('.focused')?.classList.remove('focused');
+                    countEl.textContent = picked.size ? loc('vn.dialog.pickCount') + ' ' + picked.size : q ? `${shown} / ${total}` : total;
                 };
 
                 input.addEventListener('input', filter);
                 input.addEventListener('keydown', (ev) => {
                     if (ev.key === 'Enter') {
                         ev.preventDefault();
-                        if (!picked) select(visibleItems()[0] ?? null);
-                        if (picked) okBtn.click();
+                        const focused = list.querySelector('.focused:not([hidden])');
+                        if (focused || !picked.size) select(focused ?? visibleItems()[0]);
+                        if (picked.size) okBtn.click();
                     } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
                         ev.preventDefault();
                         const items = visibleItems();
                         if (!items.length) return;
-                        const i = items.indexOf(list.querySelector('.vn-pick-item.selected'));
+                        const i = items.indexOf(list.querySelector('.vn-pick-item.focused'));
                         const next = ev.key === 'ArrowDown' ? Math.min(i + 1, items.length - 1) : Math.max(i - 1, 0);
-                        select(items[next < 0 ? 0 : next]);
+                        list.querySelector('.focused')?.classList.remove('focused');
+                        items[next].classList.add('focused');
+                        items[next].scrollIntoView({ block: 'nearest' });
                     }
                 });
                 list.addEventListener('click', (ev) => {
                     const item = ev.target.closest('.vn-pick-item');
-                    if (item) select(item);
+                    list.querySelector('.focused')?.classList.remove('focused');
+                    if (item && ev.detail < 2) select(item, true);
                 });
                 list.addEventListener('dblclick', (ev) => {
                     if (ev.target.closest('.vn-pick-item')) okBtn.click();
@@ -136,10 +149,10 @@ export class VNMusicManager {
         list.append(temp.firstElementChild);
     }
 
-    generateTab(musicUuid, soundCues = []) {
+    generateTab(musicTracks, soundCues = []) {
         const cuesHtml = soundCues.map(c => this._buildCueItemHtml(c)).join('');
         return `<div class="vn-music-tab"><div class="vn-music-grid">
-            ${this._generateMusicSection(musicUuid)}
+            ${this._generateMusicSection(musicTracks)}
             <div class="vn-cues-section">
                 <div class="vn-music-head">
                     <div class="vn-music-label"><i class="fas fa-play-circle"></i> ${game.i18n.localize('vn.dialog.soundCuesLabel')}</div>
@@ -169,29 +182,35 @@ export class VNMusicManager {
         </div>`;
     }
 
-    _generateMusicSection(musicUuid) {
-        let nameText = '';
-        let hasMusic = false;
-        if (musicUuid) {
-            const sound = this._resolveSoundFromUuid(musicUuid);
-            if (sound) { nameText = `${sound.parent.name} — ${sound.name}`; hasMusic = true; }
-        }
+    _generateMusicSection(tracks) {
         return `<div class="vn-music-section">
             <div class="vn-music-head">
                 <div class="vn-music-label"><i class="fas fa-music"></i> ${game.i18n.localize('vn.dialog.musicLabel')}</div>
                 <p class="vn-cues-hint">${game.i18n.localize('vn.dialog.musicHint')}</p>
             </div>
-            <div class="vn-music-drop-zone" id="vn-music-drop"${hasMusic ? ' hidden' : ''}>
+            <div class="vn-music-drop-zone" id="vn-music-drop">
                 <i class="fas fa-music vn-drop-icon"></i>
-                <span class="vn-drop-text">${game.i18n.localize('vn.dialog.dragTrackFromPlaylist')}</span>
+                <span class="vn-drop-text">${game.i18n.localize('vn.dialog.dragTracksFromPlaylist')}</span>
                 ${this._pickButton('music')}
             </div>
-            <div class="vn-music-selected" id="vn-music-selected"${!hasMusic ? ' hidden' : ''}>
-                <i class="fas fa-music vn-music-selected-icon"></i>
-                <span class="vn-music-name" id="vn-music-name">${escapeHtml(nameText)}</span>
-                <button type="button" class="vn-music-clear" id="vn-music-clear" title="${game.i18n.localize('vn.dialog.clearMusic')}"><i class="fas fa-times"></i></button>
-            </div>
-            <input type="hidden" id="vn-music-uuid" value="${escapeHtml(musicUuid || '')}">
+            <div class="vn-music-list" id="vn-music-list">${tracks.map(track => this._buildTrackHtml(track)).join('')}</div>
+        </div>`;
+    }
+
+    _buildTrackHtml({ uuid, loop, volume, muted = false }) {
+        const sound = this._resolveSoundFromUuid(uuid);
+        const name = sound ? `${sound.parent.name} — ${sound.name}` : loc('vn.dialog.cueMissing');
+        const level = volume ?? sound?.volume ?? 1;
+        const percent = volumePercent(level);
+        return `<div class="vn-music-selected" data-volume="${level}" data-muted="${muted}" data-uuid="${escapeHtml(uuid)}">
+            ${muted ? `<button type="button" class="vn-music-clear vn-resume" title="${loc('vn.dialog.resumeLayer')}"><i class="fas fa-volume-xmark"></i></button>` : ''}
+            <span class="vn-music-name" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+            <input type="range" min="0" max="100" value="${percent}" title="${loc('vn.dialog.layerVolume')}" aria-label="${loc('vn.dialog.layerVolume')}"><output>${percent}%</output>
+            <select aria-label="${loc('vn.dialog.musicPlayback')}" class="vn-music-mode">
+                <option value="loop"${loop ? ' selected' : ''}>${loc('vn.dialog.musicLoop')}</option>
+                <option value="once"${loop ? '' : ' selected'}>${loc('vn.dialog.musicOnce')}</option>
+            </select>
+            <button type="button" class="vn-music-clear vn-music-delete" title="${loc('vn.dialog.clearMusic')}" aria-label="${loc('vn.dialog.clearMusic')}"><i class="fas fa-times"></i></button>
         </div>`;
     }
 
@@ -209,38 +228,30 @@ export class VNMusicManager {
         list.innerHTML = cues.map(c => this._buildCueItemHtml(c)).join('');
     }
 
-    setMusic(root, musicUuid) {
-        const uuidInput = root.querySelector('#vn-music-uuid');
-        const dropZone = root.querySelector('#vn-music-drop');
-        const selectedDiv = root.querySelector('#vn-music-selected');
-        const nameSpan = root.querySelector('#vn-music-name');
-        if (!uuidInput) return;
-        if (musicUuid) {
-            const sound = this._resolveSoundFromUuid(musicUuid);
-            if (sound) {
-                uuidInput.value = musicUuid;
-                if (nameSpan) nameSpan.textContent = `${sound.parent.name} — ${sound.name}`;
-                if (dropZone) dropZone.hidden = true;
-                if (selectedDiv) selectedDiv.hidden = false;
-                return;
-            }
-        }
-        uuidInput.value = '';
-        if (dropZone) dropZone.hidden = false;
-        if (selectedDiv) selectedDiv.hidden = true;
+    _addTrack(root, uuid) {
+        const list = root.querySelector('#vn-music-list');
+        if (!list || !this._resolveSoundFromUuid(uuid)) return;
+        if (Array.from(list.children).some(row => row.dataset.uuid === uuid)) return;
+        list.insertAdjacentHTML('beforeend', this._buildTrackHtml({ uuid, loop: true }));
     }
 
     attachListeners(root) {
         if (!root || root._vnMusicDelegated) return;
         root._vnMusicDelegated = true;
+        root.addEventListener('input', e => {
+            const row = e.target.closest('.vn-music-selected');
+            if (!row) return;
+            if (e.target.matches('select')) row.querySelector('.vn-resume')?.click();
+            if (e.target.matches('input[type=range]')) {
+                row.dataset.volume = volumeFromPercent(e.target.valueAsNumber);
+                row.querySelector('output').textContent = e.target.value + '%';
+            }
+        });
 
-        const dropZone = root.querySelector('#vn-music-drop');
-        const uuidInput = root.querySelector('#vn-music-uuid');
-        if (dropZone && uuidInput) {
-            const selectedDiv = root.querySelector('#vn-music-selected');
-            const nameSpan = root.querySelector('#vn-music-name');
-            const clearBtn = root.querySelector('#vn-music-clear');
-
+        const targets = [['#vn-music-drop', uuid => this._addTrack(root, uuid)], ['#vn-cue-drop', uuid => this._addCue(root, uuid)]];
+        for (const [selector, add] of targets) {
+            const dropZone = root.querySelector(selector);
+            if (!dropZone) continue;
             dropZone.addEventListener('dragover', (e) => {
                 e.preventDefault();
                 e.dataTransfer.dropEffect = 'copy';
@@ -254,54 +265,26 @@ export class VNMusicManager {
                 dropZone.classList.remove('drag-over');
                 try {
                     const data = JSON.parse(e.dataTransfer.getData('text/plain'));
-                    if (data.type !== 'PlaylistSound' || !data.uuid) return;
-                    const sound = this._resolveSoundFromUuid(data.uuid);
-                    if (!sound) return;
-                    uuidInput.value = data.uuid;
-                    if (nameSpan) nameSpan.textContent = `${sound.parent.name} — ${sound.name}`;
-                    dropZone.hidden = true;
-                    if (selectedDiv) selectedDiv.hidden = false;
-                } catch {}
-            });
-
-            clearBtn?.addEventListener('click', () => {
-                uuidInput.value = '';
-                dropZone.hidden = false;
-                if (selectedDiv) selectedDiv.hidden = true;
-            });
-        }
-
-        const cueDropZone = root.querySelector('#vn-cue-drop');
-        if (cueDropZone) {
-            cueDropZone.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                e.dataTransfer.dropEffect = 'copy';
-                cueDropZone.classList.add('drag-over');
-            });
-            cueDropZone.addEventListener('dragleave', (e) => {
-                if (!cueDropZone.contains(e.relatedTarget)) cueDropZone.classList.remove('drag-over');
-            });
-            cueDropZone.addEventListener('drop', (e) => {
-                e.preventDefault();
-                cueDropZone.classList.remove('drag-over');
-                try {
-                    const data = JSON.parse(e.dataTransfer.getData('text/plain'));
-                    if (data.type !== 'PlaylistSound' || !data.uuid) return;
-                    const sound = this._resolveSoundFromUuid(data.uuid);
-                    if (!sound) return;
-                    this._addCue(root, data.uuid);
+                    if (data.type === 'PlaylistSound' && data.uuid) add(data.uuid);
                 } catch {}
             });
         }
 
         root.addEventListener('click', async (e) => {
+            const resume = e.target.closest('.vn-resume');
+            if (resume) {
+                resume.parentElement.dataset.muted = 'false';
+                resume.remove();
+                return;
+            }
+            if (e.target.closest('.vn-music-delete')) e.target.closest('.vn-music-selected')?.remove();
             const pick = e.target.closest('.vn-music-pick');
             if (!pick) return;
             e.preventDefault();
-            const uuid = await this._pickSound();
-            if (!uuid) return;
-            if (pick.dataset.target === 'music') this.setMusic(root, uuid);
-            else this._addCue(root, uuid);
+            for (const uuid of await this._pickSound() ?? []) {
+                if (pick.dataset.target === 'music') this._addTrack(root, uuid);
+                else this._addCue(root, uuid);
+            }
         });
 
         root.querySelector('#vn-cue-list')?.addEventListener('click', (e) => {

@@ -167,7 +167,9 @@ export class ParallaxSystem {
         // Под калейдоскопом слой фона не двигаем: его потомки (клинья с clip-path и анимацией) при покадровом
         // transform родителя мерцают тёмными многоугольниками, а сам эффект и так в постоянном движении
         // То же под «Кубами»: на слое лежит трёхмерная стена с перспективой, покадровый transform родителя заставил бы её перерисовываться
-        const kaleido = this._overlayEl?.classList.contains('vn-vfx-kaleidoscope') || this._overlayEl?.classList.contains('vn-vfx-cubes');
+        // Под «Старым телевизором» экран неподвижен: параллакс сдвигал бы чёрные углы кинескопа относительно строк
+        // То же под «Дверным глазком»: линза и дверь нарисованы на одном холсте
+        const kaleido = ['kaleidoscope', 'cubes', 'old_tv', 'peephole'].some(name => this._overlayEl?.classList.contains(`vn-vfx-${name}`));
 
         const zoom = this._frameZoom === 'on';
         const drift = this._frameDrift === 'left' || this._frameDrift === 'right';

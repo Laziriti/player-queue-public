@@ -98,12 +98,14 @@ const teleportFragment = `#version 300 es
     }
 `;
 
-function captureBackground(media, width, height, dim, frame = FRAME_DEFAULTS) {
+function captureBackground(media, overlay, layer, width, height, frame = FRAME_DEFAULTS) {
     const canvas = document.createElement('canvas');
     const scale = Math.min(1, TELEPORT_MAX_DIMENSION / Math.max(width, height));
     canvas.width = Math.max(1, Math.round(width * scale));
     canvas.height = Math.max(1, Math.round(height * scale));
     const ctx = canvas.getContext('2d');
+    const filter = layer ? getComputedStyle(layer).filter : 'none';
+    const grade = [filter, frameGrade(frame)].filter(value => value !== 'none').join(' ') || 'none';
     if (media) {
         const w = media.videoWidth ?? media.naturalWidth;
         const h = media.videoHeight ?? media.naturalHeight;
@@ -111,7 +113,7 @@ function captureBackground(media, width, height, dim, frame = FRAME_DEFAULTS) {
         const drawnWidth = w * fit, drawnHeight = h * fit;
         ctx.fillStyle = frame.matte;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.filter = frameGrade(frame);
+        ctx.filter = grade;
         ctx.drawImage(media, (canvas.width - drawnWidth) / 2 + canvas.width * frame.x / 100,
             (canvas.height - drawnHeight) / 2 + canvas.height * frame.y / 100, drawnWidth, drawnHeight);
         ctx.filter = 'none';
@@ -123,7 +125,23 @@ function captureBackground(media, width, height, dim, frame = FRAME_DEFAULTS) {
         ctx.fillStyle = gradient;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
-    if (media && dim) {
+    if (layer) {
+        const sceneRect = overlay.getBoundingClientRect();
+        const scaleX = canvas.width / sceneRect.width, scaleY = canvas.height / sceneRect.height;
+        for (const child of layer.children) {
+            const effect = backgroundSurfaces.get(child);
+            if (!effect || effect.mesh.context.isContextLost()) continue;
+            const rect = child.getBoundingClientRect();
+            if (!rect.width || !rect.height) continue;
+            // Read in the same frame as the draw because the WebGL buffer can be cleared after compositing.
+            effect.redraw();
+            ctx.filter = grade;
+            ctx.drawImage(child, (rect.left - sceneRect.left) * scaleX, (rect.top - sceneRect.top) * scaleY,
+                rect.width * scaleX, rect.height * scaleY);
+        }
+        ctx.filter = 'none';
+    }
+    if (media && overlay.querySelector('.vn-background-overlay')) {
         ctx.save();
         ctx.scale(canvas.width / 2, canvas.height / 2);
         const shade = ctx.createRadialGradient(1, 1, 0, 1, 1, Math.SQRT2);
@@ -160,7 +178,7 @@ export async function playPixiTeleport(overlay, timing, swap, signal) {
     try {
         if (!await surface.mount(overlay, 'vn-pixi-transition-cover vn-pixi-teleport', signal, null, TELEPORT_MAX_DIMENSION)) return;
         surface.canvas.style.visibility = 'hidden';
-        outgoing = captureBackground(from, surface.width, surface.height, !!overlay.querySelector('.vn-background-overlay'), currentSceneFrame(overlay));
+        outgoing = captureBackground(from, overlay, layer, surface.width, surface.height, currentSceneFrame(overlay));
         geometry = backgroundQuadGeometry();
         shader = Shader.from({
             gl: { vertex: backgroundQuadVertex, fragment: teleportFragment, name: 'vn-teleport', preferredFragmentPrecision: 'highp' },
@@ -209,6 +227,7 @@ const fragment = `#version 300 es
     uniform vec4 uLook;
     uniform float uZoom;
     uniform float uWipe;
+    uniform float uWipeDirection;
     uniform float uFlipY;
     out vec4 color;
 
@@ -218,7 +237,8 @@ const fragment = `#version 300 es
     }
 
     void main() {
-        if (vPoint.x > uSize.x * uWipe) discard;
+        float wipeX = uWipeDirection < 0.0 ? uSize.x - vPoint.x : vPoint.x;
+        if (wipeX > uSize.x * uWipe) discard;
         vec2 p = (vPoint - 0.5 * uSize) / uZoom + 0.5 * uSize;
         vec4 source = photo(p);
         if (uLook.y > 0.0) {
@@ -257,6 +277,7 @@ const lookUniforms = flipY => ({
     uLook: { value: new Float32Array([1, 0, 1, 1]), type: 'vec4<f32>' },
     uZoom: { value: 1, type: 'f32' },
     uWipe: { value: 1, type: 'f32' },
+    uWipeDirection: { value: 1, type: 'f32' },
     uFlipY: { value: flipY, type: 'f32' }
 });
 
@@ -317,7 +338,7 @@ class BackgroundEffectPass {
 }
 
 /** Draw the incoming media. The outgoing layer stays live underneath the transparent pass. */
-export async function playPixiBackground(layer, url, video, type, ms, signal, reveal) {
+export async function playPixiBackground(layer, url, video, type, ms, signal, reveal, direction = 1) {
     const kind = video ? 'video' : mediaExtension(url);
     const foreground = () => [...layer.children].find(child => child.matches('.vn-pixi-background:not(.vn-pixi-transition)'));
     // Keep native playback for animated image formats.
@@ -338,6 +359,7 @@ export async function playPixiBackground(layer, url, video, type, ms, signal, re
         if (!foreground()) {
             mesh = new PixiBackgroundQuad();
             await mesh.init(canvas, image, kind, { fragment, name: 'vn-background-transition', uniforms: lookUniforms(0) });
+            mesh.uniforms.uWipeDirection = direction;
         }
         if (signal.aborted) return;
         let width, height, dpr, contain;
@@ -352,6 +374,7 @@ export async function playPixiBackground(layer, url, video, type, ms, signal, re
                 const firstFrame = !effect;
                 if (firstFrame) {
                     effect = new BackgroundEffectPass(surface);
+                    effect.uniforms.uWipeDirection = direction;
                     canvas.remove();
                     mesh?.destroy();
                     mesh = null;
@@ -413,10 +436,11 @@ const sweepVertex = `#version 300 es
 const sweepFragment = `#version 300 es
     in float vX;
     uniform float uOffset;
+    uniform float uDirection;
     out vec4 color;
 
     void main() {
-        float x = vX - uOffset;
+        float x = (uDirection < 0.0 ? 1.0 - vX : vX) - uOffset;
         float alpha = min(smoothstep(-0.12, 0.0, x), 1.0 - smoothstep(1.0, 1.12, x));
         float glow = (1.0 - smoothstep(0.12, 0.23, max(-x, x - 1.0))) * 0.18 * (1.0 - alpha);
         color = vec4(vec3(5, 6, 12) / 255.0 * alpha + vec3(136, 192, 208) / 255.0 * glow, alpha + glow);
@@ -424,7 +448,7 @@ const sweepFragment = `#version 300 es
 `;
 
 /** The curtain is above the stage and below the controls. */
-export async function playPixiCover(overlay, type, msIn, msOut, swap, signal) {
+export async function playPixiCover(overlay, { type, direction = 1 }, msIn, msOut, swap, signal) {
     const surface = new PixiSceneSurface();
     let geometry, shader, revealIntro, swapped = false;
     let lost = false, swapping = false;
@@ -437,7 +461,10 @@ export async function playPixiCover(overlay, type, msIn, msOut, swap, signal) {
         if (type === 'sweep') {
             geometry = backgroundQuadGeometry();
             shader = Shader.from({ gl: { vertex: sweepVertex, fragment: sweepFragment, name: 'vn-sweep-curtain', preferredFragmentPrecision: 'highp' },
-                resources: { curtain: { uOffset: { value: 0, type: 'f32' } } }
+                resources: { curtain: {
+                    uOffset: { value: 0, type: 'f32' },
+                    uDirection: { value: direction, type: 'f32' }
+                } }
             });
             surface.stage.addChild(new Mesh({ geometry, shader }));
             draw = (t, closing) => { shader.resources.curtain.uniforms.uOffset = (easeSweep(t) - Number(closing)) * 1.24; };

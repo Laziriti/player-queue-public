@@ -1,11 +1,16 @@
+import { VISUAL_EFFECT_SETTINGS } from '../../config/visual-effect-settings.js';
+import { drawStormBolt } from './storm-bolt.js';
 import { TimedEffect } from './timed-effect.js';
+
+const { stormLightning, stormFlashRate, stormBoltSize } = VISUAL_EFFECT_SETTINGS;
 
 // Timed accents applied to the scene layers by effects and variants.
 export class SceneEffectCues extends TimedEffect {
-    start(overlay, type, variant) {
+    start(overlay, type, variant = 'all', settings) {
         this.overlay = overlay;
+        this.setSettings(settings);
         switch (type) {
-            case 'storm': this._startLightning(overlay, variant); break;
+            case 'storm': this._startLightning(overlay, variant, variant === 'all'); break;
             case 'vhs': this._startGlitch(overlay, variant === 'chewed'); break;
             case 'eldritch':
             case 'hologram': this._startGlitch(overlay, false); break;
@@ -22,6 +27,17 @@ export class SceneEffectCues extends TimedEffect {
         }
     }
 
+    setSettings({
+        stormLightning: showBolt = stormLightning.initial,
+        stormFlashRate: rate = stormFlashRate.initial,
+        stormBoltSize: size = stormBoltSize.initial,
+    } = {}) {
+        if (this._stormLightning && !showBolt) this.overlay?.querySelector('.vn-storm-bolt')?.remove();
+        this._stormLightning = showBolt;
+        this._stormFlashRate = rate / 100;
+        this._stormBoltSize = size / 100;
+    }
+
     stop() {
         super.stop();
         const overlay = this.overlay;
@@ -31,41 +47,55 @@ export class SceneEffectCues extends TimedEffect {
         overlay.querySelector('.vn-fx-tint')?.style.removeProperty('opacity');
         const flash = overlay.querySelector('.vn-fx-flash');
         flash?.classList.remove('vn-ghost-presence', 'vn-lightning-active', 'vn-biolum-flash');
+        flash?.querySelector('.vn-storm-bolt')?.remove();
         for (const property of ['--bolt-x', '--bolt-y', '--ghost-x', '--ghost-y', '--biolum-x', '--biolum-y', '--biolum-hue']) {
             flash?.style.removeProperty(property);
         }
     }
 
     // Distant lightning paints a broad glow; regular storms can flash twice.
-    _startLightning(overlayEl, variant = 'all') {
+    _startLightning(overlayEl, variant = 'all', adjustable = false) {
         const flash = overlayEl.querySelector('.vn-fx-flash');
         if (!flash) return;
 
         if (variant === 'distant') {
             this.interval(() => {
                 if (Math.random() >= 0.4) return;
-                flash.style.setProperty('--bolt-x', `${(8 + Math.random() * 84).toFixed(0)}%`);
-                flash.style.setProperty('--bolt-y', `${(6 + Math.random() * 22).toFixed(0)}%`);
-                flash.classList.add('vn-lightning-active');
-                this.timeout(() => flash.classList.remove('vn-lightning-active'), 1000);
+                const x = Math.round(8 + Math.random() * 84);
+                const y = Math.round(6 + Math.random() * 22);
+                flash.style.setProperty('--bolt-x', `${x}%`);
+                flash.style.setProperty('--bolt-y', `${y}%`);
+                this.#flashLightning(flash, 1000);
             }, 3500);
             return;
         }
 
         const chance = variant === 'gale' ? 0.18 : 0.3;
+        const frequency = () => adjustable ? this._stormFlashRate : 1;
         this.interval(() => {
-            if (Math.random() >= chance) return;
+            const roll = Math.random();
+            if (roll >= chance * frequency()) return;
 
-            flash.classList.add('vn-lightning-active');
-            this.timeout(() => flash.classList.remove('vn-lightning-active'), 150);
+            // Both pulses trace the same channel without advancing the flash RNG.
+            let bolt;
+            const size = this._stormBoltSize;
+            const getBolt = adjustable ? () => bolt ??= drawStormBolt(flash, roll, size) : null;
+            this.#flashLightning(flash, 150, getBolt);
 
             this.timeout(() => {
-                if (Math.random() < 0.5) {
-                    flash.classList.add('vn-lightning-active');
-                    this.timeout(() => flash.classList.remove('vn-lightning-active'), 100);
-                }
+                if (frequency() > 0 && Math.random() < 0.5) this.#flashLightning(flash, 100, getBolt);
             }, 300);
         }, 3000);
+    }
+
+    #flashLightning(flash, duration, getBolt) {
+        const bolt = getBolt && this._stormLightning ? getBolt() : null;
+        if (bolt) flash.append(bolt);
+        flash.classList.add('vn-lightning-active');
+        this.timeout(() => {
+            flash.classList.remove('vn-lightning-active');
+            bolt?.remove();
+        }, duration);
     }
 
     _startGlitch(overlayEl, intense) {

@@ -73,7 +73,8 @@
     align-items: flex-end;
     justify-content: space-between;
     padding: 0 20px 0;
-    overflow: hidden;
+    /* Focus and scrollIntoView must only scroll inner pickers, never the whole stage. */
+    overflow: clip;
     animation: vnSceneOpen 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -84,6 +85,12 @@
 
 #vn-scene-overlay.vn-closing {
     animation: vnSceneClose 0.6s ease-in both;
+}
+
+#vn-scene-overlay[data-vn-preparing-overlays] {
+    animation: none;
+    opacity: 0;
+    pointer-events: none;
 }
 
 @keyframes vnSceneClose {
@@ -623,11 +630,11 @@
 }
 
 /* GM-only mode: subtle top-left badge */
-#vn-scene-overlay.vn-gm-only::before {
-    content: '👁 Только ГМ';
-    position: fixed;
-    top: 10px;
-    left: 14px;
+#vn-scene-overlay.vn-gm-only .vn-size-controls::after {
+    content: attr(data-private-label);
+    align-self: center;
+    white-space: nowrap;
+    margin-inline: 5px;
     z-index: 103;
     padding: 4px 10px;
     background: rgba(235, 203, 139, 0.25);
@@ -1044,6 +1051,9 @@
 .vn-effect-option i { margin-inline-end: 4px; }
 .vn-effect-option small { display: block; margin-inline-start: 1.45em; opacity: 0.7; }
 .vn-effect-option select { width: auto; max-width: 100%; font-size: inherit; color-scheme: inherit; }
+.vn-effect-option-range { display: flex; align-items: center; gap: 8px; flex: 1 1 140px; min-width: 120px; max-width: 220px; }
+.vn-effect-option-range input { flex: 1; min-width: 0; }
+.vn-effect-option-range output { min-width: 3.4em; text-align: end; font-variant-numeric: tabular-nums; }
 .vn-effect-option select option {
     background-color: var(--vn-bg-option);
     color: var(--vn-text);
@@ -1177,7 +1187,7 @@
     position: absolute;
     top: calc(100% + 8px);
     right: 0;
-    width: 260px;
+    width: min(440px, calc(100vw - 28px));
     background: var(--vn-bg-deep);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
@@ -1189,7 +1199,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    max-height: 320px;
+    max-height: min(610px, calc(100vh - 90px));
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: rgba(255,255,255,0.12) transparent;
@@ -1305,20 +1315,22 @@
 
 /* ── Help popup ── */
 
-.vn-help-wrap {
-    position: relative;
-}
-
 .vn-help-popup {
     position: absolute;
-    top: calc(100% + 6px);
+    top: calc(100% - 4px);
     left: 0;
-    min-width: 260px;
+    width: max-content;
+    min-width: min(260px, calc(100vw - 28px));
+    max-width: min(370px, calc(100vw - 28px));
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--vn-bg-deep);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: var(--vn-radius);
     padding: 8px 10px;
     pointer-events: none;
+    visibility: hidden;
     opacity: 0;
     transform: translateY(-4px);
     transition: opacity 0.18s ease, transform 0.18s ease;
@@ -1327,10 +1339,21 @@
     -webkit-backdrop-filter: blur(16px);
 }
 
-.vn-help-wrap:hover .vn-help-popup {
+.vn-help-wrap:is(:hover, :focus-within) .vn-help-popup {
+    pointer-events: auto;
+    visibility: visible;
     opacity: 1;
     transform: translateY(0);
 }
+
+.vn-help-section { margin-top: 10px; }
+.vn-help-note {
+    margin: 0 0 5px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    line-height: 1.4;
+}
+.vn-help-note > i { color: var(--vn-accent); margin-right: 3px; }
 
 .vn-help-popup-title {
     font-size: 10px;
@@ -1351,7 +1374,6 @@
     color: rgba(255, 255, 255, 0.8);
     font-size: 12px;
     line-height: 1.4;
-    white-space: nowrap;
 }
 
 .vn-help-hint + .vn-help-hint {
@@ -1371,6 +1393,7 @@
     min-width: 28px;
     text-align: center;
     line-height: 18px;
+    white-space: nowrap;
 }
 
 
@@ -2155,6 +2178,22 @@ body.vn-nameplate-font .vn-character:not([data-np-font]) .vn-nameplate-text,
     max-height: calc(100vh - 100px);
 }
 
+/* Override Foundry's inline geometry while keeping its saved window position and size. */
+.application.vn-scene-window--maximized {
+    position: fixed;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    resize: none;
+}
+
+.application.vn-scene-window--maximized .window-content { max-height: none; }
+.application.vn-scene-window--maximized .window-resize-handle { display: none; }
+.application.vn-scene-window--maximized .window-header { cursor: default; }
+
 .application.vn-scene-window :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
     accent-color: var(--vn-accent);
 }
@@ -2441,17 +2480,16 @@ body.vn-nameplate-font .vn-character:not([data-np-font]) .vn-nameplate-text,
 .vn-tab-panel { display: none; padding: 4px; }
 .vn-tab-panel.active { display: block; }
 
-/* Narrow window: tighter tabs, then only the active tab keeps its label (the others stay icon-only with a title tooltip),
-   and in the narrowest the GM-only switch drops its text too (its tooltip and the gold "on" state remain) */
-@container vn-tabs (max-width: 820px) {
-    .vn-tab-btn { padding: 7px 11px; }
+@container vn-tabs (max-width: 1120px) {
+    .vn-tab-btn { padding: 7px 8px; }
 }
-@container vn-tabs (max-width: 760px) {
-    .vn-tab-btn:not(.active) { padding: 7px 12px; }
+@container vn-tabs (max-width: 975px) {
+    .vn-tab-btn:not(.active) { padding: 7px 10px; }
     .vn-tab-btn:not(.active) .vn-tab-label { display: none; }
 }
-@container vn-tabs (max-width: 500px) {
-    .vn-gm-only-toggle .vn-gm-label { display: none; }
+@container vn-tabs (max-width: 620px) {
+    .vn-tab-btn { padding-inline: 5px; }
+    .vn-tab-btn:not(.active) { padding-inline: 6px; }
 }
 
 /* GM-only toggle in dialog tabs row */
@@ -2779,12 +2817,13 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
 .vn-nameplate-color-field .vn-nameplate-field { display: contents; }
 .vn-nameplate-color-field input[type="color"] { width: 38px; }
 
-/* Effect picker (native popover, shared by all cards). Not setting `display` on the closed state keeps [popover] hidden. */
+/* Shared by the character cards and the live portraits. */
 .vn-fx-menu {
     inset: auto;
     margin: 0;
     padding: 4px;
-    min-width: 300px;
+    min-width: min(300px, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
     max-height: calc(100vh - 16px);
     overflow-y: auto;
     border: 1px solid var(--vn-border-hover);
@@ -2795,6 +2834,112 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
 }
 
 .vn-fx-menu:popover-open {
+    display: block;
+    box-sizing: border-box;
+    min-width: min(336px, calc(100vw - 16px));
+}
+
+.vn-portrait-tabs {
+    position: sticky;
+    top: -4px;
+    z-index: 3;
+    display: flex;
+    gap: 3px;
+    padding: 5px 2px;
+    background: var(--vn-bg-option);
+    border-bottom: 1px solid var(--vn-border-hover);
+}
+
+.vn-portrait-tabs button,
+.vn-portrait-settings button {
+    flex: 1;
+    color: inherit;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--vn-radius-sm);
+    font-size: 0.88em;
+    padding: 6px;
+    cursor: pointer;
+}
+
+.vn-portrait-tabs button[aria-pressed="true"],
+.vn-portrait-tabs button:enabled:hover,
+.vn-portrait-settings button:hover {
+    background: var(--vn-border-hover);
+}
+
+.vn-portrait-tabs button:disabled { opacity: .48; cursor: default; }
+.vn-portrait-tabs + .vn-fx-choices .vn-fx-menu-item { scroll-margin-top: 44px; }
+
+.vn-portrait-settings:not([hidden]) {
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    text-align: center;
+}
+
+.vn-portrait-preview {
+    overflow: hidden;
+    display: grid;
+    justify-items: center;
+    align-items: end;
+    background: radial-gradient(ellipse at bottom, #393a49, #161622);
+    border-radius: var(--vn-radius-sm);
+    height: clamp(84px, min(24vh, var(--preview-space)), 220px);
+    padding-top: 24px;
+    box-sizing: border-box;
+}
+
+.vn-portrait-preview .vn-character-fx {
+    height: 100%;
+    width: auto;
+    max-width: 76%;
+    aspect-ratio: var(--image-ratio, .56);
+    min-height: 0;
+}
+
+.vn-portrait-preview img.vn-character-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    border: 0;
+}
+
+.vn-portrait-preview .vn-character-img { filter: none; transition: none; }
+.vn-portrait-preview [data-portrait-ready] > img { opacity: 0; }
+
+.vn-portrait-fields {
+    display: grid;
+    gap: 8px;
+    font-size: .9em;
+    text-align: left;
+}
+
+.vn-portrait-slider, .vn-portrait-swatch {
+    display: grid;
+    grid-template-columns: 41% 1fr 44px;
+    align-items: center;
+    gap: 6px;
+}
+
+.vn-portrait-slider input[type="range"] {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--vn-accent);
+    background: linear-gradient(var(--vn-border-hover), var(--vn-border-hover)) center / 100% 4px no-repeat;
+}
+.vn-portrait-slider output { text-align: right; font-variant-numeric: tabular-nums; }
+.vn-portrait-swatch input { grid-column: 2 / -1; width: 100%; height: 24px; cursor: pointer; }
+.vn-portrait-settings button { color: var(--vn-text-dim); }
+.vn-portrait-settings strong { color: var(--vn-accent); }
+.vn-portrait-fields small { opacity: .8; line-height: 1.4; }
+.vn-portrait-tabs + .vn-fx-choices .vn-fx-menu-group { position: static; }
+
+.vn-fx-choices:not([hidden]) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2px;
@@ -3354,3 +3499,271 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
 #vn-scene-overlay.vn-lite .vn-character.active .vn-character-img {
     filter: none !important;
 }
+
+/* ══════════════════════════════════════════════════════════
+   Overlays: images placed on the scene (grates, frames, tape)
+   The containers have no box, so mix-blend-mode reaches the scene underneath.
+   ══════════════════════════════════════════════════════════ */
+
+.vn-overlays { display: contents; }
+
+.vn-overlay-item {
+    position: absolute;
+    left: var(--ov-x, 50%);
+    top: var(--ov-y, 50%);
+    width: var(--ov-w, 40%);
+    height: auto;
+    max-width: none; /* Foundry caps images at 100% of the parent */
+    max-height: none;
+    transform: translate(-50%, -50%) rotate(var(--ov-rot, 0deg)) scaleX(var(--ov-flip, 1));
+    opacity: var(--ov-opacity, 1);
+    mix-blend-mode: var(--ov-blend, normal);
+    pointer-events: none;
+    user-select: none;
+    transition: left 0.45s ease, top 0.45s ease, width 0.45s ease, transform 0.45s ease, opacity 0.45s ease;
+}
+
+.vn-overlay-item[data-fit="cover"] {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(var(--ov-flip, 1));
+}
+
+.vn-overlay-text {
+    container-type: inline-size;
+    text-align: center;
+}
+.vn-overlay-text > span {
+    display: block;
+    min-height: 1.2em;
+    font-size: 8cqi;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 0.18em #000, 0 0 0.4em #000;
+}
+.vn-overlay-item.vn-overlay-hidden { visibility: hidden; }
+.vn-overlays-editing .vn-overlay-item.vn-overlay-hidden {
+    visibility: visible;
+    opacity: 0.3;
+}
+
+.vn-overlays[data-layer="back"] > .vn-overlay-item { z-index: 4; }
+.vn-overlays[data-layer="front"] > .vn-overlay-item { z-index: 18; }
+
+.vn-pixi-background.vn-light-pixi--back { z-index: 4; }
+.vn-pixi-background.vn-light-pixi--front { z-index: 18; }
+.vn-pixi-background.vn-light-pixi--add { mix-blend-mode: plus-lighter; }
+.vn-pixi-background.vn-light-pixi--dark { mix-blend-mode: multiply; }
+
+.vn-overlay-in { animation: vn-overlay-in 0.5s ease backwards; }
+.vn-overlay-out { animation: vn-overlay-out 0.4s ease forwards; }
+@keyframes vn-overlay-in { from { opacity: 0; } }
+@keyframes vn-overlay-out { to { opacity: 0; } }
+
+/* Pointer editing: on the editor's stage and, for the GM, on the live scene (toolbar button) */
+.vn-overlay-handle {
+    position: absolute;
+    z-index: 90;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--vn-accent);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    cursor: nwse-resize;
+    touch-action: none;
+}
+/* A light's place and reach while it is being arranged: a dashed ring of its radius and a dot to grab it. */
+.vn-light-marker {
+    position: absolute;
+    z-index: 85;
+    left: var(--lx);
+    top: var(--ly);
+    width: var(--lw);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px dashed rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+.vn-light-marker--directional::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 50%;
+    border-top: 1px dashed rgba(255, 255, 255, 0.6);
+    transform-origin: 0 0;
+    transform: rotate(calc(var(--lrot) + 90deg));
+}
+.vn-light-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--lc);
+    color: #111;
+    font-size: 11px;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+}
+.vn-light-marker.is-selected { border-style: solid; border-color: var(--vn-accent); }
+.vn-light-marker.is-selected .vn-light-dot { border-color: var(--vn-accent); }
+.vn-light-marker.vn-overlay-hidden { opacity: 0.45; }
+#vn-scene-overlay:not(.vn-overlays-editing) > .vn-light-marker { display: none; }
+
+.vn-overlay-cover-picker {
+    position: absolute;
+    top: 60px;
+    right: 14px;
+    z-index: 91;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    max-width: 50%;
+    pointer-events: none;
+}
+.vn-overlay-cover-picker > button {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    padding: 3px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    background: rgba(15, 17, 21, 0.9);
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: auto;
+}
+.vn-overlay-cover-picker > button[aria-pressed="true"] { border-color: var(--vn-accent); }
+.vn-overlay-cover-picker > button.vn-overlay-hidden { opacity: 0.55; }
+#vn-scene-overlay.minimized .vn-overlay-cover-picker { display: none; }
+
+#vn-scene-overlay.vn-overlays-editing .vn-overlay-item:not([data-fit="cover"]) {
+    pointer-events: auto;
+    cursor: grab;
+    transition: none;
+}
+#vn-scene-overlay.vn-overlays-editing.is-dragging .vn-overlay-item { cursor: grabbing; }
+#vn-scene-overlay.vn-overlays-editing .vn-overlay-item.is-selected {
+    outline: 2px solid var(--vn-accent);
+    outline-offset: 2px;
+}
+.vn-toolbar-btn.is-active {
+    background: var(--vn-accent);
+    color: #111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vn-overlay-item { transition: none; }
+    .vn-overlay-in { animation: none; }
+    .vn-overlay-out { display: none; }
+}
+
+.vn-sound-item { min-width: 0; max-width: 100%; }
+.vn-sound-item span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vn-sound-item small { flex: none; opacity: .8; }
+.vn-token-selector .vn-drop-hint { font-size: 12px; opacity: .85; text-align: center; width: 90%; }
+.vn-cast-actions:popover-open { display: flex; padding: 5px; gap: 4px; background: var(--vn-inset, #26232a); border: 1px solid var(--vn-border); border-radius: 6px; margin: 0; }
+.vn-cast-actions button { width: auto; white-space: nowrap; }
+.vn-preset-group-actions .vn-group-scope { width: auto; font-size: 12px; height: 24px; }
+.vn-scene-dialog--tabs { container: vn-editor / size; }
+@container vn-editor (max-height: 550px) {
+    .vn-tab-panel[data-tab=characters].active { gap: 5px; }
+    .vn-positions-grid .vn-token-selector { padding-block: 4px; min-height: 80px; }
+    .vn-participants-strip .vn-scene-participants { min-height: 0; padding-block: 3px; }
+    .vn-participants-strip .vn-token-option { padding-block: 2px; width: 52px; }
+    .vn-participants-strip .vn-token-preview img { width: 34px; height: 34px; }
+    .vn-pool .vn-token-preview img { width: min(44px, var(--vn-tok-size)); height: min(44px, var(--vn-tok-size)); }
+    .vn-entrances { padding-block: 2px 4px; }
+}
+.vn-portrait-actions { display: flex; gap: 4px; margin-bottom: 4px; }
+.vn-portrait-actions button { flex: 1; background: var(--vn-surface); color: inherit; }
+.vn-override-info { flex-basis: 100%; color: var(--vn-accent); overflow-wrap: anywhere; font-size: 12px; }
+.vn-override-info summary { cursor: pointer; }
+.vn-sounds-wrap[hidden], .vn-sounds-picker[hidden] { display: none; }
+.vn-toolbar-btn:is(.vn-minimize-all-button,.vn-minimize-self-button) { position: relative; }
+.vn-toolbar:has(:is(.vn-minimize-all-button,.vn-minimize-self-button):hover) :is(.vn-minimize-all-button,.vn-minimize-self-button)::after {
+    content: attr(title); position: absolute; top: calc(100% + 6px); right: 0; padding: 5px 8px; border-radius: 5px;
+    background: var(--vn-bg-deep); color: var(--vn-text); font-size: 12px; white-space: nowrap;
+}
+.vn-toolbar .vn-minimize-all-button::after { margin-right: 10px; }
+.vn-toolbar .vn-minimize-self-button::after { transform: translateX(80%); }
+
+.vn-frame-editor { display: grid; grid-template-columns: minmax(210px, 1fr) minmax(540px, 2fr); gap: 12px; align-items: start; }
+.vn-frame-editor .vn-frame-form { width: 100%; padding: 0; }
+.vn-frame-sample { position: sticky; top: 0; color: var(--vn-text-dim); font-size: 12px; }
+.vn-frame-screen { position: relative; overflow: hidden; border-radius: 6px; }
+.vn-frame-image { position: absolute; inset: 0; background: center no-repeat; }
+.vn-frame-screen.has-vignette::after { content: ''; position: absolute; inset: 0; background: radial-gradient(transparent 40%, #000a); }
+.vn-frame-editor .vn-frame-bars { overflow: hidden; }
+.vn-effects-inline-grid .vn-variant-option[hidden], .vn-group-scope[hidden] { display: none; }
+.vn-preset-scene-group .vn-preset-group-actions:has(.vn-group-scope:not([hidden])) { opacity: 1; }
+.vn-toolbar-btn:is(.vn-particle-cycle-btn,.vn-visual-cycle-btn).active { color: var(--vn-accent); }
+.vn-tab-panel[data-tab=frame] { container-type: inline-size; }
+@container (max-width: 780px) {
+    .vn-frame-editor { grid-template-columns: minmax(190px, 1fr) minmax(250px, 1.6fr); }
+}
+
+.vn-sounds-list > section + section { border-top: 1px solid #ffffff42; padding-top: 10px; margin-top: 10px; }
+.vn-live-private { padding: 5px 10px; color: var(--vn-accent); font-size: 13px; }
+.vn-live-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(108px, 36%, 150px);
+    gap: 2px 12px;
+    padding: 5px 8px;
+    background: #ffffff08;
+    border-radius: 6px;
+}
+.vn-live-track + .vn-live-track { margin-top: 3px; }
+.vn-live-title, .vn-live-volume { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.vn-live-title span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+.vn-live-title small, .vn-live-volume { color: var(--vn-text-dim); }
+.vn-live-title small { white-space: nowrap; font-size: 11px; }
+.vn-live-controls { grid-area: 2 / 1 / 3 / -1; display: grid; align-items: center; grid-template-columns: 28px 28px minmax(0, 1fr) auto; gap: 5px; }
+.vn-live-controls button { width: 28px; height: 28px; min-width: 0; padding: 0; display: grid; place-items: center; color: inherit; background: #ffffff0c; border: 1px solid #ffffff16; border-radius: 6px; }
+.vn-live-controls .vn-sound-item.playing { background: var(--vn-accent-soft); border-color: var(--vn-accent-dim); }
+.vn-live-controls button:disabled { opacity: .4; }
+.vn-live-controls button:not(:disabled):hover { color: var(--vn-accent); border-color: var(--vn-accent); }
+.vn-live-controls .vn-sound-item i { font-size: 13px; }
+.vn-live-track input[type=range] { width: 100%; height: 20px; margin: 0; min-width: 0; accent-color: var(--vn-accent); }
+.vn-live-track output { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vn-live-volume { font-size: 12px; }
+.vn-live-volume input { flex: 1; }
+.vn-live-volume output { width: 4ch; text-align: right; }
+@media (max-width: 760px) {
+    .vn-toolbar { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 28px); }
+    .vn-sounds-wrap .vn-sounds-picker { position: fixed; right: 12px; top: 108px; max-height: calc(100vh - 120px); }
+}
+.vn-frame-image video { width: 100%; height: 100%; }
+.vn-scene-window:has(#vn-gm-only-toggle:checked) .vn-public-label,
+.vn-scene-window:has(#vn-gm-only-toggle:not(:checked)) .vn-private-label { display: none; }
+.vn-scene-window .vn-gm-only-toggle input[type=checkbox] {
+    display: block !important;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+.vn-gm-only-toggle:focus-within { outline: 2px solid var(--vn-accent); }
+.vn-gm-only-toggle { position: relative; }
+.vn-panel-actions .vn-override-info { grid-column: 1 / -1; }

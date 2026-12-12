@@ -79,7 +79,8 @@ export class VNSceneBackground {
         }
 
         try {
-            await VNTransitions.switchBackground(el, newBg, timing.type, timing.bg || null, isCurrent, cues);
+            await VNTransitions.switchBackground(el, newBg, timing.type, timing.bg || null, isCurrent,
+                { ...cues, direction: timing.direction });
             if (isCurrent()) atmosphere?.resetZoom?.();
         } catch (e) {
             if (!isCurrent()) return;
