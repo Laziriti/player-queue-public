@@ -1,17 +1,17 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-CINEMA — Кино и стиль
-   Группа: noir, memory, neon, vhs
+   VN-FX-CINEMA — Cinema and style
+   Group: noir, memory, neon, vhs
 
-   Правила группы: на .vn-bg-layer только статичный filter и никаких анимаций transform/filter
-   (параллакс двигает слой каждый кадр, см. docs/atmosphere-system.md); всё движение — на слоях
-   .vn-fx-* и на псевдоэлементах.
+   Group rules: only a static filter on .vn-bg-layer and no transform/filter animations
+   (parallax moves the layer every frame, see docs/atmosphere-system.md); all motion lives on the
+   .vn-fx-* layers and on pseudo-elements.
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   NOIR (Нуар)
-   Чёрно-белый кадр, высокий контраст, лампа сверху, зерно.
-   Варианты (VISUAL_VARIANTS): классический — без полос; «Жалюзи» (.vn-vfx-noir-blinds) — плюс полосы света из окна.
+   NOIR
+   Black-and-white frame, high contrast, lamp from above, grain.
+   Variants (VISUAL_VARIANTS): classic — no stripes; "Blinds" (.vn-vfx-noir-blinds) — plus stripes of light from the window.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-noir .vn-bg-layer {
@@ -28,7 +28,7 @@
     );
 }
 
-/* Свет сквозь жалюзи: полосы чуть наклонены и неподвижны, как настоящий свет из окна */
+/* Light through the blinds: stripes slightly tilted and still, like real light from a window */
 .vn-vfx-noir-blinds .vn-fx-rays {
     opacity: 0.45;
     rotate: -7deg;
@@ -57,7 +57,7 @@
     );
 }
 
-/* Точечный свет сверху справа, как от лампы над столом */
+/* Spot light from the top right, like from a lamp over a desk */
 .vn-vfx-noir .vn-ambient-light {
     opacity: 0.12 !important;
     background: radial-gradient(ellipse at 66% 8%, rgba(255, 255, 255, 0.55) 0%, transparent 42%) !important;
@@ -81,8 +81,8 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   MEMORY (Воспоминание / флешбек)
-   Выцветшая сепия, мягкое свечение, светлая виньетка и утечки света, как на старой плёнке.
+   MEMORY (Memory / flashback)
+   Faded sepia, soft glow, light vignette and light leaks, like old film.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-memory .vn-bg-layer {
@@ -105,7 +105,7 @@
     100% { opacity: 1; }
 }
 
-/* Утечки света по краям кадра */
+/* Light leaks along the frame edges */
 .vn-vfx-memory .vn-fx-rays {
     opacity: 0.55;
     background:
@@ -119,7 +119,7 @@
     50%      { opacity: 0.65; translate: 14px 6px; }
 }
 
-/* Светлая, «выгоревшая» виньетка вместо тёмной */
+/* Light, "burnt-out" vignette instead of a dark one */
 .vn-vfx-memory .vn-vignette {
     background: radial-gradient(
         ellipse at center,
@@ -152,8 +152,8 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   NEON (Неон / киберпанк)
-   Ночной город: пурпурный и голубой свет с двух сторон, неоновые «столбы», мокрый асфальт.
+   NEON (Neon / cyberpunk)
+   Night city: purple and blue light from both sides, neon "pillars", wet asphalt.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-neon .vn-bg-layer {
@@ -176,9 +176,9 @@
     100% { opacity: 1; }
 }
 
-/* Вертикальные неоновые полосы, медленно плывущие вбок. Полосы нарисованы на ::before шире слоя на период узора (476px)
-   и сдвигаются на ровно этот период: сдвиг идёт на compositor, а не перерисовывает размытый полноэкранный слой.
-   Варианты «Клуб» и «Мокрые улицы» используют rays по-своему, полос у них нет. */
+/* Vertical neon stripes slowly drifting sideways. The stripes are drawn on ::before wider than the layer by the pattern period (476px)
+   and shifted by exactly that period: the shift runs on the compositor instead of repainting the blurred fullscreen layer.
+   The "Club" and "Wet streets" variants use rays their own way and have no stripes. */
 .vn-vfx-neon .vn-fx-rays {
     opacity: 0.6;
     -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 55%, transparent 100%);
@@ -229,7 +229,7 @@
     background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0 1px, transparent 1px 3px);
 }
 
-/* Мягкое дыхание свечения вывески */
+/* Soft breathing of the sign glow */
 .vn-vfx-neon .vn-fx-flash {
     background: radial-gradient(ellipse at 82% 18%, rgba(255, 40, 200, 0.22) 0%, transparent 42%);
     animation: vnNeonSign 5s ease-in-out infinite alternate;
@@ -249,7 +249,7 @@
     );
 }
 
-/* Свет улицы, отражённый от мокрого асфальта */
+/* Street light reflected from wet asphalt */
 .vn-vfx-neon .vn-ground-fog {
     background: linear-gradient(
         to top,
@@ -259,7 +259,7 @@
     );
 }
 
-/* Контровой свет: пурпурный слева, голубой справа */
+/* Rim light: purple on the left, blue on the right */
 .vn-vfx-neon .vn-character.active .vn-character-img {
     filter: saturate(1.15) contrast(1.05)
         drop-shadow(-6px 0 12px rgba(255, 40, 200, 0.55))
@@ -293,7 +293,7 @@
     background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.32) 0 1px, transparent 1px 3px);
 }
 
-/* Полоса помех, медленно ползущая сверху вниз */
+/* Interference band slowly crawling from top to bottom */
 .vn-vfx-vhs .vn-fx-scan > .vn-fx-before {
     display: block;
     position: absolute;
@@ -314,7 +314,7 @@
     opacity: 1;
 }
 
-/* Экранная надпись магнитофона; \FE0E не даёт ▶ превратиться в цветной эмодзи */
+/* On-screen tape recorder label; \FE0E keeps ▶ from turning into a color emoji */
 .vn-vfx-vhs .vn-fx-edges > .vn-fx-after {
     display: block; --vn-fx-text: '\25B6\FE0E  PLAY';
     position: absolute;
@@ -347,10 +347,10 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   OLD TV (Старый телевизор)
-   Выпуклый кинескоп. Изгиб фона, чёрные углы и расхождение лучей рисует шейдер (.vn-crt-pixi), а строки развёртки,
-   маска люминофора, виньетка и блик на стекле — слои сцены. Экран слегка мерцает, по нему ползёт тёмная полоса
-   (наводка от сети). Параллакс на этом эффекте отключён: экран неподвижен.
+   OLD TV
+   Convex picture tube. Background bend, black corners and beam divergence are drawn by a shader (.vn-crt-pixi), while scanlines,
+   phosphor mask, vignette and glass glare are scene layers. The screen flickers slightly, a dark band crawls across it
+   (mains pickup). Parallax is disabled on this effect: the screen is still.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-old_tv .vn-fx-tint {
@@ -358,7 +358,7 @@
     background: radial-gradient(ellipse at 50% 50%, rgba(190, 215, 255, 0.1) 0%, rgba(25, 35, 70, 0.3) 100%);
 }
 
-/* Строки развёртки и вертикальные полосы люминофора: слой умножается на картинку */
+/* Scanlines and vertical phosphor stripes: the layer is multiplied with the picture */
 .vn-vfx-old_tv .vn-fx-scan {
     opacity: 0.85;
     overflow: hidden;
@@ -384,7 +384,7 @@
     to   { transform: translateY(460%); }
 }
 
-/* Блики на выпуклом стекле */
+/* Glare on the convex glass */
 .vn-vfx-old_tv .vn-fx-edges {
     opacity: 1;
     background:
@@ -392,7 +392,7 @@
         radial-gradient(ellipse 18% 10% at 80% 84%, rgba(255, 255, 255, 0.05), transparent 100%);
 }
 
-/* Мерцание яркости: чёрная вуаль с редкими провалами */
+/* Brightness flicker: a black veil with rare dips */
 .vn-vfx-old_tv .vn-fx-flash {
     background: #000;
     animation: vnTvFlicker 6.7s steps(1, end) infinite;
@@ -416,8 +416,8 @@
 
 .vn-vfx-old_tv .vn-fx-grain { opacity: 0.07; }
 
-/* Корпус (настройка «Корпус телевизора»): рисуется поверх слоёв экрана, но под персонажами, они стоят перед телевизором.
-   Мерцание тогда не должно затрагивать сам корпус. */
+/* Cabinet ("TV cabinet" setting): drawn above the screen layers but below the characters, which stand in front of the TV.
+   The flicker must then not affect the cabinet itself. */
 .vn-tv-frame {
     position: absolute;
     inset: 0;
@@ -435,9 +435,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   PEEPHOLE (Дверной глазок)
-   Линзу «рыбий глаз», латунное кольцо и дверь рисует шейдер (.vn-peephole-pixi). Слои сцены лишь добавляют холод,
-   тёмный край и зерно; без WebGL остаётся фон с виньеткой. Параллакс на этом эффекте отключён.
+   PEEPHOLE
+   The fisheye lens, brass ring and door are drawn by a shader (.vn-peephole-pixi). Scene layers only add cold tint,
+   a dark edge and grain; without WebGL the background with a vignette remains. Parallax is disabled on this effect.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-peephole .vn-fx-tint {
@@ -453,9 +453,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   OLD FILM (Старая плёнка)
-   Сепия, зерно, царапины, пыль и тёмные края кадра; тон слегка мерцает, как у проектора.
-   Помехи собраны из блоков с одним ритмом, но разной раскладкой, поэтому цикл длинный и не читается как повтор.
+   OLD FILM
+   Sepia, grain, scratches, dust and dark frame edges; the tone flickers slightly, like a projector.
+   The interference is assembled from blocks with one rhythm but different layouts, so the cycle is long and does not read as a repeat.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-old_film .vn-bg-layer {
@@ -519,7 +519,7 @@
     96.77% { opacity: 1; }
 }
 
-/* Царапины: пачка вертикальных штрихов, которая то появляется, то перескакивает в другое место */
+/* Scratches: a bunch of vertical strokes that alternately appears and jumps to another place */
 .vn-vfx-old_film .vn-fx-scan {
     opacity: 1;
     overflow: hidden;
@@ -599,7 +599,7 @@
     97.75% { translate: -7vw 0; opacity: 0; }
 }
 
-/* Пыль и волоски: тёмные и светлые крапинки прыгают по кадру */
+/* Dust and hairs: dark and light specks jumping around the frame */
 .vn-vfx-old_film .vn-fx-edges {
     opacity: 1;
     overflow: hidden;
@@ -727,12 +727,12 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   ВАРИАНТЫ ЭФФЕКТОВ (VISUAL_VARIANTS): поверх базовых правил выше, на классах .vn-vfx-<тип>-<вариант>
+   EFFECT VARIANTS (VISUAL_VARIANTS): on top of the base rules above, on .vn-vfx-<type>-<variant> classes
    ══════════════════════════════════════════════════════════ */
 
 
-/* ── NOIR · Дымный (.vn-vfx-noir-smoke) ──
-   Два слоя дыма с разной скоростью и масштабом плывут вверх и вбок, плотнее у низа кадра. */
+/* ── NOIR · Smoky (.vn-vfx-noir-smoke) ──
+   Two smoke layers with different speed and scale drift up and sideways, denser at the bottom of the frame. */
 
 .vn-vfx-noir-smoke .vn-fx-rays {
     opacity: 0.3;
@@ -772,8 +772,8 @@
 .vn-vfx-noir-smoke .vn-fx-grain { opacity: 0.2; }
 
 
-/* ── MEMORY · Тяжёлое воспоминание (.vn-vfx-memory-heavy) ──
-   Холодное чёрно-белое: потемневший кадр, глухая тёмная виньетка, которая дважды пульсирует, как сердце. */
+/* ── MEMORY · Heavy memory (.vn-vfx-memory-heavy) ──
+   Cold black-and-white: a darkened frame, a dull dark vignette that pulses twice, like a heart. */
 
 .vn-vfx-memory-heavy .vn-bg-layer {
     --vn-bg-color-grade: grayscale(1) contrast(1.18) brightness(0.72);
@@ -829,8 +829,8 @@
 .vn-vfx-memory-heavy .vn-fx-grain { opacity: 0.18; }
 
 
-/* ── MEMORY · Выцветший кадр (.vn-vfx-memory-faded) ──
-   Цвета остались, но выгорели: бледная, пересвеченная картинка под светлой дымкой. */
+/* ── MEMORY · Faded frame (.vn-vfx-memory-faded) ──
+   The colors remain but have burnt out: a pale, overexposed picture under a light haze. */
 
 .vn-vfx-memory-faded .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.5) contrast(0.78) brightness(1.18) sepia(0.12);
@@ -875,8 +875,8 @@
 .vn-vfx-memory-faded .vn-fx-grain { opacity: 0.1; }
 
 
-/* ── NEON · Клуб (.vn-vfx-neon-club) ──
-   Красно-розовый свет, мягкий «бит» всей картинки и два пучка прожекторов, качающихся навстречу друг другу. */
+/* ── NEON · Club (.vn-vfx-neon-club) ──
+   Red-pink light, a soft "beat" of the whole picture and two bundles of spotlights swinging toward each other. */
 
 .vn-vfx-neon-club .vn-bg-layer {
     --vn-bg-color-grade: saturate(1.5) contrast(1.2) brightness(0.62) hue-rotate(-28deg);
@@ -945,8 +945,8 @@
 }
 
 
-/* ── NEON · Мокрые улицы (.vn-vfx-neon-wet) ──
-   Сине-зелёный город: вертикальные отражения вывесок в мокром асфальте. Дождь — частицы, здесь его нет. */
+/* ── NEON · Wet streets (.vn-vfx-neon-wet) ──
+   Blue-green city: vertical reflections of signs in wet asphalt. Rain is particles, none here. */
 
 .vn-vfx-neon-wet .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.8) contrast(1.15) brightness(0.72) hue-rotate(-22deg);
@@ -994,9 +994,9 @@
 }
 
 
-/* ── VHS · Ночная съёмка (.vn-vfx-vhs-night) ──
-   Камера с ночным режимом: зелёный монохром, шум, круглый видоискатель и надпись REC.
-   Разнесения каналов нет — фон красится обычным фильтром. */
+/* ── VHS · Night shot (.vn-vfx-vhs-night) ──
+   A camera with night mode: green monochrome, noise, a round viewfinder and a REC label.
+   No channel separation — the background is tinted by a regular filter. */
 
 .vn-vfx-vhs-night .vn-fx-tint {
     background: rgba(30, 255, 80, 0.1);
@@ -1006,7 +1006,7 @@
     opacity: 0.55;
 }
 
-/* Рамка видоискателя: слой сжат до рамки, поэтому уголки стоят в краях слоя (0% и 100% совмещают торцы линий точно) */
+/* Viewfinder frame: the layer is shrunk to the frame, so the corner marks sit at the layer edges (0% and 100% align the line ends exactly) */
 .vn-vfx-vhs-night .vn-fx-rays {
     top: 7%;
     bottom: 7%;
@@ -1024,7 +1024,7 @@
         linear-gradient(#8dff9c, #8dff9c) 100% 100% / 2px 46px no-repeat;
 }
 
-/* Надписи стоят на равных отступах от углов рамки: REC слева, NIGHT SHOT справа, один кегль */
+/* Labels sit at equal offsets from the frame corners: REC on the left, NIGHT SHOT on the right, same font size */
 .vn-vfx-vhs-night .vn-fx-edges > .vn-fx-after {
     display: block; --vn-fx-text: '\25CF  REC';
     top: calc(7% + 16px);
@@ -1045,7 +1045,7 @@
     text-shadow: 0 0 6px rgba(120, 255, 140, 0.6);
 }
 
-/* Интерфейс камеры выключен в настройках эффекта: остаются только цвет, шум и виньетка */
+/* Camera UI is turned off in the effect settings: only color, noise and vignette remain */
 .vn-vfx-vhs-hide-ui.vn-vfx-vhs .vn-fx-edges > .vn-fx-after,
 .vn-vfx-vhs-hide-ui.vn-vfx-vhs-night .vn-fx-edges > .vn-fx-before {
     display: none;
@@ -1082,16 +1082,16 @@
 }
 
 
-/* ── VHS · Зажёванная плёнка (.vn-vfx-vhs-chewed) ──
-   Сбои идут часто и сильно (VisualFXSystem включает для этого варианта «интенсивный» глитч), каналы расходятся
-   шире, полоса помех толще и быстрее, внизу трек-шум, поверх кадра рвутся белые полосы. */
+/* ── VHS · Chewed tape (.vn-vfx-vhs-chewed) ──
+   Glitches are frequent and strong (VisualFXSystem enables an "intense" glitch for this variant), channels drift apart
+   wider, the interference band is thicker and faster, track noise at the bottom, white bands tear across the frame. */
 
 .vn-vfx-vhs-chewed .vn-fx-scan > .vn-fx-before {
     height: 26%;
     animation-duration: 3.4s;
 }
 
-/* Рвущаяся белая полоса: прыгает по кадру ступеньками (слой rays смешивается через screen, scan — через multiply) */
+/* Tearing white band: jumps across the frame in steps (the rays layer blends via screen, scan via multiply) */
 .vn-vfx-vhs-chewed .vn-fx-rays {
     opacity: 1;
 }
@@ -1121,7 +1121,7 @@
     100% { top: 42%; opacity: 0; }
 }
 
-/* Трек-шум внизу кадра */
+/* Track noise at the bottom of the frame */
 .vn-vfx-vhs-chewed .vn-fx-edges > .vn-fx-before {
     display: block;
     position: absolute;
@@ -1163,8 +1163,8 @@
 }
 
 
-/* ── OLD FILM · Немое кино (.vn-vfx-old_film-silent) ──
-   Чёрно-белый кадр, сильнее мерцание и царапины, глухая виньетка. */
+/* ── OLD FILM · Silent film (.vn-vfx-old_film-silent) ──
+   Black-and-white frame, stronger flicker and scratches, a dull vignette. */
 
 .vn-vfx-old_film-silent .vn-bg-layer {
     --vn-bg-color-grade: grayscale(1) contrast(1.15) brightness(0.95);
@@ -1210,8 +1210,8 @@
 .vn-vfx-old_film-silent .vn-fx-grain { opacity: 0.46; }
 
 
-/* ── OLD FILM · Повреждённая (.vn-vfx-old_film-damaged) ──
-   Потемневшая, ломкая плёнка: прожжённые пятна, густые царапины и крапины, тяжёлая виньетка. */
+/* ── OLD FILM · Damaged (.vn-vfx-old_film-damaged) ──
+   Darkened, brittle film: burnt spots, dense scratches and specks, a heavy vignette. */
 
 .vn-vfx-old_film-damaged .vn-bg-layer {
     --vn-bg-color-grade: sepia(0.9) saturate(0.85) contrast(1.15) brightness(0.88);
@@ -1246,9 +1246,9 @@
 .vn-vfx-old_film-damaged .vn-fx-grain { opacity: 0.5; }
 
 
-/* ── OLD TV · Чёрно-белый (.vn-vfx-old_tv-mono) ──
-   Ламповый телевизор: шейдер обесцвечивает и размягчает фон, стекло выпуклее. Маски люминофора нет, остаются
-   только строки; портреты тоже серые, как и сам кадр. */
+/* ── OLD TV · Black and white (.vn-vfx-old_tv-mono) ──
+   Tube TV: the shader desaturates and softens the background, the glass is more convex. No phosphor mask, only
+   scanlines remain; portraits are gray too, like the frame itself. */
 
 .vn-vfx-old_tv-mono .vn-fx-tint {
     background: radial-gradient(ellipse at 50% 50%, rgba(215, 230, 255, 0.12) 0%, rgba(20, 28, 50, 0.32) 100%);
@@ -1284,9 +1284,9 @@
 }
 
 
-/* ── OLD TV · Плохой приём (.vn-vfx-old_tv-weak) ──
-   Шейдер дёргает строки и рвёт горизонтальную полосу, добавляя шум. Поверх лежит «снег» (плитка помех, прыгающая
-   ступеньками), полоса наводки идёт чаще и шире. */
+/* ── OLD TV · Bad reception (.vn-vfx-old_tv-weak) ──
+   The shader jerks the lines and tears a horizontal band, adding noise. On top lies "snow" (an interference tile jumping
+   in steps), the pickup band goes more often and wider. */
 
 .vn-vfx-old_tv-weak .vn-fx-scan > .vn-fx-before {
     height: 30%;
@@ -1298,7 +1298,7 @@
     overflow: hidden;
 }
 
-/* Псевдоэлемент шире слоя на период плитки, чтобы сдвиг не открывал край */
+/* Pseudo-element wider than the layer by the tile period, so the shift does not reveal the edge */
 .vn-vfx-old_tv-weak .vn-fx-rays > .vn-fx-before {
     display: block;
     position: absolute;

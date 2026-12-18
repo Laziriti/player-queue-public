@@ -1,12 +1,12 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-SPECIAL — Особые и уникальные эффекты атмосферы
-   Группа: carnival, drunk, ghosts, hologram, kaleidoscope, cubes
+   VN-FX-SPECIAL — Special and unique atmosphere effects
+   Group: carnival, drunk, ghosts, hologram, kaleidoscope, cubes
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   CARNIVAL (Праздник / Карнавал)
-   Гирлянда и цветные отблески на заднем плане.
+   CARNIVAL (Festival / Carnival)
+   String lights and colored glints in the background.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-carnival .vn-fx-tint {
@@ -92,13 +92,13 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   GHOSTS (Призраки)
-   Кладбищенская атмосфера: холодный лунный свет,
-   густой синий туман, медленно дрейфующие формы.
-   Не космик — кладбище.
+   GHOSTS (Ghosts)
+   Graveyard atmosphere: cold moonlight,
+   thick blue fog, slowly drifting shapes.
+   Not cosmic — a graveyard.
    ══════════════════════════════════════════════════════════ */
 
-/* Фон: сильно десатурирован, холодный, медленное дыхание */
+/* Background: heavily desaturated, cold, slow breathing */
 .vn-vfx-ghosts .vn-bg-layer {
     animation: vnGhostsBgBreath 14s ease-in-out infinite;
 }
@@ -108,7 +108,7 @@
     50%      { filter: saturate(0.18) brightness(0.55) contrast(1.15) hue-rotate(-10deg); }
 }
 
-/* Холодный синеватый тинт (overlay blend от base CSS) */
+/* Cold bluish tint (overlay blend from base CSS) */
 .vn-vfx-ghosts .vn-fx-tint {
     opacity: 1;
     background: radial-gradient(
@@ -126,7 +126,7 @@
     70%      { opacity: 0.80; }
 }
 
-/* Лунный свет с правого верхнего угла (screen blend от base CSS) */
+/* Moonlight from the top right corner (screen blend from base CSS) */
 .vn-vfx-ghosts .vn-fx-rays {
     opacity: 0.70;
     background:
@@ -142,7 +142,7 @@
     70%      { opacity: 0.55; }
 }
 
-/* Тёмные холодные углы */
+/* Dark cold corners */
 .vn-vfx-ghosts .vn-fx-edges {
     opacity: 1;
     background:
@@ -152,7 +152,7 @@
         linear-gradient(to top,    rgba(2,   6, 25, 0.50) 0%, transparent 18%);
 }
 
-/* Глубокое холодное виньетирование */
+/* Deep cold vignetting */
 .vn-vfx-ghosts .vn-vignette {
     background: radial-gradient(
         ellipse at center,
@@ -162,7 +162,7 @@
     );
 }
 
-/* Густой сине-серый туман у земли */
+/* Thick blue-gray fog near the ground */
 .vn-vfx-ghosts .vn-ground-fog {
     background: linear-gradient(
         to top,
@@ -181,7 +181,7 @@
     100% { opacity: 0.90; transform: scaleY(1.22) scaleX(1.04); }
 }
 
-/* Холодный рассеянный лунный ambient */
+/* Cold diffuse moonlit ambient */
 .vn-vfx-ghosts .vn-ambient-light {
     opacity: 0.18 !important;
     background:
@@ -196,7 +196,7 @@
     100% { opacity: 0.22; }
 }
 
-/* Призрачное присутствие — мягкое холодное свечение в случайной точке */
+/* Ghostly presence — a soft cold glow at a random point */
 .vn-vfx-ghosts .vn-fx-flash.vn-ghost-presence {
     background: radial-gradient(
         circle at var(--ghost-x, 50%) var(--ghost-y, 50%),
@@ -215,7 +215,7 @@
     100% { opacity: 0; }
 }
 
-/* Персонажи: холодные, десатурированные */
+/* Characters: cold, desaturated */
 .vn-vfx-ghosts .vn-character-img {
     filter: saturate(0.28) brightness(0.82) contrast(1.05);
     transition: filter 0.5s ease;
@@ -245,11 +245,11 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   HOLOGRAM (Голограмма)
-   Вся сцена — проекция: циановый дуотон фона, строчная развёртка
-   с бегущим лучом, сетка-пол, конус света проектора, редкие сбои
-   (JS добавляет .vn-glitch-active — см. visual-fx.js).
-   мерцание сделано отдельным слоем .vn-fx-flash.
+   HOLOGRAM (Hologram)
+   The whole scene is a projection: cyan duotone background, scanline sweep
+   with a running beam, floor grid, projector light cone, rare glitches
+   (JS adds .vn-glitch-active — see visual-fx.js).
+   the flicker is done by a separate .vn-fx-flash layer.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-hologram .vn-bg-layer {
@@ -272,7 +272,7 @@
     100% { opacity: 1.00; }
 }
 
-/* Конус света от проектора снизу */
+/* Light cone from the projector below */
 .vn-vfx-hologram .vn-fx-rays {
     opacity: 0.55;
     background:
@@ -288,7 +288,7 @@
     50%      { opacity: 0.66; }
 }
 
-/* Циановая кайма по бокам + сетка-пол, уходящая в перспективу */
+/* Cyan edging on the sides + floor grid receding into perspective */
 .vn-vfx-hologram .vn-fx-edges {
     opacity: 1;
     overflow: hidden;
@@ -319,7 +319,7 @@
     to   { background-position: 0 0, 0 48px; }
 }
 
-/* Строчная развёртка + бегущий по экрану яркий луч */
+/* Scanline sweep + a bright beam running across the screen */
 .vn-vfx-hologram .vn-fx-scan {
     opacity: 0.6;
     overflow: hidden;
@@ -351,7 +351,7 @@
     to   { transform: translateY(520%); }
 }
 
-/* Мерцание проекции — редкие короткие вспышки всего кадра */
+/* Projection flicker — rare short flashes of the whole frame */
 .vn-vfx-hologram .vn-fx-flash {
     background: rgba(90, 235, 255, 0.12);
     animation: vnHoloFlicker 9s linear infinite;
@@ -393,7 +393,7 @@
     );
 }
 
-/* Персонажи: циановое свечение у активного говорящего (расфокус неактивных не трогаем) */
+/* Characters: cyan glow on the active speaker (inactive defocus is left alone) */
 .vn-vfx-hologram .vn-character.active .vn-character-img {
     filter: brightness(1.05) saturate(1.1)
         drop-shadow(0 0 18px rgba(60, 220, 255, 0.50))
@@ -435,21 +435,21 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   DRUNK (Опьянение)
-   Мы смотрим на сцену пьяными глазами: кадр плывёт, кренится и двоится. Степень — переменные на оверлее
-   (база «Пьяный», варианты tipsy / wasted). Анимируются только свойства translate / rotate / scale и opacity:
-   transform занят параллаксом, поэтому «расфокус» — это не анимация
-   фильтра, а полупрозрачные копии фона (как у VHS): одна смещается, вторая заранее размыта и то проступает, то гаснет.
-   Длительности простые числа секунд и не кратны друг другу, чтобы качание не складывалось в заметный ритм.
-   Копии бывают только у картинки: у видеофона остаются качание и колонки.
+   DRUNK (Drunkenness)
+   We watch the scene through drunken eyes: the frame sways, tilts and doubles. The degree is variables on the overlay
+   (base "Drunk", variants tipsy / wasted). Only translate / rotate / scale and opacity are animated:
+   transform is taken by parallax, so the "defocus" is not a filter
+   animation but semi-transparent copies of the background (as in VHS): one is offset, the other is pre-blurred and alternately shows and fades.
+   Durations are prime numbers of seconds and not multiples of each other, so the swaying does not add up to a noticeable rhythm.
+   Copies exist only for an image: a video background keeps the swaying and the columns.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-drunk {
-    --dr-x: 11px;       /* размах качания, px */
+    --dr-x: 11px;       /* sway amplitude, px */
     --dr-y: 7px;
-    --dr-rot: 0.7deg;   /* крен кадра */
-    --dr-base: 0.035;   /* запас масштаба, чтобы края слоя не показывались при качании и крене */
-    --dr-zoom: 0.02;    /* «дыхание» масштаба */
+    --dr-rot: 0.7deg;   /* frame tilt */
+    --dr-base: 0.035;   /* scale margin so the layer edges do not show during sway and tilt */
+    --dr-zoom: 0.02;    /* scale "breathing" */
 }
 
 .vn-vfx-drunk-tipsy {
@@ -486,7 +486,7 @@
     50%      { scale: calc(1 + var(--dr-base) + var(--dr-zoom)); }
 }
 
-/* Колонки с персонажами плывут за кадром с небольшим запозданием: вся картина качается, а не только фон */
+/* The columns with characters drift behind the frame with a slight lag: the whole picture sways, not only the background */
 .vn-vfx-drunk .vn-side {
     animation: vnDrunkSide 9.3s ease-in-out 0.15s infinite;
 }
@@ -538,7 +538,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   FILM GRAIN overrides — особая группа
+   FILM GRAIN overrides — special group
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-ghosts   .vn-fx-grain { opacity: 0.14; }
@@ -546,13 +546,13 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   ВАРИАНТЫ ЭФФЕКТОВ (VISUAL_VARIANTS): поверх базовых правил выше, на классах .vn-vfx-<тип>-<вариант>
+   EFFECT VARIANTS (VISUAL_VARIANTS): on top of the base rules above, on .vn-vfx-<type>-<variant> classes
    ══════════════════════════════════════════════════════════ */
 
 
-/* ── GHOSTS · Гаснущие огни (.vn-vfx-ghosts-lights) ──
-   По полу катится низкий туман, а вдоль стен горят три пары огоньков: каждая пара по очереди дрожит,
-   гаснет и разгорается снова (период у пар разный, поэтому в кадре всегда что-то погасло). */
+/* ── GHOSTS · Dying lights (.vn-vfx-ghosts-lights) ──
+   A low fog rolls along the floor, and three pairs of little lights burn along the walls: each pair in turn trembles,
+   goes out and flares up again (the pairs have different periods, so something in the frame is always out). */
 
 .vn-vfx-ghosts-lights .vn-fx-rays,
 .vn-vfx-ghosts-lights .vn-fx-edges {
@@ -613,7 +613,7 @@
     100%      { opacity: 1; }
 }
 
-/* Туман по полу: плитка тумана плывёт вбок, маской обрезана до нижней половины кадра */
+/* Fog along the floor: the fog tile drifts sideways, masked to the bottom half of the frame */
 .vn-vfx-ghosts-lights .vn-fx-edges > .vn-fx-after {
     display: block;
     position: absolute;
@@ -636,9 +636,9 @@
 }
 
 
-/* ── GHOSTS · Шёпот теней (.vn-vfx-ghosts-shadows) ──
-   По краям кадра шевелится чёрная пелена: клубы тьмы ползут вверх вдоль стен и то набегают на кадр,
-   то отступают. Лунный свет из базового вида остаётся. */
+/* ── GHOSTS · Whisper of shadows (.vn-vfx-ghosts-shadows) ──
+   A black veil stirs at the frame edges: clouds of darkness crawl up along the walls and now rush over the frame,
+   now retreat. The moonlight from the base look remains. */
 
 .vn-vfx-ghosts-shadows .vn-fx-edges {
     opacity: 1;
@@ -681,7 +681,7 @@
     animation: vnShadowCreep 29s linear infinite, vnShadowBreathe 9s ease-in-out -3s infinite alternate;
 }
 
-/* Второй, более медленный ярус — мельче и тоньше, на слое лунного света (rays) */
+/* A second, slower tier — smaller and thinner, on the moonlight layer (rays) */
 .vn-vfx-ghosts-shadows .vn-fx-rays > .vn-fx-before,
 .vn-vfx-ghosts-shadows .vn-fx-rays > .vn-fx-after {
     width: 30%;
@@ -711,7 +711,7 @@
     100% { scale: 1.22 1; }
 }
 
-/* Кадр светлее, чем у базового вида, иначе чёрные клубы по краям тонут в и без того тёмной сцене */
+/* The frame is lighter than in the base look, otherwise the black clouds at the edges sink into an already dark scene */
 .vn-vfx-ghosts-shadows .vn-bg-layer {
     animation-name: vnGhostsShadowsBg;
 }

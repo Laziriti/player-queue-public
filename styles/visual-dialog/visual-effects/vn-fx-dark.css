@@ -1,11 +1,11 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-DARK — Тёмные и мрачные эффекты атмосферы
-   Группа: eldritch, dark, corruption, abyss, shadow_intrigue
+   VN-FX-DARK — Dark and gloomy atmosphere effects
+   Group: eldritch, dark, corruption, abyss, shadow_intrigue
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   ELDRITCH (Ктулху / Элдритч)
+   ELDRITCH (Cthulhu / Eldritch)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-eldritch .vn-fx-tint {
@@ -27,8 +27,8 @@
     60%      { opacity: 0.85; }
 }
 
-/* Тон фона плывёт плавно. filter с url() сам не интерполируется (кадры переключались бы скачком),
-   поэтому анимируются три зарегистрированных свойства, а filter собран из них и неподвижен */
+/* The background tone drifts smoothly. A filter with url() does not interpolate by itself (frames would switch abruptly),
+   so three registered properties are animated, while the filter is built from them and stays still */
 @property --eld-sat { syntax: '<number>'; inherits: false; initial-value: 0.5; }
 @property --eld-hue { syntax: '<angle>';  inherits: false; initial-value: 0deg; }
 @property --eld-br  { syntax: '<number>'; inherits: false; initial-value: 1; }
@@ -61,7 +61,7 @@
     50%      { transform: scale(1.12); opacity: 1; }
 }
 
-/* Строчки ползут вниз: рисуются на ::before выше слоя на 200px (50 периодов по 4px) и сдвигаются ровно на них — на compositor */
+/* Scanlines crawl down: drawn on ::before 200px above the layer (50 periods of 4px) and shifted by exactly that — on the compositor */
 .vn-vfx-eldritch .vn-fx-scan {
     opacity: 0.15;
     overflow: hidden;
@@ -135,7 +135,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   DARK (Тёмный ритуал)
+   DARK (Dark ritual)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-dark .vn-fx-tint {
@@ -212,7 +212,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   CORRUPTION (Порча / Глитч)
+   CORRUPTION (Corruption / Glitch)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-corruption .vn-fx-tint {
@@ -244,7 +244,7 @@
     75%      { filter: saturate(0.35) contrast(1.25) brightness(0.68) hue-rotate(15deg); }
 }
 
-/* Глитч-полосы */
+/* Glitch bands */
 .vn-vfx-corruption .vn-fx-scan {
     opacity: 0.2;
     background:
@@ -257,7 +257,7 @@
             );
 }
 
-/* Сильный глитч */
+/* Strong glitch */
 .vn-vfx-corruption.vn-glitch-active {
     animation: vnCorruptionGlitch 0.1s steps(2) infinite;
 }
@@ -281,10 +281,10 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   ABYSS — Бездна (v2)
+   ABYSS — The Abyss (v2)
 
-   Фикс: биолюминесценция рандомная через CSS vars.
-   Давление — только виньетка. Всё плавно.
+   Fix: bioluminescence is random via CSS vars.
+   Pressure is the vignette only. Everything is smooth.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-abyss .vn-fx-tint {
@@ -307,10 +307,10 @@
 
 .vn-vfx-abyss .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.15) brightness(0.35) contrast(1.2) hue-rotate(10deg);
-    /* Без scale-анимации — стабильный */
+    /* No scale animation — stable */
 }
 
-/* ── Экстремальная виньетка ── */
+/* ── Extreme vignette ── */
 .vn-vfx-abyss .vn-vignette {
     background: radial-gradient(
             ellipse at center,
@@ -325,7 +325,7 @@
     opacity 2s ease;
 }
 
-/* ── Биолюминесценция — позиция через CSS vars ── */
+/* ── Bioluminescence — position via CSS vars ── */
 .vn-vfx-abyss .vn-fx-rays {
     opacity: 0;
     background:
@@ -348,7 +348,7 @@
     88%           { opacity: 0; }
 }
 
-/* ── Давление — тёмные массы ── */
+/* ── Pressure — dark masses ── */
 .vn-vfx-abyss .vn-fx-edges {
     opacity: 0.85;
     background:
@@ -365,7 +365,7 @@
     100% { opacity: 0.9; transform: scale(1.03); }
 }
 
-/* ── Волна давления — только виньетка сжимается ── */
+/* ── Pressure wave — only the vignette contracts ── */
 .vn-pressure-wave .vn-vignette {
     transform: scale(0.94) !important;
     transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -377,7 +377,7 @@
     transition: all 1s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-/* Снятие — медленнее */
+/* Release — slower */
 .vn-vfx-abyss .vn-vignette {
     transition: transform 2.5s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
@@ -386,7 +386,7 @@
     transition: transform 2.5s ease, opacity 2.5s ease;
 }
 
-/* ── Биолюминесцентная вспышка (JS добавляет класс) ── */
+/* ── Bioluminescent flash (JS adds the class) ── */
 .vn-fx-flash.vn-biolum-flash {
     background: radial-gradient(
             circle at var(--biolum-x, 30%) var(--biolum-y, 60%),
@@ -408,7 +408,7 @@
     100% { opacity: 0; }
 }
 
-/* ── Глубинный туман ── */
+/* ── Deep fog ── */
 .vn-vfx-abyss .vn-ground-fog {
     background: linear-gradient(
             to top,
@@ -419,7 +419,7 @@
     );
 }
 
-/* ── Scan — лёгкая текстура глубины ── */
+/* ── Scan — light depth texture ── */
 .vn-vfx-abyss .vn-fx-scan {
     opacity: 0.04;
     background: repeating-linear-gradient(
@@ -466,13 +466,13 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   SHADOW INTRIGUE — Тени и интриги
+   SHADOW INTRIGUE — Shadows and intrigue
 
-   Тёмная комната, свет единственной свечи снизу.
-   Заговорщики, воры, плуты. Тяжёлые тени, пыль в воздухе.
+   A dark room, the light of a single candle from below.
+   Conspirators, thieves, rogues. Heavy shadows, dust in the air.
    ══════════════════════════════════════════════════════════ */
 
-/* ── Тинт: холодный синеватый мрак + тёплый огонёк снизу ── */
+/* ── Tint: cold bluish gloom + a warm little flame from below ── */
 .vn-vfx-shadow_intrigue .vn-fx-tint {
     opacity: 1;
     background:
@@ -497,7 +497,7 @@
     65%      { opacity: 0.9; }
 }
 
-/* ── Лучи: тени, ползущие со сторон ── */
+/* ── Rays: shadows creeping in from the sides ── */
 .vn-vfx-shadow_intrigue .vn-fx-rays {
     opacity: 0.6;
     background:
@@ -519,7 +519,7 @@
     100% { opacity: 0.55; transform: scaleX(1); }
 }
 
-/* ── Края: тяжёлая виньетка, углы почти чёрные ── */
+/* ── Edges: heavy vignette, corners almost black ── */
 .vn-vfx-shadow_intrigue .vn-fx-edges {
     opacity: 1;
     background: radial-gradient(
@@ -538,7 +538,7 @@
     100% { opacity: 0.95; }
 }
 
-/* ── Фон: приглушён, чуть холоднее ── */
+/* ── Background: muted, slightly colder ── */
 .vn-vfx-shadow_intrigue .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.55) brightness(0.65) contrast(1.1);
     animation: vnIntrigueBgBreath 30s ease-in-out infinite !important;
@@ -549,7 +549,7 @@
     50%      { filter: saturate(0.5) brightness(0.6) contrast(1.12); }
 }
 
-/* ── Туман: тонкий слой у пола ── */
+/* ── Fog: a thin layer at the floor ── */
 .vn-vfx-shadow_intrigue .vn-ground-fog {
     background: linear-gradient(
         to top,
@@ -566,7 +566,7 @@
     100% { opacity: 1; transform: scaleY(1.15); }
 }
 
-/* ── Виньетка: синевато-чёрная ── */
+/* ── Vignette: bluish black ── */
 .vn-vfx-shadow_intrigue .vn-vignette {
     background: radial-gradient(
         ellipse at center,
@@ -576,7 +576,7 @@
     );
 }
 
-/* ── Амбиент: мерцающий свет свечи снизу ── */
+/* ── Ambient: flickering candle light from below ── */
 .vn-vfx-shadow_intrigue .vn-ambient-light {
     opacity: 0.22 !important;
     background:
@@ -596,7 +596,7 @@
     100% { opacity: 0.18; }
 }
 
-/* ── Активный персонаж: подсвечен снизу, как от свечи ── */
+/* ── Active character: lit from below, as by a candle ── */
 .vn-vfx-shadow_intrigue .vn-character.active .vn-character-img {
     filter: brightness(0.88) contrast(1.12) saturate(0.7)
         drop-shadow(0 12px 28px rgba(200, 120, 30, 0.28))
@@ -623,7 +623,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   FILM GRAIN overrides — тёмная группа
+   FILM GRAIN overrides — dark group
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-dark         .vn-fx-grain,
@@ -636,9 +636,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   DARK SORCERY (Тёмное колдовство)
-   Некротический туман, чёрное пламя и ритуальный круг на полу.
-   Туман и пламя — маски на плитках из vn-fx-base.css, круг — SVG-плитки, которые вращает scale/rotate слоя.
+   DARK SORCERY (Dark sorcery)
+   Necrotic fog, black flame and a ritual circle on the floor.
+   The fog and flame are masks on tiles from vn-fx-base.css, the circle is SVG tiles rotated by the layer's scale/rotate.
    ══════════════════════════════════════════════════════════ */
 
 #vn-scene-overlay {
@@ -667,7 +667,7 @@
     background: radial-gradient(ellipse at center, transparent 28%, rgba(2, 20, 8, 0.55) 68%, rgba(0, 6, 2, 0.92) 100%);
 }
 
-/* Светлая зеленоватая дымка (screen) */
+/* Light greenish haze (screen) */
 .vn-vfx-dark_sorcery .vn-fx-rays {
     opacity: 1;
     overflow: hidden;
@@ -700,7 +700,7 @@
     animation: vnFogSlide1536 110s linear infinite reverse;
 }
 
-/* Чёрно-зелёная мгла поверх (обычное смешивание) гуще у низа */
+/* Black-green gloom on top (normal blending), denser at the bottom */
 .vn-vfx-dark_sorcery .vn-fx-edges {
     opacity: 1;
     overflow: hidden;
@@ -749,9 +749,9 @@
 }
 
 
-/* ── DARK SORCERY · Чёрное пламя (.vn-vfx-dark_sorcery-flame) ──
-   Огонь рисует шейдер (dark-flame-pixi.js) на канвасе за портретами. Здесь только цвет сцены вокруг него и запасной
-   вид без WebGL: фиолетовое зарево у нижней кромки. */
+/* ── DARK SORCERY · Black flame (.vn-vfx-dark_sorcery-flame) ──
+   The fire is drawn by a shader (dark-flame-pixi.js) on a canvas behind the portraits. Here only the scene color around it and a fallback
+   look without WebGL: a purple glow at the bottom edge. */
 
 .vn-pixi-background.vn-dark-flame-pixi { z-index: 4; }
 
@@ -810,9 +810,9 @@
 }
 
 
-/* ── DARK SORCERY · Ритуальный круг (.vn-vfx-dark_sorcery-circle) ──
-   Круг рун на полу за ногами героев: слой rays наклонён в перспективе, кольцо и звезда вращаются в своей плоскости
-   (rotate — собственное свойство обёрток, наклон — у родительского слоя). Мгла остаётся только тёмная, по низу. */
+/* ── DARK SORCERY · Ritual circle (.vn-vfx-dark_sorcery-circle) ──
+   A circle of runes on the floor behind the heroes' feet: the rays layer is tilted in perspective, the ring and star rotate in their own plane
+   (rotate is a property of the wrappers, the tilt belongs to the parent layer). The gloom stays dark only, at the bottom. */
 
 .vn-vfx-dark_sorcery-circle .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.45) brightness(0.55) contrast(1.2);
@@ -886,5 +886,5 @@
 }
 
 
-/* Зерно */
+/* Grain */
 .vn-vfx-dark_sorcery .vn-fx-grain { opacity: 0.12; }

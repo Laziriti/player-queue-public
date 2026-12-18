@@ -1,4 +1,4 @@
-/* CSS переменные для светлой темы (по умолчанию) */
+/* CSS variables for the light theme (default) */
 :root {
     --pq-bg-primary: rgba(255, 255, 255, 0.95);
     --pq-bg-secondary: rgba(248, 249, 250, 0.8);
@@ -20,7 +20,7 @@
     --pq-drag-handle-color: #333;
 }
 
-/* CSS переменные для тёмной темы */
+/* CSS variables for the dark theme */
 .player-queue-dark-theme {
     --pq-bg-primary: rgba(45, 45, 45, 0.95);
     --pq-bg-secondary: rgba(35, 35, 35, 0.8);
@@ -42,7 +42,7 @@
     --pq-drag-handle-color: #333;
 }
 
-/* Основные стили очереди */
+/* Main queue styles */
 .floating-queue {
     position: fixed;
     background: var(--pq-bg-floating);
@@ -123,7 +123,7 @@
     background: rgba(255, 255, 255, 1);
 }
 
-/* Портреты игроков */
+/* Player portraits */
 .floating-queue .queue-player{
     position: relative;
     width: var(--queue-size, 50px);
@@ -154,7 +154,7 @@
     border-radius: 50%;
 }
 
-/* Значок приоритета (assets/request0..2.webp: 1–3 восклицательных знака) на верхнем правом краю кружка */
+/* Priority badge (assets/request0..2.webp: 1-3 exclamation marks) on the top right edge of the circle */
 .floating-queue .priority-flag{
     position: absolute;
     top: calc(var(--queue-size, 50px) * 0.1 - var(--pq-flag-size) / 2);
@@ -166,7 +166,7 @@
     pointer-events: none;
 }
 
-/* Номер в очереди — отдельный бейдж на нижнем правом краю, ничем не перекрыт и не обрезается кругом */
+/* Queue number is a separate badge on the bottom right edge, not overlapped and not clipped by the circle */
 .floating-queue .queue-position{
     position: absolute;
     bottom: calc(var(--queue-size, 50px) * 0.1 - var(--pq-num-size) / 2);
@@ -188,7 +188,7 @@
     pointer-events: none;
 }
 
-/* Первый в очереди — «следующий» */
+/* First in the queue - "next" */
 .floating-queue .queue-player.is-next{
     box-shadow: 0 0 0 2px #fff, 0 0 10px 3px var(--queue-color, #fff);
 }
@@ -197,7 +197,7 @@
     animation: queueNextPulse 2.4s ease-in-out infinite;
 }
 
-/* Появление / исчезновение портретов */
+/* Portrait appear / disappear */
 .floating-queue .queue-player.entering {
     animation: fadeIn 0.3s ease-out;
 }
@@ -206,13 +206,13 @@
     animation: queueLeave 0.22s ease-in forwards;
 }
 
-/* Запас под значки, выступающие за край кружков, чтобы их не обрезала прокрутка */
+/* Room for badges that stick out past the circle edge so scrolling does not clip them */
 .floating-queue .queue-items {
     position: relative;
     padding: 9px 9px 5px 2px;
 }
 
-/* Компактный режим: одна плашка вместо портретов */
+/* Compact mode: a single pill instead of portraits */
 .floating-queue .queue-compact {
     display: flex;
     align-items: center;
@@ -240,7 +240,7 @@
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
 }
 
-/* Доступность: видимый фокус и сенсорное перетаскивание */
+/* Accessibility: visible focus and touch dragging */
 .floating-queue .queue-player:focus-visible,
 .floating-queue .queue-compact:focus-visible,
 .floating-queue .drag-handle:focus-visible{
@@ -249,12 +249,12 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   Окно очереди (QueueDialog)
+   Queue window (QueueDialog)
 
-   Цвета берутся из переменных темы Foundry (--color-text-*, --color-border), поэтому окно само
-   следует светлой/тёмной цветовой схеме (body.theme-light / body.theme-dark). Свои фоны не задаются:
-   фон окна — родной (--background). Полупрозрачные «поверхности» строятся от цвета текста темы:
-   на тёмной теме это светлая дымка, на светлой — тёмная.
+   Colors come from Foundry theme variables (--color-text-*, --color-border), so the window itself
+   follows the light/dark color scheme (body.theme-light / body.theme-dark). No backgrounds of its own:
+   the window background is the native one (--background). Semi-transparent "surfaces" are built from the theme text color:
+   a light haze on the dark theme, a dark one on the light theme.
    ══════════════════════════════════════════════════════════ */
 .pq-queue-window .window-content {
     padding: 0;
@@ -288,7 +288,7 @@
     outline-offset: 2px;
 }
 
-/* Шапка: сколько человек и кто следующий */
+/* Header: how many people and who is next */
 .pq-head {
     flex: 0 0 auto;
     display: flex;
@@ -333,7 +333,7 @@
     color: var(--pq-fg);
 }
 
-/* Список очереди */
+/* Queue list */
 .pq-body {
     flex: 1;
     min-height: 0;
@@ -478,7 +478,7 @@
     color: #fff;
 }
 
-/* Пустая очередь */
+/* Empty queue */
 .pq-empty {
     display: flex;
     flex-direction: column;
@@ -498,7 +498,7 @@
     color: var(--pq-fg);
 }
 
-/* Нижняя панель: заявка / смена приоритета / управление */
+/* Bottom bar: request / priority change / controls */
 .pq-panel {
     flex: 0 0 auto;
     display: flex;
@@ -624,7 +624,7 @@
     color: #fff;
 }
 
-/* Узкое окно: кнопки приоритета в столбик, строка без значка приоритета */
+/* Narrow window: priority buttons stacked in a column, row without a priority badge */
 @container (max-width: 380px) {
     .pq-choices {
         grid-template-columns: 1fr;
@@ -663,10 +663,10 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   Карточка объявления в чате: только переменные Foundry,
-   поэтому следует светлой/тёмной схеме сама.
+   Chat announcement card: Foundry variables only,
+   so it follows the light/dark scheme by itself.
    ══════════════════════════════════════════════════════════ */
-/* Карточка «сейчас выступает» в чате */
+/* "Now speaking" card in chat */
 .pq-announce {
     position: relative;
     display: flex;
@@ -720,7 +720,7 @@
     object-fit: contain;
 }
 
-/* Анимации */
+/* Animations */
 @keyframes fadeIn {
     from { opacity: 0; transform: scale(0.8); }
     to { opacity: 1; transform: scale(1); }
@@ -743,7 +743,7 @@
     }
 }
 
-/* Темная тема для визуальной новеллы */
+/* Dark theme for the visual novel */
 body.player-queue-dark-theme #vn-scene-overlay {
     background: radial-gradient(ellipse at center,
     rgba(0,0,0,0.9) 0%,
@@ -769,9 +769,9 @@ body.player-queue-dark-theme .vn-character.active img {
 
 
 /* ══════════════════════════════════════════════════════════
-   Тонкая настройка эффектов (EffectFiltersApp, templates/effect-filters.hbs)
-   Как и тест звуков: только переменные Foundry, поэтому окно следует светлой/тёмной схеме само.
-   Отмеченный флажок = «не рисовать»: такой эффект зачёркнут и приглушён.
+   Effect fine-tuning (EffectFiltersApp, templates/effect-filters.hbs)
+   Like the sound test: Foundry variables only, so the window follows the light/dark scheme by itself.
+   A checked box = "do not draw": such an effect is struck through and dimmed.
    ══════════════════════════════════════════════════════════ */
 .pq-fx-filters .window-content {
     padding: 0;

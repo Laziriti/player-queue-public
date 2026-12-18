@@ -1,12 +1,12 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-PLACES — Места и свет
+   VN-FX-PLACES — Places and light
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   CANDLELIT (Свечи и таверна)
-   Тёмная уютная комната: янтарная пелена, две группы свечных пятен у низа кадра мерцают с разными периодами
-   (rays::before / rays::after), широкое тёплое дыхание даёт ambient-light. Анимируется только opacity.
+   CANDLELIT (Candles and tavern)
+   A dark cozy room: an amber veil, two groups of candle spots at the bottom of the frame flicker with different periods
+   (rays::before / rays::after), a wide warm breathing is given by ambient-light. Only opacity is animated.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-candlelit .vn-bg-layer {
@@ -50,7 +50,7 @@
     animation: vnCandleFlickB 5.3s ease-in-out infinite;
 }
 
-/* Неровные периоды и неравные шаги: две группы свечей никогда не мерцают в такт */
+/* Uneven periods and unequal steps: the two candle groups never flicker in sync */
 @keyframes vnCandleFlickA {
     0%   { opacity: 0.85; }
     9%   { opacity: 1; }
@@ -130,9 +130,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   TORCHLIT (Факелы и подземелье)
-   Холодный камень по центру, два факела по краям с независимым мерцанием (rays::before слева, rays::after справа),
-   персонажи подсвечены оранжевым с обеих сторон. Анимируется только opacity.
+   TORCHLIT (Torches and dungeon)
+   Cold stone in the center, two torches at the edges with independent flicker (rays::before on the left, rays::after on the right),
+   characters lit orange from both sides. Only opacity is animated.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-torchlit .vn-bg-layer {
@@ -250,9 +250,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   WINDOWLIGHT (Свет из окна)
-   Сумрачная комната и косые лучи из окна слева сверху. Лучи — это rays::before: крестовина рамы (вертикальные
-   полосы + поперечина через маску), повёрнутая и скошенная статично; пульсирует только opacity слоя.
+   WINDOWLIGHT (Window light)
+   A dim room and slanted rays from a window at the top left. The rays are rays::before: a window frame cross (vertical
+   stripes + a crossbar via a mask), statically rotated and skewed; only the layer's opacity pulses.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-windowlight .vn-bg-layer {
@@ -347,9 +347,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   FOREST (Лес)
-   Зелёно-бирюзовый полумрак, золотисто-зелёные столбы света сверху (rays::before покачивается сдвигом), тёмные
-   кроны по верхнему краю (edges, медленный сдвиг), зелёная дымка у земли. Анимируются opacity и translate.
+   FOREST (Forest)
+   Green-turquoise twilight, golden-green shafts of light from above (rays::before sways by shifting), dark
+   crowns along the top edge (edges, slow shift), green haze near the ground. Opacity and translate are animated.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-forest .vn-bg-layer {
@@ -397,7 +397,7 @@
     100% { translate: 1.8% 0; }
 }
 
-/* Кроны: тёмные пятна по верхней кромке, слой шире кадра, чтобы сдвиг не открывал край */
+/* Crowns: dark patches along the top edge, the layer is wider than the frame so the shift does not reveal the edge */
 .vn-vfx-forest .vn-fx-edges {
     opacity: 1;
     inset: -2% -4% 0;
@@ -465,9 +465,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   CAVE (Пещера)
-   Холодная тёмная сине-серая гамма, слабое бирюзовое свечение сбоку (rays), сырая бледная дымка понизу и очень
-   редкий дрейфующий туман из плитки --vn-tex-fog (edges::before). Анимируется opacity и translate.
+   CAVE (Cave)
+   Cold dark blue-gray palette, a faint turquoise glow from the side (rays), a damp pale haze at the bottom and a very
+   rare drifting fog from the --vn-tex-fog tile (edges::before). Opacity and translate are animated.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-cave .vn-bg-layer {

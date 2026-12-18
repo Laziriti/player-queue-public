@@ -2,9 +2,9 @@
   "id": "player-queue",
   "title": "Player Queue",
   "description": "<p>Модуль для управления очередью игроков. А также механизм создания и управления сценами для диалогов.</p>",
-  "version": "14.19.0",
+  "version": "14.20.0",
   "compatibility": {
-    "minimum": "13",
+    "minimum": "14",
     "verified": "14"
   },
   "authors": [
@@ -17,16 +17,9 @@
     "scripts/main.js"
   ],
   "styles": [
-"styles/styles.css",
+    "styles/styles.css",
     "styles/module-settings.css",
-"styles/visual-novel-scene.css",
-    "styles/visual-dialog/dialog/vn-background-manager.css",
-    "styles/visual-dialog/dialog/vn-effects-manager.css",
-    "styles/visual-dialog/dialog/vn-music-manager.css",
-    "styles/visual-dialog/dialog/vn-overlays-manager.css",
-    "styles/visual-dialog/dialog/vn-presets-manager.css",
-    "styles/visual-dialog/dialog/vn-adventure-io-manager.css",
-    "styles/visual-dialog/dialog/vn-sequence-editor.css",
+    "styles/visual-novel-scene.css",
     "styles/visual-dialog/vn-sequence.css",
     "styles/visual-dialog/vn-nameplate-fonts.css",
     "styles/visual-dialog/visual-effects/index.css"
@@ -47,7 +40,13 @@
   ],
   "relationships": {
     "requires": [
-      { "id": "socketlib", "type": "module", "compatibility": { "minimum": "1.0" } }
+      {
+        "id": "socketlib",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.0"
+        }
+      }
     ]
   },
   "manifest": "https://github.com/Laziriti/player-queue-public/releases/latest/download/module.json",

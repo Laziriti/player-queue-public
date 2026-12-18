@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "sets": [
+    {
+      "name": "Заглушка",
+      "presets": [
+        {
+          "id": "libExampleScene",
+          "name": "Пример сцены (заглушка)",
+          "leftIds": [],
+          "centerIds": [],
+          "rightIds": [],
+          "portraitImages": {},
+          "portraitNames": {},
+          "background": null,
+          "createdAt": 1,
+          "updatedAt": 1
+        }
+      ],
+      "folders": []
+    }
+  ]
+}

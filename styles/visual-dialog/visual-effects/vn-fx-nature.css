@@ -1,11 +1,11 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-NATURE — Природные эффекты атмосферы
-   Группа: storm, underwater, moonlight, sandstorm, frost, fog, earthquake
+   VN-FX-NATURE — Natural atmosphere effects
+   Group: storm, underwater, moonlight, sandstorm, frost, fog, earthquake
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   STORM (Гроза)
+   STORM (Thunderstorm)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-storm .vn-fx-tint {
@@ -28,7 +28,7 @@
     transition: opacity 0.8s ease;
 }
 
-/* Фон вспыхивает ярче при молнии */
+/* The background flares brighter on lightning */
 .vn-vfx-storm {
     --vn-storm-flash-grade: saturate(0.5) brightness(1.4) contrast(1.3);
 }
@@ -43,7 +43,7 @@
     filter: var(--vn-visual-layer-grade,) var(--vn-visual-layer-tint,);
 }
 
-/* Персонажи тоже на миг подсвечиваются */
+/* Characters are briefly lit up too */
 .vn-vfx-storm .vn-fx-flash.vn-lightning-active ~ .vn-side .vn-character-img {
     filter: brightness(1.6) contrast(1.2) !important;
     transition: filter 0.08s ease-out;
@@ -53,7 +53,7 @@
     transition: filter 0.6s ease;
 }
 
-/* Виньетка на миг исчезает */
+/* The vignette briefly disappears */
 .vn-vfx-storm .vn-fx-flash.vn-lightning-active ~ .vn-vignette {
     opacity: 0.2 !important;
     transition: opacity 0.08s ease-out;
@@ -66,7 +66,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   UNDERWATER (Под водой)
+   UNDERWATER (Underwater)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-underwater .vn-fx-tint {
@@ -83,7 +83,7 @@
     --vn-bg-color-grade: saturate(0.7) brightness(0.85) hue-rotate(10deg) contrast(1.05);
 }
 
-/* Рассеянный свет от поверхности воды. */
+/* Diffuse light from the water surface. */
 .vn-vfx-underwater .vn-fx-rays {
     opacity: 0.3;
     background:
@@ -117,7 +117,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   MOONLIGHT (Лунный свет)
+   MOONLIGHT (Moonlight)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-moonlight .vn-fx-tint {
@@ -189,9 +189,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   SANDSTORM (Песчаная буря)
-   Горизонтальный поток песка, оранжево-коричневый тинт,
-   мутная видимость. Пустыня, степь, руины.
+   SANDSTORM (Sandstorm)
+   A horizontal stream of sand, orange-brown tint,
+   murky visibility. Desert, steppe, ruins.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-sandstorm .vn-fx-tint {
@@ -287,9 +287,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   FROST (Мороз)
-   Иней, наползающий с краёв кадра за ~14 секунд, ледяной туман у пола и редкие искры.
-   В отличие от «Холода» (только оттенок и лёгкая кайма) это текстура инея.
+   FROST (Frost)
+   Rime creeping in from the frame edges over ~14 seconds, icy fog at the floor and rare sparks.
+   Unlike "Cold" (only a tint and a light edging) this is a rime texture.
    ══════════════════════════════════════════════════════════ */
 
 @property --vn-frost {
@@ -312,7 +312,7 @@
     );
 }
 
-/* Текстура инея, проявляющаяся от краёв к центру: маска растёт анимацией зарегистрированного свойства --vn-frost */
+/* Rime texture appearing from the edges to the center: the mask grows via an animation of the registered property --vn-frost */
 .vn-vfx-frost .vn-fx-edges {
     opacity: 1;
     background:
@@ -328,7 +328,7 @@
     to   { --vn-frost: 82%; }
 }
 
-/* Искры на льду: два набора точек с разной фазой */
+/* Sparks on the ice: two sets of dots with different phases */
 .vn-vfx-frost .vn-fx-rays {
     opacity: 0;
     background:
@@ -390,15 +390,15 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   EARTHQUAKE (Землетрясение)
-   Два варианта (VISUAL_VARIANTS.earthquake):
-   • базовый «Толчки» — случайные события: один толчок, серия ударов подряд или затяжное землетрясение,
-     между ними тишина разной длины (.vn-quake-active ставит и снимает JS);
-   • «Непрерывная» (.vn-vfx-earthquake-constant) — ровная дрожь без остановок, .vn-quake-active стоит всё время.
-   Трясётся фон и персонажи, сыплются пыль и обломки; между толчками — тусклый пыльный кадр.
-   Трясём через translate: параллакс владеет transform фона, а translate с ним не конфликтует.
-   --qa — сила толчка, ослабляется на излёте (.vn-quake-soft); --qs — множитель силы конкретного толчка (JS, inline);
-   --qk — их произведение, его и берут keyframes.
+   EARTHQUAKE (Earthquake)
+   Two variants (VISUAL_VARIANTS.earthquake):
+   • base "Tremors" — random events: a single tremor, a series of blows in a row or a prolonged earthquake,
+     with silence of varying length between them (.vn-quake-active is set and removed by JS);
+   • "Continuous" (.vn-vfx-earthquake-constant) — an even shiver without stops, .vn-quake-active stays on all the time.
+   The background and characters shake, dust and debris fall; between tremors — a dim dusty frame.
+   We shake via translate: parallax owns the background's transform, and translate does not conflict with it.
+   --qa — tremor strength, weakens toward the end (.vn-quake-soft); --qs — strength multiplier of a specific tremor (JS, inline);
+   --qk — their product, which is what keyframes use.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-earthquake { --qa: 1; --qk: calc(var(--qa) * var(--qs, 1)); }
@@ -417,7 +417,7 @@
     );
 }
 
-/* Пыль сверху, тёмные стены и пол */
+/* Dust from above, dark walls and floor */
 .vn-vfx-earthquake .vn-fx-edges {
     opacity: 1;
     background:
@@ -427,7 +427,7 @@
         linear-gradient(to left,   rgba(20, 14, 8, 0.4) 0%, transparent 14%);
 }
 
-/* Пыль, сыплющаяся с потолка во время толчка: мутная завеса сверху */
+/* Dust falling from the ceiling during a tremor: a murky veil from above */
 .vn-vfx-earthquake .vn-fx-rays {
     mix-blend-mode: normal;
     background: linear-gradient(to bottom, rgba(170, 145, 110, 0.4) 0%, rgba(150, 125, 95, 0.12) 35%, transparent 60%);
@@ -438,7 +438,7 @@
     opacity: 1;
 }
 
-/* Пыль в воздухе: проявляется с толчком и медленно оседает после него (без стробоскопа) */
+/* Dust in the air: appears with the tremor and slowly settles after it (no strobing) */
 .vn-vfx-earthquake .vn-fx-flash {
     background: rgba(185, 155, 115, 0.12);
     transition: opacity 2.5s ease;
@@ -449,8 +449,8 @@
     transition-duration: 0.4s;
 }
 
-/* Обломки и крошка (VisualFXSystem._spawnQuakeDebris): падают с ускорением через WAAPI.
-   Ниже персонажей (z-index 2, как у трещин и слоёв эффекта), чтобы не закрывать лица */
+/* Debris and crumbs (VisualFXSystem._spawnQuakeDebris): fall with acceleration via WAAPI.
+   Below characters (z-index 2, like cracks and effect layers) so as not to cover faces */
 .vn-vfx-earthquake .vn-vignette {
     background: radial-gradient(
         ellipse at center,
@@ -469,8 +469,8 @@
     );
 }
 
-/* Толчок — резкий рывок и затухающее раскачивание, а не ровная вибрация. За серию (3–5.5 с) цикл
-   повторяется 2–4 раза: читается как несколько ударов подряд. Персонажи — с небольшим отставанием (инерция) */
+/* A tremor is a sharp jerk and a decaying sway, not an even vibration. Over a series (3–5.5 s) the cycle
+   repeats 2–4 times: reads as several blows in a row. Characters lag slightly (inertia) */
 .vn-vfx-earthquake.vn-quake-active .vn-bg-layer {
     animation: vnQuakeBg 1.25s linear infinite;
     animation-composition: add;
@@ -504,8 +504,8 @@
     58%      { translate: calc(-1px * var(--qk)) 0; }
 }
 
-/* «Непрерывная»: мелкая неровная дрожь вместо затухающих ударов. Длительности фона и колонок разные
-   и не кратны друг другу, чтобы дрожь не складывалась в заметный ритм */
+/* "Continuous": a small uneven shiver instead of decaying blows. The background and column durations differ
+   and are not multiples of each other, so the shiver does not add up to a noticeable rhythm */
 .vn-vfx-earthquake-constant.vn-quake-active .vn-bg-layer {
     animation: vnQuakeRumbleBg 0.83s linear infinite;
     animation-composition: add;
@@ -546,7 +546,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   FILM GRAIN overrides — природная группа
+   FILM GRAIN overrides — nature group
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-storm        .vn-fx-grain { opacity: 0.11; }
@@ -555,9 +555,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   FOG (Туман)
-   Густой нейтральный туман: три слоя клубов (маска-плитка --vn-tex-fog, заливка цветом) плывут вбок с разной
-   скоростью, плотность медленно «дышит». В варианте «Плотная пелена» все клубы остаются позади портретов.
+   FOG (Fog)
+   Thick neutral fog: three layers of clouds (--vn-tex-fog mask tile, color fill) drift sideways at different
+   speeds, the density slowly "breathes". In the "Dense veil" variant all the clouds stay behind the portraits.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-fog .vn-bg-layer {
@@ -581,7 +581,7 @@
     animation: vnFogBreath 16s ease-in-out infinite alternate;
 }
 
-/* Ровная дымка под клубами: кадр никогда не прорисовывается чисто */
+/* An even haze under the clouds: the frame is never drawn clean */
 .vn-vfx-fog .vn-fx-flash {
     background: rgba(208, 215, 224, 0.24);
 }
@@ -638,15 +638,15 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   ВАРИАНТЫ ЭФФЕКТОВ (VISUAL_VARIANTS): поверх базовых правил выше, на классах .vn-vfx-<тип>-<вариант>
-   Цветной туман/дым везде собран одинаково: псевдоэлемент шире слоя на 1536px, заливка цветом, форму даёт
-   маска-плитка --vn-tex-fog; сдвиг на период плитки (512 или 768px) — бесшовный цикл на compositor.
+   EFFECT VARIANTS (VISUAL_VARIANTS): on top of the base rules above, on .vn-vfx-<type>-<variant> classes
+   Colored fog/smoke is built the same way everywhere: a pseudo-element 1536px wider than the layer, a color fill, the shape given by
+   the --vn-tex-fog mask tile; a shift by the tile period (512 or 768px) is a seamless cycle on the compositor.
    ══════════════════════════════════════════════════════════ */
 
 
-/* ── STORM · Далёкая гроза (.vn-vfx-storm-distant) ──
-   Зарницы без дождя и без раскатов: за тучами на миг светится случайное место неба (JS кладёт --bolt-x / --bolt-y),
-   сам кадр и персонажей молния почти не освещает. */
+/* ── STORM · Distant storm (.vn-vfx-storm-distant) ──
+   Heat lightning without rain and without thunder: a random spot of the sky briefly glows behind the clouds (JS sets --bolt-x / --bolt-y),
+   the lightning hardly lights the frame itself and the characters. */
 
 .vn-vfx-storm-distant .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.55) brightness(0.78) contrast(1.08);
@@ -682,9 +682,9 @@
 }
 
 
-/* ── STORM · Ночная буря (.vn-vfx-storm-gale) ──
-   Почти чёрная ночь с глухой виньеткой; молнии редкие (см. VisualFXSystem._startLightning).
-   Дождь и ветер — это частицы, здесь их нет. */
+/* ── STORM · Night gale (.vn-vfx-storm-gale) ──
+   An almost black night with a dull vignette; lightning is rare (see VisualFXSystem._startLightning).
+   Rain and wind are particles, none here. */
 
 .vn-vfx-storm-gale .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.35) brightness(0.5) contrast(1.25);
@@ -704,8 +704,8 @@
 }
 
 
-/* ── FROST · Метель (.vn-vfx-frost-blizzard) ──
-   Холодный фон и обледеневшие края. Быстрый снег рисует snow:blizzard. */
+/* ── FROST · Blizzard (.vn-vfx-frost-blizzard) ──
+   Cold background and iced-over edges. The fast snow is drawn by snow:blizzard. */
 
 .vn-vfx-frost-blizzard .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.42) sepia(0.24) hue-rotate(168deg) brightness(0.94) contrast(1.03);
@@ -735,8 +735,8 @@
 }
 
 
-/* ── FROST · Утренняя изморозь (.vn-vfx-frost-hoarfrost) ──
-   Ясное морозное утро: тонкий иней только по углам, розово-золотой свет низкого солнца слева, много искр. */
+/* ── FROST · Morning hoarfrost (.vn-vfx-frost-hoarfrost) ──
+   A clear frosty morning: thin rime only in the corners, pink-gold light of the low sun on the left, many sparks. */
 
 .vn-vfx-frost-hoarfrost .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.65) brightness(1.12) contrast(0.92);
@@ -774,8 +774,8 @@
 }
 
 
-/* ── FOG · Лёгкая дымка (.vn-vfx-fog-light) ──
-   Тот же туман, но реже и прозрачнее: фон почти не выцветает, клубы едва различимы. */
+/* ── FOG · Light haze (.vn-vfx-fog-light) ──
+   The same fog, but sparser and more transparent: the background barely fades, the clouds are barely distinguishable. */
 
 .vn-vfx-fog-light .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.88) brightness(0.97) contrast(0.96);
@@ -808,8 +808,8 @@
 }
 
 
-/* ── FOG · Плотная пелена (.vn-vfx-fog-dense) ──
-   Сплошной туман: выцветший фон, густая дымка поверх всего и ещё два медленных слоя клубов позади персонажей. */
+/* ── FOG · Dense veil (.vn-vfx-fog-dense) ──
+   Solid fog: a faded background, thick haze over everything and two more slow layers of clouds behind the characters. */
 
 .vn-vfx-fog-dense .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.4) brightness(0.8) contrast(0.85);
@@ -873,9 +873,9 @@
 }
 
 
-/* ── FOG · Стелющийся туман (.vn-vfx-fog-ground) ──
-   Воздух чистый, туман лежит только у земли: слой клубов за персонажами и более редкий перед ними, у самых ног.
-   Общей дымки и верхних слоёв базового тумана нет. */
+/* ── FOG · Ground fog (.vn-vfx-fog-ground) ──
+   The air is clear, the fog lies only near the ground: a layer of clouds behind the characters and a sparser one in front of them, right at the feet.
+   There is no general haze or upper layers of the base fog. */
 
 .vn-vfx-fog-ground .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.92) brightness(0.97);
@@ -889,7 +889,7 @@
     display: none;
 }
 
-/* За персонажами */
+/* Behind the characters */
 .vn-vfx-fog-ground .vn-fx-edges {
     opacity: 1;
     overflow: hidden;
@@ -923,7 +923,7 @@
     animation: vnFogSlide1024 38s linear infinite reverse;
 }
 
-/* Перед персонажами: тонкая полоса у ног, чтобы имена оставались читаемыми */
+/* In front of the characters: a thin strip at the feet so names stay readable */
 .vn-vfx-fog-ground .vn-fx-flash {
     overflow: hidden;
     top: auto;
@@ -962,7 +962,7 @@
         drop-shadow(0 5px 15px rgba(0, 0, 0, 0.55)) !important;
 }
 
-/* ── Свет в объектив (lens_flare): солнце в кадре, блики и ореол. Слой лежит под портретами; режим «поверх персонажей» поднимает его на z-index 20 ── */
+/* ── Lens flare (lens_flare): the sun in the frame, glints and halo. The layer lies under the portraits; the "over characters" mode raises it to z-index 20 ── */
 .vn-pixi-background.vn-lens-flare-pixi {
     z-index: 4;
     mix-blend-mode: screen;
@@ -975,7 +975,7 @@
         drop-shadow(0 0 3px rgb(255 214 150 / calc(0.5 * var(--vn-visual-layer-strength, 1))));
 }
 
-/* Запасной вид без шейдера: ореол и горизонтальная полоса в точке солнца */
+/* Fallback look without a shader: a halo and a horizontal band at the sun's position */
 .vn-vfx-lens_flare.vn-lens-flare-rendered :is(.vn-fx-rays, .vn-fx-edges) { display: none; }
 
 .vn-vfx-lens_flare .vn-fx-edges {

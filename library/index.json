@@ -1,0 +1,11 @@
+{
+  "adventures": [
+    {
+      "id": "example-adventure",
+      "title": "Пример приключения (заглушка)",
+      "author": "Player Queue",
+      "description": "Заглушка для проверки библиотеки. Замените запись и файл example.json настоящим приключением.",
+      "file": "example.json"
+    }
+  ]
+}

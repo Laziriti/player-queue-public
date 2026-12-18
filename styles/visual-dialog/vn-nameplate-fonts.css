@@ -1,6 +1,6 @@
-/* Шрифты имён на плашках (настройка nameplateFont, реестр NAMEPLATE_FONTS в vn-nameplate.js).
-   Файлы: assets/fonts/, лицензия SIL OFL 1.1 каждого шрифта — assets/fonts/OFL-licenses.txt.
-   Один вес на шрифт (тот, что нужен плашке), подмножества latin + cyrillic: браузер скачивает файл только когда шрифт выбран. */
+/* Nameplate name fonts (nameplateFont setting, NAMEPLATE_FONTS registry in vn-nameplate.js).
+   Files: assets/fonts/, each font's SIL OFL 1.1 license is in assets/fonts/OFL-licenses.txt.
+   One weight per font (the one the nameplate needs), latin + cyrillic subsets: the browser downloads the file only when the font is selected. */
 
 @font-face {
     font-family: "PQ Cormorant";

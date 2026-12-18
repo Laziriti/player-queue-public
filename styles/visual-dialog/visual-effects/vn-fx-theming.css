@@ -1,11 +1,11 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-THEMING — UI-тематизация под атмосферу
+   VN-FX-THEMING — UI theming for the atmosphere
    (speaking indicator, accent glow, scene title)
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   ACCENT GLOW — CSS-переменные по эффекту
+   ACCENT GLOW — CSS variables per effect
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-divine     { --vn-accent-glow: rgba(255, 215, 100, 0.25); }
@@ -45,12 +45,12 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   NAMEPLATE GLOW — анимация свечения (не зависит от эффекта)
-   Плашка имени намеренно не тематизируется визуальными эффектами:
-   ни цвета, ни мерцание/глитч/пульсация.
+   NAMEPLATE GLOW — glow animation (independent of the effect)
+   The name plate is deliberately not themed by visual effects:
+   no colors, no flicker/glitch/pulse.
    ══════════════════════════════════════════════════════════ */
 
-/* С плашкой-картинкой box-shadow отключён (!important), анимировать нечего */
+/* With an image plate box-shadow is disabled (!important), nothing to animate */
 body:not(.vn-nameplate-has-image) .vn-character.active:not([data-np-frame]) .vn-nameplate-text,
 .vn-character.active[data-np-frame="plain"] .vn-nameplate-text {
     animation: vnNameplateGlow 3s ease-in-out infinite alternate;
@@ -64,7 +64,7 @@ body:not(.vn-nameplate-has-image) .vn-character.active:not([data-np-frame]) .vn-
 
 
 /* ══════════════════════════════════════════════════════════
-   SPEAKING INDICATOR — цвета по эффекту
+   SPEAKING INDICATOR — colors per effect
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-divine .vn-speaking-indicator span {
@@ -167,7 +167,7 @@ body:not(.vn-nameplate-has-image) .vn-character.active:not([data-np-frame]) .vn-
 
 
 /* ══════════════════════════════════════════════════════════
-   SCENE TITLE — text-shadow по эффекту
+   SCENE TITLE — text-shadow per effect
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-divine .vn-scene-title     { text-shadow: 0 0 15px rgba(255, 215, 100, 0.3); }

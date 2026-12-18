@@ -188,8 +188,9 @@
     border: 1px solid var(--vn-border);
     border-radius: var(--vn-radius-sm);
     background: var(--vn-surface);
-    cursor: pointer;
+    cursor: grab;
 }
+.vn-overlays-row.is-drop-target { outline: 2px solid var(--vn-accent); outline-offset: -2px; }
 .vn-overlays-row.is-selected { border-color: var(--vn-accent); background: var(--vn-accent-soft); }
 
 .vn-overlays-thumb {
@@ -211,6 +212,7 @@
 
 .vn-overlays-remove,
 .vn-overlays-visibility,
+.vn-overlays-duplicate,
 .vn-overlays-up,
 .vn-overlays-down {
     flex: none;
@@ -226,6 +228,7 @@
 .vn-overlays-remove:hover { color: #ff7a7a; background: rgba(255, 90, 90, 0.12); }
 .vn-overlays-visibility[aria-pressed="false"] { color: var(--vn-accent); }
 .vn-overlays-visibility:hover,
+.vn-overlays-duplicate:hover,
 .vn-overlays-up:hover:not(:disabled),
 .vn-overlays-down:hover:not(:disabled) { color: var(--vn-accent); background: var(--vn-accent-soft); }
 .vn-overlays-up:disabled,

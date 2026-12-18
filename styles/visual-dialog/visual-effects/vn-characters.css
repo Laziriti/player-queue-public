@@ -1,20 +1,20 @@
 /* ══════════════════════════════════════════════════════════
-   VN-CHARACTERS — Flip, дыхание, расфокус, входы/выходы
+   VN-CHARACTERS — Flip, breathing, defocus, entrances/exits
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   FLIP-СОВМЕСТИМОСТЬ
+   FLIP COMPATIBILITY
 
-   transform — это ОДНО свойство. Если animation ставит
-   transform: translateX(), оно убивает inline transform: scaleX(-1) (flip).
+   transform is ONE property. If an animation sets
+   transform: translateX(), it kills the inline transform: scaleX(-1) (flip).
 
-   Решение: используем РАЗДЕЛЬНЫЕ CSS-свойства:
-     scale     → для flip (через --flip-x)
-     translate → для анимаций (дыхание, вход, расфокус)
-     filter    → для яркости/blur
+   Solution: use SEPARATE CSS properties:
+     scale     → for flip (via --flip-x)
+     translate → for animations (breathing, entrance, defocus)
+     filter    → for brightness/blur
 
-   Они НЕ перезаписывают друг друга!
+   They do NOT overwrite each other!
    ══════════════════════════════════════════════════════════ */
 
 
@@ -32,10 +32,10 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   ДЫХАНИЕ ПЕРСОНАЖЕЙ
+   CHARACTER BREATHING
    ══════════════════════════════════════════════════════════ */
 
-/* ── Стандартное ── */
+/* ── Standard ── */
 .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreath 4s ease-in-out infinite;
 }
@@ -45,7 +45,7 @@
     50%      { translate: 0 -3px; }
 }
 
-/* ── Eldritch — нервное ── */
+/* ── Eldritch — nervous ── */
 .vn-vfx-eldritch .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathEldritch 3.5s ease-in-out infinite;
 }
@@ -57,7 +57,7 @@
     70%      { translate: 0 -1px; }
 }
 
-/* ── Divine / Sacred — парение ── */
+/* ── Divine / Sacred — hovering ── */
 .vn-vfx-divine .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img,
 .vn-vfx-sacred .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathDivine 5s ease-in-out infinite;
@@ -68,7 +68,7 @@
     50%      { translate: 0 -5px; }
 }
 
-/* ── Storm — ветер ── */
+/* ── Storm — wind ── */
 .vn-vfx-storm .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathStorm 2.5s ease-in-out infinite;
 }
@@ -79,7 +79,7 @@
     75%      { translate: -1px -2px; }
 }
 
-/* ── Corruption — подёргивание ── */
+/* ── Corruption — twitching ── */
 .vn-vfx-corruption .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathCorrupt 3s ease-in-out infinite;
 }
@@ -92,7 +92,7 @@
     53%, 100% { translate: 0 0; }
 }
 
-/* ── Dream — медленное парение ── */
+/* ── Dream — slow hovering ── */
 .vn-vfx-dream .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathDream 6s ease-in-out infinite;
 }
@@ -102,7 +102,7 @@
     50%      { translate: 0 -6px; }
 }
 
-/* ── Underwater — покачивание ── */
+/* ── Underwater — swaying ── */
 .vn-vfx-underwater .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathWater 5s ease-in-out infinite;
 }
@@ -114,7 +114,7 @@
     75%      { translate: 1px -5px; rotate: 0.2deg; }
 }
 
-/* ── Fire — мерцание жара ── */
+/* ── Fire — heat shimmer ── */
 .vn-vfx-fire .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathFire 3s ease-in-out infinite;
 }
@@ -128,18 +128,18 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   РАСФОКУС НЕАКТИВНЫХ
+   DEFOCUS OF INACTIVE
    ══════════════════════════════════════════════════════════ */
 
-/* «Положение покоя» персонажа. У неактивного оно на 4px ниже и с приглушённой плашкой.
-   Входные анимации заканчиваются ровно в нём (см. ВХОДЫ), иначе после снятия .vn-entering
-   персонаж на секунду выглядел бы активным и «откатывался» в приглушённое состояние. */
+/* The character's "rest position". For an inactive one it is 4px lower and with a muted nameplate.
+   Entrance animations end exactly in it (see ENTRANCES), otherwise after .vn-entering is removed
+   the character would look active for a second and then "roll back" to the muted state. */
 .vn-character { --vn-rest-y: 0px; --vn-rest-scale: 1; --vn-name-op: 1; }
 .vn-character:not(.active) { --vn-rest-y: 4px; --vn-rest-scale: 0.97; --vn-name-op: 0.55; }
 
-/* Вид неактивного действует и во время входа/выхода: раньше эти состояния были исключены,
-   поэтому персонаж появлялся ярким, затем затухал, а уходя — наоборот вспыхивал.
-   Пауза дыхания ниже по-прежнему только вне входа/выхода, чтобы не убить их анимацию. */
+/* The inactive look applies during entrance/exit too: previously these states were excluded,
+   so the character appeared bright, then faded, and on leaving, on the contrary, flashed.
+   The breathing pause below still applies only outside entrance/exit, so as not to kill their animation. */
 .vn-character:not(.active) .vn-character-img {
     scale: calc(var(--flip-x, 1) * 0.97) 0.97;
     translate: 0 var(--vn-rest-y);
@@ -147,9 +147,9 @@
     drop-shadow(0 5px 15px rgb(0 0 0 / calc(0.8 * var(--vn-portrait-shadow-multiplier, 1)))) !important;
 }
 
-/* Затемнение и размытие неактивных — переменные оверлея. Мировые настройки dimInactive / blurInactive (ведущий решает за всех клиентов)
-   выключают их классами .vn-no-dim / .vn-no-blur. «Положение покоя» (масштаб .97, сдвиг) остаётся в любом случае — его повторяют
-   наложения эффектов; свечение и плашка тоже остаются приглушёнными: по ним видно, кто говорит. */
+/* Dimming and blurring of inactive characters — overlay variables. The world settings dimInactive / blurInactive (the GM decides for all clients)
+   turn them off with the .vn-no-dim / .vn-no-blur classes. The "rest position" (scale .97, offset) remains in any case — the effect
+   overlays repeat it; the glow and the nameplate also stay muted: they show who is speaking. */
 #vn-scene-overlay {
     --vn-dim: brightness(0.45) saturate(0.25);
     --vn-dim-dof: brightness(0.38) saturate(0.18);
@@ -171,13 +171,13 @@
     animation: none !important;
 }
 
-/* Depth of Field — усиленное размытие при активной камере */
+/* Depth of Field — stronger blur when the camera is active */
 #vn-scene-overlay.vn-camera-dof .vn-character:not(.active):not(.vn-character-hidden) .vn-character-img {
     filter: var(--vn-dim-dof) blur(var(--vn-blur-dof))
         drop-shadow(0 5px 15px rgb(0 0 0 / calc(0.85 * var(--vn-portrait-shadow-multiplier, 1)))) !important;
 }
 
-/* Свечение у неактивных — приглушено */
+/* Glow on inactive characters — muted */
 .vn-character-glow {
     filter: var(--vn-monochrome-filter, none);
 }
@@ -191,7 +191,7 @@
     transition: opacity 0.6s ease, filter var(--vn-tr-fx, 0.8s) ease;
 }
 
-/* Nameplate неактивных — полупрозрачная */
+/* Nameplate of inactive characters — semi-transparent */
 .vn-character:not(.active) .vn-character-nameplate {
     opacity: var(--vn-name-op);
     transition: opacity 0.8s ease;
@@ -213,7 +213,7 @@
     100% { filter: brightness(1); }
 }
 
-/* ── Glow/Nameplate при входе/выходе ── */
+/* ── Glow/Nameplate on entrance/exit ── */
 
 .vn-entering-fade .vn-character-glow,
 .vn-entering-drop .vn-character-glow,
@@ -242,7 +242,7 @@
     animation: vnNameAppear 0.6s ease 0.4s both;
 }
 
-/* Плашка проявляется сразу до своей «покойной» прозрачности (у неактивных 0.4), без вспышки до 1 */
+/* The nameplate fades in at once to its "rest" opacity (0.4 for inactive ones), without a flash up to 1 */
 @keyframes vnNameAppear {
     from { opacity: 0; translate: 0 8px; }
     to   { opacity: var(--vn-name-op); translate: 0 0; }
@@ -266,11 +266,11 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   ТАЙМИРОВАННЫЕ ВХОДЫ/ВЫХОДЫ (смена шага составного пресета)
+   TIMED ENTRANCES/EXITS (step change of a composite preset)
 
-   VNTransitions.enterCharacter/exitCharacter(el, …, ms) ставят класс
-   .vn-tr-timed и --vn-tr-ms; длительность всех слоёв персонажа
-   подстраивается под выбранную скорость.
+   VNTransitions.enterCharacter/exitCharacter(el, …, ms) set the class
+   .vn-tr-timed and --vn-tr-ms; the duration of all character
+   layers adapts to the chosen speed.
    ══════════════════════════════════════════════════════════ */
 
 .vn-character.vn-tr-timed.vn-entering .vn-character-glow {
@@ -324,7 +324,7 @@
     }
 }
 
-/* Подсветка говорящего / расфокус при смене шага не должны тянуться 0.8 с */
+/* The speaker highlight / defocus on step change must not drag on for 0.8 s */
 #vn-scene-overlay.vn-tr-live .vn-character-img,
 #vn-scene-overlay.vn-tr-live .vn-character-glow,
 #vn-scene-overlay.vn-tr-live .vn-character-nameplate {
@@ -332,7 +332,7 @@
 }
 
 
-/* ── Apocalypse — дрожь ── */
+/* ── Apocalypse — trembling ── */
 .vn-vfx-apocalypse .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathApocalypse 2s ease-in-out infinite;
 }
@@ -347,7 +347,7 @@
     90%      { translate: 0 -1px; }
 }
 
-/* ── Blood Moon — тяжёлое, тревожное ── */
+/* ── Blood Moon — heavy, anxious ── */
 .vn-vfx-blood_moon .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathBloodMoon 3s ease-in-out infinite;
 }
@@ -360,7 +360,7 @@
     70%      { translate: 0 -2px; }
 }
 
-/* ── Void Breach — лёгкая нестабильность ── */
+/* ── Void Breach — slight instability ── */
 .vn-vfx-void_breach .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathVoid 5s ease-in-out infinite;
 }
@@ -382,7 +382,7 @@
     50%      { translate: 0 -4px; }
 }
 
-/* ── Abyss — подавленное, тяжёлое ── */
+/* ── Abyss — oppressed, heavy ── */
 .vn-vfx-abyss .vn-character.active:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: vnCharBreathAbyss 6s ease-in-out infinite;
 }
@@ -404,8 +404,8 @@
     filter: brightness(0) !important;
 }
 
-/* Силуэт входит/уходит теми же translate+opacity анимациями (они ничего не раскрывают);
-   отключаем только «дыхание» активного, иначе силуэт появлялся/исчезал рывком */
+/* The silhouette enters/leaves with the same translate+opacity animations (they reveal nothing);
+   we disable only the active "breathing", otherwise the silhouette would appear/disappear in a jerk */
 #vn-scene-overlay .vn-character.vn-character-hidden:not(.vn-entering):not(.vn-exiting) .vn-character-img {
     animation: none !important;
 }

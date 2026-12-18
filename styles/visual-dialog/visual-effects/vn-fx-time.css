@@ -1,11 +1,11 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-TIME — Время суток и погода: dawn, day, sunset, dusk, overcast, heat
+   VN-FX-TIME — Time of day and weather: dawn, day, sunset, dusk, overcast, heat
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   DAWN (Рассвет)
-   Низкое солнце у горизонта слева-снизу: персиково-розовое сияние, прохладная лаванда сверху. Всё статично, кроме дыхания свечения.
+   DAWN (Dawn)
+   Low sun at the horizon, bottom left: peach-pink glow, cool lavender on top. Everything is static except the glow's breathing.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-dawn .vn-bg-layer {
@@ -45,7 +45,7 @@
     100% { opacity: 0.26; }
 }
 
-/* Розовая дымка у земли; нижний край темнее, чтобы подписи читались */
+/* Pink haze near the ground; the bottom edge is darker so the captions stay readable */
 .vn-vfx-dawn .vn-ground-fog {
     background: linear-gradient(to top, rgba(76, 51, 80, 0.46) 0%, rgba(220, 168, 186, 0.18) 28%, transparent 63%);
 }
@@ -62,8 +62,8 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   DAY (Ясный день)
-   Яркий нейтрально-тёплый свет справа и прохладный рассеянный свет в тенях.
+   DAY (Clear day)
+   Bright neutral-warm light from the right and cool diffuse light in the shadows.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-day .vn-bg-layer {
@@ -92,7 +92,7 @@
     animation: none !important;
 }
 
-/* Земля чуть темнее, но без чёрной полосы: подписи остаются читаемыми */
+/* The ground is slightly darker but without a black band: captions stay readable */
 .vn-vfx-day .vn-ground-fog {
     background: linear-gradient(to top, rgba(18, 24, 22, 0.55) 0%, rgba(18, 24, 22, 0.18) 28%, transparent 62%);
 }
@@ -111,8 +111,8 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   SUNSET (Закат)
-   Низкое солнце справа: оранжевое → малиновое → фиолетовое, длинная тёплая подсветка персонажей, медленная пульсация сияния.
+   SUNSET (Sunset)
+   Low sun on the right: orange → crimson → purple, long warm rim light on the characters, slow pulsing of the glow.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-sunset .vn-bg-layer {
@@ -164,7 +164,7 @@
     background: linear-gradient(to top, rgba(50, 16, 38, 0.72) 0%, rgba(50, 16, 38, 0.3) 22%, rgba(50, 16, 38, 0.08) 45%, transparent 70%);
 }
 
-/* Подсветка с правой стороны, откуда светит солнце */
+/* Rim light on the right side, where the sun shines from */
 .vn-vfx-sunset .vn-character.active .vn-character-img {
     filter: brightness(1) contrast(1.06) saturate(1.1)
     drop-shadow(7px 0 14px rgba(255, 150, 70, 0.5))
@@ -178,8 +178,8 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   DUSK (Сумерки)
-   Сине-фиолетовый приглушённый свет и последняя оранжевая полоса у горизонта; между закатом и лунным светом.
+   DUSK (Dusk)
+   Muted blue-violet light and the last orange strip at the horizon; between sunset and moonlight.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-dusk .vn-bg-layer {
@@ -196,7 +196,7 @@
     );
 }
 
-/* Узкая полоса послезакатного света вдали. */
+/* A narrow strip of post-sunset light in the distance. */
 .vn-vfx-dusk .vn-fx-rays {
     opacity: 0.66;
     background:
@@ -250,8 +250,8 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   OVERCAST (Пасмурно)
-   Ровный серый рассеянный свет без бликов и резких теней; еле заметные облака медленно плывут по верху.
+   OVERCAST (Overcast)
+   Even gray diffuse light without glare or sharp shadows; barely noticeable clouds drift slowly across the top.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-overcast .vn-bg-layer {
@@ -263,7 +263,7 @@
     background: linear-gradient(to bottom, rgba(165, 178, 198, 0.32) 0%, rgba(195, 202, 212, 0.14) 55%, rgba(170, 178, 190, 0.08) 100%);
 }
 
-/* Низкие облака: одна маска-плитка тумана, плывёт очень медленно, только в верхней половине */
+/* Low clouds: a single fog-tile mask, drifts very slowly, only in the top half */
 .vn-vfx-overcast .vn-fx-rays {
     opacity: 1;
     overflow: hidden;
@@ -287,7 +287,7 @@
     animation: vnFogSlide1536 80s linear infinite;
 }
 
-/* Небо у верхнего края светлее */
+/* The sky at the top edge is lighter */
 .vn-vfx-overcast .vn-fx-edges {
     opacity: 1;
     background: linear-gradient(to bottom, rgba(210, 217, 227, 0.3) 0%, transparent 42%);
@@ -306,7 +306,7 @@
     background: linear-gradient(to top, rgba(38, 44, 54, 0.62) 0%, rgba(190, 198, 208, 0.22) 24%, transparent 58%);
 }
 
-/* Мягкие широкие тени, блика нет */
+/* Soft wide shadows, no glare */
 .vn-vfx-overcast .vn-character.active .vn-character-img {
     filter: saturate(0.85) brightness(0.98) contrast(1)
     drop-shadow(0 0 14px rgba(205, 215, 228, 0.25))
@@ -321,8 +321,8 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   HEAT (Зной)
-   Жёлто-белый свет, выцветшие края и преломление фона в горячем воздухе.
+   HEAT (Heat)
+   Yellow-white light, faded edges and refraction of the background in hot air.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-heat .vn-bg-layer {
@@ -339,7 +339,7 @@
     );
 }
 
-/* Выцветшие, запылённые края */
+/* Faded, dusty edges */
 .vn-vfx-heat .vn-fx-edges {
     opacity: 1;
     background: radial-gradient(ellipse at center, transparent 55%, rgba(255, 235, 185, 0.3) 100%);

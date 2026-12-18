@@ -1,11 +1,11 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-CHAOS — Хаотичные и разрушительные эффекты атмосферы
-   Группа: fire, apocalypse, blood_moon, void_breach, cosmic_horror
+   VN-FX-CHAOS — Chaotic and destructive atmosphere effects
+   Group: fire, apocalypse, blood_moon, void_breach, cosmic_horror
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   FIRE (Инферно)
+   FIRE (Inferno)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-fire .vn-fx-tint {
@@ -73,10 +73,10 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   APOCALYPSE (Апокалипсис)
-   Небо разрывается, земля трещит, всё горит и рушится.
-   Комбинация: красно-оранжевое небо, тряска, вспышки,
-   летящие обломки, пульсирующая тьма по краям.
+   APOCALYPSE (Apocalypse)
+   The sky tears apart, the ground cracks, everything burns and collapses.
+   Combination: red-orange sky, shaking, flashes,
+   flying debris, pulsing darkness at the edges.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-apocalypse .vn-fx-tint {
@@ -138,7 +138,7 @@
     100% { opacity: 0.6; transform: scale(1.1) translateY(-5px); }
 }
 
-/* Пульсирующая тьма наступает с краёв */
+/* Pulsing darkness closes in from the edges */
 .vn-vfx-apocalypse .vn-fx-edges {
     opacity: 1;
     background:
@@ -171,7 +171,7 @@
     50%      { transform: scale(1.08); opacity: 1; }
 }
 
-/* Вспышки взрывов */
+/* Explosion flashes */
 .vn-vfx-apocalypse .vn-fx-flash {
     opacity: 0;
     background: radial-gradient(
@@ -247,9 +247,9 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   BLOOD MOON (Кровавая луна)
-   Красная луна заливает мир кровавым светом.
-   Тени удлиняются, силуэты искажаются, тревога нарастает.
+   BLOOD MOON (Blood moon)
+   A red moon floods the world with bloody light.
+   Shadows lengthen, silhouettes distort, unease grows.
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-blood_moon .vn-fx-tint {
@@ -280,7 +280,7 @@
     --vn-bg-color-grade: saturate(0.3) brightness(0.5) contrast(1.2) sepia(0.3) hue-rotate(-10deg);
 }
 
-/* Луна — большой красный источник света */
+/* The moon — a large red light source */
 .vn-vfx-blood_moon .vn-fx-rays {
     opacity: 0.6;
     background:
@@ -301,7 +301,7 @@
     100% { opacity: 0.7; transform: scale(1.05); }
 }
 
-/* Кровавые тени ползут снизу */
+/* Blood shadows creep up from below */
 .vn-vfx-blood_moon .vn-fx-edges {
     opacity: 1;
     background:
@@ -327,7 +327,7 @@
     );
 }
 
-/* Пульсация — как сердцебиение */
+/* Pulsation — like a heartbeat */
 .vn-vfx-blood_moon .vn-fx-flash {
     opacity: 0;
     background: radial-gradient(
@@ -402,9 +402,9 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   VOID BREACH — Разрыв в Пустоту
+   VOID BREACH — Breach into the Void
 
-   Общие FX-слои — только атмосфера (тинт, края, туман).
+   Shared FX layers — atmosphere only (tint, edges, fog).
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-void_breach .vn-fx-tint {
@@ -427,7 +427,7 @@
     50%      { filter: saturate(0.30) brightness(0.62) contrast(1.22) hue-rotate(4deg); }
 }
 
-/* ── Рассеянное фиолетовое сияние (ambient glow, не трещины) ── */
+/* ── Diffuse purple glow (ambient glow, not cracks) ── */
 .vn-vfx-void_breach .vn-fx-rays {
     opacity: 1;
     background:
@@ -443,7 +443,7 @@
     100% { opacity: 1; }
 }
 
-/* ── Scan: лёгкий шум глубины пустоты ── */
+/* ── Scan: light noise of the void's depth ── */
 .vn-vfx-void_breach .vn-fx-scan {
     opacity: 0.025;
     background: repeating-linear-gradient(
@@ -455,7 +455,7 @@
     );
 }
 
-/* ── Тьма наступает с углов ── */
+/* ── Darkness closes in from the corners ── */
 .vn-vfx-void_breach .vn-fx-edges {
     opacity: 0.72;
     background:
@@ -575,7 +575,7 @@
 
 .vn-vfx-cosmic_entity .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.2) brightness(0.5) contrast(1.3);
-    /* НЕ scale — только filter */
+    /* NOT scale — filter only */
     animation: vnCosmicBgWarp 30s ease-in-out infinite !important;
 }
 
@@ -596,7 +596,7 @@
     );
 }
 
-/* ── Гравитационная волна — плавная, без scale контейнера ── */
+/* ── Gravitational wave — smooth, without scaling the container ── */
 .vn-gravity-wave .vn-fx-tint {
     animation: vnGravityWaveTint 3s ease-in-out forwards !important;
 }
@@ -664,10 +664,10 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   BLOOM — хаотичная группа
+   BLOOM — chaotic group
    ══════════════════════════════════════════════════════════ */
 
-/* Fire: оранжевое свечение снизу, имитация отсвета огня */
+/* Fire: orange glow from below, imitating the reflection of fire */
 .vn-vfx-fire .vn-fx-bloom {
     opacity: 0.45;
     background:
@@ -686,7 +686,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   FILM GRAIN overrides — хаотичная группа
+   FILM GRAIN overrides — chaotic group
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-void_breach   .vn-fx-grain,
@@ -697,13 +697,13 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   ВАРИАНТЫ ЭФФЕКТОВ (VISUAL_VARIANTS): поверх базовых правил выше, на классах .vn-vfx-<тип>-<вариант>
+   EFFECT VARIANTS (VISUAL_VARIANTS): on top of the base rules above, on .vn-vfx-<type>-<variant> classes
    ══════════════════════════════════════════════════════════ */
 
 
-/* ── FIRE · Пожар в помещении (.vn-vfx-fire-room) ──
-   Огонь по низу и вдоль боковых стен: два слоя языков (плитка --vn-tex-flame) поднимаются с разной скоростью,
-   яркость мерцает рывками; сверху комната темнеет от дыма. */
+/* ── FIRE · Room fire (.vn-vfx-fire-room) ──
+   Fire along the bottom and the side walls: two layers of tongues (--vn-tex-flame tile) rise at different speeds,
+   brightness flickers in jerks; from above the room darkens with smoke. */
 
 .vn-vfx-fire-room .vn-bg-layer {
     --vn-bg-color-grade: saturate(1.05) brightness(0.6) contrast(1.25);
@@ -723,13 +723,13 @@
     animation: vnFlameFlicker 1.7s linear infinite;
 }
 
-/* Низ: языки в полную ширину, гаснут к середине кадра */
+/* Bottom: tongues at full width, fading out toward the middle of the frame */
 .vn-vfx-fire-room .vn-fx-rays {
     -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 12%, transparent 33%);
     mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.85) 12%, transparent 33%);
 }
 
-/* Стены: тот же огонь вдоль левого и правого краёв, выше — слабее */
+/* Walls: the same fire along the left and right edges, weaker higher up */
 .vn-vfx-fire-room .vn-fx-edges {
     animation-duration: 2.3s;
     -webkit-mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 94%);
@@ -751,7 +751,7 @@
 .vn-vfx-fire-room .vn-fx-rays > .vn-fx-after {
     left: 0;
     width: 100%;
-    /* Слой виден (маска) только в нижней трети: выше пламени нет, поэтому и растягивать его на весь экран незачем */
+    /* The layer is visible (mask) only in the bottom third: there is no flame above, so there is no point stretching it over the whole screen */
     top: 64%;
     height: calc(36% + 768px);
 }
@@ -834,9 +834,9 @@
     animation: vnCosmicEyePulse 12s ease-in-out infinite, vnCosmicEyeLook 19s ease-in-out infinite;
 }
 
-/* Сам глаз: миндалевидный контур (polygon), внутри склера, радужка и вертикальный зрачок. Моргает веко, а не весь
-   эффект: контур схлопывается в линию, радужка остаётся на месте под «веком»; свечение вокруг не гаснет.
-   Оба polygon() с одинаковым числом вершин, поэтому clip-path анимируется плавно. */
+/* The eye itself: an almond-shaped outline (polygon), with sclera, iris and a vertical pupil inside. The eyelid blinks, not the whole
+   effect: the outline collapses into a line, the iris stays in place under the "lid"; the glow around does not fade.
+   Both polygon() have the same number of vertices, so clip-path animates smoothly. */
 .vn-vfx-cosmic_horror-eye .vn-fx-tint > .vn-fx-before {
     display: block;
     position: absolute;

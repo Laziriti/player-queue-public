@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════
-   Настройки модуля (ModuleSettingsApp, scripts/module-settings.js)
-   Слева разделы, справа карточки. Только переменные Foundry, поэтому окно следует светлой/тёмной схеме само.
+   Module settings (ModuleSettingsApp, scripts/module-settings.ts)
+   Sections on the left, cards on the right. Foundry variables only, so the window follows the light/dark scheme by itself.
    ══════════════════════════════════════════════════════════ */
 .pq-settings .window-content {
     padding: 0;
@@ -51,7 +51,7 @@
     outline-offset: 2px;
 }
 
-/* ── разделы ── */
+/* ── sections ── */
 .pqs-nav {
     display: flex;
     flex-direction: column;
@@ -101,7 +101,7 @@
     font-weight: 600;
 }
 
-/* ── содержимое ── */
+/* ── content ── */
 .pqs-main {
     min-height: 0;
     padding: 0 24px 22px;
@@ -175,7 +175,7 @@
     overflow: hidden;
 }
 
-/* ── строка настройки ── */
+/* ── setting row ── */
 .pqs-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -259,7 +259,7 @@ label.pqs-row.is-disabled {
     cursor: default;
 }
 
-/* ── переключатель ── */
+/* ── toggle ── */
 .pqs-switch {
     position: relative;
     display: inline-block;
@@ -317,7 +317,7 @@ label.pqs-row.is-disabled {
     outline-offset: 2px;
 }
 
-/* ── ползунок ── */
+/* ── slider ── */
 .pqs-range {
     display: flex;
     align-items: center;
@@ -385,7 +385,7 @@ label.pqs-row.is-disabled {
     cursor: pointer;
 }
 
-/* ── сегменты ── */
+/* ── segments ── */
 .pqs-seg {
     display: inline-flex;
     gap: 2px;
@@ -436,7 +436,7 @@ label.pqs-row.is-disabled {
     border-radius: 7px;
 }
 
-/* ── угол экрана ── */
+/* ── screen corner ── */
 .pqs-corner {
     display: grid;
     grid-template: 1fr 1fr / 1fr 1fr;
@@ -501,7 +501,7 @@ label.pqs-row.is-disabled {
     text-align: right;
 }
 
-/* ── список, выбор папки, кнопка ── */
+/* ── list, folder picker, button ── */
 .pqs-select {
     min-width: 250px;
     max-width: 100%;
@@ -529,7 +529,7 @@ label.pqs-row.is-disabled {
     background: color-mix(in srgb, var(--pqs-accent) 28%, transparent);
 }
 
-/* ── плашки имён и шрифты ── */
+/* ── nameplates and fonts ── */
 .pqs-plates,
 .pqs-fonts {
     display: grid;
@@ -646,7 +646,7 @@ label.pqs-row.is-disabled {
     white-space: nowrap;
 }
 
-/* ── звуки приоритетов ── */
+/* ── priority sounds ── */
 .pqs-prios {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -713,7 +713,7 @@ label.pqs-row.is-disabled {
     font-size: 0.85em;
 }
 
-/* ── подвал ── */
+/* ── footer ── */
 .pqs-foot {
     grid-column: 1 / -1;
     display: flex;
@@ -737,7 +737,7 @@ label.pqs-row.is-disabled {
     font-weight: 600;
 }
 
-/* ── узкое окно: разделы сворачиваются в значки, строки становятся в столбец ── */
+/* ── narrow window: sections collapse into icons, rows become a column ── */
 @container pqs (max-width: 700px) {
     .pqs {
         grid-template-columns: 54px minmax(0, 1fr);

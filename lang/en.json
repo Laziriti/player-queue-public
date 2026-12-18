@@ -236,7 +236,7 @@
       "light": "static colour grading and a layer or two"
     },
     "particleMax": "Max particle intensity",
-    "particleMaxHint": "The same slider as the GM's \"Particle intensity\", but yours: if the GM sets more, your screen shows no more than this. Applies to every particle type. 20 means no limit.",
+    "particleMaxHint": "The same slider as the GM's \"Particle intensity\", but yours: if the GM sets more, your screen shows no more than this. Applies to every particle type. 30 means no limit.",
     "unlimited": "unlimited",
     "save": "Save",
     "cancel": "Cancel",
@@ -254,9 +254,7 @@
       "settings": "Scene settings",
       "minimizeAll": "Minimize for everyone",
       "minimizeSelf": "Minimize for me",
-      "epicRolls": "Epic Rolls",
       "broadcast": "Show to players",
-      "showChat": "Show chat",
       "closeScene": "Close scene",
       "closePlayer": "Close",
       "maximizeAll": "Maximize for everyone",
@@ -265,7 +263,8 @@
       "sizeReset": "Reset",
       "sizeIncrease": "Larger",
       "sizeSettings": "Settings",
-      "editOverlays": "Arrange overlays (V toggles the selected item’s visibility)"
+      "editOverlays": "Arrange overlays (V toggles the selected item’s visibility)",
+      "sidebar": "Foundry sidebar (actors, compendium…)"
     },
     "help": {
       "btnTitle": "Scene controls help",
@@ -285,8 +284,6 @@
       "d_altWheel": "individual portrait scale",
       "k_close": "×",
       "d_close": "close scene",
-      "k_chat": "Chat",
-      "d_chat": "embedded scene chat",
       "overlays": {
         "title": "Arranging overlays",
         "enable": "Turn on Arrange overlays in the GM toolbar.",
@@ -294,8 +291,11 @@
         "scale": "Resize. You can also drag the selection handle.",
         "rotate": "Rotate the selected item.",
         "visibility": "Hide or show the selected item.",
-        "remove": "Remove the selected item."
-      }
+        "remove": "Remove the selected item.",
+        "duplicate": "Duplicate the selected item."
+      },
+      "k_sidebar": "Panel",
+      "d_sidebar": "Foundry sidebar: chat, actors, compendium"
     },
     "queue": {
       "title": "Queue",
@@ -303,10 +303,6 @@
       "raiseHand": "Raise hand and choose priority (quick: H)",
       "raisedHand": "Hand raised: change priority or lower it (quick: H)",
       "lowerHand": "Lower hand"
-    },
-    "chat": {
-      "header": "Chat",
-      "error": "Could not open the chat. Check the browser console."
     },
     "atmosphere": {
       "header": "Atmosphere",
@@ -695,7 +691,8 @@
         "label": "World deck",
         "choose": "Choose a deck",
         "empty": "No world decks available"
-      }
+      },
+      "rangeHint": "Click the value to type a number. Mouse wheel on the focused slider steps it, Shift steps ×10."
     },
     "sounds": {
       "header": "Music and sounds",
@@ -1153,7 +1150,16 @@
       "smaller": "Shrink portrait",
       "resumeLayer": "Resume on launch",
       "pickCount": "Selected",
-      "publicAudience": "Everyone"
+      "publicAudience": "Everyone",
+      "importPartial": "Read {total}, available {accepted}. Skipped {invalid} invalid, {duplicates} duplicate and {excess} over the limit.",
+      "persistFailure": "Scene not saved. Check your connection and repeat the change.",
+      "retrySave": "Scene not saved. Retry saving",
+      "libraryWriteError": "Could not save library changes. Refresh the list and try again.",
+      "presetActionEdit": "Edit preset",
+      "presetEditBanner": "Preset “{name}”",
+      "presetEditSave": "Save to preset",
+      "presetEditSaved": "Preset “{name}” updated",
+      "presetEditLost": "The preset was not found — it may have been deleted"
     },
     "folders": {
       "modeScenes": "By scene",
@@ -1288,11 +1294,12 @@
       "musicMode": "Step music",
       "continueMusic": "Continue background music",
       "ownMusic": "Tracks from editor",
-      "discard": "Discard step edits and continue?",
+      "discard": "Discard the current edit and continue?",
       "autosave": "Autosave",
       "noTracks": "Add tracks on the Music tab first.",
       "replacePending": "The preset has changes that are not on stage yet. Replace them with the live scene?",
-      "savePrev": "Save and edit previous step"
+      "savePrev": "Save and edit previous step",
+      "editInProgress": "Editing in progress"
     },
     "scenePresets": {
       "title": "Scene dialogs: {scene}",
@@ -1562,7 +1569,8 @@
         "sweep": "Sweep",
         "mist": "Mist",
         "rays": "Rays"
-      }
+      },
+      "duplicate": "Duplicate"
     },
     "portraitSettings": {
       "effects": "Effects",
@@ -1594,6 +1602,56 @@
       "sway": "Sway",
       "thread": "Thread width",
       "hatch": "Hatch density"
+    },
+    "status": {
+      "title": "Client status",
+      "button": "Who hears the music and what has loaded",
+      "empty": "No other users online",
+      "none": "No data",
+      "closed": "Scene closed",
+      "stale": "No signal",
+      "col": {
+        "player": "User",
+        "music": "Music",
+        "assets": "Assets"
+      },
+      "musicState": {
+        "idle": "No music in the scene",
+        "playing": "Playing",
+        "paused": "Paused",
+        "loading": "Loading",
+        "locked": "Audio blocked by the browser: a click on the page is needed",
+        "muted": "The user's music volume is 0",
+        "failed": "The track failed to load"
+      },
+      "assetState": {
+        "ok": "Everything loaded",
+        "loading": "Loading",
+        "failed": "Failed to load"
+      }
+    },
+    "sceneStates": {
+      "title": "Scene states",
+      "base": "Base",
+      "switchTitle": "Switch scene state",
+      "startTitle": "Choose a scene state",
+      "startHint": "Launch the scene in one of its saved states.",
+      "defaultTitle": "Default state when the scene opens",
+      "nameTitle": "State name",
+      "play": "Launch this state",
+      "edit": "Edit state in the scene form",
+      "delete": "Delete state",
+      "add": "Add from form",
+      "newName": "State {n}",
+      "deleteTitle": "Delete state?",
+      "deleteConfirm": "The state “{name}” will be deleted. The base scene will remain unchanged.",
+      "transitionHint": "Choose which variant to show when moving to this step.",
+      "addLive": "Add a variant from the current scene",
+      "addShort": "Variant",
+      "added": "Variant “{name}” created from the current scene",
+      "saveActive": "Save changes to variant “{name}”",
+      "saved": "Variant “{name}” saved",
+      "liveNameTitle": "Variant name (Enter to save, Esc to cancel)"
     }
   },
   "settingsApp": {

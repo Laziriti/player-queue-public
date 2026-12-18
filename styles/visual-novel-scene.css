@@ -5,12 +5,12 @@
 :root {
     --portrait-scale: 1;
 
-    /* Базовый размер портрета — чисто пропорциональный (vw).
-       Убран верхний потолок: одинаковое соотношение на любом мониторе.
-       На 2K (2560px) → 14.5vw = ~370px
-       На FHD (1920px) → 14.5vw = ~278px
-       На 1366px       → 14.5vw = ~198px
-       Ползунок --portrait-scale умножает это значение */
+    /* Base portrait size is purely proportional (vw).
+       Upper cap removed: same ratio on any monitor.
+       On 2K (2560px) → 14.5vw = ~370px
+       On FHD (1920px) → 14.5vw = ~278px
+       On 1366px       → 14.5vw = ~198px
+       The --portrait-scale slider multiplies this value */
     --vn-portrait-base: max(140px, 14.5vw);
 
     /* Foundry's warm accent, with a deeper ink colour on parchment. */
@@ -126,7 +126,7 @@
     pointer-events: none;
 }
 
-/* Плавное появление/исчезновение затенения при смене шага (VNBackgroundManager.fadeOverlay) */
+/* Smooth fade in/out of the shading when the step changes (VNBackgroundManager.fadeOverlay) */
 .vn-background-overlay.vn-bo-in  { animation: vnBoIn  var(--vn-tr-fx, 0.2s) ease both; }
 .vn-bo-leaving.vn-bo-out         { animation: vnBoOut var(--vn-tr-fx, 0.2s) ease both; }
 
@@ -206,10 +206,10 @@
     background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.7) 100%);
 }
 
-/* GM switch "Виньетка" in the toolbar dropdown: every visual effect restyles .vn-vignette, hence !important */
+/* GM switch "Vignette" in the toolbar dropdown: every visual effect restyles .vn-vignette, hence !important */
 #vn-scene-overlay.vn-no-vignette .vn-vignette { display: none !important; }
 
-/* Same for the dark floor gradient under the characters (GM switch "Туман у земли") */
+/* Same for the dark floor gradient under the characters (GM switch "Ground fog") */
 #vn-scene-overlay.vn-no-fog .vn-ground-fog { display: none !important; }
 
 
@@ -251,7 +251,7 @@
     mask-repeat: no-repeat;
 }
 
-/* Частицы рисует один канвас на слой (scripts/.../atmosphere/systems/canvas/): воркер, OffscreenCanvas */
+/* Particles are drawn by one canvas per layer (scripts/.../atmosphere/systems/canvas/): worker, OffscreenCanvas */
 .vn-particles-canvas {
     position: absolute;
     inset: 0;
@@ -315,7 +315,7 @@
 #vn-scene-overlay.minimized .vn-fx-bloom,
 #vn-scene-overlay.minimized .vn-pixi-background,
 #vn-scene-overlay.minimized .vn-fx-grain,
-#vn-scene-overlay.minimized .vn-chat-panel,
+#vn-scene-overlay.minimized .vn-sidebar-dock,
 #vn-scene-overlay.minimized .vn-size-controls {
     display: none;
 }
@@ -379,6 +379,12 @@
     padding: 0;
 }
 
+.vn-toolbar-btn.vn-save-retry {
+    background: #422910;
+    color: #ffcd75;
+    border-color: #e2a443;
+}
+
 .vn-toolbar-btn:hover {
     background: rgba(255, 255, 255, 0.12);
     border-color: rgba(255, 255, 255, 0.25);
@@ -424,211 +430,6 @@
     50%       { box-shadow: 0 0 18px rgba(163, 190, 140, 0.7); }
 }
 
-.vn-chat-button:hover {
-    background: var(--vn-accent-dim);
-    border-color: var(--vn-accent);
-    color: var(--vn-accent);
-}
-
-.vn-chat-button.active {
-    background: var(--vn-accent-soft);
-    border-color: var(--vn-accent);
-    color: var(--vn-accent);
-    box-shadow: 0 0 12px var(--vn-accent-dim);
-}
-
-.vn-chat-button.active:hover {
-    background: var(--vn-accent-dim);
-    box-shadow: 0 0 18px var(--vn-accent-edge);
-}
-
-/* ── VN Chat Panel ── */
-.vn-chat-panel {
-    position: absolute;
-    top: 62px;
-    right: 14px;
-    width: 310px;
-    max-height: calc(100vh - 100px);
-    z-index: 103;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    background: color-mix(in srgb, var(--vn-bg-deep) 88%, transparent);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-    animation: vn-chat-panel-in 0.25s ease both;
-}
-
-@keyframes vn-chat-panel-in {
-    from { opacity: 0; transform: translateY(-8px) scale(0.97); }
-    to   { opacity: 1; transform: none; }
-}
-
-.vn-chat-panel[hidden] { display: none !important; }
-
-.vn-chat-panel-header {
-    flex-shrink: 0;
-    padding: 9px 14px;
-    background: rgba(255, 255, 255, 0.04);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.45);
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.vn-chat-panel-header i { color: var(--vn-accent); font-size: 13px; }
-
-/* Foundry #chat relocated inside the VN panel */
-.vn-chat-panel #chat {
-    flex: 1 !important;
-    min-height: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    overflow: hidden;
-}
-
-/* Hide any sidebar tab chrome that comes along */
-.vn-chat-panel #chat > header,
-.vn-chat-panel #chat > nav {
-    display: none !important;
-}
-
-.vn-chat-panel #chat-log {
-    flex: 1 !important;
-    overflow-y: auto !important;
-    background: transparent !important;
-    padding: 4px;
-}
-
-.vn-chat-panel #chat-log::-webkit-scrollbar { width: 4px; }
-.vn-chat-panel #chat-log::-webkit-scrollbar-track { background: transparent; }
-.vn-chat-panel #chat-log::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.15);
-    border-radius: 2px;
-}
-
-/* Message container */
-.vn-chat-panel .chat-message {
-    background: rgba(255, 255, 255, 0.04) !important;
-    border: 1px solid rgba(255, 255, 255, 0.07) !important;
-    border-radius: 8px;
-    margin: 2px 0 !important;
-    /* Flip Foundry's CSS variables for dark-on-light text */
-    --color-text-dark-primary: var(--vn-text);
-    --color-text-dark-secondary: var(--vn-text-dim);
-    --color-text-dark-heading: var(--vn-text);
-    --color-text-dark-inactive: var(--vn-text-dim);
-    --color-dark-text: var(--vn-text);
-    color: var(--vn-text);
-}
-
-/* Force light text on everything — catches hardcoded color: #000 / color: #191813 */
-.vn-chat-panel .chat-message * { color: var(--vn-text) !important; }
-
-/* Clear backgrounds — but skip elements with inline background (token portraits, etc.) */
-.vn-chat-panel .chat-message div:not([style*="background"]),
-.vn-chat-panel .chat-message section,
-.vn-chat-panel .chat-message article,
-.vn-chat-panel .chat-message header,
-.vn-chat-panel .chat-message footer,
-.vn-chat-panel .chat-message aside,
-.vn-chat-panel .chat-message table,
-.vn-chat-panel .chat-message tbody,
-.vn-chat-panel .chat-message tr,
-.vn-chat-panel .chat-message td,
-.vn-chat-panel .chat-message th,
-.vn-chat-panel .chat-message ol,
-.vn-chat-panel .chat-message ul,
-.vn-chat-panel .chat-message li:not(.chat-message) {
-    background: transparent !important;
-    border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-/* Restore links and dice accents */
-.vn-chat-panel .chat-message a,
-.vn-chat-panel .chat-message a.inline-roll,
-.vn-chat-panel .chat-message a.roll { color: var(--vn-accent) !important; }
-.vn-chat-panel .chat-message .dice-total { color: var(--vn-accent) !important; }
-
-/* Chat input area (v14: form.chat-form) */
-.vn-chat-panel .chat-form,
-.vn-chat-panel #chat-form {
-    flex-shrink: 0;
-    background: rgba(0, 0, 0, 0.4) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 6px !important;
-}
-
-.vn-chat-panel #chat-controls {
-    display: flex !important;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 2px 6px;
-}
-
-.vn-chat-panel #chat-controls button {
-    color: var(--vn-text-dim) !important;
-    background: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 4px !important;
-    width: 26px;
-    height: 26px;
-    font-size: 11px;
-}
-
-.vn-chat-panel #chat-controls button[aria-pressed="true"] {
-    color: var(--vn-accent) !important;
-    background: rgba(255, 255, 255, 0.12) !important;
-    border-color: var(--vn-accent) !important;
-}
-
-.vn-chat-panel #chat-controls .control-buttons {
-    margin-left: auto;
-}
-
-.vn-chat-panel #chat-message {
-    background: rgba(255, 255, 255, 0.06) !important;
-    color: var(--vn-text) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 6px !important;
-}
-
-.vn-chat-panel #chat-message .editor-content {
-    color: var(--vn-text) !important;
-    min-height: 32px;
-    max-height: 120px;
-    overflow-y: auto;
-    padding: 4px 8px;
-}
-
-.vn-chat-panel #chat-message .editor-menu {
-    background: var(--vn-bg-deep) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-.vn-chat-panel #chat-message .editor-menu button {
-    color: var(--vn-text-dim) !important;
-}
-
-.vn-chat-panel .jump-to-bottom {
-    color: var(--vn-accent) !important;
-}
-
 /* GM-only mode: subtle top-left badge */
 #vn-scene-overlay.vn-gm-only .vn-size-controls::after {
     content: attr(data-private-label);
@@ -645,12 +446,6 @@
     font-weight: 600;
     backdrop-filter: blur(8px);
     pointer-events: none;
-}
-
-.vn-epicrolls-button:hover {
-    background: rgba(235, 203, 139, 0.2);
-    border-color: var(--vn-gold);
-    color: var(--vn-gold);
 }
 
 /* ── Atmosphere Picker ── */
@@ -764,18 +559,18 @@
 }
 .vn-atmo-group-header:first-child { border-top: none; margin-top: 0; }
 
-/* ── Particle variants (напр. чёрные/белые перья) — раскрывается прямо
-   ИЗ самого тайла типа частиц: клик по тайлу (feathers/page_scraps)
-   разворачивает список подвариантов у себя же, в потоке документа
-   (без position:absolute), чтобы не обрезаться overflow:hidden у
-   .vn-atmosphere-picker/.vn-effects-grid-col. Закрытая группа —
-   display:contents, так что кнопка-тайл ведёт себя как обычный элемент
-   грида; открытая — становится одним grid-item в своей же колонке
-   (без grid-column: 1/-1 — список не растягивается на всю ширину).
-   min-width: 0 на открытой группе/списке/опциях + text-overflow на
-   подписи вариантов — иначе длинный текст варианта раздувал бы трек
-   грида (min-content по цепочке вложенных flex), перекашивая весь
-   список тайлов. ── */
+/* ── Particle variants (e.g. black/white feathers) — expand right
+   FROM the particle type tile itself: clicking the tile (feathers/page_scraps)
+   unfolds the list of sub-variants in place, in the document flow
+   (no position:absolute), so it is not clipped by overflow:hidden on
+   .vn-atmosphere-picker/.vn-effects-grid-col. A closed group is
+   display:contents, so the tile button behaves like a regular grid
+   element; an open one becomes a single grid-item in its own column
+   (no grid-column: 1/-1 — the list does not stretch to full width).
+   min-width: 0 on the open group/list/options + text-overflow on
+   the variant label — otherwise long variant text would inflate the grid
+   track (min-content through the chain of nested flex), skewing the whole
+   tile list. ── */
 
 .vn-atmo-item-group { display: contents; }
 
@@ -1136,6 +931,18 @@
 }
 :is(.vn-particle-range, .vn-visual-strength) input[type="range"] { min-width: 0; width: 100%; accent-color: var(--vn-accent); cursor: pointer; }
 .vn-particle-range-value, .vn-visual-strength output { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vn-range-readout:not(.vn-range-editing):hover { cursor: text; text-decoration: underline dotted; text-underline-offset: 2px; }
+.vn-range-editing {
+    cursor: text;
+    min-width: 4.2ch;
+    padding: 0 3px;
+    margin: 0 -3px;
+    border-radius: 3px;
+    outline: 1px solid var(--vn-accent);
+    background: var(--vn-surface-hover);
+    color: var(--vn-text);
+    text-align: end;
+}
 .vn-visual-effect-control[hidden] { display: none !important; }
 .vn-effect-tint { display: flex; align-items: center; gap: 6px; }
 .vn-effect-tint :is(.vn-particle-range, .vn-visual-strength) { flex: 1; min-width: 0; }
@@ -1176,6 +983,35 @@
     outline-offset: 2px;
 }
 
+
+/* ── Foundry sidebar dock ── */
+
+.vn-sidebar-dock {
+    position: absolute;
+    top: 62px;
+    right: 0;
+    bottom: 12px;
+    z-index: 101;
+    display: flex;
+    justify-content: flex-end;
+    overflow: hidden;
+    pointer-events: none;
+}
+.vn-sidebar-dock[hidden] { display: none; }
+.vn-sidebar-dock .sidebar-tab {
+    background: color-mix(in srgb, var(--vn-bg-deep) 88%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 12px 0 0 12px;
+}
+#vn-scene-overlay.vn-lite .vn-sidebar-dock .sidebar-tab { backdrop-filter: none; background: rgba(0, 0, 0, 0.82); }
+.vn-sidebar-dock #sidebar-content,
+.vn-sidebar-dock #sidebar-content.active-chat { pointer-events: all; }
+.vn-sidebar-button.active {
+    background: var(--vn-accent-soft);
+    border-color: var(--vn-accent);
+    color: var(--vn-accent);
+}
 
 /* ── Sounds Panel ── */
 
@@ -1312,6 +1148,89 @@
     font-weight: 700;
     color: var(--vn-accent);
 }
+
+/* ── Client status (GM) ── */
+
+.vn-status-wrap { position: relative; }
+.vn-status-button { position: relative; }
+.vn-status-button:is([data-tone="warn"], [data-tone="bad"])::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--vn-gold);
+    box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.6);
+}
+.vn-status-button[data-tone="bad"]::after { background: var(--vn-danger); }
+
+.vn-status-picker {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: min(380px, calc(100vw - 28px));
+    max-height: min(420px, calc(100dvh - 90px));
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: var(--vn-bg-deep);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 200;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+.vn-status-picker[hidden] { display: none; }
+/* The preset bar below shares z-index 102 and comes later in the DOM, so it would paint over the popups */
+.vn-size-controls:is(:has(> .vn-status-wrap > .vn-status-picker:not([hidden])), :has(> .vn-help-wrap:is(:hover, :focus-within))) { z-index: 110; }
+
+.vn-status-head,
+.vn-status-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34px 34px;
+    align-items: center;
+    gap: 6px;
+}
+.vn-status-head {
+    padding: 0 6px 4px;
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--vn-text-dim);
+}
+.vn-status-head > :not(:first-child) { text-align: center; }
+.vn-status-row { padding: 5px 6px; border-radius: 6px; }
+.vn-status-row:hover { background: rgba(255, 255, 255, 0.05); }
+.vn-status-name { display: flex; flex-direction: column; min-width: 0; font-size: 0.85em; color: rgba(255, 255, 255, 0.85); }
+.vn-status-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vn-status-name .fa-crown { color: var(--vn-gold); font-size: 0.8em; margin-left: 3px; }
+.vn-status-name small { color: var(--vn-text-dim); font-size: 0.82em; line-height: 1.3; }
+.vn-status-empty { padding: 12px 8px; text-align: center; font-size: 0.78em; font-style: italic; color: var(--vn-text-dim); }
+
+.vn-status-dot {
+    --tone: rgba(255, 255, 255, 0.35);
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 11px;
+    color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 16%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--tone) 70%, transparent);
+}
+.vn-status-dot[data-tone="ok"] { --tone: var(--vn-success); }
+.vn-status-dot[data-tone="warn"] { --tone: var(--vn-gold); }
+.vn-status-dot[data-tone="bad"] { --tone: var(--vn-danger); }
 
 /* ── Help popup ── */
 
@@ -1457,7 +1376,7 @@
     border-radius: 50%;
 }
 
-/* Значок приоритета (assets/request0..2.webp) на верхнем правом краю кружка; кружок его не обрезает */
+/* Priority badge (assets/request0..2.webp) on the top right edge of the circle; the circle does not clip it */
 .vn-queue-flag {
     position: absolute;
     top: -8px; right: -8px;
@@ -1486,7 +1405,7 @@
     pointer-events: none;
 }
 
-/* Кнопка «поднять руку» для игроков (клавиша H) */
+/* "Raise hand" button for players (H key) */
 .vn-queue-hand {
     display: flex;
     align-items: center;
@@ -1522,7 +1441,7 @@
     color: #111;
 }
 
-/* Меню приоритетов под рукой: три значка (+ «опустить», если рука поднята) */
+/* Priority menu under the hand: three badges (+ "lower" if the hand is raised) */
 .vn-queue-hand-wrap {
     position: relative;
     flex: 0 0 auto;
@@ -1673,7 +1592,7 @@
     align-items: center;
     width: fit-content;
     height: fit-content;
-    /* Адаптивная ширина: базовый размер × ползунок масштаба */
+    /* Adaptive width: base size × scale slider */
     max-width: calc(var(--vn-portrait-base) * var(--portrait-scale, 1) * var(--char-scale, 1));
     transition: max-width 0.3s ease, filter 0.3s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     transform-origin: bottom center;
@@ -1736,8 +1655,8 @@
     drop-shadow(0 5px 15px rgb(0 0 0 / calc(0.6 * var(--vn-portrait-shadow-multiplier, 1))));
 }
 
-/* Игрок персонажа в очереди: значок с восклицательными знаками поверх портрета.
-   Отдельный элемент без фильтров на самом портрете, поэтому не мешает эффектам атмосферы. */
+/* Player of a character in the queue: badge with exclamation marks over the portrait.
+   A separate element with no filters on the portrait itself, so it does not interfere with atmosphere effects. */
 .vn-queue-mark {
     position: absolute;
     top: 3%;
@@ -1843,7 +1762,7 @@
     border-radius: 16px;
     color: var(--np-text-color, rgba(255, 255, 255, 0.85));
     font-weight: 600;
-    font-size: calc(0.9em * var(--np-fit, 1) * var(--np-font-scale, 1)); /* --np-fit < 1 — длинное имя ужато скриптом (vn-nameplate.js) */
+    font-size: calc(0.9em * var(--np-fit, 1) * var(--np-font-scale, 1)); /* --np-fit < 1 — a long name is shrunk by the script (vn-nameplate.js) */
     white-space: nowrap;
     max-width: 240px;
     overflow: hidden;
@@ -1855,8 +1774,8 @@
     transition: all 0.4s ease;
 }
 
-/* Прозрачность плашки задают vn-characters.css (активный 1, неактивный --vn-name-op) */
-/* box-shadow активной плашки — только в анимации vnNameplateGlow (vn-fx-theming.css) */
+/* Nameplate opacity is set by vn-characters.css (active 1, inactive --vn-name-op) */
+/* box-shadow of the active nameplate only in the vnNameplateGlow animation (vn-fx-theming.css) */
 .vn-character.active .vn-nameplate-text {
     background: linear-gradient(135deg, rgba(136, 192, 208, 0.9), rgba(100, 160, 180, 0.9));
     color: var(--np-text-color, #fff);
@@ -1873,17 +1792,17 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   Nameplate — image label (настройка nameplateImage)
+   Nameplate — image label (nameplateImage setting)
    ══════════════════════════════════════════════════════════ */
 
-/* Рамка выше текста (высота = ширина рамки / ratio картинки) и выступает под ним; поднимаем плашку ровно настолько,
-   чтобы нижний край рамки оставался на экране (текст ~20px высотой, запас 4px) */
+/* The frame is taller than the text (height = frame width / image ratio) and sticks out below it; raise the nameplate just enough
+   that the bottom edge of the frame stays on screen (text ~20px tall, 4px margin) */
 :is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])) .vn-character-nameplate {
     bottom: max(20px, calc(var(--np-offset-y, 0px) + (var(--np-text-width, 200px) + var(--np-padding-x, 0px) * 2) / var(--vn-nameplate-ratio, 3) / 2 - 6px));
 }
 
-/* Крайний персонаж стороны стоит у края экрана, а рамка шире портрета: сдвигаем плашку внутрь на выступающую часть
-   (14px = отступ сцены 20px минус 6px воздуха у края) */
+/* The outermost character of a side stands at the screen edge and the frame is wider than the portrait: shift the nameplate inward by the overhang
+   (14px = 20px scene padding minus 6px of air at the edge) */
 .vn-left-side :is(.vn-character[data-np-frame="image"], :where(body.vn-nameplate-has-image) .vn-character:not([data-np-frame])):first-child .vn-character-nameplate {
     left: calc(50% + max(0px, (var(--np-text-width, 200px) + var(--np-padding-x, 0px) * 2 - 100%) / 2 - 14px));
 }
@@ -1959,9 +1878,9 @@ body.vn-nameplate-hidden .vn-character:not([data-np-frame]) .vn-character-namepl
     display: none;
 }
 
-/* Шрифт имени (настройка nameplateFont; переменные ставит applyNameplateFont). Специфичность выше, чем у
-   .vn-character.active .vn-nameplate-text, поэтому вес «активного» (700) не перебивает вес выбранного шрифта —
-   иначе браузер дорисует жирность поверх файла, в котором её нет */
+/* Name font (nameplateFont setting; variables set by applyNameplateFont). Higher specificity than
+   .vn-character.active .vn-nameplate-text, so the "active" weight (700) does not override the weight of the chosen font —
+   otherwise the browser would synthesize bold on top of a file that has none */
 body.vn-nameplate-font .vn-character:not([data-np-font]) .vn-nameplate-text,
 .vn-character[data-np-font="custom"] .vn-nameplate-text {
     font-family: var(--np-font-family);
@@ -2033,7 +1952,7 @@ body.vn-nameplate-font .vn-character:not([data-np-font]) .vn-nameplate-text,
     align-items: flex-end;
     width: 100%;
     position: relative;
-    /* Transition для плавного переключения z-index */
+    /* Transition for smooth z-index switching */
     transition: z-index 0s;
 }
 
@@ -2069,12 +1988,12 @@ body.vn-nameplate-font .vn-character:not([data-np-font]) .vn-nameplate-text,
     filter: brightness(0.45) contrast(0.85) saturate(0.6);
 }
 
-/* Уменьшенный шрифт для имён в back-row */
+/* Smaller font for names in back-row */
 .vn-back-row .vn-character .vn-character-nameplate {
     font-size: 0.75em;
 }
 
-/* Для 3+ строк: каждый дополнительный уровень глубины ещё меньше */
+/* For 3+ rows: each extra depth level is smaller still */
 .vn-row-depth-2 {
     z-index: 0;
     margin-bottom: -18vh;
@@ -2112,20 +2031,20 @@ body.vn-nameplate-font .vn-character:not([data-np-font]) .vn-nameplate-text,
 /* ══════════════════════════════════════════════════════════
    FIX: Back-row active speaker z-index promotion
    ══════════════════════════════════════════════════════════
-   Проблема: .vn-back-row имеет z-index: 1, .vn-front-row — z-index: 2.
-   Из-за stacking context, даже z-index: 100 внутри back-row
-   не поднимет элемент выше front-row.
+   Problem: .vn-back-row has z-index: 1, .vn-front-row has z-index: 2.
+   Because of the stacking context, even z-index: 100 inside back-row
+   will not lift the element above front-row.
 
-   Решение: класс .vn-row-promoted поднимает z-index всей строки
-   выше front-row. Добавляется через JS при активации персонажа
-   в back-row.
+   Solution: the .vn-row-promoted class raises the z-index of the whole row
+   above front-row. Added via JS when a character in
+   back-row becomes active.
    ══════════════════════════════════════════════════════════ */
 
 .vn-row.vn-row-promoted {
     z-index: 10 !important;
 }
 
-/* Активный персонаж в back-row */
+/* Active character in back-row */
 .vn-back-row .vn-character.active {
     z-index: 100 !important;
     transform: translateY(-2vh) scale(1.05) !important;
@@ -2138,14 +2057,14 @@ body.vn-nameplate-font .vn-character:not([data-np-font]) .vn-nameplate-text,
     drop-shadow(0 5px 15px rgba(0, 0, 0, 0.6));
 }
 
-/* Когда back-row промоутнут, затемняем front-row */
+/* When back-row is promoted, dim front-row */
 .vn-side.vn-multi-row:has(.vn-row-promoted)
 .vn-front-row .vn-character:not(.active) .vn-character-img {
     filter: brightness(0.25) contrast(0.8) saturate(0.45);
     transition: filter 0.3s;
 }
 
-/* Активный в front-row (без промоушена back) */
+/* Active in front-row (without back promotion) */
 .vn-front-row .vn-character.active {
     z-index: 5;
 }
@@ -2945,7 +2864,7 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
     gap: 2px;
 }
 
-/* Заголовок группы на всю ширину; липкий, чтобы при прокрутке было видно, из какой группы выбираешь */
+/* Group header across the full width; sticky so that while scrolling you can see which group you are choosing from */
 .vn-fx-menu-group {
     grid-column: 1 / -1;
     position: sticky;
@@ -3004,8 +2923,8 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
     color: var(--vn-accent);
 }
 
-/* Тип с подвариантами (CHAR_FX_VARIANTS): стрелка и бейдж — те же, что у тайлов атмосферы; список вариантов —
-   на всю ширину меню под пунктом (.vn-variant-list / .vn-variant-option — общие стили подтем) */
+/* Type with sub-variants (CHAR_FX_VARIANTS): arrow and badge are the same as on atmosphere tiles; the variant list is
+   full width of the menu under the item (.vn-variant-list / .vn-variant-option — shared sub-theme styles) */
 .vn-fx-menu-expandable .vn-atmo-item-caret { margin-left: auto; }
 .vn-fx-menu-expandable.vn-variant-open .vn-atmo-item-caret { transform: rotate(180deg); }
 .vn-fx-menu-expandable .vn-atmo-item-variant-tag:empty { display: none; }
@@ -3311,7 +3230,6 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
 .vn-favorites-section:has(.vn-token-option) .vn-favorites-empty { display: none; }
 
 
-
 /* ══════════════════════════════════════════════════════════
    Shared Dialog Controls (toggle switches used by Background + Effects tabs)
    ══════════════════════════════════════════════════════════ */
@@ -3442,40 +3360,12 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
     z-index: 10400 !important;
 }
 
-/* ── VN Chat Panel (embedded chat sidebar, unrelated to dialog tabs) ── */
-
-.vn-chat-panel > #chat {
-    position: relative;
-    display: flex !important;
-    flex: 1 1 auto;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
-}
-
-.vn-chat-panel #chat-log,
-.vn-chat-panel .chat-log,
-.vn-chat-panel .chat-scroll,
-.vn-chat-panel .chat-messages {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-}
-
-.vn-chat-panel #chat-form,
-.vn-chat-panel .chat-form {
-    flex: 0 0 auto;
-}
-
 
 /* ══════════════════════════════════════════════════════════
-   Лёгкий режим (клиентская настройка liteMode, класс .vn-lite на оверлее)
-   Убирает самое дорогое для GPU: размытие под панелями, свечение под ногами,
-   тени-фильтры у говорящего и декоративные слои. Частицы, визуальные эффекты,
-   параллакс и камера отключаются в JS (VNAtmosphere.init).
+   Lite mode (liteMode client setting, .vn-lite class on the overlay)
+   Removes the most GPU-expensive things: blur under panels, glow under the feet,
+   filter shadows on the speaker and decorative layers. Particles, visual effects,
+   parallax and camera are disabled in JS (VNAtmosphere.init).
    ══════════════════════════════════════════════════════════ */
 
 #vn-scene-overlay.vn-lite,
@@ -3484,9 +3374,9 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
     backdrop-filter: none !important;
 }
 
-/* Без размытия подложка должна быть плотнее, иначе текст сливается с фоном */
+/* Without blur the backing must be denser, otherwise the text blends into the background */
 #vn-scene-overlay.vn-lite :is(.vn-queue-container, .vn-queue-picker, .vn-size-controls,
-    .vn-atmosphere-picker, .vn-sounds-picker, .vn-chat-panel) {
+    .vn-atmosphere-picker, .vn-sounds-picker, .vn-status-picker) {
     background-color: rgba(0, 0, 0, 0.82);
 }
 
@@ -3495,7 +3385,7 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
     display: none !important;
 }
 
-/* Говорящего выделяет размер и яркость, а не размытая тень */
+/* The speaker is highlighted by size and brightness, not a blurred shadow */
 #vn-scene-overlay.vn-lite .vn-character.active .vn-character-img {
     filter: none !important;
 }
@@ -3559,6 +3449,7 @@ body.vn-nameplate-hidden .vn-nameplate-preview:has(.vn-character:not([data-np-fr
 .vn-pixi-background.vn-light-pixi--front { z-index: 18; }
 .vn-pixi-background.vn-light-pixi--add { mix-blend-mode: plus-lighter; }
 .vn-pixi-background.vn-light-pixi--dark { mix-blend-mode: multiply; }
+.vn-pixi-background.vn-light-pixi--staged { visibility: hidden; }
 
 .vn-overlay-in { animation: vn-overlay-in 0.5s ease backwards; }
 .vn-overlay-out { animation: vn-overlay-out 0.4s ease forwards; }

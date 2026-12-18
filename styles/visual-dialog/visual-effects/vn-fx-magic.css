@@ -1,11 +1,11 @@
 /* ══════════════════════════════════════════════════════════
-   VN-FX-MAGIC — Магические и световые эффекты атмосферы
-   Группа: divine, warm, cold, dream, sacred, planes
+   VN-FX-MAGIC — Magical and light atmosphere effects
+   Group: divine, warm, cold, dream, sacred, planes
    ══════════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════════════
-   DIVINE (Божественное)
+   DIVINE (Divine)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-divine .vn-fx-tint {
@@ -128,7 +128,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   WARM (Тёплая атмосфера)
+   WARM (Warm atmosphere)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-warm .vn-fx-tint {
@@ -185,7 +185,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   COLD (Мороз)
+   COLD (Frost)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-cold .vn-fx-tint {
@@ -240,7 +240,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   DREAM (Сон)
+   DREAM (Dream)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-dream .vn-fx-tint {
@@ -295,7 +295,7 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   SACRED (Священное)
+   SACRED (Sacred)
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-sacred .vn-fx-tint {
@@ -362,10 +362,10 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   BLOOM — магическая группа
+   BLOOM — magic group
    ══════════════════════════════════════════════════════════ */
 
-/* Divine: золотое свечение сверху-центр */
+/* Divine: golden glow from top center */
 .vn-vfx-divine .vn-fx-bloom {
     opacity: 0.50;
     background:
@@ -381,7 +381,7 @@
     100% { opacity: 0.60; filter: blur(38px); }
 }
 
-/* Sacred: белое-золотое свечение, мягче чем divine */
+/* Sacred: white-gold glow, softer than divine */
 .vn-vfx-sacred .vn-fx-bloom {
     opacity: 0.40;
     background:
@@ -398,7 +398,7 @@
 }
 
 /* ══════════════════════════════════════════════════════════
-   FILM GRAIN overrides — магическая группа
+   FILM GRAIN overrides — magic group
    ══════════════════════════════════════════════════════════ */
 
 .vn-vfx-divine  .vn-fx-grain,
@@ -407,14 +407,14 @@
 
 
 /* ══════════════════════════════════════════════════════════
-   ВАРИАНТЫ ЭФФЕКТОВ (VISUAL_VARIANTS): поверх базовых правил выше, на классах .vn-vfx-<тип>-<вариант>
-   Цветной туман собран как в vn-fx-nature.css: заливка цветом + маска-плитка --vn-tex-fog.
+   EFFECT VARIANTS (VISUAL_VARIANTS): on top of the base rules above, on .vn-vfx-<type>-<variant> classes
+   Colored fog is built as in vn-fx-nature.css: color fill + --vn-tex-fog mask tile.
    ══════════════════════════════════════════════════════════ */
 
 
-/* ── DREAM · Кошмар (.vn-vfx-dream-nightmare) ──
-   Фиолетово-чёрный кадр с рябью (искажающий фильтр как у «Древнего ужаса»), по краям сгущается тьма:
-   она то подступает, то отхлынывает. */
+/* ── DREAM · Nightmare (.vn-vfx-dream-nightmare) ──
+   A purple-black frame with ripples (a distorting filter as in "Eldritch"), darkness thickens at the edges:
+   it alternately creeps in and recedes. */
 
 .vn-vfx-dream-nightmare .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.55) brightness(0.55) contrast(1.28) hue-rotate(-18deg);
@@ -469,8 +469,8 @@
 }
 
 
-/* ── DREAM · Лёгкая дрёма (.vn-vfx-dream-doze) ──
-   Никакого искажения: мягкий фокус, пастельная дымка, светящиеся края и медленно плывущие пятна света. */
+/* ── DREAM · Light doze (.vn-vfx-dream-doze) ──
+   No distortion: soft focus, pastel haze, glowing edges and slowly drifting patches of light. */
 
 .vn-vfx-dream-doze .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.85) brightness(1.02) contrast(0.85) blur(1.4px);
@@ -532,9 +532,9 @@
 }
 
 
-/* ── DIVINE · Лучи собора (.vn-vfx-divine-cathedral) ──
-   Неподвижные косые столбы света из высоких окон слева: золотые, голубые и розовые полосы, как от витража.
-   Вместо вращающихся лучей базового вида. */
+/* ── DIVINE · Cathedral rays (.vn-vfx-divine-cathedral) ──
+   Still slanted shafts of light from tall windows on the left: golden, blue and pink stripes, as from stained glass.
+   Instead of the rotating rays of the base look. */
 
 .vn-vfx-divine-cathedral .vn-fx-tint {
     background: radial-gradient(ellipse at 22% -10%, rgba(255, 225, 150, 0.38) 0%, rgba(255, 190, 90, 0.12) 40%, transparent 70%);
@@ -569,8 +569,8 @@
 }
 
 
-/* ── DIVINE · Золотой туман (.vn-vfx-divine-mist) ──
-   Тёплая золотая дымка: два слоя тумана плывут вверх и вбок, внизу густо, лучей нет. */
+/* ── DIVINE · Golden mist (.vn-vfx-divine-mist) ──
+   Warm golden haze: two layers of fog drift up and sideways, thick at the bottom, no rays. */
 
 .vn-vfx-divine-mist .vn-fx-tint {
     background: radial-gradient(ellipse at 50% 85%, rgba(255, 205, 110, 0.36) 0%, rgba(255, 170, 60, 0.16) 50%, transparent 82%);
@@ -619,8 +619,8 @@
 }
 
 
-/* ── SACRED · Лунное сияние (.vn-vfx-sacred-lunar) ──
-   Холодное серебро вместо золота: луна у верхнего правого угла, ровные лунные дорожки вниз и синеватая тьма. */
+/* ── SACRED · Moonlit glow (.vn-vfx-sacred-lunar) ──
+   Cold silver instead of gold: the moon at the top right corner, even moon paths downward and bluish darkness. */
 
 .vn-vfx-sacred-lunar .vn-bg-layer {
     --vn-bg-color-grade: saturate(0.55) brightness(0.85) hue-rotate(-12deg) contrast(1.05);
@@ -648,7 +648,7 @@
     100% { opacity: 0.95; }
 }
 
-/* Сама луна: резкий диск и мягкое гало */
+/* The moon itself: a sharp disc and a soft halo */
 .vn-vfx-sacred-lunar .vn-fx-edges {
     opacity: 1;
     background:
