@@ -1,7 +1,7 @@
 import { Buffer as e, BufferUsage as t, Geometry as n, Mesh as r } from "../assets/vendor/pixi-8.23.0/pixi.min.mjs";
 import { t as i } from "./seeded-random-CpAovJlZ.js";
 import { t as a } from "./pixi-background-mesh-DasfvQEx.js";
-import { t as o } from "./glass-surface-M26H0Cr-.js";
+import { t as o } from "./glass-surface-BT1CXDqv.js";
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/glass/glass-shards-pixi.ts
 var s = (e) => `#version 300 es
     ${e}

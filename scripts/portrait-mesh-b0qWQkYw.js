@@ -435,12 +435,12 @@ function L(e, t, n, r, i, a, o = 0, s = ee) {
 	}
 }
 // scripts/visual-dialog/visual-effects/character-fx/portrait-archmage.ts
-var ae = 1e3, oe = 6, R = (e) => e * Math.PI / 180, z = [
+var ae = 1e3, oe = 6, se = (e) => e * Math.PI / 180, R = [
 	["crystal", 1],
 	["needle", .85],
 	["blade", .7]
 ];
-function se(e, t) {
+function ce(e, t) {
 	let n = e ? 0xc5abfa : 0xa5ccff, r = new i().circle(0, 0, 82).stroke({
 		color: n,
 		width: 22,
@@ -475,11 +475,11 @@ function se(e, t) {
 		width: 2.5
 	}), r;
 }
-function ce(e, t, r) {
+function le(e, t, r) {
 	let a = new x(), o = [0, 1].map((t) => {
-		let i = e.addChild(new n({ rotation: R(t ? 32 : -28) }));
-		return i.scale.y = t ? .5 : .56, i.addChild(se(t, r));
-	}), s = z.map(([e], t) => I(e, t)), c = z.map(() => {
+		let i = e.addChild(new n({ rotation: se(t ? 32 : -28) }));
+		return i.scale.y = t ? .5 : .56, i.addChild(ce(t, r));
+	}), s = R.map(([e], t) => I(e, t)), c = R.map(() => {
 		let t = e.addChild(new n()), r = Array.from({ length: oe }, () => t.addChild(a.sprite(8370431, 6))), o = t.addChild(new n());
 		return {
 			holder: t,
@@ -499,28 +499,25 @@ function ce(e, t, r) {
 			1
 		],
 		amount: 0
-	}, u, d, f, p = !1, m = -1e400;
+	}, u, d, f;
 	return {
 		light: l,
 		rings: o,
-		setActive(e, { now: t, motion: n }) {
-			e && !p && n && (m = t), e && n || (m = -1e400), p = e;
-		},
-		update(n) {
-			let { seconds: r, now: i, active: a, width: p, height: h, viewportWidth: g } = n, _ = E(1 - (i - m) / ae) ** 2;
-			(d !== p || f !== h) && (u = D(p * .6, h * .15), d = p, f = h), o.forEach((e, t) => {
-				e.parent.position.set(.5 * p, (t ? .13 : .03) * h + .7 * p), e.scale.set(p * 1.4 / 200), e.rotation = r * (t ? -b / 44 : b / 36), e.alpha = .72 + .25 * _;
+		update(n, r) {
+			let { seconds: i, active: a, width: p, height: m, viewportWidth: h } = n, g = E(1 - r / ae) ** 2;
+			(d !== p || f !== m) && (u = D(p * .6, m * .15), d = p, f = m), o.forEach((e, t) => {
+				e.parent.position.set(.5 * p, (t ? .13 : .03) * m + .7 * p), e.scale.set(p * 1.4 / 200), e.rotation = i * (t ? -b / 44 : b / 36), e.alpha = .72 + .25 * g;
 			});
-			let v = Math.min(60, Math.max(30, g * .034));
-			c.forEach((n, i) => {
-				let a = (r + 2) / 24 + i / 3, [o, c, l] = u(a), d = l ? t : e;
+			let _ = Math.min(60, Math.max(30, h * .034));
+			c.forEach((n, r) => {
+				let a = (i + 2) / 24 + r / 3, [o, c, l] = u(a), d = l ? t : e;
 				n.holder.parent !== d && d.addChild(n.holder);
-				let f = Math.cos((r + 2.7 * i) * b / 8), m = v * z[i][1] * (1 + .18 * c / (h * .15));
-				n.body.position.set(.5 * p + o, .38 * h + c - 3 * f), L(n.gem, s[i], m, r * (.55 + .2 * i) * (i === 1 ? -1 : 1) + i * 2, .35 * Math.sin(r * .6 + i * 2) - R(8) * f, .3 * Math.sin(r * .45 + i * 1.7), _, te), n.halo.scale.set(m * .9 * 2 / 128 * (1 + .4 * _)), n.trail.forEach((e, t) => {
+				let f = Math.cos((i + 2.7 * r) * b / 8), h = _ * R[r][1] * (1 + .18 * c / (m * .15));
+				n.body.position.set(.5 * p + o, .38 * m + c - 3 * f), L(n.gem, s[r], h, i * (.55 + .2 * r) * (r === 1 ? -1 : 1) + r * 2, .35 * Math.sin(i * .6 + r * 2) - se(8) * f, .3 * Math.sin(i * .45 + r * 1.7), g, te), n.halo.scale.set(h * .9 * 2 / 128 * (1 + .4 * g)), n.trail.forEach((e, t) => {
 					let [n, r] = u(a - (t + 1) * .0035), i = 1 - (t + 1) / 7;
-					e.position.set(.5 * p + n, .38 * h + r - 3 * f), e.scale.set(m * .22 * i * 2 / 128 * 2), e.alpha = .5 * i ** 1.6;
+					e.position.set(.5 * p + n, .38 * m + r - 3 * f), e.scale.set(h * .22 * i * 2 / 128 * 2), e.alpha = .5 * i ** 1.6;
 				});
-			}), l.x = .5 * p, l.y = .4 * h, l.rx = .7 * p, l.ry = .42 * h, l.amount = (a ? .42 : .2) + .3 * _;
+			}), l.x = .5 * p, l.y = .4 * m, l.rx = .7 * p, l.ry = .42 * m, l.amount = (a ? .42 : .2) + .3 * g;
 		},
 		destroy() {
 			a.destroy();
@@ -528,7 +525,7 @@ function ce(e, t, r) {
 	};
 }
 // scripts/visual-dialog/visual-effects/character-fx/portrait-astral.ts
-var le = 16, ue = 7, de = 1100, fe = [
+var ue = 16, de = 7, fe = 1100, pe = [
 	{
 		tilt: -.42,
 		depth: .3,
@@ -557,11 +554,11 @@ var le = 16, ue = 7, de = 1100, fe = [
 		offset: .75
 	}
 ];
-function B(e, t, n) {
+function z(e, t, n) {
 	let r = t * 2 / 128;
 	e.scale.set(r, r / n);
 }
-function pe() {
+function me() {
 	return new i().poly([
 		0,
 		-14,
@@ -584,8 +581,8 @@ function pe() {
 		alpha: .92
 	});
 }
-function me(e, t) {
-	let r = new x(), a = S(e, t, .52), o = d("astral-orbits"), s = fe.map((e) => {
+function he(e, t) {
+	let r = new x(), a = S(e, t, .52), o = d("astral-orbits"), s = pe.map((e) => {
 		let { tilt: t, depth: s, radius: c, color: l, hot: u } = e, d = C(a, t, s), f = d.map((e, t) => {
 			let n = e.addChild(new i()), r = t * Math.PI, a = r + Math.PI;
 			w(n, c, r, a, {
@@ -612,7 +609,7 @@ function me(e, t) {
 			}), n;
 		}), p = d[0].addChild(new n()), m = p.addChild(r.sprite(l, 34, .75));
 		p.addChild(r.sprite(u, 11, .95));
-		let h = p.addChild(pe()), g = Array.from({ length: le }, () => d[0].addChild(r.sprite(l, 8, .5))), _ = Array.from({ length: ue }, () => ({
+		let h = p.addChild(me()), g = Array.from({ length: ue }, () => d[0].addChild(r.sprite(l, 8, .5))), _ = Array.from({ length: de }, () => ({
 			sprite: d[0].addChild(r.sprite(u, 4, .5)),
 			angle: o() * b,
 			rate: .5 + o() * 1.1,
@@ -641,25 +638,22 @@ function me(e, t) {
 			1
 		],
 		amount: 0
-	}, l = !1, u = -1e400;
+	};
 	return {
 		light: c,
-		setActive(e, { now: t, motion: n }) {
-			e && !l && n && (u = t), e && n || (u = -1e400), l = e;
-		},
-		update(e) {
+		update(e, t) {
 			a.place(e);
-			let { seconds: t, now: n, active: r, width: i, height: o } = e, l = E(1 - (n - u) / de) ** 2, d = r ? 1 : .62;
+			let { seconds: n, active: r, width: i, height: o } = e, l = E(1 - t / fe) ** 2, u = r ? 1 : .62;
 			for (let e of s) {
-				let { radius: n, period: r, offset: i, depth: a, surfaces: o, tracks: s, body: c, halo: u, flare: f, comet: p, dust: m } = e, h = Math.sign(r), g = (t / r + i) * b;
-				s[0].alpha = d * (.9 + .1 * l), s[1].alpha = d * .5;
-				let _ = .85 + .3 * T(c, o, n, g);
-				c.scale.set(_, _ / a), u.scale.set((1 + .5 * l) * 34 * 2 / 128), c.alpha = d, f.rotation = g * 2, f.scale.set(.55 + .5 * l), p.forEach((e, t) => {
-					let r = g - (t + 1) * .052 * h, i = T(e, o, n, r), s = 1 - (t + 1) / 17;
-					B(e, 9 * s * (.8 + .3 * i), a), e.alpha = d * (.55 + .25 * l) * s ** 1.4 * (.6 + .4 * (i + 1) / 2);
+				let { radius: t, period: r, offset: i, depth: a, surfaces: o, tracks: s, body: c, halo: d, flare: f, comet: p, dust: m } = e, h = Math.sign(r), g = (n / r + i) * b;
+				s[0].alpha = u * (.9 + .1 * l), s[1].alpha = u * .5;
+				let _ = .85 + .3 * T(c, o, t, g);
+				c.scale.set(_, _ / a), d.scale.set((1 + .5 * l) * 34 * 2 / 128), c.alpha = u, f.rotation = g * 2, f.scale.set(.55 + .5 * l), p.forEach((e, n) => {
+					let r = g - (n + 1) * .052 * h, i = T(e, o, t, r), s = 1 - (n + 1) / 17;
+					z(e, 9 * s * (.8 + .3 * i), a), e.alpha = u * (.55 + .25 * l) * s ** 1.4 * (.6 + .4 * (i + 1) / 2);
 				}), m.forEach((e) => {
-					let i = e.angle + t * b / r * e.rate, s = T(e.sprite, o, n + e.drift, i);
-					B(e.sprite, e.size * (.8 + .3 * s), a), e.sprite.alpha = d * (.25 + .3 * Math.sin(t * e.twinkle + e.angle)) * (.6 + .4 * (s + 1) / 2);
+					let i = e.angle + n * b / r * e.rate, s = T(e.sprite, o, t + e.drift, i);
+					z(e.sprite, e.size * (.8 + .3 * s), a), e.sprite.alpha = u * (.25 + .3 * Math.sin(n * e.twinkle + e.angle)) * (.6 + .4 * (s + 1) / 2);
 				});
 			}
 			c.x = .5 * i, c.y = .5 * o, c.rx = .75 * i, c.ry = .4 * o, c.amount = (r ? .5 : .25) + .3 * l;
@@ -670,8 +664,8 @@ function me(e, t) {
 	};
 }
 // scripts/visual-dialog/visual-effects/character-fx/portrait-seal.ts
-var V = 0xff3f66, H = 0xff9fb0, U = 0xffe6dc, W = 1705228, he = 900;
-function ge(e, t, n, r, i) {
+var B = 0xff3f66, V = 0xff9fb0, H = 0xffe6dc, U = 1705228, ge = 900;
+function _e(e, t, n, r, i) {
 	for (let a = 0; a < r; a++) {
 		let o = a * b / r, s = Math.cos(o), c = Math.sin(o);
 		for (let r of t[a % t.length]) {
@@ -680,7 +674,7 @@ function ge(e, t, n, r, i) {
 				t === 0 ? e.moveTo(a * s - o * c, a * c + o * s) : e.lineTo(a * s - o * c, a * c + o * s);
 			}
 			e.stroke({
-				color: H,
+				color: V,
 				width: 1.25,
 				alpha: .85,
 				cap: "round",
@@ -689,9 +683,9 @@ function ge(e, t, n, r, i) {
 		}
 	}
 }
-function _e(e, t) {
-	let r = new n(), a = t.sprite(V, 122, .26), o = t.sprite(0xff6b88, 52, .3), s = new i().circle(0, 0, 100).fill({
-		color: W,
+function ve(e, t) {
+	let r = new n(), a = t.sprite(B, 122, .26), o = t.sprite(0xff6b88, 52, .3), s = new i().circle(0, 0, 100).fill({
+		color: U,
 		alpha: .26
 	}), c = new i();
 	for (let [e, t, n] of [[
@@ -703,7 +697,7 @@ function _e(e, t) {
 		6,
 		.12
 	]]) c.circle(0, 0, e).stroke({
-		color: V,
+		color: B,
 		width: t,
 		alpha: n
 	});
@@ -712,25 +706,25 @@ function _e(e, t) {
 			100,
 			1.7,
 			.92,
-			H
+			V
 		],
 		[
 			92,
 			.8,
 			.55,
-			H
+			V
 		],
 		[
 			70,
 			1,
 			.7,
-			H
+			V
 		],
 		[
 			63,
 			.8,
 			.4,
-			H
+			V
 		]
 	]) c.circle(0, 0, e).stroke({
 		color: r,
@@ -740,13 +734,13 @@ function _e(e, t) {
 	for (let e = 0; e < 72; e++) {
 		let t = e * b / 72, n = e % 6 == 0 ? 9 : 4.5;
 		c.moveTo(92 * Math.cos(t), 92 * Math.sin(t)).lineTo((92 - n) * Math.cos(t), (92 - n) * Math.sin(t)), (e % 6 == 5 || e === 71) && c.stroke({
-			color: H,
+			color: V,
 			width: .9,
 			alpha: .6
 		});
 	}
 	let l = new n(), u = new i();
-	ge(u, e, 80, 16, 1.25), l.addChild(u);
+	_e(u, e, 80, 16, 1.25), l.addChild(u);
 	for (let e = 0; e < 4; e++) {
 		let t = e * b / 4, n = new i().poly([
 			0,
@@ -757,20 +751,20 @@ function _e(e, t) {
 			6,
 			-4.2,
 			0
-		]).fill(U).stroke({
-			color: W,
+		]).fill(H).stroke({
+			color: U,
 			width: 1.6
 		});
 		n.position.set(100 * Math.cos(t), 100 * Math.sin(t)), n.rotation = t + Math.PI / 2, l.addChild(n);
 	}
 	let d = new i();
 	w(d, 100, -.5, .1, {
-		color: U,
+		color: H,
 		width: 3.2,
 		alpha: .95,
 		cap: "round"
 	}), w(d, 100, -1.1, .1, {
-		color: H,
+		color: V,
 		width: 7,
 		alpha: .22,
 		cap: "round"
@@ -779,11 +773,11 @@ function _e(e, t) {
 	for (let [e, t, n] of [[
 		6,
 		.08,
-		V
+		B
 	], [
 		1.5,
 		.9,
-		H
+		V
 	]]) {
 		for (let e = 0; e <= 8; e++) {
 			let [t, n] = m[e * 3 % 8];
@@ -797,15 +791,15 @@ function _e(e, t) {
 		});
 	}
 	p.poly(m.flat()).stroke({
-		color: H,
+		color: V,
 		width: .9,
 		alpha: .5
 	}), p.circle(0, 0, 30).stroke({
-		color: H,
+		color: V,
 		width: 1,
 		alpha: .75
 	}), p.circle(0, 0, 19).stroke({
-		color: V,
+		color: B,
 		width: 3,
 		alpha: .35
 	}), p.poly([
@@ -817,15 +811,15 @@ function _e(e, t) {
 		11,
 		-7,
 		0
-	]).fill(U).stroke({
-		color: W,
+	]).fill(H).stroke({
+		color: U,
 		width: 1.4
 	}), f.addChild(p);
 	let h = [0, 1].map(() => new i().circle(0, 0, 100).stroke({
-		color: U,
+		color: H,
 		width: 2.6
 	}).circle(0, 0, 100).stroke({
-		color: V,
+		color: B,
 		width: 9,
 		alpha: .3
 	}));
@@ -839,12 +833,12 @@ function _e(e, t) {
 		core: o
 	};
 }
-function ve(e, t) {
+function ye(e, t) {
 	let n = new i().roundRect(-12, -7, 24, 14, 2.5).fill({
-		color: W,
+		color: U,
 		alpha: .9
 	}).stroke({
-		color: U,
+		color: H,
 		width: 1.1,
 		alpha: .9
 	});
@@ -852,7 +846,7 @@ function ve(e, t) {
 		n.moveTo(r[0] * 1.05, r[1] * 1.05);
 		for (let e = 2; e < r.length; e += 2) n.lineTo(r[e] * 1.05, r[e + 1] * 1.05);
 		n.stroke({
-			color: H,
+			color: V,
 			width: .9,
 			cap: "round",
 			join: "round"
@@ -860,39 +854,39 @@ function ve(e, t) {
 	}
 	return n;
 }
-function G(e, t, n, { ratio: r, radius: a, tilt: o, depth: s, period: c, count: l }) {
+function W(e, t, n, { ratio: r, radius: a, tilt: o, depth: s, period: c, count: l }) {
 	let u = S(e, t, r), d = C(u, o, s), f = d.map((e, t) => {
 		let n = t * Math.PI, r = n + Math.PI, o = e.addChild(new i());
 		return w(o, a, n, r, {
-			color: W,
+			color: U,
 			width: 12,
 			alpha: .5
 		}), w(o, a, n, r, {
-			color: V,
+			color: B,
 			width: 20,
 			alpha: .1
 		}), w(o, a, n, r, {
-			color: V,
+			color: B,
 			width: 8,
 			alpha: .3
 		}), w(o, a, n, r, {
-			color: H,
+			color: V,
 			width: 3.4,
 			alpha: .55
 		}), w(o, a, n, r, {
-			color: U,
+			color: H,
 			width: 1.8,
 			alpha: .98
 		}), w(o, a + 6, n, r, {
-			color: H,
+			color: V,
 			width: .7,
 			alpha: .5
 		}), w(o, a - 6, n, r, {
-			color: H,
+			color: V,
 			width: .7,
 			alpha: .5
 		}), o;
-	}), p = Array.from({ length: l }, (e, t) => d[0].addChild(ve(t, n)));
+	}), p = Array.from({ length: l }, (e, t) => d[0].addChild(ye(t, n)));
 	return {
 		layers: u,
 		update(e, t, n) {
@@ -907,17 +901,17 @@ function G(e, t, n, { ratio: r, radius: a, tilt: o, depth: s, period: c, count: 
 		}
 	};
 }
-function ye(e, t, n) {
-	let r = new x(), i = _e(n, r);
+function be(e, t, n) {
+	let r = new x(), i = ve(n, r);
 	e.addChild(i.root);
-	let a = [G(e, t, n, {
+	let a = [W(e, t, n, {
 		ratio: .49,
 		radius: 88,
 		tilt: -.07,
 		depth: .25,
 		period: 27,
 		count: 6
-	}), G(e, t, n, {
+	}), W(e, t, n, {
 		ratio: .65,
 		radius: 82,
 		tilt: .08,
@@ -935,18 +929,15 @@ function ye(e, t, n) {
 			.4
 		],
 		amount: 0
-	}, s = !1, c = -1e400;
+	};
 	return {
 		light: o,
-		setActive(e, { now: t, motion: n }) {
-			e && !s && n && (c = t), e && n || (c = -1e400), s = e;
-		},
-		update(e) {
-			let { seconds: t, now: n, active: r, width: s, height: l } = e, u = E(1 - (n - c) / he), d = u * u, f = (r ? 1 : 1.05) + .013 * Math.sin(t * b / 4.3) + .15 * d;
-			i.root.position.set(.5 * s, .44 * l), i.root.scale.set(.72 * s / 100 * (1 + .012 * Math.sin(t * b / 6))), i.root.alpha = r ? 1 : .86, i.ring.rotation = t * b / 72, i.scanner.rotation = i.ring.rotation * 2 + t * b / 11, i.star.rotation = -t * b / 48 + .9 * d, i.halo.alpha = .24 + .22 * d + .03 * Math.sin(t * b / 3.7), i.core.alpha = .26 + .5 * d, i.closing.forEach((e, t) => {
-				let n = E((1 - u) * 1.25 - t * .22), r = 1 - (1 - n) ** 3;
-				e.visible = u > 0 && n > 0 && n < 1, e.scale.set(1 - .5 * r), e.alpha = .9 * (1 - n) ** 1.3;
-			}), a.forEach((t) => t.update(e, f, d)), o.x = .5 * s, o.y = .56 * l, o.rx = .7 * s, o.ry = .42 * l, o.amount = r ? .85 + .4 * d : .4;
+		update(e, t) {
+			let { seconds: n, active: r, width: s, height: c } = e, l = E(1 - t / ge), u = l * l, d = (r ? 1 : 1.05) + .013 * Math.sin(n * b / 4.3) + .15 * u;
+			i.root.position.set(.5 * s, .44 * c), i.root.scale.set(.72 * s / 100 * (1 + .012 * Math.sin(n * b / 6))), i.root.alpha = r ? 1 : .86, i.ring.rotation = n * b / 72, i.scanner.rotation = i.ring.rotation * 2 + n * b / 11, i.star.rotation = -n * b / 48 + .9 * u, i.halo.alpha = .24 + .22 * u + .03 * Math.sin(n * b / 3.7), i.core.alpha = .26 + .5 * u, i.closing.forEach((e, t) => {
+				let n = E((1 - l) * 1.25 - t * .22), r = 1 - (1 - n) ** 3;
+				e.visible = l > 0 && n > 0 && n < 1, e.scale.set(1 - .5 * r), e.alpha = .9 * (1 - n) ** 1.3;
+			}), a.forEach((t) => t.update(e, d, u)), o.x = .5 * s, o.y = .56 * c, o.rx = .7 * s, o.ry = .42 * c, o.amount = r ? .85 + .4 * u : .4;
 		},
 		destroy() {
 			r.destroy();
@@ -954,7 +945,7 @@ function ye(e, t, n) {
 	};
 }
 // scripts/visual-dialog/visual-effects/character-fx/portrait-psionic.ts
-var K = 9.5, q = 2.5, be = 5, xe = .055, Se = 0xe9a8ff, J = 0xc45cff, Ce = 8007376, Y = [
+var G = 9.5, K = 2.5, xe = 5, Se = .055, Ce = 0xe9a8ff, q = 0xc45cff, we = 8007376, J = [
 	[
 		"needle",
 		2.5,
@@ -1045,19 +1036,19 @@ var K = 9.5, q = 2.5, be = 5, xe = .055, Se = 0xe9a8ff, J = 0xc45cff, Ce = 80073
 		.42,
 		1
 	]
-], we = [
+], Te = [
 	[.9, 1],
 	[.925, .62],
 	[.4, .32]
 ];
-function Te(e) {
+function Ee(e) {
 	return e < .6 ? 0 : e < .87 ? ((e - .6) / .27) ** 2.2 : e < .93 ? 1 - (e - .87) / .06 * 1.35 : -.35 * (1 - (e - .93) / .07);
 }
-var Ee = (e) => 1 - (1 - e) ** 3;
-function De() {
+var De = (e) => 1 - (1 - e) ** 3;
+function Oe() {
 	let e = new i();
 	e.circle(0, 0, 100).stroke({
-		color: J,
+		color: q,
 		width: .8,
 		alpha: .3
 	});
@@ -1068,23 +1059,23 @@ function De() {
 		[3.45, 4.6],
 		[4.9, 6.1]
 	]) w(e, 100, t, n, {
-		color: J,
+		color: q,
 		width: 7,
 		alpha: .16,
 		cap: "round"
 	}), w(e, 100, t, n, {
-		color: Se,
+		color: Ce,
 		width: 1.8,
 		alpha: .95,
 		cap: "round"
 	});
 	return e;
 }
-function Oe(e, t) {
-	let r = new x(), a = r.sprite(J, 100, .3), o = r.sprite(Ce, 100, .2);
+function ke(e, t) {
+	let r = new x(), a = r.sprite(q, 100, .3), o = r.sprite(we, 100, .2);
 	e.addChild(o, a);
-	let s = we.map(() => e.addChild(De())), c = Y.map(([e], t) => I(e, t)), l = Y.map(() => {
-		let t = new n(), a = Array.from({ length: be }, () => t.addChild(r.sprite(J, 10))), o = t.addChild(new n()), s = o.addChild(r.sprite(J, 40, .6)), c = o.addChild(new i());
+	let s = Te.map(() => e.addChild(Oe())), c = J.map(([e], t) => I(e, t)), l = J.map(() => {
+		let t = new n(), a = Array.from({ length: xe }, () => t.addChild(r.sprite(q, 10))), o = t.addChild(new n()), s = o.addChild(r.sprite(q, 40, .6)), c = o.addChild(new i());
 		return e.addChild(t), {
 			holder: t,
 			trail: a,
@@ -1104,7 +1095,7 @@ function Oe(e, t) {
 		],
 		amount: 0
 	}, d = (e, t, n, r, i) => {
-		let [, a, o, s, c, l] = e, u = Te((t / K % 1 + 1) % 1), d = (s + o * t) * b, f = i * a * (u >= 0 ? 1 - .36 * u : 1 - 1.1 * u), p = Math.cos(d) * f, m = Math.sin(d) * f * c, h = Math.cos(l), g = Math.sin(l);
+		let [, a, o, s, c, l] = e, u = Ee((t / G % 1 + 1) % 1), d = (s + o * t) * b, f = i * a * (u >= 0 ? 1 - .36 * u : 1 - 1.1 * u), p = Math.cos(d) * f, m = Math.sin(d) * f * c, h = Math.cos(l), g = Math.sin(l);
 		return [
 			n + p * h - m * g,
 			r + p * g + m * h,
@@ -1122,18 +1113,18 @@ function Oe(e, t) {
 				0,
 				p,
 				m
-			] } = n, g = h[2] > 0, _ = g ? h[0] : 0, v = g ? h[1] : 0, y = g ? h[2] : p, x = g ? h[3] : m, S = Math.min(y, x * .72) * .185, C = _ + y / 2, w = v + x * .115, T = i / K, E = Te(T % 1), D = Math.max(0, E);
+			] } = n, g = h[2] > 0, _ = g ? h[0] : 0, v = g ? h[1] : 0, y = g ? h[2] : p, x = g ? h[3] : m, S = Math.min(y, x * .72) * .185, C = _ + y / 2, w = v + x * .115, T = i / G, E = Ee(T % 1), D = Math.max(0, E);
 			a.position.set(C, w), o.position.set(C, w), r.resize(a, S * (3.1 + .5 * D)), r.resize(o, S * 5), a.alpha = .24 + .06 * Math.sin(i * b / 4) + .42 * D, o.alpha = .14 + .14 * D, s.forEach((e, t) => {
-				let [n, r] = we[t], i = ((T - n) % 1 + 1) % 1 * K;
-				if (e.visible = i < q, !e.visible) return;
-				let a = i / q;
-				e.position.set(C, w), e.scale.set(S * (1.3 + 2.4 * Ee(a)) / 100), e.scale.y *= .8, e.rotation = t * 1.7 + a * (t % 2 ? -.5 : .5), e.alpha = r * (1 - a) ** 1.6 * Math.min(1, a * 14);
+				let [n, r] = Te[t], i = ((T - n) % 1 + 1) % 1 * G;
+				if (e.visible = i < K, !e.visible) return;
+				let a = i / K;
+				e.position.set(C, w), e.scale.set(S * (1.3 + 2.4 * De(a)) / 100), e.scale.y *= .8, e.rotation = t * 1.7 + a * (t % 2 ? -.5 : .5), e.alpha = r * (1 - a) ** 1.6 * Math.min(1, a * 14);
 			}), l.forEach((n, a) => {
-				let o = Y[a], [s, l, u] = d(o, i, C, w + S * .45, S), f = u >= 0 ? t : e;
+				let o = J[a], [s, l, u] = d(o, i, C, w + S * .45, S), f = u >= 0 ? t : e;
 				n.holder.parent !== f && f.addChild(n.holder);
 				let p = S * o[6] * (1 + .2 * u), m = Math.sin(i * b / 5.5 + a * 1.3) * S * .06;
 				n.body.position.set(s, l + m), L(n.gem, c[a], p, i * o[7] + a * 1.9, .5 * Math.sin(i * .6 + a * 2) + o[5] * .5, .35 * Math.sin(i * .45 + a * 1.7) - o[5] * .4, D), n.halo.alpha = .4 + .35 * D, r.resize(n.halo, S * o[6] * (1.1 + .4 * D)), n.trail.forEach((e, t) => {
-					let [n, a] = d(o, i - (t + 1) * xe, C, w + S * .45, S), s = 1 - (t + 1) / 6;
+					let [n, a] = d(o, i - (t + 1) * Se, C, w + S * .45, S), s = 1 - (t + 1) / 6;
 					e.position.set(n, a + m), e.alpha = .5 * s ** 1.7 * (.55 + .45 * (u + 1) / 2), r.resize(e, S * o[6] * .3 * s + 1.5);
 				});
 			}), u.x = C, u.y = w + S * 1.4, u.rx = .8 * p, u.ry = .42 * m, u.amount = (f ? .6 : .3) + .3 * D + (E < 0 ? -E * .7 : 0);
@@ -1144,7 +1135,7 @@ function Oe(e, t) {
 	};
 }
 // scripts/visual-dialog/visual-effects/character-fx/portrait-rift.ts
-var ke = 900, X = (e) => e * Math.PI / 180, Z = [
+var Ae = 900, Y = (e) => e * Math.PI / 180, X = [
 	[
 		-.12,
 		.12,
@@ -1178,18 +1169,6 @@ var ke = 900, X = (e) => e * Math.PI / 180, Z = [
 		"stub"
 	]
 ];
-function Ae(e, t, n) {
-	let r = 0;
-	for (let i of [
-		16,
-		8,
-		0
-	]) {
-		let a = e >> i & 255, o = t >> i & 255;
-		r |= Math.round(a + (o - a) * n) << i;
-	}
-	return r;
-}
 function je(e) {
 	let t = new x(), r = d("reality-rift"), a = e.addChild(new n()), o = a.addChild(t.sprite(8150271, 150, .2)), s = Array.from({ length: 2 }, () => a.addChild(new i().circle(0, 0, 100).stroke({
 		color: 0x9f8cc3,
@@ -1201,7 +1180,7 @@ function je(e) {
 		color: 9333475,
 		alpha: .17
 	}));
-	for (let e = 0; e <= 16; e++) l.circle(e * .16, e * .16, 100 - e * 3.8).fill(Ae(3155012, 263436, e / 16));
+	for (let e = 0; e <= 16; e++) l.circle(e * .16, e * .16, 100 - e * 3.8).fill(M(3155012, 263436, e / 16));
 	let u = a.addChild(new n());
 	u.mask = a.addChild(new i().circle(0, 0, 100).fill(0xffffff));
 	let f = Array.from({ length: 16 }, () => ({
@@ -1213,13 +1192,13 @@ function je(e) {
 		twinkle: 1 + r() * 3
 	})), p = a.addChild(new i());
 	for (let e = 0; e < 48; e++) {
-		let t = e * b / 48, n = Ae(3679827, 0xd5e8ff, (.5 + .5 * Math.cos(t * 2)) ** 2);
+		let t = e * b / 48, n = M(3679827, 0xd5e8ff, (.5 + .5 * Math.cos(t * 2)) ** 2);
 		p.arc(0, 0, 100, t, t + b / 48 + .002).stroke({
 			color: n,
 			width: 1.35
 		});
 	}
-	let m = Z.map(([, , , , , e], t) => I(e, t)), h = Z.map(() => e.addChild(new i())), g = {
+	let m = X.map(([, , , , , e], t) => I(e, t)), h = X.map(() => e.addChild(new i())), g = {
 		x: 0,
 		y: 0,
 		rx: 1,
@@ -1230,26 +1209,23 @@ function je(e) {
 			1
 		],
 		amount: 0
-	}, _ = !1, v = -1e400;
+	};
 	return {
 		light: g,
-		setActive(e, { now: t, motion: n }) {
-			e && !_ && n && (v = t), e && n || (v = -1e400), _ = e;
-		},
-		update(e) {
-			let { seconds: t, now: n, active: r, width: i, height: l, viewportWidth: u } = e, d = E(1 - (n - v) / ke), _ = d * d, y = .5 * i, x = -.07 * l + .56 * i, S = 1.12 * i / 200;
-			a.position.set(y, x), a.scale.set(S), o.alpha = .16 + .05 * Math.sin(t * b / 7) + .3 * _, p.rotation = t * b / 26, p.alpha = .85 + .15 * _, s.forEach((e, n) => {
-				let r = (t / 10 + n * .5) % 1;
+		update(e, t) {
+			let { seconds: n, active: r, width: i, height: l, viewportWidth: u } = e, d = E(1 - t / Ae), _ = d * d, v = .5 * i, y = -.07 * l + .56 * i, x = 1.12 * i / 200;
+			a.position.set(v, y), a.scale.set(x), o.alpha = .16 + .05 * Math.sin(n * b / 7) + .3 * _, p.rotation = n * b / 26, p.alpha = .85 + .15 * _, s.forEach((e, t) => {
+				let r = (n / 10 + t * .5) % 1;
 				e.scale.set(.95 + .32 * r), e.alpha = .48 * Math.sin(Math.PI * r) * (1 - r);
 			}), c.visible = d > 0, c.scale.set(1 + .2 * (1 - d)), c.alpha = .8 * _, f.forEach((e) => {
-				let n = e.angle + t * e.rate * .25;
-				e.sprite.position.set(Math.cos(n) * e.radius, Math.sin(n) * e.radius * .9), e.sprite.scale.set(e.size * 2 / 128 * 2), e.sprite.alpha = .25 + .4 * (.5 + .5 * Math.sin(t * e.twinkle + e.angle));
+				let t = e.angle + n * e.rate * .25;
+				e.sprite.position.set(Math.cos(t) * e.radius, Math.sin(t) * e.radius * .9), e.sprite.scale.set(e.size * 2 / 128 * 2), e.sprite.alpha = .25 + .4 * (.5 + .5 * Math.sin(n * e.twinkle + e.angle));
 			});
-			let C = Math.min(46, Math.max(24, u * .028));
-			h.forEach((e, n) => {
-				let [a, o, s, c, u] = Z[n], d = Math.cos((t + c) * b / 9);
-				e.position.set(a * i, o * l - 3 * d), e.alpha = r ? 1 : .8, L(e, m[n], C * u, t * (.35 + n * .11) * (n % 2 ? -1 : 1) + n, X(s * .5) + .25 * Math.sin(t * .5 + n), X(s) - X(8) * d, _, ne);
-			}), g.x = y, g.y = x, g.rx = .75 * i, g.ry = .5 * l, g.amount = (r ? .34 : .16) + .3 * _;
+			let S = Math.min(46, Math.max(24, u * .028));
+			h.forEach((e, t) => {
+				let [a, o, s, c, u] = X[t], d = Math.cos((n + c) * b / 9);
+				e.position.set(a * i, o * l - 3 * d), e.alpha = r ? 1 : .8, L(e, m[t], S * u, n * (.35 + t * .11) * (t % 2 ? -1 : 1) + t, Y(s * .5) + .25 * Math.sin(n * .5 + t), Y(s) - Y(8) * d, _, ne);
+			}), g.x = v, g.y = y, g.rx = .75 * i, g.ry = .5 * l, g.amount = (r ? .34 : .16) + .3 * _;
 		},
 		destroy() {
 			t.destroy();
@@ -1321,37 +1297,34 @@ function Me(e, t, n) {
 			1
 		],
 		amount: 0
-	}, f = !1, p = -1e400;
+	};
 	return {
 		light: d,
-		setActive(e, { now: t, motion: n }) {
-			e && !f && n && (p = t), e && n || (p = -1e400), f = e;
-		},
-		update(e) {
+		update(e, t) {
 			r.place(e);
-			let t = e.seconds * b / 23, n = Math.max(0, 1 - (e.now - p) / 1100);
+			let n = e.seconds * b / 23, i = Math.max(0, 1 - t / 1100);
 			Object.assign(d, {
 				x: .5 * e.width,
 				y: .55 * e.height,
 				rx: .75 * e.width,
 				ry: .3 * e.height,
-				amount: (e.active ? .4 : .2) + .3 * n
-			}), c[0].alpha = e.active ? .88 + .12 * n : .68, c[1].alpha = e.active ? .57 + .21 * n : .44, l.forEach((n, r) => {
-				let i = t + b * r / l.length, o = T(n, a, 119, i);
-				n.rotation = i + Math.PI / 2, n.alpha = (e.active ? .82 : .62) + .18 * o;
+				amount: (e.active ? .4 : .2) + .3 * i
+			}), c[0].alpha = e.active ? .88 + .12 * i : .68, c[1].alpha = e.active ? .57 + .21 * i : .44, l.forEach((t, r) => {
+				let i = n + b * r / l.length, o = T(t, a, 119, i);
+				t.rotation = i + Math.PI / 2, t.alpha = (e.active ? .82 : .62) + .18 * o;
 			}), u.forEach((e, t) => {
-				if (e.visible = n > 0, !e.visible) return;
-				let r = (1 - n) * b * 1.14 - t * .046 - .17, i = T(e, a, 131, r);
-				e.rotation = r + Math.PI / 2, e.alpha = n * (1 - t / u.length) * (.84 + .16 * i);
+				if (e.visible = i > 0, !e.visible) return;
+				let n = (1 - i) * b * 1.14 - t * .046 - .17, r = T(e, a, 131, n);
+				e.rotation = n + Math.PI / 2, e.alpha = i * (1 - t / u.length) * (.84 + .16 * r);
 			});
 		}
 	};
 }
 function Ne(e, t, n, r, i) {
-	return e === "archmage" ? t === "rune_circle" ? Me(n, r, i) : ce(n, r, i) : e === "astral_orbits" ? me(n, r) : e === "binding_seal" ? ye(n, r, i) : e === "psionic" ? Oe(n, r) : e === "reality_rift" ? je(n) : null;
+	return e === "archmage" ? t === "rune_circle" ? Me(n, r, i) : le(n, r, i) : e === "astral_orbits" ? he(n, r) : e === "binding_seal" ? be(n, r, i) : e === "psionic" ? ke(n, r) : e === "reality_rift" ? je(n) : null;
 }
 // scripts/visual-dialog/visual-effects/character-fx/portrait-constructs.ts
-var Pe = Math.PI * 2, Fe = /* @__PURE__ */ new Set(["arcane", "orbs"]), Ie = {
+var Pe = /* @__PURE__ */ new Set(["arcane", "orbs"]), Fe = {
 	arcane: [
 		.5,
 		.55,
@@ -1372,7 +1345,7 @@ var Pe = Math.PI * 2, Fe = /* @__PURE__ */ new Set(["arcane", "orbs"]), Ie = {
 		.42,
 		1
 	]
-}, Le = {
+}, Ie = {
 	mana: [
 		[
 			0xd5f8ff,
@@ -1408,10 +1381,10 @@ var Pe = Math.PI * 2, Fe = /* @__PURE__ */ new Set(["arcane", "orbs"]), Ie = {
 		]
 	]
 };
-function Q(e) {
-	return Fe.has(e) || e === "archmage" || e === "psionic" || e === "reality_rift" || e === "astral_orbits" || e === "binding_seal";
+function Z(e) {
+	return Pe.has(e) || e === "archmage" || e === "psionic" || e === "reality_rift" || e === "astral_orbits" || e === "binding_seal";
 }
-var Re = [
+var Le = [
 	[
 		-.5,
 		-.5,
@@ -1452,7 +1425,7 @@ var Re = [
 		.5,
 		.5
 	]
-], ze = [
+], Re = [
 	[[
 		0,
 		3,
@@ -1490,8 +1463,8 @@ var Re = [
 		2
 	], 1053481]
 ];
-function Be(e, t, n) {
-	let [r, i] = [Math.cos(.42 + n), Math.sin(.42 + n)], [a, o] = [Math.cos(.61 + n * .87), Math.sin(.61 + n * .87)], [s, c] = [Math.cos(.21 + n * .42), Math.sin(.21 + n * .42)], l = Re.map(([e, n, l]) => {
+function ze(e, t, n) {
+	let [r, i] = [Math.cos(.42 + n), Math.sin(.42 + n)], [a, o] = [Math.cos(.61 + n * .87), Math.sin(.61 + n * .87)], [s, c] = [Math.cos(.21 + n * .42), Math.sin(.21 + n * .42)], l = Le.map(([e, n, l]) => {
 		let u = e * a + l * o, d = l * a - e * o, f = n * r - d * i, p = d * r + n * i, m = t / (1 - p * t / 600);
 		return [
 			(u * s - f * c) * m,
@@ -1500,7 +1473,7 @@ function Be(e, t, n) {
 		];
 	});
 	e.clear();
-	for (let [t, n] of ze) {
+	for (let [t, n] of Re) {
 		let [r, i, a, o] = t.map((e) => l[e]);
 		(i[0] - r[0]) * (a[1] - r[1]) - (i[1] - r[1]) * (a[0] - r[0]) <= 0 || e.poly([
 			r[0],
@@ -1518,12 +1491,12 @@ function Be(e, t, n) {
 		});
 	}
 }
-function Ve(e, t, n) {
+function Be(e, t, n) {
 	let a = t === "void", [o, s, c] = a ? [
 		0xe2dcff,
 		9990894,
 		591641
-	] : (Le[t] ?? Le.mana)[e], l = `#${s.toString(16).padStart(6, "0")}`, u = new r({
+	] : (Ie[t] ?? Ie.mana)[e], l = `#${s.toString(16).padStart(6, "0")}`, u = new r({
 		type: "radial",
 		textureSize: 64,
 		colorStops: [
@@ -1600,7 +1573,7 @@ function Ve(e, t, n) {
 	});
 	return n.push(u, d), new i().circle(0, 0, 72).fill(u).circle(0, 0, 50).fill(d);
 }
-var He = [
+var Ve = [
 	[[
 		-3,
 		-5,
@@ -1649,7 +1622,7 @@ var He = [
 		-4,
 		0
 	]]
-], Ue = class {
+], He = class {
 	base;
 	variant;
 	back;
@@ -1658,6 +1631,8 @@ var He = [
 	gradients = [];
 	wrap;
 	objects = [];
+	wasActive = !1;
+	activatedAt = -1e400;
 	palette;
 	filter;
 	orbit;
@@ -1670,24 +1645,26 @@ var He = [
 			rx: 1,
 			ry: 1,
 			amount: 0,
-			color: Ie[`${e}:${t}`] ?? Ie[e] ?? [
+			color: Fe[`${e}:${t}`] ?? Fe[e] ?? [
 				0,
 				0,
 				0
 			]
-		}, this.wrap = Ne(e, t, this.back, this.front, He), this.wrap || Fe.has(e) && (this.objects = Array.from({ length: 3 }, (n, r) => e === "arcane" ? new i() : Ve(r, t, this.gradients)), this.back.addChild(...this.objects));
+		}, this.wrap = Ne(e, t, this.back, this.front, Ve), this.wrap || Pe.has(e) && (this.objects = Array.from({ length: 3 }, (n, r) => e === "arcane" ? new i() : Be(r, t, this.gradients)), this.back.addChild(...this.objects));
 	}
 	update(e) {
 		let { seconds: t, transitioning: n, active: r, width: i, height: a, padX: o, padY: s, viewportWidth: c } = e;
-		if (this.back.visible = this.front.visible = !n, this.wrap?.setActive?.(r && !n, e), n) return;
-		let { x: l = 0, y: u = 0, size: d = 1, rgb: f } = e.options ?? {}, [, p, m, h] = e.image ?? [
+		this.back.visible = this.front.visible = !n;
+		let l = r && !n;
+		if (!l || !e.motion ? this.activatedAt = -1e400 : this.wasActive || (this.activatedAt = e.now), this.wasActive = l, n) return;
+		let { x: u = 0, y: d = 0, size: f = 1, rgb: p } = e.options ?? {}, [, m, h, g] = e.image ?? [
 			0,
 			0,
 			i,
 			a
-		], g = i / 2, _ = this.base === "psionic" || this.base === "reality_rift" ? p + h * .115 : a * .4;
-		for (let e of [this.back, this.front]) e.position.set(o + l * m + g * (1 - d), s + u * h + _ * (1 - d)), e.scale.set(d);
-		this.setPalette(f, e.options?.strength), this.back.alpha = this.front.alpha = r ? 1 : .72, this.wrap ? this.wrap.update(e) : (this.updateOrbit(t, i, a, c), Object.assign(this.ownLight, {
+		], _ = i / 2, v = this.base === "psionic" || this.base === "reality_rift" ? m + g * .115 : a * .4;
+		for (let e of [this.back, this.front]) e.position.set(o + u * h + _ * (1 - f), s + d * g + v * (1 - f)), e.scale.set(f);
+		this.setPalette(p, e.options?.strength), this.back.alpha = this.front.alpha = r ? 1 : .72, this.wrap ? this.wrap.update(e, e.now - this.activatedAt) : (this.updateOrbit(t, i, a, c), Object.assign(this.ownLight, {
 			x: .5 * i,
 			y: .4 * a,
 			rx: .7 * i,
@@ -1732,8 +1709,8 @@ var He = [
 					1,
 					.79,
 					.65
-				][o]), n = this.variant === "floating" ? 0 : (e + 6 * o) * Pe / (13 + 4 * o) * (o === 1 ? -1 : 1);
-				(r.spin !== n || r.length !== t) && (Be(r, t, n), r.spin = n, r.length = t);
+				][o]), n = this.variant === "floating" ? 0 : (e + 6 * o) * b / (13 + 4 * o) * (o === 1 ? -1 : 1);
+				(r.spin !== n || r.length !== t) && (ze(r, t, n), r.spin = n, r.length = t);
 			} else {
 				let e = this.base === "orbs" ? 1 + .18 * c / (n * .15) : 1;
 				r.scale.set(a / 100 * e);
@@ -1750,7 +1727,7 @@ var He = [
 		this.filter?.destroy(), this.wrap?.destroy?.();
 		for (let e of this.gradients) e.destroy();
 	}
-}, We = "#version 300 es\n    in vec2 aPosition;\n    uniform vec2 uSurface;\n    uniform vec2 uPadding;\n    uniform vec4 uPlacement;\n    out vec2 vPoint;\n    void main() {\n        vPoint = aPosition * uSurface - uPadding;\n        vec2 clip = aPosition * vec2(2.0, -2.0) + vec2(-1.0, 1.0);\n        gl_Position = vec4(clip * uPlacement.xy + uPlacement.zw, 0.0, 1.0);\n    }\n", Ge = "#version 300 es\n    in vec2 vPoint;\n    uniform sampler2D uTexture;\n    uniform vec2 uSize;\n    uniform vec4 uImage;\n    uniform float uTime;\n    uniform float uGlow;\n    uniform vec4 uAccent;\n    uniform vec4 uAdjust;\n    #define AMOUNT uAdjust.w\n\n    vec3 accent(vec3 original) { return mix(original, uAccent.rgb, uAccent.a); }\n    vec3 highlight(vec3 original) { return mix(original, mix(uAccent.rgb, vec3(1), .65), uAccent.a); }\n    vec3 materialTint(vec3 original) {\n        float l = dot(original, vec3(.2126, .7152, .0722));\n        vec3 tone = mix(uAccent.rgb * (l * 1.65), vec3(1), smoothstep(.57, 1.1, l));\n        return mix(original, tone, .8 * uAccent.a);\n    }\n    uniform float uDecorations;\n    uniform float uMotion;\n    uniform float uLite;\n    uniform float uVariant;\n    uniform float uOpacity;\n    out vec4 color;\n\n    const float TAU = 6.2831853;\n    float wave(float period) { return 0.5 - 0.5 * cos(TAU * uTime / period); }\n    vec2 imageUV(vec2 p) { return (p - uImage.xy) / uImage.zw; }\n    vec4 portrait(vec2 p) {\n        vec2 uv = imageUV(p);\n        if (any(lessThan(uv, vec2(0))) || any(greaterThan(uv, vec2(1)))) return vec4(0);\n        return texture(uTexture, uv);\n    }\n    vec3 rgb(vec4 c) { return c.rgb / max(c.a, 0.0001); }\n    vec4 paint(vec3 c, float a) {\n        a = clamp(a, 0.0, 1.0);\n        return vec4(clamp(c, 0.0, 1.0) * a, a);\n    }\n    vec4 over(vec4 front, vec4 back) { return front + (1.0 - front.a) * back; }\n    float lightness(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }\n    vec3 contrast(vec3 c, float amount) { return (c - 0.5) * amount + 0.5; }\n    vec3 saturation(vec3 c, float amount) { return mix(vec3(lightness(c)), c, amount); }\n    vec3 sepia(vec3 c, float amount) {\n        vec3 warm = vec3(dot(c, vec3(.393,.769,.189)), dot(c, vec3(.349,.686,.168)), dot(c, vec3(.272,.534,.131)));\n        return mix(c, warm, amount);\n    }\n    vec3 duotone(vec3 c, vec3 shadow, vec3 highlight) {\n        return mix(shadow, highlight, clamp(lightness(c), 0.0, 1.0));\n    }\n    vec3 screenColor(vec3 c, vec3 light) { return 1.0 - (1.0 - c) * (1.0 - light); }\n    vec2 rotate(vec2 p, float a) {\n        float s = sin(a), c = cos(a);\n        return vec2(c * p.x - s * p.y, s * p.x + c * p.y);\n    }\n    float hash(vec2 p) {\n        vec3 q = fract(p.xyx * .1031);\n        q += dot(q, q.yzx + 33.33);\n        return fract((q.x + q.y) * q.z);\n    }\n    float noise(vec2 p) {\n        vec2 i = floor(p), f = fract(p);\n        f = f * f * (3.0 - 2.0 * f);\n        return mix(mix(hash(i), hash(i + vec2(1,0)), f.x),\n                   mix(hash(i + vec2(0,1)), hash(i + 1.0), f.x), f.y);\n    }\n    float cloud(vec2 p) { return .59 * noise(p) + .29 * noise(p * 2.08) + .12 * noise(p * 4.31); }\n    float ellipse(vec2 p, vec2 center, vec2 radius) {\n        return 1.0 - smoothstep(0.0, 1.0, length((p - center) / radius));\n    }\n    // A padded, downsampled alpha texture would require another render pass.\n    // The mip levels of the original provide a smooth silhouette with four taps.\n    float softTap(vec2 p, float lod) {\n        vec2 uv = imageUV(p);\n        vec2 outside = max(-uv, uv - 1.0) * uImage.zw;\n        float spread = exp2(lod) / (float(textureSize(uTexture, 0).x) / uImage.z);\n        float edge = 1.0 - smoothstep(0.0, spread, max(outside.x, outside.y));\n        return textureLod(uTexture, clamp(uv, 0.0, 1.0), lod).a * edge;\n    }\n    float glow(vec2 p, float radius) {\n        float lod = max(0.0, log2(radius * float(textureSize(uTexture, 0).x) / uImage.z));\n        vec2 r = vec2(radius * .68, 0);\n        return .25 * (softTap(p + r, lod) + softTap(p - r, lod)\n                    + softTap(p + r.yx, lod) + softTap(p - r.yx, lod));\n    }\n    vec4 aura(vec4 figure, vec2 p, vec3 tint, float radius, float strength) {\n        return over(figure, paint(tint, glow(p, radius) * strength * uGlow));\n    }\n    // An opaque texel at the crop boundary continues off-frame.\n    float cropEdge(vec2 uv) {\n        vec2 inset = min(uv,1.0-uv) * uImage.zw;\n        float atCrop = 1.0 - smoothstep(0.0,2.5,min(inset.x,inset.y));\n        return atCrop * textureLod(uTexture,clamp(uv,0.0,1.0),0.0).a;\n    }\n", Ke = "\n    vec3 stoneMaterial(vec2 p, vec4 src, int finish) {\n        vec2 surface = p - uImage.xy;\n        float l = lightness(rgb(src));\n        float tone = smoothstep(.03,.96,l);\n        vec2 uv = imageUV(p);\n        vec2 tap = vec2(2.4,3.2) / uImage.zw;\n        float lod = log2(max(1.0,float(textureSize(uTexture,0).x) * 1.8 / uImage.z));\n        vec4 gradient = textureLod(uTexture,uv+tap,lod) - textureLod(uTexture,uv-tap,lod);\n        float relief = (lightness(gradient.rgb) + .15 * gradient.a) * AMOUNT;\n        if (finish == 2) {\n            float gray = mix(.16,.87,tone) + clamp(relief,-.3,.3) * .20;\n            if (uDecorations > 0.0) {\n                vec2 strata = rotate(surface,.55) / vec2(21,63);\n                float seam = abs(sin(strata.x + 4.0 * cloud(strata)));\n                float vein = 1.0 - smoothstep(.02,.14,seam);\n                gray -= vein * (.06 + .10 * tone);\n                // A fixed light catches raised details in the source, like a statue under a lamp.\n                float reflection = smoothstep(.05,.36,relief) * mix(.55,1.0,tone);\n                gray = mix(gray,.98,reflection * .45);\n            }\n            return vec3(gray);\n        }\n        vec3 c = mix(vec3(.19,.18,.17),vec3(.75,.73,.68),tone);\n        if (uDecorations > 0.0) {\n            float grain = noise(surface * .57);\n            float strata = cloud(rotate(surface,.30) / vec2(35,13));\n            float pits = smoothstep(.61,.86,noise(surface * .91));\n            c += ((grain - .5) * .13 + (strata - .5) * .24 - pits * .12) * AMOUNT;\n            if (finish == 1) {\n                float growth = cloud(surface / 24.0 + vec2(2.6,5.1));\n                float shelter = (1.0 - l) * .14 + clamp(relief,-.1,.32) * .32;\n                float moss = smoothstep(.57,.76,growth + shelter + .07 * uv.y + .10 * (grain - .5));\n                vec3 mossTint = mix(vec3(.14,.19,.075),vec3(.52,.60,.23),tone * .70 + grain * .30);\n                c = mix(c,mossTint,moss * .92);\n            }\n        }\n        return c + clamp(relief,-.34,.34) * .33;\n    }\n", qe = {
+}, Ue = "#version 300 es\n    in vec2 aPosition;\n    uniform vec2 uSurface;\n    uniform vec2 uPadding;\n    uniform vec4 uPlacement;\n    out vec2 vPoint;\n    void main() {\n        vPoint = aPosition * uSurface - uPadding;\n        vec2 clip = aPosition * vec2(2.0, -2.0) + vec2(-1.0, 1.0);\n        gl_Position = vec4(clip * uPlacement.xy + uPlacement.zw, 0.0, 1.0);\n    }\n", We = "#version 300 es\n    in vec2 vPoint;\n    uniform sampler2D uTexture;\n    uniform vec2 uSize;\n    uniform vec4 uImage;\n    uniform float uTime;\n    uniform float uGlow;\n    uniform vec4 uAccent;\n    uniform vec4 uAdjust;\n    #define AMOUNT uAdjust.w\n\n    vec3 accent(vec3 original) { return mix(original, uAccent.rgb, uAccent.a); }\n    vec3 highlight(vec3 original) { return mix(original, mix(uAccent.rgb, vec3(1), .65), uAccent.a); }\n    vec3 materialTint(vec3 original) {\n        float l = dot(original, vec3(.2126, .7152, .0722));\n        vec3 tone = mix(uAccent.rgb * (l * 1.65), vec3(1), smoothstep(.57, 1.1, l));\n        return mix(original, tone, .8 * uAccent.a);\n    }\n    uniform float uDecorations;\n    uniform float uMotion;\n    uniform float uLite;\n    uniform float uVariant;\n    uniform float uOpacity;\n    out vec4 color;\n\n    const float TAU = 6.2831853;\n    float wave(float period) { return 0.5 - 0.5 * cos(TAU * uTime / period); }\n    vec2 imageUV(vec2 p) { return (p - uImage.xy) / uImage.zw; }\n    vec4 portrait(vec2 p) {\n        vec2 uv = imageUV(p);\n        if (any(lessThan(uv, vec2(0))) || any(greaterThan(uv, vec2(1)))) return vec4(0);\n        return texture(uTexture, uv);\n    }\n    vec3 rgb(vec4 c) { return c.rgb / max(c.a, 0.0001); }\n    vec4 paint(vec3 c, float a) {\n        a = clamp(a, 0.0, 1.0);\n        return vec4(clamp(c, 0.0, 1.0) * a, a);\n    }\n    vec4 over(vec4 front, vec4 back) { return front + (1.0 - front.a) * back; }\n    float lightness(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }\n    vec3 contrast(vec3 c, float amount) { return (c - 0.5) * amount + 0.5; }\n    vec3 saturation(vec3 c, float amount) { return mix(vec3(lightness(c)), c, amount); }\n    vec3 sepia(vec3 c, float amount) {\n        vec3 warm = vec3(dot(c, vec3(.393,.769,.189)), dot(c, vec3(.349,.686,.168)), dot(c, vec3(.272,.534,.131)));\n        return mix(c, warm, amount);\n    }\n    vec3 duotone(vec3 c, vec3 shadow, vec3 highlight) {\n        return mix(shadow, highlight, clamp(lightness(c), 0.0, 1.0));\n    }\n    vec3 screenColor(vec3 c, vec3 light) { return 1.0 - (1.0 - c) * (1.0 - light); }\n    vec2 rotate(vec2 p, float a) {\n        float s = sin(a), c = cos(a);\n        return vec2(c * p.x - s * p.y, s * p.x + c * p.y);\n    }\n    float hash(vec2 p) {\n        vec3 q = fract(p.xyx * .1031);\n        q += dot(q, q.yzx + 33.33);\n        return fract((q.x + q.y) * q.z);\n    }\n    float noise(vec2 p) {\n        vec2 i = floor(p), f = fract(p);\n        f = f * f * (3.0 - 2.0 * f);\n        return mix(mix(hash(i), hash(i + vec2(1,0)), f.x),\n                   mix(hash(i + vec2(0,1)), hash(i + 1.0), f.x), f.y);\n    }\n    float cloud(vec2 p) { return .59 * noise(p) + .29 * noise(p * 2.08) + .12 * noise(p * 4.31); }\n    float ellipse(vec2 p, vec2 center, vec2 radius) {\n        return 1.0 - smoothstep(0.0, 1.0, length((p - center) / radius));\n    }\n    // A padded, downsampled alpha texture would require another render pass.\n    // The mip levels of the original provide a smooth silhouette with four taps.\n    float softTap(vec2 p, float lod) {\n        vec2 uv = imageUV(p);\n        vec2 outside = max(-uv, uv - 1.0) * uImage.zw;\n        float spread = exp2(lod) / (float(textureSize(uTexture, 0).x) / uImage.z);\n        float edge = 1.0 - smoothstep(0.0, spread, max(outside.x, outside.y));\n        return textureLod(uTexture, clamp(uv, 0.0, 1.0), lod).a * edge;\n    }\n    float glow(vec2 p, float radius) {\n        float lod = max(0.0, log2(radius * float(textureSize(uTexture, 0).x) / uImage.z));\n        vec2 r = vec2(radius * .68, 0);\n        return .25 * (softTap(p + r, lod) + softTap(p - r, lod)\n                    + softTap(p + r.yx, lod) + softTap(p - r.yx, lod));\n    }\n    vec4 aura(vec4 figure, vec2 p, vec3 tint, float radius, float strength) {\n        return over(figure, paint(tint, glow(p, radius) * strength * uGlow));\n    }\n    // An opaque texel at the crop boundary continues off-frame.\n    float cropEdge(vec2 uv) {\n        vec2 inset = min(uv,1.0-uv) * uImage.zw;\n        float atCrop = 1.0 - smoothstep(0.0,2.5,min(inset.x,inset.y));\n        return atCrop * textureLod(uTexture,clamp(uv,0.0,1.0),0.0).a;\n    }\n", Ge = "\n    vec3 stoneMaterial(vec2 p, vec4 src, int finish) {\n        vec2 surface = p - uImage.xy;\n        float l = lightness(rgb(src));\n        float tone = smoothstep(.03,.96,l);\n        vec2 uv = imageUV(p);\n        vec2 tap = vec2(2.4,3.2) / uImage.zw;\n        float lod = log2(max(1.0,float(textureSize(uTexture,0).x) * 1.8 / uImage.z));\n        vec4 gradient = textureLod(uTexture,uv+tap,lod) - textureLod(uTexture,uv-tap,lod);\n        float relief = (lightness(gradient.rgb) + .15 * gradient.a) * AMOUNT;\n        if (finish == 2) {\n            float gray = mix(.16,.87,tone) + clamp(relief,-.3,.3) * .20;\n            if (uDecorations > 0.0) {\n                vec2 strata = rotate(surface,.55) / vec2(21,63);\n                float seam = abs(sin(strata.x + 4.0 * cloud(strata)));\n                float vein = 1.0 - smoothstep(.02,.14,seam);\n                gray -= vein * (.06 + .10 * tone);\n                // A fixed light catches raised details in the source, like a statue under a lamp.\n                float reflection = smoothstep(.05,.36,relief) * mix(.55,1.0,tone);\n                gray = mix(gray,.98,reflection * .45);\n            }\n            return vec3(gray);\n        }\n        vec3 c = mix(vec3(.19,.18,.17),vec3(.75,.73,.68),tone);\n        if (uDecorations > 0.0) {\n            float grain = noise(surface * .57);\n            float strata = cloud(rotate(surface,.30) / vec2(35,13));\n            float pits = smoothstep(.61,.86,noise(surface * .91));\n            c += ((grain - .5) * .13 + (strata - .5) * .24 - pits * .12) * AMOUNT;\n            if (finish == 1) {\n                float growth = cloud(surface / 24.0 + vec2(2.6,5.1));\n                float shelter = (1.0 - l) * .14 + clamp(relief,-.1,.32) * .32;\n                float moss = smoothstep(.57,.76,growth + shelter + .07 * uv.y + .10 * (grain - .5));\n                vec3 mossTint = mix(vec3(.14,.19,.075),vec3(.52,.60,.23),tone * .70 + grain * .30);\n                c = mix(c,mossTint,moss * .92);\n            }\n        }\n        return c + clamp(relief,-.34,.34) * .33;\n    }\n", Ke = {
 	plain: "return portrait(p);",
 	lit: "\n        vec4 src = portrait(p);\n        if (uDecorations == 0.0 || uLightColor.a <= 0.0 || src.a <= 0.0) return src;\n        float unit = clamp(uSize.x / 260.0, .7, 1.6);\n        vec2 tight = vec2(3.0 * unit, 0), wide = vec2(10.0 * unit, 0);\n        float inside = .25 * (portrait(p + tight).a + portrait(p - tight).a\n                            + portrait(p + tight.yx).a + portrait(p - tight.yx).a);\n        float around = .25 * (portrait(p + wide).a + portrait(p - wide).a\n                            + portrait(p + wide.yx).a + portrait(p - wide.yx).a);\n        float cut = 1.0 - cropEdge(imageUV(p));\n        float reach = 1.0 - smoothstep(0.0, 1.0, length((p - uLight.xy) / uLight.zw));\n        vec3 light = accent(uLightColor.rgb) * uLightColor.a * reach * ((1.0 - inside) * 1.5 + (1.0 - around) * .45) * cut;\n        return paint(screenColor(rgb(src), light), src.a);\n    ",
 	hologram: "\n        float phase = fract(uTime / 6.0);\n        float flicker = (step(.18, phase) - step(.195, phase))\n                      + (step(.417, phase) - step(.425, phase))\n                      + .55 * (step(.79, phase) - step(.80, phase));\n        if (VARIANT == 2) flicker = 0.0;\n        p.x += 3.0 * flicker;\n        vec4 src = portrait(p);\n        vec3 tint = VARIANT == 1 ? vec3(.32, 1, .18) : vec3(.24, .80, 1);\n        tint = accent(tint);\n        vec3 c = duotone(contrast(rgb(src), 1.16), tint * .05, tint * 1.54);\n        float scan = 1.0 - smoothstep(.18, .36, fract(p.y / 3.0));\n        float y = p.y / uSize.y;\n        float band = 1.0 - smoothstep(.0, .11, abs(y - mix(-.12, 1.12, fract(uTime / 3.6))));\n        c = screenColor(c * (1.0 - .42 * scan * AMOUNT * uDecorations), tint * band * .28 * uDecorations);\n        return aura(paint(c, src.a * (.94 - .47 * flicker)), p, tint * .78, 11.0, .87);\n    ",
@@ -1777,14 +1754,14 @@ var He = [
 	living_engraving: "\n        vec4 src = portrait(p);\n        vec2 uv = imageUV(p);\n        float bleed = noise(p * .36);\n        float tip = uv.y * .76 + uv.x * .24 + (bleed - .5) * .025;\n        float sweep = mix(-.08, 1.13, uCue);\n        float reveal = 1.0 - smoothstep(sweep - .025, sweep + .018, tip);\n\n        // The leading stroke follows the actual alpha edge of the figure.\n        vec2 d = vec2(mix(.82, 1.6, bleed), 0);\n        vec4 left = portrait(p - d), right = portrait(p + d);\n        vec4 up = portrait(p - d.yx), down = portrait(p + d.yx);\n        float innerAlpha = min(min(left.a, right.a), min(up.a, down.a));\n        float outerAlpha = max(max(left.a, right.a), max(up.a, down.a));\n        float contour = smoothstep(.08, .88, outerAlpha - innerAlpha);\n        float body = 1.0 - smoothstep(sweep - .105, sweep - .025, tip);\n        vec3 ink = accent(vec3(.135, .100, .085));\n        vec3 inkEdge = mix(ink, vec3(.78, .65, .49), .72 * (1.0 - src.a));\n        vec4 outline = paint(inkEdge, contour * reveal * .94);\n        if (src.a <= .001) return outline;\n\n        float tone = smoothstep(.045, .88, lightness(rgb(src)));\n        float tooth = noise(p * vec2(.30, 1.55)) * .58 + hash(floor(p * 1.6)) * .42;\n        vec3 paper = vec3(.956, .907, .797) + (tooth - .5) * mix(.06, .16, tone);\n        float warp = (noise(p * .09) - .5) * .95 + (bleed - .5) * .56;\n        float diagonals = abs(fract((p.x * .59 + p.y * .81 + warp) * AMOUNT / 4.2) - .5);\n        float crossings = abs(fract((p.x * -.78 + p.y * .63 + warp) * AMOUNT / 5.4) - .5);\n        float shadow = 1.0 - tone;\n        float hatch = (1.0 - smoothstep(.04 + shadow * .21, .12 + shadow * .21, diagonals))\n                    * smoothstep(.10, .51, shadow);\n        float crosshatch = (1.0 - smoothstep(.045 + shadow * .12, .13 + shadow * .12, crossings))\n                         * smoothstep(.49, .91, shadow);\n        float linework = smoothstep(.08, .29, max(abs(lightness(rgb(left)) - lightness(rgb(right))),\n                                                  abs(lightness(rgb(up)) - lightness(rgb(down)))))\n                       * innerAlpha;\n        vec3 printed = mix(paper, ink, shadow * .23);\n        printed = mix(printed, ink, max(max(hatch * .79, crosshatch * .74), linework * .56));\n        return over(outline, paint(printed, src.a * body));\n    ",
 	vhs: "\n        vec4 src = portrait(p);\n        vec3 c = rgb(src);\n        if (uLite < .5) {\n            float phase = fract(uTime / 5.0);\n            float tear = (step(.4,phase)-step(.452,phase)) + .72*(step(.8,phase)-step(.854,phase));\n            float row = hash(vec2(floor((p.y - uTime*45.0) / 3.0),7.0));\n            float slip = (step(.91,row) - (1.0-step(.085,row))) * (1.2+tear*12.0);\n            vec2 q = p + vec2(slip,0);\n            vec2 offset = vec2(2.5 * AMOUNT,0);\n            vec4 red = portrait(q-offset), mid = portrait(q), blue = portrait(q+offset);\n            src.a = max(red.a,max(mid.a,blue.a));\n            c = vec3(red.r,mid.g,blue.b)/max(src.a,.0001);\n        }\n        float streak = 1.0-smoothstep(.0,.077,abs(p.y/uSize.y-mix(-.2,1.2,fract(uTime/2.6))));\n        float scan = 1.0-smoothstep(.15,.34,fract(p.y/3.0));\n        c = contrast(saturation(c,1.25),1.1)*1.04;\n        c = screenColor(c*(1.0-.28*scan*uDecorations*accent(vec3(1))),accent(vec3(1)) * streak*.2*uDecorations);\n        return paint(c,src.a);\n    "
 };
-function Je(e) {
-	return `${Ge}\n${e === "stone" || e === "cracked" ? Ke : ""}\n${e === "cracked" ? "uniform sampler2D uCracks;" : ""}\n${e === "living_engraving" || e === "marionette" ? "uniform float uCue;" : ""}\n${e === "lit" ? "uniform vec4 uLight, uLightColor;" : ""}\n${e === "marionette" ? "\n        uniform vec2 uPadding;\n        uniform vec2 uThreadLeft, uThreadCenter, uThreadRight;" : ""}\n#define VARIANT int(uVariant)
-        vec4 drawEffect(vec2 p) { ${qe[e]} }
+function qe(e) {
+	return `${We}\n${e === "stone" || e === "cracked" ? Ge : ""}\n${e === "cracked" ? "uniform sampler2D uCracks;" : ""}\n${e === "living_engraving" || e === "marionette" ? "uniform float uCue;" : ""}\n${e === "lit" ? "uniform vec4 uLight, uLightColor;" : ""}\n${e === "marionette" ? "\n        uniform vec2 uPadding;\n        uniform vec2 uThreadLeft, uThreadCenter, uThreadRight;" : ""}\n#define VARIANT int(uVariant)
+        vec4 drawEffect(vec2 p) { ${Ke[e]} }
         void main() { color = drawEffect(vPoint) * uOpacity; }
     `;
 }
 // scripts/visual-dialog/visual-effects/character-fx/portrait-mesh.ts
-var Ye = /* @__PURE__ */ new Set([
+var Je = /* @__PURE__ */ new Set([
 	"cracked",
 	"neon",
 	"neon:cyan",
@@ -1792,18 +1769,18 @@ var Ye = /* @__PURE__ */ new Set([
 	"stone",
 	"stone:mossy",
 	"stone:polished"
-]), Xe = /* @__PURE__ */ new Set([
+]), Ye = /* @__PURE__ */ new Set([
 	"glitch",
 	"vhs",
 	"rage",
 	"drunk"
-]), Ze = 520, $ = 1800;
-function Qe(e) {
+]), Q = 520, $ = 1800;
+function Xe(e) {
 	let t = new OffscreenCanvas(64, 64).getContext("2d");
 	t.drawImage(e, 0, 0, 64, 64);
 	let { data: n } = t.getImageData(0, 0, 64, 64), r = Array(64).fill(64), i = 64, a = 0;
 	for (let e = 0; e < 64; e++) for (let t = 0; t < 64; t++) n[(e * 64 + t) * 4 + 3] < 128 || (r[t] = Math.min(r[t], e), i = Math.min(i, e), a = e);
-	let o = i + (a - i) * .65, s = r.map((e, t) => t).filter((e) => r[e] <= o);
+	let o = i + (a - i) * .65, s = Array.from(r.keys()).filter((e) => r[e] <= o);
 	return [
 		.17,
 		.5,
@@ -1814,7 +1791,7 @@ function Qe(e) {
 		return [(n + .5) / 64, (r[n] + .5) / 64];
 	});
 }
-var $e = class {
+var Ze = class {
 	canvas;
 	source;
 	openings;
@@ -1856,7 +1833,7 @@ var $e = class {
 		for (let e of this.openings) r.fill(i([e], !0));
 		this.source.update();
 	}
-}, et = class {
+}, Qe = class {
 	base;
 	animated;
 	frameInterval;
@@ -1874,9 +1851,9 @@ var $e = class {
 	entering;
 	constructor(e, t, r, i) {
 		let c = i ? `${r}:${i}` : r;
-		this.base = r === "holy_radiant" ? "holy" : r, this.animated = !Ye.has(c) && r !== "living_engraving" && r !== "marionette", this.frameInterval = Xe.has(r) ? 0 : 28;
+		this.base = r === "holy_radiant" ? "holy" : r, this.animated = !Je.has(c) && r !== "living_engraving" && r !== "marionette", this.frameInterval = Ye.has(r) ? 0 : 28;
 		let l = Math.max(0, u[this.base]?.findIndex((e) => e.id === c) ?? 0);
-		this.texture = new p(e, !Q(r));
+		this.texture = new p(e, !Z(r));
 		let d = {
 			uTexture: this.texture.source,
 			effect: {
@@ -1931,7 +1908,7 @@ var $e = class {
 				...f()
 			}
 		};
-		if (r === "cracked" && (this.cracks = new $e(t), d.uCracks = this.cracks.source), Q(r) && (d.effect.uLight = {
+		if (r === "cracked" && (this.cracks = new Ze(t), d.uCracks = this.cracks.source), Z(r) && (d.effect.uLight = {
 			value: /* @__PURE__ */ new Float32Array(4),
 			type: "vec4<f32>"
 		}, d.effect.uLightColor = {
@@ -1948,11 +1925,11 @@ var $e = class {
 			value: /* @__PURE__ */ new Float32Array(2),
 			type: "vec2<f32>"
 		};
-		let m = Q(r) ? "lit" : this.base;
+		let m = Z(r) ? "lit" : this.base;
 		this.shader = s.from({
 			gl: {
-				vertex: We,
-				fragment: Je(m),
+				vertex: Ue,
+				fragment: qe(m),
 				name: `vn-portrait-${m}`,
 				preferredFragmentPrecision: "highp"
 			},
@@ -1979,7 +1956,7 @@ var $e = class {
 				])
 			}),
 			shader: this.shader
-		}), this.root = new n(), m === "lit" ? (this.constructs = new Ue(r, i), this.inactivePlaybackRate = 1, this.root.addChild(this.constructs.back, this.mesh, this.constructs.front)) : this.root.addChild(this.mesh);
+		}), this.root = new n(), m === "lit" ? (this.constructs = new He(r, i), this.inactivePlaybackRate = 1, this.root.addChild(this.constructs.back, this.mesh, this.constructs.front)) : this.root.addChild(this.mesh);
 	}
 	padding(e, t, { x: n, y: r, size: i }) {
 		if (this.base === "holy" || this.constructs) {
@@ -1998,13 +1975,13 @@ var $e = class {
 			16
 		];
 		if (this.base === "living_engraving") return [8, 8];
-		let a = this.base === "xray" || Ye.has(this.base) ? 16 : 36;
+		let a = this.base === "xray" || Je.has(this.base) ? 16 : 36;
 		return [a, a];
 	}
 	resize(e) {
 		let { width: t, height: n, padX: r, padY: i, resolution: a } = e;
 		if (this.texture.resize(e, this.uniforms.uImage), this.base === "marionette" && !this.suspensionReady) {
-			let [e, t, n] = Qe(this.texture.raster);
+			let [e, t, n] = Xe(this.texture.raster);
 			this.uniforms.uThreadLeft.set(e), this.uniforms.uThreadCenter.set(t), this.uniforms.uThreadRight.set(n), this.suspensionReady = !0;
 		}
 		this.cracks?.resize(t, n, a), this.uniforms.uSize.set([t, n]), this.uniforms.uPadding.set([r, i]);
@@ -2034,7 +2011,7 @@ var $e = class {
 				]), this.uniforms.uLightColor.set([...t.color, t.amount]);
 			} else this.uniforms.uLightColor.fill(0);
 		}
-		if (this.base === "living_engraving" && ((this.cueStart == null || e.entering && !this.entering) && (this.cueStart = e.now), this.entering = e.entering, i || (this.cueStart = e.now - Ze), this.uniforms.uCue = Math.min(1, (e.now - this.cueStart) / Ze), this.animated = this.uniforms.uCue < 1), this.base === "marionette") {
+		if (this.base === "living_engraving" && ((this.cueStart == null || e.entering && !this.entering) && (this.cueStart = e.now), this.entering = e.entering, i || (this.cueStart = e.now - Q), this.uniforms.uCue = Math.min(1, (e.now - this.cueStart) / Q), this.animated = this.uniforms.uCue < 1), this.base === "marionette") {
 			let t = n && !r;
 			this.speaking !== t && (this.cueStart = t || this.speaking ? e.now : e.now - $, this.speaking = t), (!i || r) && (this.cueStart = e.now - $);
 			let a = t ? $ : 240, o = e.now - this.cueStart;
@@ -2046,4 +2023,4 @@ var $e = class {
 		this.mesh.geometry.destroy(!0), this.root.destroy({ children: !0 }), this.constructs?.destroy(), this.shader.destroy(), this.cracks?.source.destroy(), this.texture.destroy();
 	}
 };
-export { et as PortraitMesh };
+export { Qe as PortraitMesh };

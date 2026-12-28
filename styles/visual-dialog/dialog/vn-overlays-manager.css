@@ -16,13 +16,47 @@
     align-items: start;
 }
 
-@container vn-overlays (min-width: 760px) {
-    .vn-overlays-layout { grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); }
+.vn-overlays-stage-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.vn-overlays-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.vn-overlays-props { order: -1; }
+.vn-overlays-selection-hint { display: none; }
+
+@container vn-overlays (min-width: 610px) {
+    .vn-overlays-layout { grid-template-columns: minmax(0, 3fr) minmax(310px, 2fr); }
     .vn-overlays-stage-col { position: sticky; top: 0; }
 }
 
-.vn-overlays-stage-col { display: flex; flex-direction: column; gap: 8px; }
-.vn-overlays-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+@container vn-overlays (min-width: 960px) {
+    .vn-overlays-layout {
+        grid-template-columns: clamp(245px, 24cqi, 360px) minmax(0, 1fr) clamp(315px, 30cqi, 420px);
+    }
+    .vn-overlays-side { display: contents; }
+    .vn-overlays-stage-col { grid-area: 1 / 2; }
+    .vn-overlays-side > fieldset:first-of-type { grid-area: 1 / 1; }
+    .vn-overlays-props, .vn-overlays-selection-hint { grid-area: 1 / 3; }
+    .vn-overlays-side:not(:has(.vn-overlays-props:not([hidden]))) .vn-overlays-selection-hint {
+        display: block;
+        padding: 14px;
+        border: 1px dashed var(--vn-border);
+        border-radius: var(--vn-radius);
+    }
+}
+
+.vn-overlays-scene { container: overlay-list / inline-size; }
+@container overlay-list (max-width: 430px) {
+    .vn-overlays-list .vn-overlays-row { display: grid; grid-template-columns: auto minmax(0, 1fr) repeat(6, auto); row-gap: 0; }
+    .vn-overlays-row > :is(button, .vn-overlays-thumb) { grid-row: 1 / 3; }
+    .vn-overlays-name { grid-area: 1 / 2; }
+    .vn-overlays-row > small { grid-area: 2 / 2; color: var(--vn-text-dim); }
+}
+@container overlay-list (max-width: 330px) {
+    .vn-overlays-row > .vn-overlays-thumb { display: none; }
+    .vn-overlays-list .vn-overlays-row { grid-template-columns: minmax(0, 1fr) repeat(6, auto); column-gap: 2px; }
+    .vn-overlays-row > :is(small, .vn-overlays-name) { grid-column: 1; }
+}
+
+.vn-overlays-motion .vn-frame-range output { flex-basis: 7ch; }
+.vn-overlays-props[data-fit="cover"] [data-ov-row="spin"] { display: none; }
 
 /* ── Preview stage ── */
 .vn-overlays-stage {
@@ -88,6 +122,17 @@
 .vn-overlays-library-panel { display: flex; flex-direction: column; gap: 6px; }
 .vn-overlays-library-panel[hidden] { display: none; }
 .vn-overlays-library-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.vn-overlay-files-nav { display: flex; align-items: center; gap: 6px; }
+.vn-overlay-files-nav:empty { display: none; }
+.vn-overlay-files-nav strong { flex: 1; font-size: 0.9em; }
+.vn-overlay-files-nav button { flex: none; width: auto; }
+.vn-overlays-folders > button[data-dir] { flex: none; justify-content: flex-start; }
+.vn-overlay-files-nav strong, .vn-overlays-folders [data-dir] span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.vn-overlays-folders [data-dir] i { color: var(--vn-accent); }
 
 .vn-overlays-library {
     display: grid;
@@ -211,6 +256,7 @@
 .vn-overlays-row > i { flex: none; color: var(--vn-text-dim); }
 
 .vn-overlays-remove,
+.vn-overlays-lock,
 .vn-overlays-visibility,
 .vn-overlays-duplicate,
 .vn-overlays-up,
@@ -226,7 +272,9 @@
     cursor: pointer;
 }
 .vn-overlays-remove:hover { color: #ff7a7a; background: rgba(255, 90, 90, 0.12); }
+.vn-overlays-lock[aria-pressed="true"],
 .vn-overlays-visibility[aria-pressed="false"] { color: var(--vn-accent); }
+.vn-overlays-lock:hover,
 .vn-overlays-visibility:hover,
 .vn-overlays-duplicate:hover,
 .vn-overlays-up:hover:not(:disabled),
@@ -247,21 +295,52 @@
 .vn-overlays-props input[type="color"] { width: min(52%, 160px); height: 26px; padding: 0; border: 1px solid var(--vn-border); border-radius: 4px; background: none; }
 .vn-overlays-props[data-fit="cover"] :is([data-ov-row="width"], [data-ov-row="rotation"]) { display: none; }
 
-.vn-overlays-seg { display: flex; flex: 1 1 55%; min-width: 0; }
-.vn-overlays-seg button {
-    flex: 1;
-    width: auto;
-    min-height: 24px;
-    padding: 2px 6px;
-    border: 1px solid var(--vn-border);
-    background: var(--vn-surface);
-    color: inherit;
-    font-size: 0.85em;
-    cursor: pointer;
+.vn-overlays-props-title { max-width: 100%; overflow-wrap: anywhere; }
+.vn-overlays-group {
+    padding: 6px var(--vn-ui-space-2);
+    border: var(--vn-ui-line);
+    border-radius: var(--vn-radius);
+    background: var(--vn-ui-card);
 }
-.vn-overlays-seg button + button { border-left-width: 0; }
-.vn-overlays-seg button:first-child { border-radius: 4px 0 0 4px; }
-.vn-overlays-seg button:last-child { border-radius: 0 4px 4px 0; }
-.vn-overlays-seg button[data-ov-library] { transition: none; }
-.vn-overlays-seg button:is(.active, [aria-pressed="true"]) { background: var(--vn-accent-dim); border-color: var(--vn-accent); color: var(--vn-accent); }
-.vn-overlays-seg button:is(.active, [aria-pressed="true"]) + button { border-left-width: 1px; border-left-color: var(--vn-accent); }
+.vn-overlays-group summary {
+    color: var(--vn-ui-emphasis);
+    cursor: pointer;
+    font-weight: 600;
+    line-height: var(--vn-ui-leading);
+}
+.vn-overlays-group .vn-frame-rows { grid-template-columns: minmax(0, 1fr); }
+.vn-overlays-group .vn-frame-control > span:first-child { overflow-wrap: anywhere; }
+.vn-overlays-group .vn-frame-range output {
+    flex-basis: 6ch;
+    padding: 2px 3px;
+    background: var(--vn-ui-field);
+    border-radius: var(--vn-radius-sm);
+    font-size: var(--vn-ui-caption);
+}
+
+/* Let longer translations use more of the row before wrapping. */
+.vn-overlays-seg.vn-ui-segments { grid-auto-columns: auto; }
+.vn-overlays-seg button {
+    min-width: 0;
+    height: auto;
+    min-height: 24px;
+    padding: 3px 4px;
+    border: 1px solid transparent;
+    border-radius: var(--vn-radius-sm);
+    background: transparent;
+    color: inherit;
+    font-size: var(--vn-ui-caption);
+    line-height: var(--vn-ui-leading);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: none;
+}
+.vn-overlays-seg button:hover { background: var(--vn-surface-hover); }
+.vn-overlays-seg button[aria-pressed="true"] {
+    background: var(--vn-ui-selected);
+    border-color: var(--vn-accent);
+    color: var(--vn-ui-emphasis);
+}
+.vn-overlays-seg button:focus-visible,
+.vn-overlays-group summary:focus-visible { outline: var(--vn-ui-focus); outline-offset: 1px; }

@@ -8,6 +8,69 @@
 }
 .vn-bg-section > summary { display: none; }
 .vn-bg-section > .vn-collapsible-body { padding: 0; }
+.vn-bg-inspector { display: none; }
+
+@container vn-editor (min-width: 1200px) {
+    .vn-bg-section, .vn-bg-section::details-content { height: 100%; }
+    .vn-bg-section > .vn-collapsible-body {
+        display: grid;
+        height: 100%;
+        min-height: 460px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        grid-template-rows: minmax(185px, 1fr) auto auto auto;
+        gap: 10px 16px;
+    }
+    .vn-bg-section .vn-bg-browser {
+        grid-area: 1 / 1 / -1 / 2;
+        display: flex;
+        flex-direction: column;
+    }
+    .vn-bg-browser .vn-background-gallery { flex: 1; min-height: 0; max-height: none; }
+    .vn-bg-section .vn-bg-top, .vn-bg-section .vn-bg-source,
+    .vn-bg-section .vn-bg-recent:not([hidden]) { margin: 0; }
+    .vn-bg-section .vn-bg-current-thumb { display: none; }
+    .vn-bg-inspector {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+        background: var(--vn-inset);
+        border: var(--vn-ui-line);
+        border-radius: var(--vn-radius);
+    }
+    .vn-bg-preview-bar { display: flex; align-items: center; gap: 6px; }
+    .vn-bg-preview-bar button[aria-pressed=true] {
+        color: var(--vn-accent);
+        background: var(--vn-accent-dim);
+        border-color: var(--vn-accent);
+    }
+    .vn-bg-info { margin-inline-start: auto; font-size: var(--vn-ui-caption); color: var(--vn-text-dim); }
+    .vn-bg-preview-bar .vn-bg-play[hidden] { display: none; }
+    .vn-bg-stage {
+        flex: 1;
+        container-type: size;
+        display: grid;
+        place-items: center;
+        background: var(--vn-inset);
+        border-radius: var(--vn-radius-sm);
+        overflow: hidden;
+    }
+    .vn-bg-screen {
+        grid-area: 1 / 1;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+    }
+    .vn-bg-inspector:has([data-bg-mode="frame"][aria-pressed=true]) .vn-bg-screen {
+        height: auto;
+        width: min(100cqw, calc(100cqh * var(--vn-preview-ratio, 1.7778)));
+        aspect-ratio: var(--vn-preview-ratio, 16 / 9);
+    }
+    .vn-bg-message { grid-area: 1 / 1; z-index: 5; color: var(--vn-text-dim); }
+    .vn-bg-media { position: absolute; inset: 0; }
+    .vn-bg-media :is(img, video) { width: 100%; height: 100%; border: none; }
+}
 
 /* ── Top row: selected background + look of the background ── */
 .vn-bg-top {
@@ -20,6 +83,7 @@
 
 /* ── Gallery card: toolbar on top, grid below ── */
 .vn-bg-browser {
+    container: vn-gallery / inline-size;
     background: var(--vn-inset);
     border: 1px solid var(--vn-border);
     border-radius: var(--vn-radius);
@@ -78,10 +142,11 @@
 .vn-bg-option {
     position: relative;
     cursor: pointer;
-    border: 2px solid transparent;
+    border: var(--vn-ui-line);
+    background: var(--vn-ui-card);
     border-radius: var(--vn-radius);
     padding: 4px;
-    transition: all var(--vn-transition);
+    transition: border-color var(--vn-ui-motion), background-color var(--vn-ui-motion);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -89,8 +154,7 @@
 }
 
 .vn-bg-option:hover {
-    transform: translateY(-2px);
-    border-color: var(--vn-accent-dim);
+    border-color: var(--vn-accent-edge);
 }
 .vn-bg-option.selected {
     border-color: var(--vn-accent);
@@ -136,7 +200,7 @@
 }
 
 .vn-bg-name {
-    font-size: max(11px, 0.72em);
+    font-size: var(--vn-ui-caption);
     text-align: center;
     max-width: 100%;
     overflow: hidden;
@@ -157,23 +221,6 @@
     color: var(--vn-text-dim);
     opacity: 0.6;
 }
-
-/* Empty folder */
-.vn-bg-empty {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 28px 12px 24px;
-    text-align: center;
-    color: var(--vn-text-dim);
-    border: 2px dashed var(--vn-accent-dim);
-    border-radius: var(--vn-radius);
-    font-size: 0.82em;
-}
-.vn-bg-empty > .fas { font-size: 2em; opacity: 0.45; margin-bottom: 4px; }
-.vn-bg-empty > strong { color: var(--vn-text); font-weight: 600; }
 
 /* ── Breadcrumbs + search ─────────────────────────────────── */
 .vn-bg-crumbs {
@@ -207,45 +254,17 @@
 .vn-bg-crumb .fas { font-size: 0.85em; opacity: 0.8; }
 .vn-bg-crumb-sep { font-size: max(11px, 0.6em); color: var(--vn-text-dim); opacity: 0.6; }
 
-.vn-bg-search {
-    flex: 0 1 240px;
-    min-width: 170px;
-    position: relative;
-    display: flex;
-    align-items: center;
+.vn-bg-searchbox { flex: 0 1 240px; min-width: 170px; }
+@container vn-gallery (max-width: 820px) {
+    .vn-bg-toolbar { column-gap: var(--vn-ui-space-2); }
+    .vn-bg-crumbs { flex-basis: 152px; }
+    .vn-bg-searchbox { flex: 1 1 218px; }
+    .vn-bg-size-label { display: none; }
 }
-.vn-bg-search > .fas {
-    position: absolute;
-    left: 11px;
-    font-size: max(11px, 0.75em);
-    color: var(--vn-text-dim);
-    pointer-events: none;
+@container vn-gallery (max-width: 630px) {
+    .vn-bg-crumbs { flex-basis: 100%; }
+    .vn-bg-searchbox { flex-grow: 1; }
 }
-.vn-bg-toolbar .vn-bg-search > input.vn-bg-search-input {
-    width: 100%;
-    height: 30px;
-    box-sizing: border-box;
-    padding: 0 28px 0 32px;
-    background: var(--vn-inset);
-    border: 1px solid var(--vn-border);
-    border-radius: var(--vn-radius-sm);
-    color: var(--vn-text);
-    font-size: 0.8em;
-    transition: border-color var(--vn-transition);
-}
-.vn-bg-search-input:focus { border-color: var(--vn-accent); outline: none; }
-.vn-bg-search-clear {
-    position: absolute;
-    right: 4px;
-    width: 22px; height: 22px;
-    padding: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: none; border: none;
-    color: var(--vn-text-dim);
-    cursor: pointer;
-}
-.vn-bg-search-clear:hover { color: var(--vn-text); }
-.vn-bg-search-clear[hidden] { display: none; }
 
 .vn-bg-search-info {
     grid-column: 1 / -1;
@@ -330,6 +349,74 @@
 .vn-bg-current-clear:hover { color: var(--vn-text); background: var(--vn-surface-hover); }
 
 /* ── Other source (manual path), secondary ── */
+.vn-bg-recent:not([hidden]) {
+    margin-block: var(--vn-ui-space-3);
+    padding: 10px 12px 12px;
+    background: var(--vn-inset);
+    border: var(--vn-ui-line);
+    border-radius: var(--vn-radius);
+}
+.vn-bg-recent > strong {
+    display: flex;
+    align-items: center;
+    gap: var(--vn-ui-space-2);
+    margin-bottom: var(--vn-ui-space-2);
+    color: var(--vn-text);
+    font-size: var(--vn-ui-body);
+}
+.vn-bg-recent > strong i { color: var(--vn-ui-emphasis); }
+.vn-bg-recent-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 164px));
+    gap: var(--vn-ui-space-2);
+}
+.vn-bg-recent-strip button.vn-bg-recent-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    border: var(--vn-ui-line);
+    border-radius: var(--vn-radius);
+    background: var(--vn-ui-card);
+    cursor: pointer;
+}
+.vn-bg-recent-card :is(img, video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+}
+.vn-bg-recent-card span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 16px 7px 5px;
+    color: #fff;
+    background: linear-gradient(transparent, #000e);
+    font-size: var(--vn-ui-caption);
+    font-weight: 600;
+    line-height: var(--vn-ui-leading);
+    text-align: start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.vn-bg-recent-card i { position: absolute; top: 5px; left: 6px; color: white; text-shadow: 0 1px 3px black; }
+.vn-bg-recent-strip button.vn-bg-recent-card:hover { border-color: var(--vn-ui-emphasis); }
+.vn-bg-recent-card[aria-pressed=true]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 2px var(--vn-ui-emphasis);
+}
+.vn-bg-recent-strip button.vn-bg-recent-card:focus-visible { outline: var(--vn-ui-focus); outline-offset: 2px; }
+
 .vn-bg-source { margin-top: 10px; }
 .vn-bg-source > summary {
     display: inline-flex;

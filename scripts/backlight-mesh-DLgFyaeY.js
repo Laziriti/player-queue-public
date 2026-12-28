@@ -1,15 +1,14 @@
-import { GlProgram as e, Mesh as t, Shader as n, UniformGroup as r } from "../assets/vendor/pixi-8.23.0/pixi.min.mjs";
-import { n as i, r as a } from "./pixi-background-quad-D86OKwCD.js";
-import { t as o } from "./shader-noise-DYzmbQDo.js";
+import { t as e } from "./timed-scene-mesh-D8XLlyLY.js";
+import { t } from "./shader-noise-DYzmbQDo.js";
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/backlight-mesh.ts
-var s = `#version 300 es
+var n = `#version 300 es
 precision highp float;
 in vec2 vPoint;
 uniform vec2 uSize;
 uniform float uTime;
 out vec4 outColor;
 
-${o}
+${t}
 
 // The angular envelope sets the direction and softness of a shaft.
 float shaft(vec2 direction, vec2 axis, float width) {
@@ -71,38 +70,12 @@ void main() {
     vec3 light = 1.0 - exp(-energy * ignition);
     outColor = vec4(light, max(light.r, max(light.g, light.b)));
 }
-`, c = class {
-	uniforms;
-	shader;
-	mesh;
-	constructor(o) {
-		this.uniforms = new r({
-			uSize: {
-				value: /* @__PURE__ */ new Float32Array(2),
-				type: "vec2<f32>"
-			},
-			uTime: {
-				value: 0,
-				type: "f32"
-			}
-		}), this.shader = new n({
-			glProgram: e.from({
-				vertex: a,
-				fragment: s,
-				name: "vn-backlight"
-			}),
-			resources: { backlight: this.uniforms }
-		}), this.mesh = new t({
-			geometry: i(),
-			shader: this.shader
-		}), o.addChild(this.mesh);
-	}
-	render(e, t) {
-		let { uniforms: n } = this.uniforms;
-		n.uSize[0] = e.renderer.width, n.uSize[1] = e.renderer.height, n.uTime = t, e.present();
-	}
-	destroy() {
-		this.mesh.geometry.destroy(!0), this.mesh.destroy(), this.shader.destroy();
+`, r = class extends e {
+	constructor(e) {
+		super(e, {
+			name: "vn-backlight",
+			fragment: n
+		});
 	}
 };
-export { c as BacklightMesh };
+export { r as BacklightMesh };

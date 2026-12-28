@@ -1,4 +1,4 @@
-import { E as e, O as t } from "./vn-scene-frame-CzrV4W8w.js";
+import { E as e, O as t } from "./vn-scene-frame-CnI1hG88.js";
 import { n } from "./animation-readiness-lBpNrbgR.js";
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/background/pixi-background-effect.ts
 var r = /* @__PURE__ */ new WeakMap(), i = /* @__PURE__ */ new WeakMap();

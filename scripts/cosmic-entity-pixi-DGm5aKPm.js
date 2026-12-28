@@ -1,7 +1,7 @@
 import { t as e } from "./shader-noise-DYzmbQDo.js";
 import { Mesh as t, Shader as n } from "../assets/vendor/pixi-8.23.0/pixi.min.mjs";
 import { r } from "./math-gmytRFiT.js";
-import { t as i } from "./pixi-scene-surface-C_FxGIxs.js";
+import { t as i } from "./pixi-scene-surface-C9_vYGQl.js";
 import { n as a, r as o } from "./pixi-background-quad-D86OKwCD.js";
 import { n as s } from "./scene-intro-DsShXq6H.js";
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/cosmic-void-eye-shader.ts
@@ -97,7 +97,7 @@ var _ = {
 };
 function y(e, r, i) {
 	let c = new AbortController(), l = new v(), u = matchMedia("(prefers-reduced-motion: reduce)"), { material: f, animation: p, part: m } = _[r], h = s(e), g, y, b = null, x = !1, S = () => {
-		c.signal.aborted || (c.abort(), b !== null && cancelAnimationFrame(b), x && l.destroy(), y?.destroy(), g?.destroy());
+		c.signal.aborted || (c.abort(), b !== null && cancelAnimationFrame(b), x && l.destroy(), y?.destroy(!0), g?.destroy());
 	}, C = () => {
 		c.signal.aborted || (S(), i());
 	};

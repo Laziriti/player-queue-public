@@ -54,6 +54,12 @@
     },
     "widget": {
       "gmActions": "Left-click to announce in chat, right-click to remove silently"
+    },
+    "updates": {
+      "label": "What's new",
+      "close": "Close",
+      "dismiss": "Hide for this version",
+      "error": "Could not load Player Queue release notes."
     }
   },
   "settings": {
@@ -213,6 +219,14 @@
     "overridePresetsWithSceneDefaults": {
       "name": "Apply to presets",
       "hint": "Apply personal defaults when loading and launching presets, including sequence steps. Save a preset explicitly to write the changes to it."
+    },
+    "overlaySnap": {
+      "name": "Snap overlays by default",
+      "hint": "In the editor and on the live scene, hold Alt while dragging to snap to guides. With this setting on, Alt temporarily disables snapping."
+    },
+    "effectThumbnails": {
+      "name": "Effect thumbnails",
+      "hint": "Show thumbnails in the lists of scene effects, particles, and portrait effects."
     }
   },
   "fxFilters": {
@@ -263,7 +277,7 @@
       "sizeReset": "Reset",
       "sizeIncrease": "Larger",
       "sizeSettings": "Settings",
-      "editOverlays": "Arrange overlays (V toggles the selected item’s visibility)",
+      "editOverlays": "Arrange overlays (V to toggle visibility, L to lock or unlock position)",
       "sidebar": "Foundry sidebar (actors, compendium…)"
     },
     "help": {
@@ -292,7 +306,11 @@
         "rotate": "Rotate the selected item.",
         "visibility": "Hide or show the selected item.",
         "remove": "Remove the selected item.",
-        "duplicate": "Duplicate the selected item."
+        "duplicate": "Duplicate the selected item.",
+        "lock": "Lock or unlock the selected item’s position.",
+        "freeMove": "Move without snapping.",
+        "altDrag": "Alt + drag",
+        "snapMove": "Move with snapping."
       },
       "k_sidebar": "Panel",
       "d_sidebar": "Foundry sidebar: chat, actors, compendium"
@@ -692,7 +710,10 @@
         "choose": "Choose a deck",
         "empty": "No world decks available"
       },
-      "rangeHint": "Click the value to type a number. Mouse wheel on the focused slider steps it, Shift steps ×10."
+      "rangeHint": "Click the value to type a number. Mouse wheel on the focused slider steps it, Shift steps ×10.",
+      "specificSettings": "Open effect-specific settings",
+      "specificParticles": "Selected particle settings",
+      "generalParticles": "General particle settings"
     },
     "sounds": {
       "header": "Music and sounds",
@@ -773,7 +794,10 @@
       "visualColor": "Effect color",
       "pickFile": "Choose file…",
       "openFolder": "Open folder",
-      "recent": "Recent backgrounds"
+      "recent": "Recent backgrounds",
+      "original": "Original",
+      "framed": "With frame settings",
+      "previewFailed": "Could not preview this background"
     },
     "io": {
       "loadError": "Failed to load presets from {moduleId}: {msg}",
@@ -960,7 +984,7 @@
       "deletePresetTitle": "Delete preset",
       "deletePresetConfirm": "Delete preset \"<strong>{name}</strong>\"?",
       "soundCuesLabel": "Scene sounds",
-      "soundCuesHint": "Tracks the GM can trigger right from the scene (toolbar button).",
+      "soundCuesHint": "The GM triggers sounds from the scene toolbar. A single button can play several sounds.",
       "cueLabelPlaceholder": "Name...",
       "musicLabel": "Automatic audio",
       "clearMusic": "Remove track",
@@ -1101,7 +1125,7 @@
       "poolTabFavorites": "Favorites",
       "btnBackgroundOnlyHint": "Start the scene with the background only, no characters",
       "btnRemoveCharactersHint": "Remove every character from the scene; background and effects stay",
-      "musicHint": "Volume starts at the playlist level and can be adjusted independently. Scene loops pause playing Foundry tracks until the last loop stops.",
+      "musicHint": "All layers start together when the scene opens. Foundry playlists pause while any layer loops.",
       "cuesEmptyTitle": "No sounds yet",
       "cueMissing": "track not found",
       "presetLaunchShort": "Launch",
@@ -1159,7 +1183,11 @@
       "presetEditBanner": "Preset “{name}”",
       "presetEditSave": "Save to preset",
       "presetEditSaved": "Preset “{name}” updated",
-      "presetEditLost": "The preset was not found — it may have been deleted"
+      "presetEditLost": "The preset was not found — it may have been deleted",
+      "portraitActions": "Portrait actions",
+      "castMove": "Move to",
+      "customNameplate": "Custom nameplate",
+      "resetLibraryFilters": "Clear filters"
     },
     "folders": {
       "modeScenes": "By scene",
@@ -1324,7 +1352,18 @@
       "nothing": "No scenes found",
       "save": "Apply",
       "count": "Selected: {count}",
-      "missing": "Not in this world (the link is kept)"
+      "missing": "Not in this world (the link is kept)",
+      "fromScenes": "From scenes",
+      "createTitle": "Create presets from scenes",
+      "separate": "One preset per scene",
+      "sequence": "One sequence",
+      "both": "Individual presets and one sequence",
+      "create": "Create",
+      "created": "Presets created: {count}",
+      "chooseScenes": "Select available scenes.",
+      "linkHint": "Select scenes or entire folders. Each preset links to its source scene.",
+      "orderHint": "Steps follow the list order. The sequence has no scene link.",
+      "limited": "Only the first 128 playlist tracks were included for {count} scenes due to the limit per audio layer."
     },
     "entrance": {
       "title": "Portrait entrances",
@@ -1449,12 +1488,13 @@
       "right": "Right",
       "shake": "Continuous shake",
       "blur": "Background blur",
-      "shakeNow": "Shake now",
       "reset": "Reset frame settings",
       "resetFraming": "Reset framing",
       "tintColor": "Tint color",
       "tintStrength": "Tint strength",
-      "previewNote": "Preview uses window proportions. Player defaults depend on local camera settings and lite mode."
+      "previewNote": "Preview uses window proportions. Player defaults depend on local camera settings and lite mode.",
+      "resetValue": "Reset",
+      "changed": "Changed"
     },
     "overlay": {
       "library": {
@@ -1498,7 +1538,7 @@
       "custom": "Your own file…",
       "sceneTitle": "On stage: overlays {count}/{max}, lights {lights}/{maxLights}",
       "empty": "Nothing here yet. Click a preset or drag it onto the frame.",
-      "stageHint": "Drag items around the stage. Gray silhouettes mark the portraits.",
+      "stageHint": "Drag freely or hold Alt to snap to guides. Gray silhouettes mark portraits.",
       "layer": "Layer",
       "layers": {
         "back": "Behind portraits",
@@ -1527,7 +1567,7 @@
       "down": "Move down",
       "editEmpty": "Add overlays on the Overlays tab first.",
       "lights": {
-        "title": "Light sources",
+        "title": "Lights",
         "sun": "Sun",
         "moon": "Moon",
         "lamp": "Shaded lamp",
@@ -1570,7 +1610,32 @@
         "mist": "Mist",
         "rays": "Rays"
       },
-      "duplicate": "Duplicate"
+      "duplicate": "Duplicate",
+      "files": {
+        "title": "My files",
+        "choose": "Choose folder…",
+        "up": "Up one level",
+        "refresh": "Refresh folder",
+        "hint": "Choose a folder to see its images and subfolders here.",
+        "loading": "Loading…",
+        "empty": "No images or subfolders.",
+        "error": "Could not open this folder. Refresh or choose another folder."
+      },
+      "spin": "Spin",
+      "scrollSpeed": "Scroll speed",
+      "scrollAngle": "Scroll angle",
+      "spinUnit": "°/s",
+      "scrollUnit": "%/s",
+      "motionHint": "0° → right, 90° ↓ down. Scroll speed is in % of width per second. Set speed to zero to stop.",
+      "selectionHint": "Select an item on the stage or in the list to edit its settings.",
+      "lock": "Lock position",
+      "unlock": "Unlock position",
+      "stageHintSnap": "Items snap to guides as you drag. Hold Alt to move freely. Gray silhouettes mark portraits.",
+      "groups": {
+        "shape": "Shape",
+        "appearance": "Appearance",
+        "motion": "Motion"
+      }
     },
     "portraitSettings": {
       "effects": "Effects",
@@ -1652,6 +1717,139 @@
       "saveActive": "Save changes to variant “{name}”",
       "saved": "Variant “{name}” saved",
       "liveNameTitle": "Variant name (Enter to save, Esc to cancel)"
+    },
+    "resources": {
+      "check": "Check resources",
+      "folder": "Check resources in this folder and its subfolders",
+      "all": "Check resources for all presets",
+      "title": "Resource check",
+      "pending": "Checking resources…",
+      "empty": "No presets to check.",
+      "error": "Could not check resources.",
+      "summary": "Presets: {presets} · Unique resources: {total}",
+      "ok": "Available",
+      "missing": "Unavailable",
+      "unknown": "Unverified",
+      "note": "The check only tests file availability. External links and files with inconclusive server responses are marked as unverified.",
+      "step": "Step {number}",
+      "state": "State “{name}”",
+      "background": "Background",
+      "portrait": "Portrait",
+      "overlay": "Overlay",
+      "actor": "Actor",
+      "token": "Token",
+      "music": "Music",
+      "sound": "Sound",
+      "thumbnail": "Thumbnail"
+    },
+    "mix": {
+      "file": "Data file",
+      "settings": "Mix settings",
+      "channel": "Channel",
+      "auto": "From source",
+      "music": "Music",
+      "environment": "Ambience",
+      "interface": "Interface",
+      "mode": "Playback order",
+      "sequence": "In order",
+      "random": "Random, no immediate repeats",
+      "together": "Together",
+      "gap": "Pause, sec",
+      "fixed": "Fixed",
+      "range": "Random",
+      "min": "Minimum",
+      "max": "Maximum",
+      "duck": "Lower scene music by",
+      "add": "Add sounds",
+      "up": "Move up",
+      "down": "Move down",
+      "waiting": "Pause",
+      "sources": "Sources",
+      "delay": "Start delay, sec",
+      "preview": "Preview locally"
+    },
+    "deck": {
+      "library": "Sound library",
+      "search": "Search sounds",
+      "layers": "Autoplay",
+      "cues": "GM buttons",
+      "layer": "New layer",
+      "cue": "New button",
+      "insert": "Add selection to this track",
+      "drag": "Drag sounds here or select them in the library",
+      "selectAll": "Select visible sounds",
+      "clear": "Clear selection",
+      "delay": "Delay",
+      "gap": "Gap",
+      "duck": "Duck music",
+      "sec": "s",
+      "order": "Sequence",
+      "random": "Shuffle",
+      "together": "Together",
+      "move": "Drag to reorder",
+      "listen": "Audition mix",
+      "stop": "Stop all previews",
+      "selected": "Selected",
+      "split": "Separate layers",
+      "all": "All",
+      "mute": "Mute layer",
+      "hint": "Drag sounds to tracks or select several and click +",
+      "dragTime": "Drag left or right to adjust. Hold Shift for 0.1 s steps",
+      "limit": "A group can contain up to 128 sounds",
+      "name": "Track name",
+      "addLayer": "Add as separate layer",
+      "addCue": "Add as GM button",
+      "convert": "Move between autoplay and GM buttons. Drag to reorder",
+      "seek": "Click to seek",
+      "source": "Auto",
+      "undo": "Undo edit",
+      "redo": "Redo edit",
+      "overview": "Compact view",
+      "expand": "Show all controls",
+      "fold": "Collapse track",
+      "unfold": "Expand track",
+      "toCue": "Move to GM buttons",
+      "toLayer": "Move to autoplay",
+      "muted": "Muted",
+      "unmute": "Unmute",
+      "local": "Only you can hear this preview",
+      "stopOne": "Stop preview",
+      "sample": "Preview this sound",
+      "gapOff": "Gaps apply between sounds in a sequence or between repeats",
+      "layersEmpty": "Layers start together when the scene opens",
+      "cuesEmpty": "Trigger these sounds manually during the scene",
+      "emptyLibrary": "No playlist sounds. Add an audio file from Data.",
+      "libraryHelp": "Click to select. Shift-click selects a range.",
+      "already": "Already on this track",
+      "exists": "This sound already has a layer",
+      "selectedOnly": "Show selected sounds only",
+      "showAll": "Show all sounds",
+      "expandGroups": "Expand playlists",
+      "collapseGroups": "Collapse playlists",
+      "intro": "Drag here or choose a source",
+      "file": "Data file",
+      "playlist": "Playlist",
+      "repeat": "Loop",
+      "once": "Once",
+      "playing": "Playing",
+      "waiting": "Starts in",
+      "error": "Sound unavailable",
+      "loading": "Loading",
+      "pick": "Choose sounds from playlists",
+      "stopCues": "Stop all cues",
+      "clip": "Sound",
+      "shortcut": "Drag to reorder. Use the arrow keys to move.",
+      "resize": "Autoplay and GM cue widths. Drag the divider or use the arrow keys. Double-click to make the columns equal.",
+      "clipVolume": "Clip volume relative to the track (0–200%). Drag left or right, or double-click to type a value."
+    },
+    "journal": {
+      "hint": "Choose or drop a journal or page",
+      "whole": "Whole journal",
+      "open": "Open journal",
+      "clear": "Unlink journal",
+      "preset": "Preset journal",
+      "step": "Step journal",
+      "missing": "Journal or page unavailable"
     }
   },
   "settingsApp": {

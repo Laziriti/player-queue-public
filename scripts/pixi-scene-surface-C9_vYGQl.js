@@ -1,4 +1,4 @@
-import { t as e } from "./pixi-particle-surface-C0UEYx3R.js";
+import { t as e } from "./pixi-particle-surface-C0mNeDt_.js";
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/scene-layers/pixi-scene-surface.ts
 var t = class extends e {
 	canvas;

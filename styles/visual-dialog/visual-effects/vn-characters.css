@@ -141,7 +141,7 @@
    so the character appeared bright, then faded, and on leaving, on the contrary, flashed.
    The breathing pause below still applies only outside entrance/exit, so as not to kill their animation. */
 .vn-character:not(.active) .vn-character-img {
-    scale: calc(var(--flip-x, 1) * 0.97) 0.97;
+    scale: calc(var(--flip-x, 1) * var(--vn-rest-scale)) var(--vn-rest-scale);
     translate: 0 var(--vn-rest-y);
     filter: var(--vn-dim) blur(var(--vn-blur))
     drop-shadow(0 5px 15px rgb(0 0 0 / calc(0.8 * var(--vn-portrait-shadow-multiplier, 1)))) !important;

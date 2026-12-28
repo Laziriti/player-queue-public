@@ -321,8 +321,6 @@
             rgba(0, 0, 0, 0.94) 50%,
             rgba(0, 0, 0, 1) 65%
     );
-    transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 2s ease;
 }
 
 /* ── Bioluminescence — position via CSS vars ── */
@@ -357,7 +355,6 @@
             radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.9) 0%, transparent 22%),
             radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.9) 0%, transparent 22%);
     animation: vnAbyssEdgesSlow 12s ease-in-out infinite alternate;
-    transition: transform 2s ease, opacity 2s ease;
 }
 
 @keyframes vnAbyssEdgesSlow {

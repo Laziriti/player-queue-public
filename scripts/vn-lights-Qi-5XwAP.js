@@ -1,4 +1,4 @@
-import { _ as e, c as t, g as n, h as r, m as i, s as a, u as o, v as s, y as c } from "./vn-overlays-Fu-B66WH.js";
+import { _ as e, c as t, g as n, h as r, m as i, s as a, u as o, v as s, y as c } from "./vn-overlays-CGDsCjV-.js";
 import { t as l } from "./math-gmytRFiT.js";
 // scripts/visual-dialog/overlay/vn-lights.ts
 var u = ["back", "front"], d = [
@@ -45,7 +45,8 @@ var u = ["back", "front"], d = [
 	speed: 50,
 	amount: 60,
 	name: "",
-	visible: !0
+	visible: !0,
+	locked: !1
 }), h = (e) => (t) => e.includes(t), g = {
 	order: Number.isSafeInteger,
 	shape: h(["radial", "cone"]),
@@ -57,6 +58,7 @@ var u = ["back", "front"], d = [
 	preset: (e) => s(e) && e.length <= 24,
 	name: o,
 	visible: r,
+	locked: r,
 	...Object.fromEntries(Object.keys(p).map((e) => [e, n]))
 };
 function _(t) {
@@ -81,6 +83,7 @@ function x(e) {
 		color: t.color.toLowerCase(),
 		name: t.name.trim(),
 		visible: t.visible,
+		locked: t.locked,
 		...Object.fromEntries(Object.keys(p).map((e) => [e, b(e, t[e])]))
 	};
 }

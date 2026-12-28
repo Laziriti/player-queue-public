@@ -1,5 +1,5 @@
 import { Mesh as e, Shader as t } from "../assets/vendor/pixi-8.23.0/pixi.min.mjs";
-import { t as n } from "./pixi-scene-surface-C_FxGIxs.js";
+import { t as n } from "./pixi-scene-surface-C9_vYGQl.js";
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/glass/glass-surface.ts
 var r = class extends n {
 	program;

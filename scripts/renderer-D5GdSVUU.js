@@ -1,8 +1,8 @@
-import { a as e, i as t, n, r } from "./pixi-ghost-trails-BKAtyx1s.js";
-import { t as i } from "./easing-clG9C_9h.js";
-import { n as a } from "./animation-readiness-lBpNrbgR.js";
+import { a as e, i as t, n, o as r, r as i, s as a } from "./pixi-ghost-trails-DHiYerH2.js";
+import { t as o } from "./easing-clG9C_9h.js";
+import { n as s } from "./animation-readiness-lBpNrbgR.js";
 // scripts/visual-dialog/visual-effects/atmosphere/systems/canvas/card-sprites.ts
-var o = 5 / 7, s = 80, c = s / o, l = {
+var c = 5 / 7, l = 80, u = l / c, d = {
 	spades: {
 		color: "#202531",
 		shape: "M0 -9 C3 -5 9 -2 9 2 C9 7 3 8 1 4 Q1 7 4 9 H-4 Q-1 7 -1 4 C-3 8 -9 7 -9 2 C-9 -2 -3 -5 0 -9Z"
@@ -19,11 +19,11 @@ var o = 5 / 7, s = 80, c = s / o, l = {
 		color: "#a92032",
 		shape: "M0 -10 L8 0 0 10 -8 0Z"
 	}
-}, u = [
+}, f = [
 	"J",
 	"Q",
 	"K"
-], d = [
+], p = [
 	"A",
 	"2",
 	"3",
@@ -34,119 +34,119 @@ var o = 5 / 7, s = 80, c = s / o, l = {
 	"8",
 	"9",
 	"10",
-	...u
-], f = Object.keys(l), p = [...f.flatMap((e) => d.map((t) => `${t}:${e}`)), ...f.flatMap((e) => u.map((t) => `${t}:${e}:alternate`))], m = [40, 56], h = [[26, 26], [54, 26]], g = [[26, 56], [54, 56]], _ = [[26, 86], [54, 86]], v = {
+	...f
+], m = Object.keys(d), h = [...m.flatMap((e) => p.map((t) => `${t}:${e}`)), ...m.flatMap((e) => f.map((t) => `${t}:${e}:alternate`))], g = [40, 56], _ = [[26, 26], [54, 26]], v = [[26, 56], [54, 56]], y = [[26, 86], [54, 86]], b = {
 	2: [[40, 26], [40, 86]],
 	3: [
 		[40, 26],
-		m,
+		g,
 		[40, 86]
 	],
-	4: [...h, ..._],
+	4: [..._, ...y],
 	5: [
-		...h,
-		m,
-		..._
+		..._,
+		g,
+		...y
 	],
 	6: [
-		...h,
-		...g,
-		..._
+		..._,
+		...v,
+		...y
 	],
 	7: [
-		...h,
+		..._,
 		[40, 41],
-		...g,
-		..._
+		...v,
+		...y
 	],
 	8: [
-		...h,
+		..._,
 		[40, 41],
-		...g,
+		...v,
 		[40, 71],
-		..._
+		...y
 	],
 	9: [
-		...h,
+		..._,
 		[26, 46],
 		[54, 46],
-		m,
+		g,
 		[26, 66],
 		[54, 66],
-		..._
+		...y
 	],
 	10: [
-		...h,
+		..._,
 		[40, 36],
 		[26, 46],
 		[54, 46],
 		[26, 66],
 		[54, 66],
 		[40, 76],
-		..._
+		...y
 	]
-}, y = /* @__PURE__ */ new Map(), b;
-function x() {
+}, x = /* @__PURE__ */ new Map(), S;
+function C() {
 	let e = new OffscreenCanvas(160, 224), t = e.getContext("2d");
-	return t.scale(e.width / s, e.height / c), t.beginPath(), t.roundRect(1, 1, 78, 110, 5), t.fillStyle = "#fff8e9", t.fill(), t.strokeStyle = "#a29581", t.stroke(), t;
+	return t.scale(e.width / l, e.height / u), t.beginPath(), t.roundRect(1, 1, 78, 110, 5), t.fillStyle = "#fff8e9", t.fill(), t.strokeStyle = "#a29581", t.stroke(), t;
 }
-function S(e, t, n, r, i, a = !1) {
+function w(e, t, n, r, i, a = !1) {
 	e.save(), e.translate(n, r), a && e.rotate(Math.PI), e.scale(i, i), e.fill(new Path2D(t.shape)), e.restore();
 }
-function C(e, t, n) {
-	e.fillStyle = n.color, e.font = "bold 16px Georgia, serif", e.textAlign = "center", e.fillText(t, 11, 19, 16), S(e, n, 11, 28, .39);
+function T(e, t, n) {
+	e.fillStyle = n.color, e.font = "bold 16px Georgia, serif", e.textAlign = "center", e.fillText(t, 11, 19, 16), w(e, n, 11, 28, .39);
 }
-var w = {
+var ee = {
 	J: "M23 39 Q25 26 39 28 L45 31 Q54 19 58 22 Q55 34 47 37 L25 40Z",
 	Q: "M24 37 L23 28 31 32 35 25 40 31 47 24 51 35 47 39Z",
 	K: "M24 36 L22 25 30 30 35 23 41 30 51 24 48 37Z"
 };
-function T(e, t, n, r) {
-	e.save(), r && (e.translate(s, 0), e.scale(-1, 1)), e.fillStyle = r ? "#c1d5ca" : "#f2d795", e.fillRect(18, 19, 44, 37), e.fillStyle = n.color, e.fill(new Path2D("M18 56 L23 50 32 46 45 45 57 50 62 56Z")), e.fillStyle = "#e4ac73", e.fill(new Path2D("M31 33 H45 L46 40 41 44 40 47 H34 L33 43 29 40Z")), e.fillStyle = r ? "#512734" : "#23374e", e.fill(new Path2D(w[t])), e.fillRect(25, 36, 22, 2), e.fillRect(38, 39, 3, 1.4), t === "K" && e.fill(new Path2D("M33 42 L42 43 40 48 35 48Z")), e.fillStyle = r ? "#bc9d5b" : "#e9bc57", e.fill(new Path2D("M21 56 L31 48 35 49 29 56Z M45 56 L42 47 46 46 53 56Z")), e.fillStyle = "#fff8e9", S(e, n, 38, 52, .29), e.restore();
+function E(e, t, n, r) {
+	e.save(), r && (e.translate(l, 0), e.scale(-1, 1)), e.fillStyle = r ? "#c1d5ca" : "#f2d795", e.fillRect(18, 19, 44, 37), e.fillStyle = n.color, e.fill(new Path2D("M18 56 L23 50 32 46 45 45 57 50 62 56Z")), e.fillStyle = "#e4ac73", e.fill(new Path2D("M31 33 H45 L46 40 41 44 40 47 H34 L33 43 29 40Z")), e.fillStyle = r ? "#512734" : "#23374e", e.fill(new Path2D(ee[t])), e.fillRect(25, 36, 22, 2), e.fillRect(38, 39, 3, 1.4), t === "K" && e.fill(new Path2D("M33 42 L42 43 40 48 35 48Z")), e.fillStyle = r ? "#bc9d5b" : "#e9bc57", e.fill(new Path2D("M21 56 L31 48 35 49 29 56Z M45 56 L42 47 46 46 53 56Z")), e.fillStyle = "#fff8e9", w(e, n, 38, 52, .29), e.restore();
 }
-function ee(e, t, n, r) {
-	T(e, t, n, r), e.save(), e.translate(s, c), e.rotate(Math.PI), T(e, t, n, r), e.restore(), e.strokeStyle = "#69494b", e.strokeRect(18, 19, 44, 74);
-}
-function E(e, t, n) {
-	C(e, t, n), e.save(), e.translate(s, c), e.rotate(Math.PI), C(e, t, n), e.restore();
+function te(e, t, n, r) {
+	E(e, t, n, r), e.save(), e.translate(l, u), e.rotate(Math.PI), E(e, t, n, r), e.restore(), e.strokeStyle = "#69494b", e.strokeRect(18, 19, 44, 74);
 }
 function D(e, t, n) {
-	if (e.fillStyle = n.color, t === "A") S(e, n, ...m, 1.62);
-	else for (let [r, i] of v[t]) S(e, n, r, i, .67, i > 56);
+	T(e, t, n), e.save(), e.translate(l, u), e.rotate(Math.PI), T(e, t, n), e.restore();
 }
-function O(e, t, n) {
-	let r = x();
-	return E(r, e, t), u.includes(e) ? ee(r, e, t, n) : D(r, e, t), r.canvas;
+function ne(e, t, n) {
+	if (e.fillStyle = n.color, t === "A") w(e, n, ...g, 1.62);
+	else for (let [r, i] of b[t]) w(e, n, r, i, .67, i > 56);
 }
-function te() {
-	let e = x();
+function re(e, t, n) {
+	let r = C();
+	return D(r, e, t), f.includes(e) ? te(r, e, t, n) : ne(r, e, t), r.canvas;
+}
+function ie() {
+	let e = C();
 	e.beginPath(), e.roundRect(5, 5, 70, 102, 4), e.fillStyle = "#862339", e.fill(), e.save(), e.clip(), e.beginPath();
 	for (let t = -120; t < 200; t += 8) e.moveTo(t, 0), e.lineTo(t + 120, 120), e.moveTo(t, 0), e.lineTo(t - 120, 120);
-	return e.strokeStyle = "#bd6474", e.stroke(), e.restore(), e.strokeStyle = "#f1cbb0", e.strokeRect(8, 8, 64, 96), e.translate(s / 2, c / 2), e.fillStyle = "#862339", e.fill(new Path2D("M0 -37 L25 0 0 37 -25 0Z")), e.stroke(new Path2D("M0 -35 L23 0 0 35 -23 0Z")), e.fillStyle = "#f1cbb0", e.fill(new Path2D("M0 -23 Q2 -6 13 0 Q2 6 0 23 Q-2 6 -13 0 Q-2 -6 0 -23Z")), e.canvas;
+	return e.strokeStyle = "#bd6474", e.stroke(), e.restore(), e.strokeStyle = "#f1cbb0", e.strokeRect(8, 8, 64, 96), e.translate(l / 2, u / 2), e.fillStyle = "#862339", e.fill(new Path2D("M0 -37 L25 0 0 37 -25 0Z")), e.stroke(new Path2D("M0 -35 L23 0 0 35 -23 0Z")), e.fillStyle = "#f1cbb0", e.fill(new Path2D("M0 -23 Q2 -6 13 0 Q2 6 0 23 Q-2 6 -13 0 Q-2 -6 0 -23Z")), e.canvas;
 }
-function ne(e) {
-	if (!y.has(e)) {
+function ae(e) {
+	if (!x.has(e)) {
 		let [t, n, r] = e.split(":");
-		b ??= te(), y.set(e, [O(t, l[n], r === "alternate"), b]);
+		S ??= ie(), x.set(e, [re(t, d[n], r === "alternate"), S]);
 	}
-	return y.get(e);
+	return x.get(e);
 }
 // scripts/visual-dialog/visual-effects/atmosphere/systems/canvas/ghosts.ts
-var re = {
+var oe = {
 	A: "M -450 790 C 170 790 890 725 1410 550 C 1840 405 2140 175 2420 30",
 	B: "M -450 745 C 160 770 890 705 1420 520 C 1850 370 2150 160 2420 10",
 	C: "M -450 815 C 190 815 900 755 1430 565 C 1840 418 2150 190 2420 65",
 	D: "M -450 770 C 180 795 910 685 1430 515 C 1840 380 2130 140 2420 -10"
-}, k = 64, A = {
+}, O = 64, k = {
 	w: 48,
 	h: 78,
 	left: -39.84,
 	top: -39
-}, ie = (e, t) => {
+}, se = (e, t) => {
 	let n = 1 - t;
 	return [0, 1].map((r) => n ** 3 * e[0][r] + 3 * n * n * t * e[1][r] + 3 * n * t * t * e[2][r] + t ** 3 * e[3][r]);
 };
-function ae(e) {
+function ce(e) {
 	let t = e.match(/-?[\d.]+/g).map(Number), n = [
 		[t[0], t[1]],
 		[t[2], t[3]],
@@ -158,12 +158,12 @@ function ae(e) {
 		[t[10], t[11]],
 		[t[12], t[13]]
 	], i = [];
-	for (let e of [n, r]) for (let t = 0; t <= 4e3; t++) i.push(ie(e, t / 4e3));
+	for (let e of [n, r]) for (let t = 0; t <= 4e3; t++) i.push(se(e, t / 4e3));
 	let a = [0];
 	for (let e = 1; e < i.length; e++) a.push(a[e - 1] + Math.hypot(i[e][0] - i[e - 1][0], i[e][1] - i[e - 1][1]));
 	let o = a.at(-1), s = /* @__PURE__ */ new Float32Array(65), c = /* @__PURE__ */ new Float32Array(65), l = /* @__PURE__ */ new Float32Array(65), u = 0;
-	for (let e = 0; e <= k; e++) {
-		let t = o * e / k;
+	for (let e = 0; e <= O; e++) {
+		let t = o * e / O;
 		for (; u < a.length - 2 && a[u + 1] < t;) u++;
 		let n = (t - a[u]) / (a[u + 1] - a[u] || 1);
 		s[e] = i[u][0] + (i[u + 1][0] - i[u][0]) * n, c[e] = i[u][1] + (i[u + 1][1] - i[u][1]) * n;
@@ -176,27 +176,25 @@ function ae(e) {
 		ang: l
 	};
 }
-var oe = null, se = () => oe ??= Object.fromEntries(Object.entries(re).map(([e, t]) => [e, ae(t)])), ce = (e) => Math.min(1, e / .1, (1 - e) / .13), j = (e) => e - Math.floor(e), le = .9, M = 8, N = {
+var le = null, ue = () => le ??= Object.fromEntries(Object.entries(oe).map(([e, t]) => [e, ce(t)])), A = (e) => Math.min(1, e / .1, (1 - e) / .13), j = (e) => e - Math.floor(e), de = .9, M = 8, N = {
 	x: 0,
 	y: 0,
 	perspective: 1
 };
-function ue(e, t, n, r) {
-	let i = t * k, a = Math.min(63, Math.floor(i)), o = i - a, s = r.W / 1920, c = r.H / 1080;
+function fe(e, t, n, r) {
+	let i = t * O, a = Math.min(63, Math.floor(i)), o = i - a, s = r.W / 1920, c = r.H / 1080;
 	N.x = (e.x[a] + (e.x[a + 1] - e.x[a]) * o) * s, N.y = (e.y[a] + (e.y[a + 1] - e.y[a]) * o + n * 1e3 - 500) * c;
 	let l = e.ang[a] + (e.ang[a + 1] - e.ang[a]) * o;
 	return Math.atan2(Math.sin(l) * c, Math.cos(l) * s);
 }
-function de(e, t, n, r) {
+function pe(e, t, n, r) {
 	let i = (e - .5) * 2.04, a = Math.tan(i), o = Math.hypot(1, a), s = r.W * (.46 + n * .07), c = (t - .5) * 1.02, l = .19 + n * .09, u = e * 6 + n * 7;
 	N.x = r.W * .5 + a * s, N.y = r.H * (.5 + c * o - l * (o - 1) + Math.sin(u) * .024), N.perspective = o;
 	let d = r.H * ((c - l) * a * o + .024 * 6 / 2.04 * Math.cos(u));
 	return Math.atan2(d, s * o * o);
 }
-var fe = class {
+var me = class {
 	vapor;
-	abort;
-	ready;
 	heads;
 	constructor(e) {
 		this.vapor = n({ gradient: {
@@ -208,34 +206,20 @@ var fe = class {
 				[.35, "#a8b7c534"],
 				[.73, "transparent"]
 			]
-		} }, 570, 105, 24, 1), this.heads = [], this.abort = new AbortController(), this.ready = Promise.all(e.map(async (e, t) => {
-			try {
-				let n = await fetch(e, { signal: this.abort.signal });
-				if (!n.ok) return;
-				let r = await createImageBitmap(await n.blob());
-				this.abort.signal.aborted ? r.close() : this.heads[t] = r;
-			} catch {}
-		}));
+		} }, 570, 105, 24, 1), this.heads = e;
 	}
-	destroy() {
-		this.stopLoading();
-		for (let e of this.heads) e?.close();
-	}
-	stopLoading() {
-		this.abort.abort();
-	}
-}, pe = class {
+}, he = class {
 	inside;
 	lane;
 	orbit;
 	path;
 	constructor(e, t, n) {
-		this.inside = n === "vortex_center", this.lane = j(.44 + e * .61803398875), this.orbit = j(.71 + e * .41421356237), this.path = this.inside ? null : se()["ABCD"[(t - 1) % 4]];
+		this.inside = n === "vortex_center", this.lane = j(.44 + e * .61803398875), this.orbit = j(.71 + e * .41421356237), this.path = this.inside ? null : ue()["ABCD"[(t - 1) % 4]];
 	}
 	sample(e, t) {
-		return this.inside ? de(e, this.lane, this.orbit, t) : ue(this.path, e, this.lane, t);
+		return this.inside ? pe(e, this.lane, this.orbit, t) : fe(this.path, e, this.lane, t);
 	}
-}, me = class extends pe {
+}, ge = class extends he {
 	sprites;
 	duration;
 	phase;
@@ -246,10 +230,10 @@ var fe = class {
 		let n = this.sprites.vapor;
 		for (let r = 0; r < 2; r++) {
 			let i = j(t.t / this.duration + this.phase + r * .5), a = this.sample(i, t), o = t.res * (t.scale ?? 1) * Math.min(t.W / 1920, t.H / 1080) * (this.inside ? N.perspective : 1), s = Math.cos(a) * o, c = Math.sin(a) * o;
-			e.setTransform(s, c, -c, s, N.x * t.res, N.y * t.res), e.globalAlpha = .3 * ce(i), e.drawImage(n.canvas, -456 - n.padX, -52.5 - n.padY, n.canvas.width, n.canvas.height);
+			e.setTransform(s, c, -c, s, N.x * t.res, N.y * t.res), e.globalAlpha = .3 * A(i), e.drawImage(n.canvas, -456 - n.padX, -52.5 - n.padY, n.canvas.width, n.canvas.height);
 		}
 	}
-}, he = class extends pe {
+}, _e = class extends he {
 	sprites;
 	headIndex;
 	phase;
@@ -263,41 +247,41 @@ var fe = class {
 		}
 	}
 	draw(e, t) {
-		let n = j(t.t / this.duration + this.phase), r = this.sample(n, t), { x: i, y: a } = N, o = ce(n) * this.brightness, s = (t.scale ?? 1) * Math.max(.6, Math.min(t.W / 1920, t.H / 1080)), c = this.size * s * (this.inside ? N.perspective : 1), l = 90 * c;
-		if (i < -l || o < .004 || i > t.W + l && (this.sample(Math.max(0, n - le / this.duration), t), N.x > t.W + l)) return;
+		let n = j(t.t / this.duration + this.phase), r = this.sample(n, t), { x: i, y: a } = N, o = A(n) * this.brightness, s = (t.scale ?? 1) * Math.max(.6, Math.min(t.W / 1920, t.H / 1080)), c = this.size * s * (this.inside ? N.perspective : 1), l = 90 * c;
+		if (i < -l || o < .004 || i > t.W + l && (this.sample(Math.max(0, n - de / this.duration), t), N.x > t.W + l)) return;
 		this.drawTrail(e.ghostTrails, t, n, s);
 		let u = this.sprites.heads[this.headIndex];
 		if (!u) return;
 		let d = t.res, f = Math.cos(r), p = Math.sin(r), m = d * c;
 		e.setTransform(-p * m, f * m, -f * m, -p * m, (i - (f + p * c) * 15.84) * d, (a + (f * c - p) * 15.84) * d), e.globalAlpha = o;
-		let h = Math.min(A.w / u.width, A.h / u.height), g = u.width * h, _ = u.height * h;
-		e.drawImage(u, A.left + (A.w - g) / 2, A.top + (A.h - _) / 2, g, _);
+		let h = Math.min(k.w / u.width, k.h / u.height), g = u.width * h, _ = u.height * h;
+		e.drawImage(u, k.left + (k.w - g) / 2, k.top + (k.h - _) / 2, g, _);
 	}
 	drawTrail(e, t, n, r) {
 		let { data: i } = e, a = t.res, o = e.add();
 		for (let e = 0; e < 17; e++) {
-			let s = e / 16, c = Math.max(0, n - s * le / this.duration), l = this.sample(c, t), u = this.size * r * (this.inside ? N.perspective : 1), d = (14 + 12 * Math.sin(s * Math.PI) - 11 * s) * u, f = -Math.sin(l) * d, p = Math.cos(l) * d, m = ce(c) * this.brightness;
+			let s = e / 16, c = Math.max(0, n - s * de / this.duration), l = this.sample(c, t), u = this.size * r * (this.inside ? N.perspective : 1), d = (14 + 12 * Math.sin(s * Math.PI) - 11 * s) * u, f = -Math.sin(l) * d, p = Math.cos(l) * d, m = A(c) * this.brightness;
 			for (let e = -1; e <= 1; e += 2) i[o++] = (N.x + f * e) * a, i[o++] = (N.y + p * e) * a, i[o++] = s, i[o++] = e, i[o++] = m;
 		}
 	}
 }, P = Math.PI * 2, F = Math.PI / 180;
-function ge({ distance: e, cycles: t, span: n, brake: r, tilt: i, edge: a }, o, s, c, l) {
+function ve({ distance: e, cycles: t, span: n, brake: r, tilt: i, edge: a }, o, s, c, l) {
 	let u = P * t * (.75 + s.ph2 * .5), d = P * s.ph, f = d + u * o, p = Math.sin(f), m = Math.cos(f);
 	l.x = n * (p - Math.sin(d)), l.y = e * c.vh * (o - r * (Math.sin(2 * f) - Math.sin(2 * d)) / (2 * u)), l.rotation = i * F * p, l.width = a + (1 - a) * m * m;
 }
-function _e({ height: e, range: t, lift: n, current: r }, i, a, o, s) {
+function ye({ height: e, range: t, lift: n, current: r }, i, a, o, s) {
 	let c = 1.6, l = c * o.t + a.left * .12, u = l - c * i * (o.override || a.duration);
 	s.x = r * (Math.cos(u) - Math.cos(l));
 	let d = (e + t * a.ph2) * (i + n * i * (1 - i));
 	s.y = -o.vh * d + r * .35 * (Math.sin(u) - Math.sin(l));
 }
-function ve(e, t, n, r, i) {
+function be(e, t, n, r, i) {
 	let a = t * (3 + n.ph2 * 1.5) + n.ph2, o = Math.floor(a), s = a - o, c = Math.min(1, s / .75), l = c * c * (3 - 2 * c), u = 4 * l * (1 - l), d = P * n.ph + o * 2.4, f = Math.cos(d), p = Math.cos(d + 2.4), m = Math.sin(d * 1.17), h = Math.sin((d + 2.4) * 1.17);
 	i.x = (38 + Math.abs(n.drift) * .64) * (f + (p - f) * l - (h - m) * u * .26), i.y = (24 + Math.abs(n.driftY) * .64) * (m + (h - m) * l + (p - f) * u * .26);
 	let g = Math.max(0, 1 - Math.abs(s - .84) / .15);
 	i.opacity = .37 + .63 * g * g;
 }
-function ye({ side: e, amp: t, cycles: n }, r, i, a, o) {
+function xe({ side: e, amp: t, cycles: n }, r, i, a, o) {
 	let s = i.drift ?? 0, c = i.driftY ?? 0, l = Math.hypot(s, c) || 1, u = -c / l, d = s / l, f = P * (n * r + i.ph), p = t * (.8 + .4 * i.ph2), m = p * Math.sin(f), h = p * P * n * Math.cos(f);
 	o.x = s * r + u * m, o.y = c * r + d * m;
 	let g = s + u * h, _ = c + d * h, v = Math.min(3, Math.max(.7, l / (a.override || i.duration) / (i.w * .9))), y = a.t * v + i.ph;
@@ -311,7 +295,7 @@ function L(e, t, n, r) {
 	let i = P * I(e * 1.7 + t.ph * 91), a = .35 + .65 * I(e * 3.1 + t.ph2 * 57);
 	return [n * a * Math.cos(i), r * a * Math.sin(i)];
 }
-function be({ side: e, swarm: t, legs: n, move: r, rx: i, ry: a, rate: o }, s, c, l, u) {
+function Se({ side: e, swarm: t, legs: n, move: r, rx: i, ry: a, rate: o }, s, c, l, u) {
 	let d, f, p;
 	if (t) {
 		let e = l.t * (.8 + .4 * c.ph2) + c.ph * 40;
@@ -324,7 +308,7 @@ function be({ side: e, swarm: t, legs: n, move: r, rx: i, ry: a, rate: o }, s, c
 	}
 	u.frame = l.t * o + c.ph, e ? (u.rotation = Math.max(-.5, Math.min(.5, Math.atan2(d < 0 ? -f : f, Math.abs(d)))) * .6, u.width = Math.cos(p) < 0 ? -1 : 1) : u.rotation = p;
 }
-function xe({ mode: e, spin: t, tumble: n, angle: r, reach: i, arc: a }, o, s, c, l) {
+function Ce({ mode: e, spin: t, tumble: n, angle: r, reach: i, arc: a }, o, s, c, l) {
 	l.frame = t ? c.t * t * (.7 + .6 * s.ph2) + s.ph : 0;
 	let u = r * F, d = n ? P * (c.t * n * (.75 + .5 * I(s.ph * 91)) * (I(s.ph2 * 57) < .5 ? -1 : 1) + s.ph2) : 0;
 	if (e === "hover") {
@@ -340,59 +324,59 @@ function xe({ mode: e, spin: t, tumble: n, angle: r, reach: i, arc: a }, o, s, c
 	let _ = a * c.vh * 4 * (1 - 2 * o);
 	l.rotation = Math.atan2(p * h - _ * m, p * m + _ * h) + (e === "fall" ? .14 * Math.sin(P * (o * 2.3 + s.ph)) : 0);
 }
-function Se({ wobble: e }, t, n, r, i) {
+function we({ wobble: e }, t, n, r, i) {
 	let a = Math.min(1, n.w / 14), o = P * ((3 + 2 * n.ph2) * t + n.ph);
 	i.x = e * a * a * Math.min(1, t * 5) * Math.sin(o);
 }
-function Ce({ span: e, cycles: t, tilt: n }, r, i, a, o) {
+function Te({ span: e, cycles: t, tilt: n }, r, i, a, o) {
 	let s = P * i.ph, c = s + P * t * (.85 + .3 * i.ph2) * r;
 	o.x = e * (Math.sin(c) - Math.sin(s)), o.rotation = n * F * Math.cos(c);
 }
-function we({ shift: e, lift: t }, n, r, i, a) {
+function Ee({ shift: e, lift: t }, n, r, i, a) {
 	let o = i.t, s = P * (o / 3.71 - n * .62 + r.top * .013) + 1.25 * Math.sin(o * .51 + r.top * .019), c = P * (o / 5.89 - n * .73 - r.top * .011) + .9 * Math.sin(o * .67 - r.top * .024), l = .68 * Math.cos(s) + .32 * Math.cos(c), u = (.5 + .5 * l) ** 4, d = Math.sin(Math.PI * n);
 	a.x = e * i.vw * d * (.68 * Math.sin(s) + .32 * Math.sin(c));
 	let f = t * i.vh, p = Math.min(r.top, 100 - r.top) * i.H / 100;
 	a.y = Math.min(1, p / (Math.abs(r.driftY) + f)) * (n * r.driftY + f * d * l), a.width = 1 + .8 * u, a.opacity = .73 + .65 * u;
 }
-function Te(e, t, n, r, i) {
+function De(e, t, n, r, i) {
 	let a = P * (n.ph + t * (.8 + n.ph2 * 2.2)), o = Math.sin(a), s = n.ph < .5 ? -1 : 1;
 	i.x = (13 + 20 * n.ph2) * (o - Math.sin(P * n.ph)), i.y = r.vh * (110 * t + 2.1 * Math.sin(Math.PI * t) * Math.cos(a)), i.rotation = P * n.ph + F * (s * (80 + 440 * n.ph2) * t + (27 + 45 * n.ph2) * o), i.width = .62 + .38 * Math.cos(a + n.ph2) ** 2;
 }
-function Ee(e, t, n, r, i) {
+function Oe(e, t, n, r, i) {
 	let a = P * (n.ph + t * (1.2 + n.ph2));
 	i.frame = n.ph2 + t * (4 + n.ph * 2);
 	let o = P * i.frame;
 	i.x = (t - .5) * n.drift + 32 * Math.sin(a) - n.w / 2, i.y = (.5 - t) * n.driftY + 5 * Math.sin(o) + 10 * Math.cos(a) - n.h / 2, i.rotation = .55 * Math.cos(a) + .13 * Math.sin(o) + n.drift / 240;
 }
-function De({ turns: e, sway: t }, n, r, i, a) {
+function ke({ turns: e, sway: t }, n, r, i, a) {
 	let o = P * (r.ph2 + n * e * (.75 + .5 * r.ph)), s = Math.cos(o);
 	a.width = Math.max(.035, Math.abs(s)), a.frame = s < 0 ? .5 : 0, a.rotation = t * Math.sin(o);
 }
-function Oe({ angle: e, reach: t, sweep: n }, r, i, a, o) {
+function Ae({ angle: e, reach: t, sweep: n }, r, i, a, o) {
 	let s = Math.min(1, r / (.32 + .13 * i.ph)), c = e + (i.ph2 - .5) * .43, l = t * Math.hypot(a.W, a.H) * (.84 + .32 * i.ph), u = l / (i.w * a.scale), d = (i.ph2 < .5 ? -1 : 1) * Math.min(n * (.66 + .68 * i.ph), .72 * u), f = l / d, p = c + d * (s * (.78 + .22 * s) - .5);
 	o.x = f * (Math.sin(p) - Math.sin(c)) - i.w / 2, o.y = f * (Math.cos(c) - Math.cos(p)) - i.h / 2, o.rotation = p, o.frame = s, o.curvature = d / u, o.pathLength = u;
 	let m = Math.min(1, s / .07, (1 - s) / .16);
 	o.opacity = m * m * (3 - 2 * m);
 }
-var ke = {
-	flutter: ge,
-	updraft: _e,
-	firefly: ve,
-	swim: ye,
-	insect: be,
-	weapon: xe,
-	bubble: Se,
-	balloon: Ce,
-	sandGust: we,
-	ash: Te,
-	spore: Ee,
-	card: De,
-	meteor: Oe
+var je = {
+	flutter: ve,
+	updraft: ye,
+	firefly: be,
+	swim: xe,
+	insect: Se,
+	weapon: Ce,
+	bubble: we,
+	balloon: Te,
+	sandGust: Ee,
+	ash: De,
+	spore: Oe,
+	card: ke,
+	meteor: Ae
 };
-function Ae(e, t, n, r, i) {
-	ke[e.type](e, t, n, r, i);
+function Me(e, t, n, r, i) {
+	je[e.type](e, t, n, r, i);
 }
-var R = 64, je = 2, z = Math.PI * 2, B = 28, Me = .84, Ne = {
+var Ne = 160, R = 64, Pe = 2, z = Math.PI * 2, B = 28, Fe = .84, Ie = {
 	koi_orange: {
 		back: "#d9561f",
 		belly: "#f2a15a",
@@ -510,119 +494,105 @@ var R = 64, je = 2, z = Math.PI * 2, B = 28, Me = .84, Ne = {
 		}]
 	}
 };
-function Pe(e, t) {
-	return typeof OffscreenCanvas < "u" ? new OffscreenCanvas(e, t) : Object.assign(document.createElement("canvas"), {
-		width: e,
-		height: t
-	});
-}
 function V(e, t) {
-	let n = (e) => Math.round(Math.max(0, Math.min(255, t < 0 ? e * (1 + t) : e + (255 - e) * t))), r = parseInt(e.slice(1), 16);
-	return `rgb(${n(r >> 16)},${n(r >> 8 & 255)},${n(r & 255)})`;
-}
-function H(e, t) {
-	let n = Math.min(1, e / Me);
+	let n = Math.min(1, e / Fe);
 	return t * (.15 * n + .85 * Math.sin(Math.PI * n ** .62) ** .7);
 }
-function Fe(e, t, n, r) {
-	let i = t === "side", a = i ? 9 : 13, o = R * (i ? .215 : .19), s = (e) => ({
+function Le(e, t, n, r) {
+	let i = t === "side", o = i ? 9 : 13, s = R * (i ? .215 : .19), c = (e) => ({
 		x: 153 - e * 146,
-		y: R / 2 + a * e ** 1.7 * Math.sin(r - 2.6 * e)
-	}), c = (e, t) => {
-		let n = s(Math.max(0, e - .012)), r = s(Math.min(1, e + .012)), i = r.x - n.x, a = r.y - n.y, o = Math.hypot(i, a) || 1, c = s(e);
+		y: R / 2 + o * e ** 1.7 * Math.sin(r - 2.6 * e)
+	}), l = (e, t) => {
+		let n = c(Math.max(0, e - .012)), r = c(Math.min(1, e + .012)), i = r.x - n.x, a = r.y - n.y, o = Math.hypot(i, a) || 1, s = c(e);
 		return {
-			x: c.x - a / o * t,
-			y: c.y + i / o * t
+			x: s.x - a / o * t,
+			y: s.y + i / o * t
 		};
-	}, l = (t, n = !0) => {
+	}, u = (t, n = !0) => {
 		e.beginPath(), t.forEach(([t, n], r) => {
-			let i = c(t, n);
+			let i = l(t, n);
 			r ? e.lineTo(i.x, i.y) : e.moveTo(i.x, i.y);
 		}), n && e.closePath();
-	}, u = [];
+	}, d = [];
 	for (let e = 0; e <= B; e++) {
 		let t = e / B * .9;
-		u.push([t, H(t, o)]);
+		d.push([t, V(t, s)]);
 	}
 	for (let e = B; e >= 0; e--) {
 		let t = e / B * .9;
-		u.push([t, -H(t, o)]);
+		d.push([t, -V(t, s)]);
 	}
-	let d = n.fin;
-	if (e.fillStyle = d, l([
-		[.84, .16 * o],
-		[.93, .55 * o],
-		[1, 1.25 * o],
-		[.955, .35 * o],
+	let f = n.fin;
+	if (e.fillStyle = f, u([
+		[.84, .16 * s],
+		[.93, .55 * s],
+		[1, 1.25 * s],
+		[.955, .35 * s],
 		[.915, 0],
-		[.955, -.35 * o],
-		[1, -1.25 * o],
-		[.93, -.55 * o],
-		[.84, -.16 * o]
-	]), e.fill(), i) e.fillStyle = d, l([
+		[.955, -.35 * s],
+		[1, -1.25 * s],
+		[.93, -.55 * s],
+		[.84, -.16 * s]
+	]), e.fill(), i) e.fillStyle = f, u([
 		[.3, 0],
 		[.36, .95],
 		[.44, .8],
 		[.6, 0]
-	].map(([e, t]) => [e, H(e, o) - 1 + t * o])), e.fill(), l([
+	].map(([e, t]) => [e, V(e, s) - 1 + t * s])), e.fill(), u([
 		[.62, 0],
 		[.7, .55],
 		[.78, 0]
-	].map(([e, t]) => [e, -(H(e, o) - 1 + t * o)])), e.fill();
+	].map(([e, t]) => [e, -(V(e, s) - 1 + t * s)])), e.fill();
 	else {
-		e.fillStyle = d;
+		e.fillStyle = f;
 		for (let t of [1, -1]) {
 			let n = 1 + .2 * Math.sin(r + (t > 0 ? 0 : Math.PI * .5));
-			l([
-				[.52, t * (H(.52, o) - 1)],
-				[.6, t * (H(.6, o) + .55 * o * n)],
-				[.66, t * (H(.66, o) - 1)]
+			u([
+				[.52, t * (V(.52, s) - 1)],
+				[.6, t * (V(.6, s) + .55 * s * n)],
+				[.66, t * (V(.66, s) - 1)]
 			]), e.fill();
 		}
 	}
-	let f = e.createLinearGradient(0, R / 2 - o, 0, R / 2 + o);
-	i ? (f.addColorStop(0, V(n.back, -.18)), f.addColorStop(.5, n.back), f.addColorStop(1, n.belly)) : (f.addColorStop(0, V(n.back, -.22)), f.addColorStop(.5, V(n.back, .12)), f.addColorStop(1, V(n.back, -.22))), l(u), e.fillStyle = f, e.fill(), e.save(), l(u), e.clip();
+	let p = e.createLinearGradient(0, R / 2 - s, 0, R / 2 + s);
+	i ? (p.addColorStop(0, a(n.back, -.18)), p.addColorStop(.5, n.back), p.addColorStop(1, n.belly)) : (p.addColorStop(0, a(n.back, -.22)), p.addColorStop(.5, a(n.back, .12)), p.addColorStop(1, a(n.back, -.22))), u(d), e.fillStyle = p, e.fill(), e.save(), u(d), e.clip();
 	for (let t of n.patches ?? []) {
-		let n = c(t.s, -t.y * H(t.s, o));
-		e.fillStyle = t.c, e.beginPath(), e.ellipse(n.x, n.y, t.rx * 146, Math.max(1.5, t.ry * H(t.s, o)), 0, 0, z), e.fill();
+		let n = l(t.s, -t.y * V(t.s, s));
+		e.fillStyle = t.c, e.beginPath(), e.ellipse(n.x, n.y, t.rx * 146, Math.max(1.5, t.ry * V(t.s, s)), 0, 0, z), e.fill();
 	}
 	e.strokeStyle = "rgba(255,255,255,0.2)", e.lineWidth = i ? 2.4 : 2, e.lineCap = "round";
-	let p = i ? .45 : 0;
-	if (l(Array.from({ length: 14 }, (e, t) => {
+	let m = i ? .45 : 0;
+	if (u(Array.from({ length: 14 }, (e, t) => {
 		let n = .12 + t * .05;
-		return [n, p * H(n, o)];
-	}), !1), e.stroke(), e.restore(), l(u), e.strokeStyle = "rgba(0,0,0,0.2)", e.lineWidth = 1, e.stroke(), e.fillStyle = d, i) {
-		let t = c(.22, -.35 * H(.22, o));
-		e.save(), e.translate(t.x, t.y), e.rotate(.5 + .28 * Math.sin(r)), e.beginPath(), e.ellipse(-10.22, 0, 146 * .09, o * .3, 0, 0, z), e.fill(), e.restore();
+		return [n, m * V(n, s)];
+	}), !1), e.stroke(), e.restore(), u(d), e.strokeStyle = "rgba(0,0,0,0.2)", e.lineWidth = 1, e.stroke(), e.fillStyle = f, i) {
+		let t = l(.22, -.35 * V(.22, s));
+		e.save(), e.translate(t.x, t.y), e.rotate(.5 + .28 * Math.sin(r)), e.beginPath(), e.ellipse(-10.22, 0, 146 * .09, s * .3, 0, 0, z), e.fill(), e.restore();
 	} else for (let t of [1, -1]) {
 		let n = 1 + .25 * Math.sin(r + (t > 0 ? Math.PI : 0));
-		l([
-			[.2, t * (H(.2, o) - 1)],
-			[.3, t * (H(.3, o) + .8 * o * n)],
-			[.35, t * (H(.35, o) - 1)]
+		u([
+			[.2, t * (V(.2, s) - 1)],
+			[.3, t * (V(.3, s) + .8 * s * n)],
+			[.35, t * (V(.35, s) - 1)]
 		]), e.fill();
 	}
-	e.strokeStyle = "rgba(0,0,0,0.22)", e.lineWidth = 1, l([
-		[.21, H(.21, o) * .85],
+	e.strokeStyle = "rgba(0,0,0,0.22)", e.lineWidth = 1, u([
+		[.21, V(.21, s) * .85],
 		[.235, 0],
-		[.21, -H(.21, o) * .85]
+		[.21, -V(.21, s) * .85]
 	], !1), e.stroke(), e.fillStyle = "#14110f";
-	let m = i ? [.3] : [.62, -.62];
-	for (let t of m) {
-		let n = c(.1, t * H(.1, o));
-		e.beginPath(), e.arc(n.x, n.y, o * (i ? .2 : .15), 0, z), e.fill(), e.fillStyle = "rgba(255,255,255,0.7)", e.fillRect(n.x + .3, n.y - o * .12, 1.2, 1.2), e.fillStyle = "#14110f";
+	let h = i ? [.3] : [.62, -.62];
+	for (let t of h) {
+		let n = l(.1, t * V(.1, s));
+		e.beginPath(), e.arc(n.x, n.y, s * (i ? .2 : .15), 0, z), e.fill(), e.fillStyle = "rgba(255,255,255,0.7)", e.fillRect(n.x + .3, n.y - s * .12, 1.2, 1.2), e.fillStyle = "#14110f";
 	}
 }
-var Ie = /* @__PURE__ */ new Map();
-function Le(e, t) {
-	let n = Ne[t], r = `${e}|${t}`, i = Ie.get(r);
-	return i || (i = Array.from({ length: 8 }, (t, r) => {
-		let i = Pe(320, 128), a = i.getContext("2d");
-		if (!a || !("scale" in a)) throw Error("Particle sprite canvas unavailable");
-		return a.scale(je, je), Fe(a, e, n, z * r / 8), "transferToImageBitmap" in i ? i.transferToImageBitmap() : i;
-	}), Ie.set(r, i)), i;
+var Re = /* @__PURE__ */ new Map();
+function ze(t, n) {
+	let r = Ie[n], i = `${t}|${n}`, a = Re.get(i);
+	return a || (a = e(Ne, R, Pe, 8, (e, n) => Le(e, t, r, n)), Re.set(i, a)), a;
 }
-var Re = 32, ze = 3, U = Math.PI * 2, Be = {
+var Be = 48, Ve = 32, He = 3, H = Math.PI * 2, Ue = {
 	midge: {
 		kind: "midge",
 		body: "#241f1c",
@@ -643,53 +613,43 @@ var Re = 32, ze = 3, U = Math.PI * 2, Be = {
 		eye: "#8e2a22"
 	}
 };
-function Ve(e, t) {
-	return typeof OffscreenCanvas < "u" ? new OffscreenCanvas(e, t) : Object.assign(document.createElement("canvas"), {
-		width: e,
-		height: t
-	});
-}
-function He(e, t, n, r, i, a, o, s) {
+function U(e, t, n, r, i, a, o, s) {
 	let c = .55 + .45 * Math.sin(a);
 	e.fillStyle = t.wing;
-	for (let t of n ? [-1, 1] : [1]) e.save(), e.translate(r, i), e.rotate(n ? t * (.5 + .7 * c) : .35 + .9 * c), e.beginPath(), e.ellipse(-o * .45, 0, o * .55, s * (n ? 1 : .8), 0, 0, U), e.fill(), e.restore();
+	for (let t of n ? [-1, 1] : [1]) e.save(), e.translate(r, i), e.rotate(n ? t * (.5 + .7 * c) : .35 + .9 * c), e.beginPath(), e.ellipse(-o * .45, 0, o * .55, s * (n ? 1 : .8), 0, 0, H), e.fill(), e.restore();
 }
-function Ue(e, t, n, r) {
-	let i = t === "top", a = Re / 2 + (i ? 0 : 3), o = n.size;
-	if (e.lineCap = "round", e.strokeStyle = n.body, n.kind === "midge") He(e, n, i, 26, a - +!i, r, o * 1.5, o * .34), e.fillStyle = n.body, e.beginPath(), e.ellipse(26, a, o * .55, o * .24, 0, 0, U), e.fill(), e.beginPath(), e.arc(26 + o * .5, a, o * .2, 0, U), e.fill();
+function We(e, t, n, r) {
+	let i = t === "top", a = Ve / 2 + (i ? 0 : 3), o = n.size;
+	if (e.lineCap = "round", e.strokeStyle = n.body, n.kind === "midge") U(e, n, i, 26, a - +!i, r, o * 1.5, o * .34), e.fillStyle = n.body, e.beginPath(), e.ellipse(26, a, o * .55, o * .24, 0, 0, H), e.fill(), e.beginPath(), e.arc(26 + o * .5, a, o * .2, 0, H), e.fill();
 	else if (n.kind === "mosquito") {
-		He(e, n, i, 26 + o * .15, a - (i ? 0 : 1.5), r, o * 1.15, o * .19), e.lineWidth = 1.3, e.beginPath(), e.moveTo(26 - o * .5, a), e.quadraticCurveTo(26 - o * .1, a + (i ? 0 : .8), 26 + o * .32, a), e.stroke(), e.fillStyle = n.body, e.beginPath(), e.ellipse(26 - o * .25, a, o * .4, o * .09, 0, 0, U), e.fill(), e.beginPath(), e.ellipse(26 + o * .18, a, o * .2, o * .12, 0, 0, U), e.fill(), e.beginPath(), e.arc(26 + o * .4, a, o * .1, 0, U), e.fill(), e.lineWidth = .7, e.beginPath(), e.moveTo(26 + o * .5, a), e.lineTo(26 + o * .78, a + (i ? 0 : 1.5)), e.stroke(), e.lineWidth = .55;
+		U(e, n, i, 26 + o * .15, a - (i ? 0 : 1.5), r, o * 1.15, o * .19), e.lineWidth = 1.3, e.beginPath(), e.moveTo(26 - o * .5, a), e.quadraticCurveTo(26 - o * .1, a + (i ? 0 : .8), 26 + o * .32, a), e.stroke(), e.fillStyle = n.body, e.beginPath(), e.ellipse(26 - o * .25, a, o * .4, o * .09, 0, 0, H), e.fill(), e.beginPath(), e.ellipse(26 + o * .18, a, o * .2, o * .12, 0, 0, H), e.fill(), e.beginPath(), e.arc(26 + o * .4, a, o * .1, 0, H), e.fill(), e.lineWidth = .7, e.beginPath(), e.moveTo(26 + o * .5, a), e.lineTo(26 + o * .78, a + (i ? 0 : 1.5)), e.stroke(), e.lineWidth = .55;
 		for (let t = 0; t < 3; t++) {
 			let n = (t - 1) * .16 * o;
 			for (let t of i ? [-1, 1] : [1]) e.beginPath(), e.moveTo(26 + o * .15 + n, a), e.lineTo(26 + o * .05 + n * 1.6 - o * .2, a + t * (i ? o * .5 : o * .6)), e.stroke();
 		}
 	} else {
-		if (He(e, n, i, 26 - o * .05, a - (i ? 0 : o * .12), r, o * 1.05, o * .3), e.fillStyle = n.body, e.beginPath(), e.ellipse(26 - o * .18, a, o * .46, o * .26, 0, 0, U), e.fill(), e.beginPath(), e.ellipse(26 + o * .22, a, o * .22, o * .2, 0, 0, U), e.fill(), "eye" in n && (e.fillStyle = n.eye), i) for (let t of [-1, 1]) e.beginPath(), e.ellipse(26 + o * .33, a + t * o * .14, o * .12, o * .1, 0, 0, U), e.fill();
-		else e.beginPath(), e.ellipse(26 + o * .3, a - o * .04, o * .14, o * .13, 0, 0, U), e.fill();
-		e.fillStyle = "rgba(255,255,255,0.22)", e.beginPath(), e.ellipse(26 - o * .22, a - o * .1, o * .22, o * .07, 0, 0, U), e.fill(), e.lineWidth = .7;
+		if (U(e, n, i, 26 - o * .05, a - (i ? 0 : o * .12), r, o * 1.05, o * .3), e.fillStyle = n.body, e.beginPath(), e.ellipse(26 - o * .18, a, o * .46, o * .26, 0, 0, H), e.fill(), e.beginPath(), e.ellipse(26 + o * .22, a, o * .22, o * .2, 0, 0, H), e.fill(), "eye" in n && (e.fillStyle = n.eye), i) for (let t of [-1, 1]) e.beginPath(), e.ellipse(26 + o * .33, a + t * o * .14, o * .12, o * .1, 0, 0, H), e.fill();
+		else e.beginPath(), e.ellipse(26 + o * .3, a - o * .04, o * .14, o * .13, 0, 0, H), e.fill();
+		e.fillStyle = "rgba(255,255,255,0.22)", e.beginPath(), e.ellipse(26 - o * .22, a - o * .1, o * .22, o * .07, 0, 0, H), e.fill(), e.lineWidth = .7;
 		for (let t = 0; t < 3; t++) for (let n of i ? [-1, 1] : [1]) e.beginPath(), e.moveTo(26 + o * (.05 - t * .14), a + o * .2 * n), e.lineTo(26 + o * (-.05 - t * .16), a + o * .5 * n), e.stroke();
 	}
 }
-var We = /* @__PURE__ */ new Map();
-function Ge(e, t) {
-	let n = `${e}|${t}`, r = We.get(n);
-	if (!r) {
-		let i = Be[t];
-		r = Array.from({ length: 4 }, (t, n) => {
-			let r = Ve(144, 96), a = r.getContext("2d");
-			if (!a || !("scale" in a)) throw Error("Particle sprite canvas unavailable");
-			return a.scale(ze, ze), Ue(a, e, i, U * n / 4), "transferToImageBitmap" in r ? r.transferToImageBitmap() : r;
-		}), We.set(n, r);
+var Ge = /* @__PURE__ */ new Map();
+function Ke(t, n) {
+	let r = `${t}|${n}`, i = Ge.get(r);
+	if (!i) {
+		let a = Ue[n];
+		i = e(Be, Ve, He, 4, (e, n) => We(e, t, a, n)), Ge.set(r, i);
 	}
-	return r;
+	return i;
 }
-var W = 2, G = Math.PI * 2, K = {
+var qe = 2, W = Math.PI * 2, G = {
 	sword: [192, 64],
 	arrow: [192, 48],
 	spear: [224, 48],
 	dagger: [128, 48],
 	axe: [160, 96]
-}, Ke = .8, qe = {
+}, Je = .8, Ye = {
 	sword_steel: {
 		kind: "sword",
 		blade: "#c9d1d9",
@@ -840,139 +800,128 @@ var W = 2, G = Math.PI * 2, K = {
 		glow: "rgba(255,200,80,0.95)",
 		gem: "#ff3b5c"
 	}
-};
-function Je(e, t) {
-	return typeof OffscreenCanvas < "u" ? new OffscreenCanvas(e, t) : Object.assign(document.createElement("canvas"), {
-		width: e,
-		height: t
-	});
-}
-var q = (e) => -.4 + .85 * (.5 + .5 * Math.cos(e - Ke));
-function Ye(e, t, n) {
-	let [, r] = K.sword, i = r / 2, a = Math.abs(Math.cos(n)), o = t.glow, s = o ? 16 : 0, c = (e) => {
+}, K = (e) => -.4 + .85 * (.5 + .5 * Math.cos(e - Je));
+function Xe(e, t, n) {
+	let [, r] = G.sword, i = r / 2, o = Math.abs(Math.cos(n)), s = t.glow, c = s ? 16 : 0, l = (e) => {
 		let t = (e - 48) / 134, n = t < .78 ? 9 - 2 * t : 7.4 * (1 - (t - .78) / .22) ** .9;
-		return Math.max(0, n) * a + (n > 0 ? 1.1 : 0);
-	}, l = Array.from({ length: 28 }, (e, t) => 48 + t * 134 / 27), u = (e) => l.map((t) => [t, i + e * c(t)]);
-	o && (e.shadowColor = o, e.shadowBlur = s);
-	for (let [r, a] of [[-1, n + 1.1], [1, n - 1.1]]) e.fillStyle = V(t.blade, q(a)), e.beginPath(), e.moveTo(48, i), u(r).forEach(([t, n]) => e.lineTo(t, n)), e.lineTo(182, i), e.closePath(), e.fill();
-	e.shadowBlur = 0, e.shadowColor = "transparent", e.lineCap = "round", e.strokeStyle = t.dark, e.globalAlpha = .55, e.lineWidth = .7 + 1.1 * a, e.beginPath(), e.moveTo(56, i), e.lineTo(148, i), e.stroke(), e.globalAlpha = .55 + .45 * a, e.strokeStyle = t.edge, e.lineWidth = .9;
-	for (let t of [-1, 1]) e.beginPath(), u(t).forEach(([t, n], r) => r ? e.lineTo(t, n) : e.moveTo(t, n)), e.stroke();
+		return Math.max(0, n) * o + (n > 0 ? 1.1 : 0);
+	}, u = Array.from({ length: 28 }, (e, t) => 48 + t * 134 / 27), d = (e) => u.map((t) => [t, i + e * l(t)]);
+	s && (e.shadowColor = s, e.shadowBlur = c);
+	for (let [r, o] of [[-1, n + 1.1], [1, n - 1.1]]) e.fillStyle = a(t.blade, K(o)), e.beginPath(), e.moveTo(48, i), d(r).forEach(([t, n]) => e.lineTo(t, n)), e.lineTo(182, i), e.closePath(), e.fill();
+	e.shadowBlur = 0, e.shadowColor = "transparent", e.lineCap = "round", e.strokeStyle = t.dark, e.globalAlpha = .55, e.lineWidth = .7 + 1.1 * o, e.beginPath(), e.moveTo(56, i), e.lineTo(148, i), e.stroke(), e.globalAlpha = .55 + .45 * o, e.strokeStyle = t.edge, e.lineWidth = .9;
+	for (let t of [-1, 1]) e.beginPath(), d(t).forEach(([t, n], r) => r ? e.lineTo(t, n) : e.moveTo(t, n)), e.stroke();
 	if (t.rune) {
-		e.globalAlpha = a * a, e.strokeStyle = t.rune, e.shadowColor = t.glow, e.shadowBlur = 10, e.lineWidth = 1.1;
-		for (let t = 66; t < 140; t += 14) e.beginPath(), e.moveTo(t, i - 2.6 * a), e.lineTo(t + 4, i + 2.6 * a), e.moveTo(t + 4, i - 2.6 * a), e.lineTo(t, i + 2.6 * a), e.stroke();
+		e.globalAlpha = o * o, e.strokeStyle = t.rune, e.shadowColor = t.glow, e.shadowBlur = 10, e.lineWidth = 1.1;
+		for (let t = 66; t < 140; t += 14) e.beginPath(), e.moveTo(t, i - 2.6 * o), e.lineTo(t + 4, i + 2.6 * o), e.moveTo(t + 4, i - 2.6 * o), e.lineTo(t, i + 2.6 * o), e.stroke();
 		e.shadowBlur = 0;
 	}
 	e.globalAlpha = 1;
-	let d = e.createLinearGradient(0, i - 3.4, 0, i + 3.4);
-	d.addColorStop(0, V(t.grip, .3)), d.addColorStop(.5, V(t.grip, 0)), d.addColorStop(1, V(t.grip, -.45)), e.fillStyle = d, e.fillRect(12, i - 3.4, 31, 6.8), e.strokeStyle = V(t.grip, -.6), e.lineWidth = 1;
+	let f = e.createLinearGradient(0, i - 3.4, 0, i + 3.4);
+	f.addColorStop(0, a(t.grip, .3)), f.addColorStop(.5, a(t.grip, 0)), f.addColorStop(1, a(t.grip, -.45)), e.fillStyle = f, e.fillRect(12, i - 3.4, 31, 6.8), e.strokeStyle = a(t.grip, -.6), e.lineWidth = 1;
 	for (let t = 15; t < 42; t += 4.5) e.beginPath(), e.moveTo(t, i - 3.4), e.lineTo(t + 2.6, i + 3.4), e.stroke();
-	let f = 2.6 + 13 * a, p = e.createLinearGradient(0, i - f, 0, i + f);
-	p.addColorStop(0, V(t.guard, q(n + 1.1))), p.addColorStop(1, V(t.guard, q(n - 1.1))), o && (e.shadowColor = o, e.shadowBlur = s * .6), e.fillStyle = p, e.beginPath(), e.roundRect(41, i - f, 8, f * 2, 2.5), e.fill(), e.beginPath(), e.arc(45, i - f, 3.1, 0, G), e.arc(45, i + f, 3.1, 0, G), e.fill(), e.shadowBlur = 0, e.shadowColor = "transparent", t.gem && (e.fillStyle = t.gem, e.shadowColor = t.gem, e.shadowBlur = 10, e.beginPath(), e.arc(45, i, 2.6, 0, G), e.fill(), e.shadowBlur = 0);
-	let m = e.createRadialGradient(6.2, i - 2, 1, 8.5, i, 6);
-	m.addColorStop(0, V(t.pommel, .55)), m.addColorStop(1, V(t.pommel, -.4)), e.fillStyle = m, e.beginPath(), e.arc(8.5, i, 5.4, 0, G), e.fill();
+	let p = 2.6 + 13 * o, m = e.createLinearGradient(0, i - p, 0, i + p);
+	m.addColorStop(0, a(t.guard, K(n + 1.1))), m.addColorStop(1, a(t.guard, K(n - 1.1))), s && (e.shadowColor = s, e.shadowBlur = c * .6), e.fillStyle = m, e.beginPath(), e.roundRect(41, i - p, 8, p * 2, 2.5), e.fill(), e.beginPath(), e.arc(45, i - p, 3.1, 0, W), e.arc(45, i + p, 3.1, 0, W), e.fill(), e.shadowBlur = 0, e.shadowColor = "transparent", t.gem && (e.fillStyle = t.gem, e.shadowColor = t.gem, e.shadowBlur = 10, e.beginPath(), e.arc(45, i, 2.6, 0, W), e.fill(), e.shadowBlur = 0);
+	let h = e.createRadialGradient(6.2, i - 2, 1, 8.5, i, 6);
+	h.addColorStop(0, a(t.pommel, .55)), h.addColorStop(1, a(t.pommel, -.4)), e.fillStyle = h, e.beginPath(), e.arc(8.5, i, 5.4, 0, W), e.fill();
 }
-function Xe(e, t, n) {
-	let [, r] = K.arrow, i = r / 2, a = t.glow;
-	a && (e.shadowColor = a, e.shadowBlur = 14);
-	let o = [
+function Ze(e, t, n) {
+	let [, r] = G.arrow, i = r / 2, o = t.glow;
+	o && (e.shadowColor = o, e.shadowBlur = 14);
+	let s = [
 		0,
 		1,
 		2
 	].map((e) => {
-		let t = n + e * G / 3;
+		let t = n + e * W / 3;
 		return {
 			y: 9.5 * Math.cos(t),
 			z: Math.sin(t),
 			a: t
 		};
-	}).sort((e, t) => e.z - t.z), s = ({ y: n, z: r, a }) => {
-		e.fillStyle = V(t.vane, q(a) * (.55 + .45 * Math.abs(Math.cos(a)))), e.beginPath(), e.moveTo(19, i), e.lineTo(16, i + n), e.lineTo(48, i + n * .55), e.lineTo(62, i), e.closePath(), e.fill(), e.strokeStyle = V(t.vane, -.35), e.globalAlpha = .5, e.lineWidth = .7, e.stroke(), e.globalAlpha = 1;
+	}).sort((e, t) => e.z - t.z), c = ({ y: n, a: r }) => {
+		e.fillStyle = a(t.vane, K(r) * (.55 + .45 * Math.abs(Math.cos(r)))), e.beginPath(), e.moveTo(19, i), e.lineTo(16, i + n), e.lineTo(48, i + n * .55), e.lineTo(62, i), e.closePath(), e.fill(), e.strokeStyle = a(t.vane, -.35), e.globalAlpha = .5, e.lineWidth = .7, e.stroke(), e.globalAlpha = 1;
 	};
-	for (let e of o) e.z < 0 && s(e);
-	let c = e.createLinearGradient(0, i - 2, 0, i + 2);
-	c.addColorStop(0, V(t.shaft, .4)), c.addColorStop(.45, V(t.shaft, 0)), c.addColorStop(1, V(t.dark, -.1)), e.fillStyle = c, e.fillRect(14, i - 1.9, 140, 3.8), e.fillStyle = t.nock, e.beginPath(), e.roundRect(8, i - 2.4, 9, 4.8, 1.8), e.fill();
-	for (let e of o) e.z >= 0 && s(e);
-	let l = 2.2 + 3.6 * Math.abs(Math.cos(n));
-	for (let [r, a] of [[-1, n + 1.1], [1, n - 1.1]]) e.fillStyle = V(t.head, q(a)), e.beginPath(), e.moveTo(150, i), e.lineTo(158, i + r * l), e.lineTo(184, i), e.closePath(), e.fill();
-	e.shadowBlur = 0, e.shadowColor = "transparent", e.strokeStyle = V(t.head, .6), e.globalAlpha = .6, e.lineWidth = .7, e.beginPath(), e.moveTo(152, i), e.lineTo(182, i), e.stroke(), e.globalAlpha = 1;
+	for (let e of s) e.z < 0 && c(e);
+	let l = e.createLinearGradient(0, i - 2, 0, i + 2);
+	l.addColorStop(0, a(t.shaft, .4)), l.addColorStop(.45, a(t.shaft, 0)), l.addColorStop(1, a(t.dark, -.1)), e.fillStyle = l, e.fillRect(14, i - 1.9, 140, 3.8), e.fillStyle = t.nock, e.beginPath(), e.roundRect(8, i - 2.4, 9, 4.8, 1.8), e.fill();
+	for (let e of s) e.z >= 0 && c(e);
+	let u = 2.2 + 3.6 * Math.abs(Math.cos(n));
+	for (let [r, o] of [[-1, n + 1.1], [1, n - 1.1]]) e.fillStyle = a(t.head, K(o)), e.beginPath(), e.moveTo(150, i), e.lineTo(158, i + r * u), e.lineTo(184, i), e.closePath(), e.fill();
+	e.shadowBlur = 0, e.shadowColor = "transparent", e.strokeStyle = a(t.head, .6), e.globalAlpha = .6, e.lineWidth = .7, e.beginPath(), e.moveTo(152, i), e.lineTo(182, i), e.stroke(), e.globalAlpha = 1;
 }
-function Ze(e, t, n, r, i, a, o) {
-	for (let [s, c] of [[-1, n + 1.1], [1, n - 1.1]]) e.fillStyle = V(t, q(c)), e.beginPath(), e.moveTo(i[0], r), i.forEach((t) => e.lineTo(t, r + s * a(t))), e.lineTo(o, r), e.closePath(), e.fill();
+function Qe(e, t, n, r, i, o, s) {
+	for (let [c, l] of [[-1, n + 1.1], [1, n - 1.1]]) e.fillStyle = a(t, K(l)), e.beginPath(), e.moveTo(i[0], r), i.forEach((t) => e.lineTo(t, r + c * o(t))), e.lineTo(s, r), e.closePath(), e.fill();
 }
-var Qe = (e, t, n = 24) => Array.from({ length: n }, (r, i) => e + i * (t - e) / (n - 1));
+var q = (e, t, n = 24) => Array.from({ length: n }, (r, i) => e + i * (t - e) / (n - 1));
 function $e(e, t, n) {
-	let [, r] = K.dagger, i = r / 2, a = Math.abs(Math.cos(n)), o = (e) => {
+	let [, r] = G.dagger, i = r / 2, o = Math.abs(Math.cos(n)), s = (e) => {
 		let t = (e - 40) / 84, n = t < .7 ? 5.2 - .6 * t : 4.8 * (1 - (t - .7) / .3) ** .9;
-		return Math.max(0, n) * a + (n > 0 ? .9 : 0);
+		return Math.max(0, n) * o + (n > 0 ? .9 : 0);
 	};
-	t.glow && (e.shadowColor = t.glow, e.shadowBlur = 14), Ze(e, t.blade, n, i, Qe(40, 124), o, 124), e.shadowBlur = 0, e.shadowColor = "transparent", e.lineCap = "round", e.strokeStyle = t.dark, e.globalAlpha = .5, e.lineWidth = .6 + .9 * a, e.beginPath(), e.moveTo(44, i), e.lineTo(100, i), e.stroke(), e.globalAlpha = .55 + .45 * a, e.strokeStyle = t.edge, e.lineWidth = .8;
-	for (let t of [-1, 1]) e.beginPath(), Qe(40, 124).forEach((n, r) => r ? e.lineTo(n, i + t * o(n)) : e.moveTo(n, i + t * o(n))), e.stroke();
+	t.glow && (e.shadowColor = t.glow, e.shadowBlur = 14), Qe(e, t.blade, n, i, q(40, 124), s, 124), e.shadowBlur = 0, e.shadowColor = "transparent", e.lineCap = "round", e.strokeStyle = t.dark, e.globalAlpha = .5, e.lineWidth = .6 + .9 * o, e.beginPath(), e.moveTo(44, i), e.lineTo(100, i), e.stroke(), e.globalAlpha = .55 + .45 * o, e.strokeStyle = t.edge, e.lineWidth = .8;
+	for (let t of [-1, 1]) e.beginPath(), q(40, 124).forEach((n, r) => r ? e.lineTo(n, i + t * s(n)) : e.moveTo(n, i + t * s(n))), e.stroke();
 	e.globalAlpha = 1;
-	let s = e.createLinearGradient(0, i - 2.8, 0, i + 2.8);
-	s.addColorStop(0, V(t.grip, .3)), s.addColorStop(.5, t.grip), s.addColorStop(1, V(t.grip, -.45)), e.fillStyle = s, e.fillRect(13, i - 2.8, 22, 5.6), e.strokeStyle = V(t.grip, -.6), e.lineWidth = .9;
+	let c = e.createLinearGradient(0, i - 2.8, 0, i + 2.8);
+	c.addColorStop(0, a(t.grip, .3)), c.addColorStop(.5, t.grip), c.addColorStop(1, a(t.grip, -.45)), e.fillStyle = c, e.fillRect(13, i - 2.8, 22, 5.6), e.strokeStyle = a(t.grip, -.6), e.lineWidth = .9;
 	for (let t = 16; t < 34; t += 3.8) e.beginPath(), e.moveTo(t, i - 2.8), e.lineTo(t + 2.2, i + 2.8), e.stroke();
-	let c = 2.2 + 8 * a, l = e.createLinearGradient(0, i - c, 0, i + c);
-	l.addColorStop(0, V(t.guard, q(n + 1.1))), l.addColorStop(1, V(t.guard, q(n - 1.1))), e.fillStyle = l, e.beginPath(), e.roundRect(34, i - c, 6, c * 2, 2), e.fill(), t.gem && (e.fillStyle = t.gem, e.shadowColor = t.gem, e.shadowBlur = 8, e.beginPath(), e.arc(37, i, 1.9, 0, G), e.fill(), e.shadowBlur = 0);
-	let u = e.createRadialGradient(7, i - 1.6, .8, 9, i, 5);
-	u.addColorStop(0, V(t.pommel, .55)), u.addColorStop(1, V(t.pommel, -.4)), e.fillStyle = u, e.beginPath(), e.arc(9, i, 4.4, 0, G), e.fill();
+	let l = 2.2 + 8 * o, u = e.createLinearGradient(0, i - l, 0, i + l);
+	u.addColorStop(0, a(t.guard, K(n + 1.1))), u.addColorStop(1, a(t.guard, K(n - 1.1))), e.fillStyle = u, e.beginPath(), e.roundRect(34, i - l, 6, l * 2, 2), e.fill(), t.gem && (e.fillStyle = t.gem, e.shadowColor = t.gem, e.shadowBlur = 8, e.beginPath(), e.arc(37, i, 1.9, 0, W), e.fill(), e.shadowBlur = 0);
+	let d = e.createRadialGradient(7, i - 1.6, .8, 9, i, 5);
+	d.addColorStop(0, a(t.pommel, .55)), d.addColorStop(1, a(t.pommel, -.4)), e.fillStyle = d, e.beginPath(), e.arc(9, i, 4.4, 0, W), e.fill();
 }
 function et(e, t, n) {
-	let [, r] = K.spear, i = r / 2, a = Math.abs(Math.cos(n));
+	let [, r] = G.spear, i = r / 2, o = Math.abs(Math.cos(n));
 	t.glow && (e.shadowColor = t.glow, e.shadowBlur = 14);
-	let o = e.createLinearGradient(0, i - 2.2, 0, i + 2.2);
-	o.addColorStop(0, V(t.shaft, .4)), o.addColorStop(.45, t.shaft), o.addColorStop(1, V(t.dark, -.1)), e.fillStyle = o, e.fillRect(8, i - 2.1, 170, 4.2), e.strokeStyle = V(t.dark, -.3), e.lineWidth = .9;
+	let s = e.createLinearGradient(0, i - 2.2, 0, i + 2.2);
+	s.addColorStop(0, a(t.shaft, .4)), s.addColorStop(.45, t.shaft), s.addColorStop(1, a(t.dark, -.1)), e.fillStyle = s, e.fillRect(8, i - 2.1, 170, 4.2), e.strokeStyle = a(t.dark, -.3), e.lineWidth = .9;
 	for (let t = 86; t < 122; t += 4) e.beginPath(), e.moveTo(t, i - 2.1), e.lineTo(t + 2, i + 2.1), e.stroke();
-	e.fillStyle = V(t.ring, -.2), e.beginPath(), e.moveTo(10, i - 2.6), e.lineTo(2, i), e.lineTo(10, i + 2.6), e.closePath(), e.fill();
-	let s = 10 * Math.cos(n), c = 2.2 * Math.sin(n * 2 + 1);
-	e.fillStyle = V(t.cloth, q(n) * .9), e.beginPath(), e.moveTo(166, i), e.quadraticCurveTo(148, i + s * .55 + c, 126, i + s), e.quadraticCurveTo(142, i + s * .15 - c, 156, i), e.closePath(), e.fill(), e.fillStyle = t.ring, e.beginPath(), e.roundRect(164, i - 3.4, 9, 6.8, 2), e.fill(), Ze(e, t.head, n, i, Qe(174, 222), (e) => {
+	e.fillStyle = a(t.ring, -.2), e.beginPath(), e.moveTo(10, i - 2.6), e.lineTo(2, i), e.lineTo(10, i + 2.6), e.closePath(), e.fill();
+	let c = 10 * Math.cos(n), l = 2.2 * Math.sin(n * 2 + 1);
+	e.fillStyle = a(t.cloth, K(n) * .9), e.beginPath(), e.moveTo(166, i), e.quadraticCurveTo(148, i + c * .55 + l, 126, i + c), e.quadraticCurveTo(142, i + c * .15 - l, 156, i), e.closePath(), e.fill(), e.fillStyle = t.ring, e.beginPath(), e.roundRect(164, i - 3.4, 9, 6.8, 2), e.fill(), Qe(e, t.head, n, i, q(174, 222), (e) => {
 		let t = (e - 174) / 48, n = t < .3 ? 3 + 5.5 * (t / .3) ** .7 : 8.5 * (1 - (t - .3) / .7) ** .85;
-		return Math.max(0, n) * a + +(n > 0);
-	}, 222), e.shadowBlur = 0, e.shadowColor = "transparent", e.strokeStyle = V(t.head, .6), e.globalAlpha = .55 + .45 * a, e.lineWidth = .8, e.beginPath(), e.moveTo(176, i), e.lineTo(220, i), e.stroke(), e.globalAlpha = 1;
+		return Math.max(0, n) * o + +(n > 0);
+	}, 222), e.shadowBlur = 0, e.shadowColor = "transparent", e.strokeStyle = a(t.head, .6), e.globalAlpha = .55 + .45 * o, e.lineWidth = .8, e.beginPath(), e.moveTo(176, i), e.lineTo(220, i), e.stroke(), e.globalAlpha = 1;
 }
 function tt(e, t, n) {
-	let [, r] = K.axe, i = r / 2, a = Math.cos(n);
+	let [, r] = G.axe, i = r / 2, o = Math.cos(n);
 	t.glow && (e.shadowColor = t.glow, e.shadowBlur = 14);
-	let o = e.createLinearGradient(0, i - 2.6, 0, i + 2.6);
-	o.addColorStop(0, V(t.haft, .4)), o.addColorStop(.45, t.haft), o.addColorStop(1, V(t.haft, -.5)), e.fillStyle = o, e.fillRect(8, i - 2.6, 128, 5.2), e.strokeStyle = V(t.haft, -.65), e.lineWidth = 1;
+	let s = e.createLinearGradient(0, i - 2.6, 0, i + 2.6);
+	s.addColorStop(0, a(t.haft, .4)), s.addColorStop(.45, t.haft), s.addColorStop(1, a(t.haft, -.5)), e.fillStyle = s, e.fillRect(8, i - 2.6, 128, 5.2), e.strokeStyle = a(t.haft, -.65), e.lineWidth = 1;
 	for (let t = 14; t < 54; t += 4.2) e.beginPath(), e.moveTo(t, i - 2.6), e.lineTo(t + 2.4, i + 2.6), e.stroke();
 	e.fillStyle = t.band, e.fillRect(56, i - 3, 3, 6), e.beginPath(), e.moveTo(134, i - 2.6), e.lineTo(154, i), e.lineTo(134, i + 2.6), e.closePath(), e.fill();
-	let s = (e, t) => [e, i - t * a], c = (t, n, r, a) => {
-		let [o, c] = s(92 - a * 4, t * 38 * n), [l, u] = s(136 + a * 8, t * 38 * n * .95), [d, f] = s(114 + a * 6, t * 38 * n * 1.45);
-		return e.fillStyle = r, e.beginPath(), e.moveTo(100, i), e.lineTo(o, c), e.quadraticCurveTo(d, f, l, u), e.lineTo(128, i), e.closePath(), e.fill(), [
+	let c = (e, t) => [e, i - t * o], l = (t, n, r, a) => {
+		let [o, s] = c(92 - a * 4, t * 38 * n), [l, u] = c(136 + a * 8, t * 38 * n * .95), [d, f] = c(114 + a * 6, t * 38 * n * 1.45);
+		return e.fillStyle = r, e.beginPath(), e.moveTo(100, i), e.lineTo(o, s), e.quadraticCurveTo(d, f, l, u), e.lineTo(128, i), e.closePath(), e.fill(), [
 			o,
-			c,
+			s,
 			d,
 			f,
 			l,
 			u
 		];
 	};
-	c(-1, .28, V(t.dark, q(n + Math.PI) * .5), 0);
-	let l = e.createLinearGradient(0, i, 0, i - 38 * a);
-	l.addColorStop(0, V(t.blade, q(n) - .25)), l.addColorStop(1, V(t.blade, q(n) + .1));
-	let [u, d, f, p, m, h] = c(1, .95, l, 1);
-	e.shadowBlur = 0, e.shadowColor = "transparent", e.strokeStyle = t.edge, e.globalAlpha = .5 + .5 * Math.abs(a), e.lineWidth = 1.3, e.lineCap = "round", e.beginPath(), e.moveTo(u, d), e.quadraticCurveTo(f, p, m, h), e.stroke(), e.globalAlpha = 1;
-	let g = e.createLinearGradient(0, i - 5, 0, i + 5);
-	g.addColorStop(0, V(t.blade, .3)), g.addColorStop(1, V(t.dark, -.2)), e.fillStyle = g, e.beginPath(), e.roundRect(96, i - 5.2, 36, 10.4, 3), e.fill(), t.gem && (e.fillStyle = t.gem, e.shadowColor = t.gem, e.shadowBlur = 8, e.beginPath(), e.arc(114, i, 2.4, 0, G), e.fill(), e.shadowBlur = 0);
+	l(-1, .28, a(t.dark, K(n + Math.PI) * .5), 0);
+	let u = e.createLinearGradient(0, i, 0, i - 38 * o);
+	u.addColorStop(0, a(t.blade, K(n) - .25)), u.addColorStop(1, a(t.blade, K(n) + .1));
+	let [d, f, p, m, h, g] = l(1, .95, u, 1);
+	e.shadowBlur = 0, e.shadowColor = "transparent", e.strokeStyle = t.edge, e.globalAlpha = .5 + .5 * Math.abs(o), e.lineWidth = 1.3, e.lineCap = "round", e.beginPath(), e.moveTo(d, f), e.quadraticCurveTo(p, m, h, g), e.stroke(), e.globalAlpha = 1;
+	let _ = e.createLinearGradient(0, i - 5, 0, i + 5);
+	_.addColorStop(0, a(t.blade, .3)), _.addColorStop(1, a(t.dark, -.2)), e.fillStyle = _, e.beginPath(), e.roundRect(96, i - 5.2, 36, 10.4, 3), e.fill(), t.gem && (e.fillStyle = t.gem, e.shadowColor = t.gem, e.shadowBlur = 8, e.beginPath(), e.arc(114, i, 2.4, 0, W), e.fill(), e.shadowBlur = 0);
 }
 var nt = {
-	sword: Ye,
-	arrow: Xe,
+	sword: Xe,
+	arrow: Ze,
 	dagger: $e,
 	spear: et,
 	axe: tt
 }, rt = /* @__PURE__ */ new Map();
-function it(e, t) {
-	let n = rt.get(t);
-	if (!n) {
-		let e = qe[t], [r, i] = K[e.kind];
-		n = Array.from({ length: 48 }, (t, n) => {
-			let a = Je(r * W, i * W), o = a.getContext("2d");
-			if (!o || !("scale" in o)) throw Error("Particle sprite canvas unavailable");
-			return o.scale(W, W), nt[e.kind](o, e, G * n / 48), "transferToImageBitmap" in a ? a.transferToImageBitmap() : a;
-		}), rt.set(t, n);
+function it(t, n) {
+	let r = rt.get(n);
+	if (!r) {
+		let t = Ye[n], [i, a] = G[t.kind];
+		r = e(i, a, qe, 48, (e, n) => nt[t.kind](e, t, n)), rt.set(n, r);
 	}
-	return n;
+	return r;
 }
 // scripts/visual-dialog/visual-effects/atmosphere/systems/canvas/spore-sprites.ts
 var at = Math.PI * 2, ot = 48, J = 72, st = /* @__PURE__ */ new Map();
@@ -1017,12 +966,12 @@ function lt(e, t) {
 // scripts/visual-dialog/visual-effects/atmosphere/systems/canvas/creature-sprites.ts
 var ut = {
 	spore: lt,
-	fish: Le,
-	insect: Ge,
+	fish: ze,
+	insect: Ke,
 	weapon: it,
-	card: (e, t) => ne(t),
+	card: (e, t) => ae(t),
 	worldCard: (e, { face: t, back: n }, r) => {
-		let [i, a] = ne("A:spades");
+		let [i, a] = ae("A:spades");
 		return [r[t] ?? r[n] ?? i, r[n] ?? a];
 	}
 };
@@ -1071,13 +1020,13 @@ function X(e) {
 function _t(e, t, n, r, i) {
 	return e.drift[t] * (n.drift ?? 0) + e.driftY[t] * (n.driftY ?? 0) + e.rot[t] * (n.rotation ?? 0) + e.rise[t] * (n.rise ?? 0) * r + e.vh[t] * r + e.vw[t] * i + e.px[t];
 }
-function Z(e, t, n, r, a) {
-	let { n: o, t: s } = e, c = 0;
-	for (; c < o - 1 && t > s[c + 1];) c++;
-	let l = _t(e, c, n, r, a);
-	if (c === o - 1 || t <= s[c]) return l;
+function Z(e, t, n, r, i) {
+	let { n: a, t: s } = e, c = 0;
+	for (; c < a - 1 && t > s[c + 1];) c++;
+	let l = _t(e, c, n, r, i);
+	if (c === a - 1 || t <= s[c]) return l;
 	let u = (t - s[c]) / (s[c + 1] - s[c]), d = e.ease[c];
-	return e.anyEase && d && (u = i(d, u)), l + (_t(e, c + 1, n, r, a) - l) * u;
+	return e.anyEase && d && (u = o(d, u)), l + (_t(e, c + 1, n, r, i) - l) * u;
 }
 var vt = [
 	0,
@@ -1137,15 +1086,22 @@ var vt = [
 		let t = Math.max(0, e) / Q, n = Math.floor(t), r = this.hist[n % $];
 		return r + (this.hist[(n + 1) % $] - r) * (t - n);
 	}
-}, Et = /* @__PURE__ */ new Map();
-function Dt(e) {
-	let t = Et.get(e);
-	return t || Et.set(e, t = fetch(e).then((e) => {
-		if (!e.ok) throw Error("Particle image request failed");
-		return e.blob();
-	}).then(createImageBitmap).catch(() => (Et.delete(e), null))), t;
+};
+async function Et(e, t) {
+	try {
+		let n = await fetch(e, { signal: t });
+		if (n.ok) return await createImageBitmap(await n.blob());
+	} catch {}
+	return null;
 }
-var Ot = class {
+var Dt = /* @__PURE__ */ new Map();
+function Ot(e) {
+	let t = Dt.get(e);
+	if (t) return t;
+	let n = Et(e).then((t) => (t || Dt.delete(e), t));
+	return Dt.set(e, n), n;
+}
+var kt = class {
 	res;
 	x;
 	y;
@@ -1171,14 +1127,14 @@ var Ot = class {
 	cache;
 	constructor(e, t, n) {
 		this.res = t;
-		let i = e.sprite ?? {}, a = e.motion;
+		let r = e.sprite ?? {}, a = e.motion;
 		this.x = X(a.x ?? [[0, 0]]), this.y = X(a.y ?? [[0, 0]]), this.r = X(a.r ?? [[0, 0]]), this.s = X(a.s ?? [[0, 1]]), this.sx = X(a.sx ?? [[0, 1]]), this.ry = X(a.ry ?? [[0, 0]]), this.o = X(a.o), this.sway = a.sway ?? null, this.flip = a.flip ?? null, this.flight = a.flight ?? null;
 		let o = (e, t) => e.n === 1 && e.px[0] === t && gt.every((t) => t === "px" || e[t][0] === 0);
-		this.plain = o(this.r, 0) && o(this.s, 1) && o(this.sx, 1) && o(this.ry, 0) && !this.flip, this.variants = i.palette ?? [i], this.stages = i.stages ?? null, this.unitSize = i.unit ?? null, this.puffs = i.puff ? r(i.puff) : null, this.puffPeriod = i.puff?.period, this.meteor = e.meteor, this.windTilt = !!e.windTilt, this.cache = /* @__PURE__ */ new Map();
+		this.plain = o(this.r, 0) && o(this.s, 1) && o(this.sx, 1) && o(this.ry, 0) && !this.flip, this.variants = r.palette ?? [r], this.stages = r.stages ?? null, this.unitSize = r.unit ?? null, this.puffs = r.puff ? i(r.puff) : null, this.puffPeriod = r.puff?.period, this.meteor = e.meteor, this.windTilt = !!e.windTilt, this.cache = /* @__PURE__ */ new Map();
 		let s = e.creature;
 		this.bitmaps = (e.images ?? []).map((e) => n.get(e)), this.frames = s ? s.palettes.map((e) => dt(s.kind, s.view ?? "", e, this.bitmaps)) : null, this.isImage = !!e.images?.length;
 	}
-	spriteFor(n, r, i, a, o = 0) {
+	spriteFor(e, n, i, a, o = 0) {
 		let s = (i - 1) % this.variants.length, c = this.variants[s], l = a === void 0 ? c : {
 			...c,
 			...this.stages[a]
@@ -1187,10 +1143,10 @@ var Ot = class {
 			...l,
 			blur: (l.blur ?? 0) + d
 		});
-		let f = u ? u[0] : Math.max(.5, Math.round(n * 2) / 2), p = u ? u[1] : Math.max(.5, Math.round(r * 2) / 2), m = `${s}|${a}|${d}|${f}x${p}`, h = this.cache.get(m);
-		return h || this.cache.set(m, h = u ? e(l, f, p, this.res) : t(l, f, p, this.res)), h;
+		let f = u ? u[0] : Math.max(.5, Math.round(e * 2) / 2), p = u ? u[1] : Math.max(.5, Math.round(n * 2) / 2), m = `${s}|${a}|${d}|${f}x${p}`, h = this.cache.get(m);
+		return h || this.cache.set(m, h = u ? r(l, f, p, this.res) : t(l, f, p, this.res)), h;
 	}
-}, kt = class {
+}, At = class {
 	kind;
 	p;
 	depth;
@@ -1219,7 +1175,7 @@ var Ot = class {
 			if (e !== this.cycle && (this.cycle = e, this.entered = !1, this.exited = !1), this.exited) return;
 		}
 		let s = Z(n.o, o, r, t.vh, t.vw), c = n.flight ? mt : null;
-		if (c && n.flight && (c.x = c.y = c.rotation = 0, c.width = c.opacity = 1, c.frame = 0, Ae(n.flight, o, r, t, c), s *= c.opacity), t.wrap && s <= .003) return;
+		if (c && n.flight && (c.x = c.y = c.rotation = 0, c.width = c.opacity = 1, c.frame = 0, Me(n.flight, o, r, t, c), s *= c.opacity), t.wrap && s <= .003) return;
 		let l = this.sprite, u = null;
 		if (n.frames) {
 			let e = n.frames[(r.img ?? 0) % n.frames.length];
@@ -1268,10 +1224,10 @@ var Ot = class {
 			return;
 		}
 		if (!l) return;
-		let D = r.w / l.w, O = r.h / l.h;
-		e.drawImage(l.canvas, -r.w / 2 - l.padX * D, -r.h / 2 - l.padY * O, l.canvas.width / w * D, l.canvas.height / w * O);
+		let te = r.w / l.w, D = r.h / l.h;
+		e.drawImage(l.canvas, -r.w / 2 - l.padX * te, -r.h / 2 - l.padY * D, l.canvas.width / w * te, l.canvas.height / w * D);
 	}
-}, At = (e) => typeof requestAnimationFrame == "function" ? requestAnimationFrame(e) : setTimeout(() => e(performance.now()), 16), jt = (e) => typeof cancelAnimationFrame == "function" ? cancelAnimationFrame(e) : clearTimeout(e), Mt = class {
+}, jt = (e) => typeof requestAnimationFrame == "function" ? requestAnimationFrame(e) : setTimeout(() => e(performance.now()), 16), Mt = (e) => typeof cancelAnimationFrame == "function" ? cancelAnimationFrame(e) : clearTimeout(e), Nt = class {
 	start;
 	tempo;
 	elapsed;
@@ -1284,7 +1240,7 @@ var Ot = class {
 	setTempo(e, t) {
 		this.elapsed = this.timeAt(t), this.start = t, this.tempo = e;
 	}
-}, Nt = class {
+}, Pt = class {
 	reply;
 	id;
 	frozen;
@@ -1292,6 +1248,7 @@ var Ot = class {
 	pending;
 	ghosts;
 	images;
+	#e = /* @__PURE__ */ new Set();
 	kinds;
 	items;
 	scene;
@@ -1309,13 +1266,13 @@ var Ot = class {
 		this.reply = e, this.layers = {}, this.id = 0, this.frozen = !1;
 	}
 	handle(e) {
-		if (e.type === "destroy") return this.#f();
+		if (e.type === "destroy") return this.#p();
 		if (this.pending) this.pending.messages.push(e);
 		else switch (e.type) {
-			case "init": return this.#e(e);
-			case "resize": return this.#s(e.layer, e.W, e.H, e.vh, e.vw);
-			case "res": return this.#o(e.res);
-			case "items": return this.#i(e.from, e.added);
+			case "init": return this.#t(e);
+			case "resize": return this.#c(e.layer, e.W, e.H, e.vh, e.vw);
+			case "res": return this.#s(e.res);
+			case "items": return this.#a(e.from, e.added);
 			case "override":
 				this.override = e.seconds || 0;
 				return;
@@ -1337,28 +1294,28 @@ var Ot = class {
 			case "look":
 				this.look && (this.look.tx = e.x, this.look.ty = e.y);
 				return;
-			case "freeze": return this.#u(e.ms);
+			case "freeze": return this.#d(e.ms);
 		}
 	}
-	async #e(e) {
+	async #t(e) {
 		let t = this.pending = {
 			messages: [],
 			abort: new AbortController()
 		}, n = /* @__PURE__ */ new Map();
 		try {
-			let r = this.#t(e.scene, t.abort.signal), { PixiParticleSurface: i } = await import("./pixi-particle-surface-CsNFgCx-.js");
+			let r = this.#n(e.scene, t.abort), { PixiParticleSurface: i } = await import("./pixi-particle-surface-Bcc8SNte.js");
 			for (let [r, a] of Object.entries(e.canvases)) {
 				if (this.pending !== t) return;
 				let o = new i(e.solidTexture);
 				if (n.set(r, o), await o.init(a, () => {
-					(this.pending === t || this.layers[r]?.ctx === o) && this.#d("Particle WebGL context lost", !0);
+					(this.pending === t || this.layers[r]?.ctx === o) && this.#f("Particle WebGL context lost", !0);
 				}), o.context.isContextLost()) throw Error("Particle WebGL context lost during startup");
 			}
 			let a = await r;
 			if (this.pending !== t) return;
-			this.images = a, this.#n(e, n);
+			this.images = a, e.scene.ghost && (this.ghosts = new me(e.scene.ghost.images.map((e) => a.get(e)))), this.#r(e, n);
 		} catch (e) {
-			this.pending === t && this.#d(e instanceof Error ? e.message : String(e));
+			this.pending === t && this.#f(e instanceof Error ? e.message : String(e));
 			return;
 		} finally {
 			for (let e of n.values()) e.destroy();
@@ -1366,17 +1323,19 @@ var Ot = class {
 		this.pending = null;
 		for (let e of t.messages) this.handle(e);
 	}
-	async #t(e, t) {
-		let n = new Set(Object.values(e.kinds).flatMap((e) => e.images ?? [])), r = /* @__PURE__ */ new Map(), i = [...n].map(async (e) => {
-			let t = await Dt(e);
-			t && r.set(e, t);
-		}), o = e.ghost && (this.ghosts = new fe(e.ghost.images));
-		return await a(Promise.all([...i, o?.ready]), {
-			signal: t,
+	async #n(e, t) {
+		let { signal: n } = t, r = new Set(e.ghost?.images), i = new Set(r);
+		for (let t of Object.values(e.kinds)) for (let e of t.images ?? []) i.add(e), t.creature?.kind === "worldCard" && r.add(e);
+		let a = /* @__PURE__ */ new Map(), o = [...i].map(async (e) => {
+			let t = r.has(e), i = await (t ? Et(e, n) : Ot(e));
+			i && (n.aborted ? t && i.close() : (t && this.#e.add(i), a.set(e, i)));
+		});
+		return await s(Promise.all(o), {
+			signal: n,
 			timeout: 3e3
-		}), o?.stopLoading(), new Map(r);
+		}), t.abort(), a;
 	}
-	#n(e, t) {
+	#r(e, t) {
 		this.res = e.res, this.scale = e.scale ?? 1, this.vh = e.vh, this.vw = e.vw, this.override = e.override || 0, this.scene = e.scene, this.wrap = e.wrap !== !1, this.wind = new Tt(e.wind || 0, e.gusts !== !1), this.look = {
 			x: 0,
 			y: 0,
@@ -1388,30 +1347,30 @@ var Ot = class {
 			items: [],
 			W: 0,
 			H: 0
-		}, t.delete(n), this.#s(n, e.sizes[n].W, e.sizes[n].H, e.vh, e.vw), r.setTint(e.tintColor, e.tintStrength);
-		this.#r(), this.#l(0), this.clock = new Mt(performance.now(), e.tempo ?? 1), this.reply({
+		}, t.delete(n), this.#c(n, e.sizes[n].W, e.sizes[n].H, e.vh, e.vw), r.setTint(e.tintColor, e.tintStrength);
+		this.#i(), this.#u(0), this.clock = new Nt(performance.now(), e.tempo ?? 1), this.reply({
 			type: "ready",
 			backend: "pixi"
-		}), this.frozen || this.#c();
+		}), this.frozen || this.#l();
 	}
-	#r() {
+	#i() {
 		let { scene: e, res: t } = this;
-		this.kinds = Object.fromEntries(Object.entries(e.kinds).map(([e, n]) => [e, new Ot(n, t, this.images)])), this.items = [];
+		this.kinds = Object.fromEntries(Object.entries(e.kinds).map(([e, n]) => [e, new kt(n, t, this.images)])), this.items = [];
 		for (let e of Object.values(this.layers)) e.ctx.resetTextures();
-		this.#a(0), this.warm = Object.values(this.kinds).flatMap((e) => e.puffs ? [e.puffs] : e.frames ? Array.from(new Set(e.frames.flat()), (e) => ({ canvas: e })) : [...e.cache.values()]);
-		for (let e of [...this.images.values(), ...this.ghosts?.heads ?? []]) e && this.warm.push({ canvas: e });
+		this.#o(0), this.warm = Object.values(this.kinds).flatMap((e) => e.puffs ? [e.puffs] : e.frames ? Array.from(new Set(e.frames.flat()), (e) => ({ canvas: e })) : [...e.cache.values()]);
+		for (let e of this.images.values()) this.warm.push({ canvas: e });
 	}
-	#i(e, t) {
-		this.scene.items.length = e, this.scene.items.push(...t), this.#a(e);
+	#a(e, t) {
+		this.scene.items.length = e, this.scene.items.push(...t), this.#o(e);
 	}
-	#a(e) {
+	#o(e) {
 		let { ghost: t, items: n } = this.scene;
 		this.items.length = e;
 		for (let r = e; r < n.length; r++) {
 			let e = n[r];
-			if (e.t === "s") this.items.push(new kt(this.kinds[e.k], e.p));
+			if (e.t === "s") this.items.push(new At(this.kinds[e.k], e.p));
 			else if (!t || !this.ghosts) throw Error("Missing ghost settings");
-			else e.t === "v" ? this.items.push(new me(e.n, this.ghosts, t.variant)) : this.items.push(new he(e.n, e.pos, e.head, this.ghosts, t));
+			else e.t === "v" ? this.items.push(new ge(e.n, this.ghosts, t.variant)) : this.items.push(new _e(e.n, e.pos, e.head, this.ghosts, t));
 		}
 		let r = Object.values(this.layers), i = r.map((e) => e.souls);
 		for (let e of r) e.items = [], e.souls = 0;
@@ -1421,14 +1380,14 @@ var Ot = class {
 		}
 		for (let [e, t] of r.entries()) i[e] !== t.souls && t.ctx.setGhostTrailCapacity(t.souls ?? 0), t.items.some((e) => e.depth) && t.items.sort((e, t) => (e.depth ?? 0) - (t.depth ?? 0));
 	}
-	#o(e) {
+	#s(e) {
 		if (e && e !== this.res && this.scene) {
 			this.res = e;
-			for (let [e, t] of Object.entries(this.layers)) this.#s(e, t.W, t.H);
-			this.#r();
+			for (let [e, t] of Object.entries(this.layers)) this.#c(e, t.W, t.H);
+			this.#i();
 		}
 	}
-	#s(e, t, n, r, i) {
+	#c(e, t, n, r, i) {
 		r && (this.vh = r), i && (this.vw = i);
 		let a = this.layers[e];
 		if (!a) return;
@@ -1436,11 +1395,11 @@ var Ot = class {
 		let o = Math.round(t * this.res), s = Math.round(n * this.res);
 		a.ctx.resize(o, s);
 	}
-	#c() {
+	#l() {
 		let e = 0, t = 0, n = 0, r = performance.now(), i = () => {
-			this.id = At(i);
+			this.id = jt(i);
 			let a = performance.now();
-			this.#l(this.clock.timeAt(a));
+			this.#u(this.clock.timeAt(a));
 			let o = performance.now() - a;
 			e++, t += o, n = Math.max(n, o), a - r >= 1e3 && (this.reply({
 				type: "stats",
@@ -1449,9 +1408,9 @@ var Ot = class {
 				worst: n
 			}), e = 0, t = 0, n = 0, r = a);
 		};
-		this.id = At(i);
+		this.id = jt(i);
 	}
-	#l(e) {
+	#u(e) {
 		this.wind.advance(e);
 		let t = this.look;
 		t.x += (t.tx - t.x) * .1, t.y += (t.ty - t.y) * .1;
@@ -1480,20 +1439,22 @@ var Ot = class {
 		}
 		this.warm && Object.values(this.layers).some(({ W: e, H: t }) => e && t) && (this.warm = null);
 	}
-	#u(e) {
-		jt(this.id), this.id = 0, this.frozen = !0, this.#l(e / 1e3), this.reply({ type: "frozen" });
+	#d(e) {
+		Mt(this.id), this.id = 0, this.frozen = !0, this.#u(e / 1e3), this.reply({ type: "frozen" });
 	}
-	#d(e, t = !1) {
-		this.#f(), this.reply({
+	#f(e, t = !1) {
+		this.#p(), this.reply({
 			type: "render-failed",
 			reason: e,
 			contextLost: t
 		});
 	}
-	#f() {
-		this.pending?.abort.abort(), this.pending = null, jt(this.id), this.id = 0;
+	#p() {
+		this.pending?.abort.abort(), this.pending = null, Mt(this.id), this.id = 0;
 		for (let e of Object.values(this.layers)) e.ctx.destroy();
-		this.layers = {}, this.ghosts?.destroy(), this.ghosts = null;
+		this.layers = {};
+		for (let e of this.#e) e.close();
+		this.#e.clear(), this.ghosts = null;
 	}
 };
-export { o as n, p as r, Nt as t };
+export { c as n, h as r, Pt as t };

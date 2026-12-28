@@ -49,6 +49,9 @@
     container: vn-panel / inline-size;
 }
 .vn-preset-detail-panel[hidden] { display: none; }
+@container vn-split (min-width: 1560px) {
+    .vn-preset-detail-panel { width: clamp(560px, 35%, 740px); }
+}
 
 .vn-panel-header--preset-detail {
     display: flex;
@@ -92,7 +95,6 @@
     .vn-panel-close-btn .vn-panel-back-label { display: inline; }
     .vn-panel-close-btn { order: -1; width: auto; padding: 0 12px; gap: 6px; opacity: 1; }
 }
-.vn-panel-close-btn:hover { opacity: 1; }
 
 .vn-panel-body {
     display: flex;
@@ -109,6 +111,19 @@
 
 .vn-panel-section { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
 .vn-panel-section:last-child { margin-bottom: 0; }
+.vn-panel-preset-preview { display: none; }
+@container vn-panel (min-width: 590px) {
+    .vn-panel-preset-preview {
+        display: block;
+        flex: none;
+        width: 100%;
+        height: clamp(150px, 23vh, 280px);
+        object-fit: contain;
+        background: var(--vn-inset);
+        border-radius: var(--vn-radius);
+        margin-bottom: 12px;
+    }
+}
 
 .vn-panel-section-divider {
     border: none;
@@ -138,6 +153,26 @@
 .vn-panel-name-input:focus { outline: none; border-color: var(--vn-accent); }
 
 /* Actions — 2-column grid */
+.application.vn-resource-dialog { max-width: 94vw; }
+.vn-resource-report {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: min(52vh, 480px);
+    overflow-wrap: anywhere;
+}
+.vn-resource-counts { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.vn-resource-report [data-status] { font-weight: 600; }
+.vn-resource-report [data-status="missing"] { color: var(--vn-danger); }
+.vn-resource-report [data-status="unknown"] { color: var(--vn-gold); }
+.vn-resource-report [data-status="ok"] { color: var(--vn-success, #50b88b); }
+.vn-resource-results { overflow-y: auto; user-select: text; }
+.vn-resource-results summary { cursor: pointer; background: var(--vn-bg-panel); padding: 7px; }
+.vn-resource-results details + details { margin-top: 5px; }
+.vn-resource-results ul { list-style: none; padding: 0 10px; margin: 0; }
+.vn-resource-results li { padding: 6px 0; border-bottom: 1px solid var(--vn-border); }
+.vn-resource-results li div { font-size: 0.9em; color: var(--vn-text-dim); }
+
 .vn-panel-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -324,7 +359,6 @@
 
 .vn-preset-save-row > input[type="text"],
 .vn-preset-save-row > .vn-btn,
-.vn-preset-controls > input[type="text"],
 .vn-preset-controls > select,
 .vn-preset-controls > .vn-btn,
 .vn-preset-controls .vn-presets-mode-toggle .vn-btn,
@@ -353,12 +387,6 @@
 .vn-preset-save-row input:focus { border-color: var(--vn-accent); outline: none; }
 .vn-preset-save-row input::placeholder { color: var(--vn-text-dim); opacity: 0.6; }
 
-.vn-preset-list-header {
-    display: flex; align-items: center; gap: 6px;
-    color: var(--vn-text-dim); font-size: 0.82em; font-weight: 600;
-    padding-bottom: 6px; border-bottom: 1px solid var(--vn-border);
-}
-
 .vn-preset-regen-all { margin-left: auto; }
 
 /* Name prompt of the "new composite preset" / "new folder" dialogs */
@@ -379,15 +407,7 @@
     box-shadow: none;
 }
 
-.vn-preset-search {
-    flex: 1 1 150px; min-width: 120px; padding-inline: 12px;
-    background: var(--vn-inset);
-    border: 1px solid var(--vn-border);
-    border-radius: var(--vn-radius-sm);
-    color: var(--vn-text); font-size: 0.85em;
-}
-.vn-preset-search:focus { border-color: var(--vn-accent); outline: none; }
-.vn-preset-search::placeholder { color: var(--vn-text-dim); opacity: 0.6; }
+.vn-preset-searchbox { flex: 1 1 160px; min-width: 135px; }
 
 .vn-preset-scene-filter { flex-shrink: 0; white-space: nowrap; }
 .vn-preset-scene-filter.active {
@@ -807,6 +827,8 @@
 
 .vn-preset-scene-group {
     display: flex;
+    min-width: 0;
+    overflow-wrap: anywhere;
     flex-direction: column;
     gap: 6px;
 }
@@ -850,9 +872,104 @@
     align-content: start;
 }
 
+/* Size the library independently of the inspector. A single matching scene keeps the whole row. */
+.vn-preset-scene-group[hidden], .vn-folder-tree { display: none; }
+.vn-folder-contents { display: contents; }
+@container vn-list (min-width: 1120px) {
+    .vn-preset-save-row input[type="text"] { max-width: 640px; }
+    .vn-preset-searchbox { max-width: 480px; }
+    .vn-preset-list--multi {
+        display: grid;
+        grid-template-columns: repeat(var(--scene-columns, 2), minmax(0, 1fr));
+        align-content: start;
+        align-items: start;
+        gap: 18px 22px;
+    }
+    .vn-preset-scene-group .vn-preset-cards {
+        grid-template-columns: repeat(auto-fill, minmax(182px, 1fr));
+    }
+    .vn-folder-rows,
+    .vn-preset-list:has(> .vn-preset-item),
+    .vn-preset-list:not(.vn-preset-list--multi) .vn-preset-group-items {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        column-gap: 16px;
+    }
+    .vn-preset-list > :not(.vn-preset-item, .vn-preset-scene-group) {
+        grid-column: 1 / -1;
+    }
+}
+.vn-folder-rows { display: grid; gap: 4px; }
+.vn-folder-contents .vn-preset-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 186px), 1fr));
+}
+@container vn-list (min-width: 880px) {
+    .vn-preset-list:has(> .vn-folder-tree) { flex-direction: row; overflow: hidden; gap: 14px; }
+    .vn-folder-tree, .vn-folder-contents {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+    .vn-folder-contents { flex: 1; min-width: 0; gap: 10px; }
+    .vn-folder-tree {
+        flex: 0 0 clamp(248px, 23%, 340px);
+        padding: 2px 10px 3px 2px;
+        border-right: 1px solid var(--vn-border);
+    }
+}
+.vn-tree-branch { flex: none; }
+.vn-tree-row { display: flex; align-items: center; padding-inline-start: calc(var(--depth) * 13px); border-radius: var(--vn-radius-sm); }
+.vn-folder-tree .vn-btn {
+    flex: none;
+    min-width: 0;
+    height: 30px;
+    min-height: 0;
+    padding: 0;
+    gap: 7px;
+    font-size: 0.85em;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+.vn-folder-tree .vn-folder-link { flex: 1; justify-content: flex-start; font-weight: 600; }
+.vn-folder-tree .vn-tree-preset {
+    width: 100%;
+    justify-content: flex-start;
+    padding-inline: calc(37px + var(--depth) * 13px) 6px;
+    color: var(--vn-text-dim);
+    height: 27px;
+}
+.vn-folder-tree span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vn-folder-link i { color: var(--vn-gold); }
+.vn-tree-preset i { font-size: 0.92em; opacity: 0.78; }
+.vn-tree-row .vn-tree-toggle, .vn-tree-row .vn-folder-new-btn { width: 26px; color: var(--vn-text-dim); }
+.vn-tree-toggle i { font-size: 0.8em; }
+.vn-tree-toggle:disabled { visibility: hidden; }
+.vn-tree-toggle[aria-expanded=false] i { transform: rotate(-90deg); }
+.vn-tree-row:has(.vn-tree-toggle[aria-expanded=false]) + .vn-tree-children { display: none; }
+.vn-tree-row:hover, .vn-folder-tree .vn-btn:hover { background: var(--vn-inset); color: var(--vn-text); }
+.vn-tree-row:has([aria-current=true]), .vn-folder-tree .vn-tree-preset.vn-preset-selected, .vn-tree-row.--drag-over {
+    background: var(--vn-accent-dim);
+    color: var(--vn-accent);
+}
+.vn-folder-tree .vn-folder-link[aria-current=true], .vn-tree-row .vn-folder-new-btn:hover { color: var(--vn-accent); }
+.vn-tree-row.--drag-over { outline: 1px dashed var(--vn-accent); }
+.vn-folder-tree .vn-tree-preset.vn-preset-selected { border-color: var(--vn-accent-edge); }
+@container vn-list (min-width: 1800px) {
+    .vn-preset-list--cards.vn-preset-list--many {
+        --scene-columns: 3;
+    }
+}
+
 /* ── Poster-style card tile ── */
 
 .vn-preset-card {
+    padding: var(--vn-ui-space-1);
+    border: var(--vn-ui-line);
+    background: var(--vn-ui-card);
+    border-radius: var(--vn-radius);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -881,8 +998,7 @@
 }
 .vn-preset-card:hover .vn-preset-card-poster {
     border-color: var(--vn-border-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 1px var(--vn-accent-edge);
 }
 
 .vn-preset-card-img,
@@ -919,7 +1035,7 @@
 }
 
 .vn-preset-card-name {
-    font-size: max(11px, 0.74em);
+    font-size: var(--vn-ui-body);
     font-weight: 600;
     color: #fff;
     white-space: nowrap;
@@ -1086,9 +1202,9 @@
     padding: 5px 8px;
     border-radius: 4px;
     cursor: pointer;
-    background: rgba(255 255 255 / 0.03);
-    border: 1px solid transparent;
-    transition: background 0.15s, border-color 0.15s;
+    min-width: 0;
+    background: var(--vn-gold-dim);
+    border: 1px solid color-mix(in srgb, var(--vn-gold) 18%, transparent);
     user-select: none;
 }
 .vn-folder-item:hover {
@@ -1096,19 +1212,23 @@
     border-color: rgba(255 255 255 / 0.08);
 }
 .vn-folder-item.--favorite {
-    border-color: rgba(var(--vn-accent-rgb, 180, 140, 80) / 0.3);
+    border-color: color-mix(in srgb, var(--vn-accent) 30%, transparent);
 }
 .vn-folder-item.--drag-over {
     background: var(--vn-accent-dim);
     border-color: var(--vn-accent);
     outline: 1px dashed var(--vn-accent);
 }
-.vn-folder-item.--favorite > .fas { color: var(--vn-gold); }
-.vn-folder-item > .fas {
-    color: var(--vn-accent, #b49050);
-    flex-shrink: 0;
-    width: 14px;
-    text-align: center;
+.vn-folder-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 58px;
+    aspect-ratio: 8 / 5;
+    color: var(--vn-gold);
+    background: var(--vn-bg-option);
+    border-radius: var(--vn-radius-sm);
+    font-size: 1.4em;
 }
 .vn-folder-item-name {
     flex: 1 1 auto;
@@ -1145,44 +1265,31 @@
 
 /* ── Folder items: card layout ── */
 
-.vn-folder-items-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 8px;
-    margin-bottom: 8px;
-}
-
 .vn-folder-item.--card {
-    position: relative;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 14px 8px 10px;
-    min-height: 80px;
-    text-align: center;
-    border-radius: 6px;
+    padding: var(--vn-ui-space-1);
+    border-radius: var(--vn-radius);
 }
-
-.vn-folder-item.--card > .fas {
-    font-size: 1.8em;
-    width: auto;
-}
-
+.vn-folder-item.--card .vn-folder-icon { width: 100%; font-size: 2.6em; }
 .vn-folder-item.--card .vn-folder-item-name {
-    font-size: 0.8em;
+    width: 100%;
     text-align: center;
-    white-space: normal;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    line-height: 1.3;
+    color: var(--vn-gold);
+    font-weight: 600;
+    padding: 2px 4px;
 }
+.vn-folder-item.--card .vn-folder-child-count { position: absolute; top: 10px; right: 10px; }
+.vn-folder-item.--card .vn-folder-actions {
+    top: 8px;
+    right: 8px;
+    transform: none;
+    padding: 2px;
+    border-radius: var(--vn-radius-sm);
+    background: var(--vn-bg-panel);
+}
+.vn-folder-item.--card:is(:hover, :focus-within) .vn-folder-child-count { display: none; }
 
-
-/* ── Favorites quick-access strip ── */
-
+/* Favorites quick-access strip */
 .vn-folder-favorites-strip {
     display: flex;
     flex-wrap: wrap;
@@ -1281,19 +1388,6 @@
 .vn-folder-bar .vn-folder-favorites-strip { padding: 0; margin: 0; border: none; flex: 1 1 auto; }
 .vn-folder-bar .vn-folder-toolbar { padding: 0; margin-left: auto; }
 
-/* Folder tiles in card mode become compact chips (they were 80+ px tall tiles) */
-.vn-folder-items-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 6px; margin-bottom: 6px; }
-.vn-folder-item.--card {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: 6px 10px;
-    min-height: 0;
-    text-align: left;
-}
-.vn-folder-item.--card > .fas { font-size: 1.1em; width: 14px; }
-.vn-folder-item.--card .vn-folder-item-name { text-align: left; white-space: nowrap; display: block; -webkit-line-clamp: unset; }
-
 /* Banner shown above the tabs while a step of a composite preset is being edited in the form */
 .vn-edit-banner {
     flex: 0 0 auto;
@@ -1319,8 +1413,14 @@
 }
 /* "This scene" and "Tags" lose their words in a narrow list so the browsing row keeps to one line (the tooltips stay) */
 @container vn-list (max-width: 780px) {
+    .vn-preset-controls { gap: var(--vn-ui-space-1); }
+    .vn-preset-controls > .vn-btn, .vn-preset-controls .vn-preset-tag-bar > .vn-btn { padding-inline: 7px; }
+    .vn-preset-searchbox { flex-basis: 135px; }
     .vn-preset-scene-filter-label,
     .vn-tag-picker-btn-label { display: none; }
+}
+@container vn-list (max-width: 625px) {
+    .vn-preset-searchbox { order: -1; flex-basis: 100%; }
 }
 
 /* Group / view switches are one segmented control each */
@@ -1410,3 +1510,7 @@
 
 .vn-scpick-missing { margin-top: 6px; padding-top: 4px; border-top: 1px dashed var(--vn-border); }
 .vn-scpick-missing-hdr { padding: 2px 6px; font-size: 0.72rem; color: var(--vn-text-dim); }
+
+.vn-scpick-options { display: grid; gap: 6px; }
+.vn-scpick-options .vn-scpick-name-input[hidden] { display: none; }
+.vn-scpick-help { color: var(--vn-text-dim); line-height: 1.35; }

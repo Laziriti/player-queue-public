@@ -1,19 +1,19 @@
-import { $ as e, $n as t, $t as n, An as r, B as i, Bn as a, Bt as o, C as s, Ct as c, D as l, Dt as u, E as d, En as f, Et as p, Fn as m, Ft as h, Gn as g, Gt as _, Hn as v, Ht as y, I as ee, In as te, It as ne, J as re, Jn as ie, Jt as ae, K as oe, Kn as se, L as ce, Ln as le, Lt as ue, M as de, Mn as fe, Mt as pe, N as me, Nn as he, Nt as ge, O as _e, On as ve, Ot as ye, P as be, Pn as xe, Pt as Se, Q as Ce, Qn as we, Qt as Te, R as Ee, Rn as De, Rt as Oe, S as ke, Sn as Ae, St as je, T as b, Tn as Me, Tt as Ne, U as Pe, Un as Fe, Ut as Ie, V as Le, Vn as Re, Vt as ze, Wn as x, Xn as Be, Xt as Ve, Y as He, Yn as Ue, Yt as We, Z as Ge, Zn as Ke, Zt as qe, _ as Je, _n as Ye, _r as Xe, _t as S, a as Ze, ar as Qe, at as $e, b as et, bn as tt, cn as nt, ct as rt, dn as it, dr as at, dt as C, en as ot, et as st, fn as ct, fr as lt, g as ut, gn as dt, gr as ft, gt as w, h as pt, hn as mt, hr as ht, ht as gt, i as _t, in as vt, ir as yt, it as bt, j as xt, jn as St, jt as Ct, k as wt, kn as Tt, kt as Et, lr as Dt, lt as Ot, mn as kt, mr as At, n as jt, nn as Mt, nr as Nt, o as Pt, ot as Ft, p as It, pn as Lt, pr as Rt, q as zt, qn as Bt, qt as Vt, r as Ht, rn as Ut, rr as Wt, rt as Gt, sr as Kt, st as qt, t as Jt, tn as Yt, tr as Xt, tt as Zt, ur as Qt, ut as $t, v as en, vn as tn, vr as nn, vt as rn, w as an, wn as on, wt as sn, x as cn, xt as ln, yn as un, z as dn, zn as fn, zt as pn } from "./timing-D3ob2emY.js";
-import { T as mn, a as hn, c as gn, d as _n, f as vn, g as yn, i as bn, m as xn, o as Sn, s as Cn, t as wn, u as T, w as Tn, y as En } from "./vn-scene-frame-CzrV4W8w.js";
-import { o as Dn, t as E } from "./pixi-background-effect-FvNp9pqh.js";
-import { n as On, t as kn } from "./math-gmytRFiT.js";
-import { i as An, n as jn, r as Mn, t as Nn } from "./config-B8AgLP9H.js";
-import { n as Pn, r as Fn, t as In } from "./renderer-CemZsHSf.js";
-import { i as Ln, n as D, r as Rn, t as zn } from "./visual-effect-settings-079mT28k.js";
-import { t as Bn } from "./seeded-random-CpAovJlZ.js";
-import { n as O } from "./scene-intro-DsShXq6H.js";
-import { t as Vn } from "./easing-clG9C_9h.js";
-import { n as Hn, t as Un } from "./animation-readiness-lBpNrbgR.js";
-import { n as Wn, r as Gn } from "./rupture-geometry-0u3TuR6s.js";
-import { _ as Kn, d as qn, f as Jn, h as Yn, o as Xn, v as Zn } from "./vn-overlays-Fu-B66WH.js";
-import { c as Qn } from "./vn-lights-B9PmE569.js";
+import { $ as e, $n as t, $t as n, A as r, Ar as i, At as a, B as o, Bn as s, Br as c, Bt as l, C as u, Cn as d, Cr as f, D as p, Dr as m, Dt as h, E as g, Et as _, F as v, Fn as y, Fr as ee, Ft as te, Gt as ne, H as re, Hn as ie, Ht as ae, I as oe, In as se, Ir as ce, Jt as b, K as le, Kn as ue, L as de, Ln as fe, Lr as pe, M as me, Mn as he, Mr as ge, Mt as _e, Nn as ve, Nr as ye, Nt as be, O as xe, On as Se, Ot as Ce, P as we, Pn as Te, Pr as Ee, Q as De, Qn as Oe, Qt as ke, Rn as Ae, Rr as je, Sn as Me, Sr as Ne, T as Pe, Tr as Fe, Tt as x, U as Ie, Ut as Le, V as Re, Vr as ze, Vt as Be, W as Ve, Wn as He, Wt as Ue, X as We, Xn as Ge, Xt as Ke, Y as qe, Yn as Je, Yt as Ye, Z as Xe, Zn as Ze, Zt as Qe, _ as $e, _n as S, _r as et, _t as tt, a as nt, an as rt, ar as it, at, bn as ot, bt as C, cn as st, cr as ct, ct as lt, dn as ut, dr as dt, dt as ft, en as pt, er as mt, fr as ht, ft as gt, g as _t, gn as vt, gr as yt, gt as bt, h as xt, hn as St, hr as Ct, ht as wt, i as Tt, in as Et, ir as Dt, it as Ot, j as kt, jn as At, jr as jt, jt as Mt, kr as Nt, kt as Pt, ln as Ft, lr as It, lt as Lt, mn as Rt, mr as zt, mt as Bt, n as Vt, nn as Ht, nr as Ut, nt as Wt, o as Gt, or as Kt, ot as qt, p as Jt, pn as Yt, pr as Xt, pt as Zt, qn as Qt, qt as $t, r as en, rn as tn, rr as nn, rt as rn, sn as an, sr as on, st as sn, t as cn, tn as ln, tr as un, tt as dn, un as fn, ur as pn, v as mn, vn as hn, vr as gn, wn as _n, wr as vn, wt as yn, xn as bn, xr as xn, yn as Sn, yr as Cn, yt as wn, z as Tn, zn as En, zr as Dn, zt as On } from "./timing-Dh8atwu2.js";
+import { T as kn, _ as An, a as jn, c as Mn, d as Nn, f as Pn, h as Fn, i as In, m as Ln, o as Rn, s as zn, t as Bn, u as w, w as Vn } from "./vn-scene-frame-CnI1hG88.js";
+import { o as Hn, t as T } from "./pixi-background-effect-BC30pDQP.js";
+import { n as Un, t as Wn } from "./math-gmytRFiT.js";
+import { i as Gn, n as Kn, r as qn, t as Jn } from "./config-B8AgLP9H.js";
+import { n as Yn, r as Xn, t as Zn } from "./renderer-D5GdSVUU.js";
+import { i as Qn, n as E, r as $n, t as er } from "./visual-effect-settings-079mT28k.js";
+import { t as tr } from "./seeded-random-CpAovJlZ.js";
+import { n as D } from "./scene-intro-DsShXq6H.js";
+import { t as nr } from "./easing-clG9C_9h.js";
+import { n as rr, t as ir } from "./animation-readiness-lBpNrbgR.js";
+import { n as ar, r as or } from "./rupture-geometry-0u3TuR6s.js";
+import { _ as sr, d as cr, f as lr, h as ur, o as dr, v as fr } from "./vn-overlays-CGDsCjV-.js";
+import { c as pr } from "./vn-lights-Qi-5XwAP.js";
 // scripts/queue/queue-constants.ts
-var k = "player-queue", $n = "icons/svg/mystery-man.svg", er = {
+var O = "player-queue", mr = "icons/svg/mystery-man.svg", hr = {
 	LOW: {
 		value: 0,
 		label: "!",
@@ -38,59 +38,59 @@ var k = "player-queue", $n = "icons/svg/mystery-man.svg", er = {
 		sound: "request2.wav",
 		icon: "request2.webp"
 	}
-}, tr = new Map(Object.values(er).map((e) => [e.value, e])), nr = new Set(tr.keys());
-function rr(e) {
-	return nr.has(e);
+}, gr = new Map(Object.values(hr).map((e) => [e.value, e])), _r = new Set(gr.keys());
+function vr(e) {
+	return _r.has(e);
 }
-var ir = {
+var yr = {
 	0: "enableLowPrioritySound",
 	1: "enableMediumPrioritySound",
 	2: "enableHighPrioritySound"
 };
-function ar(e) {
-	return tr.get(e) ?? er.LOW;
+function br(e) {
+	return gr.get(e) ?? hr.LOW;
 }
-function or(e) {
-	return `modules/${k}/assets/${ar(e).icon}`;
+function xr(e) {
+	return `modules/${O}/assets/${br(e).icon}`;
 }
-function A(e) {
-	return game.settings.get(k, e);
+function k(e) {
+	return game.settings.get(O, e);
 }
-function sr(e) {
+function Sr(e) {
 	if (!e) return;
-	let t = !!A("darkTheme");
+	let t = !!k("darkTheme");
 	e.classList.toggle("themed", t), e.classList.toggle("theme-dark", t);
 }
-function cr() {
+function Cr() {
 	return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1;
 }
-function lr(e, t) {
+function wr(e, t) {
 	let n = game.i18n.format("playerQueue.floatingQueue.itemLabel", {
 		name: e.name,
 		position: t + 1,
-		priority: game.i18n.localize(ar(e.priority).name)
+		priority: game.i18n.localize(br(e.priority).name)
 	});
 	return t === 0 ? `${n}, ${game.i18n.localize("playerQueue.floatingQueue.next")}` : n;
 }
-function ur(e, t) {
-	let n = ar(t);
+function Tr(e, t) {
+	let n = br(t);
 	return `${e} - ${game.i18n.localize(n.name)} ${game.i18n.localize("playerQueue.priority.suffix")}`;
 }
 // scripts/queue/queue-model.ts
-function dr(e) {
+function Er(e) {
 	return typeof e == "object" && !!e;
 }
-var fr = (e, t) => t.priority - e.priority || e.order - t.order, pr = class e {
+var Dr = (e, t) => t.priority - e.priority || e.order - t.order, A = class e {
 	rev = 0;
 	nextOrder = 1;
 	entries = Object.freeze([]);
 	last = null;
 	static normalize(t) {
-		let n = dr(t) ? t : {}, r = Array.isArray(n.entries) ? n.entries : [], i = [];
+		let n = Er(t) ? t : {}, r = Array.isArray(n.entries) ? n.entries : [], i = [];
 		for (let e of r) {
-			if (!dr(e) || typeof e.id != "string") continue;
+			if (!Er(e) || typeof e.id != "string") continue;
 			let t = game.users.get(e.id), n = Number(e.priority);
-			t && rr(n) && i.push({
+			t && vr(n) && i.push({
 				id: t.id,
 				name: t.name,
 				avatar: t.avatar || "icons/svg/mystery-man.svg",
@@ -108,20 +108,20 @@ var fr = (e, t) => t.priority - e.priority || e.order - t.order, pr = class e {
 		};
 	}
 	static normalizeLast(e) {
-		return !dr(e) || typeof e.type != "string" ? null : {
+		return !Er(e) || typeof e.type != "string" ? null : {
 			type: e.type,
 			ids: Array.isArray(e.ids) ? e.ids.map(String) : [],
 			by: String(e.by ?? "")
 		};
 	}
 	shouldAdopt(e) {
-		return e.rev === this.rev ? e.nextOrder !== this.nextOrder || e.entries.length !== this.entries.length || [...e.entries].sort(fr).some((e, t) => {
+		return e.rev === this.rev ? e.nextOrder !== this.nextOrder || e.entries.length !== this.entries.length || [...e.entries].sort(Dr).some((e, t) => {
 			let n = this.entries[t];
 			return e.id !== n.id || e.priority !== n.priority || e.order !== n.order || e.timestamp !== n.timestamp;
 		}) : e.rev > this.rev;
 	}
 	adopt(e) {
-		this.rev = e.rev, this.nextOrder = e.nextOrder, this.last = e.last ?? null, this.entries = Object.freeze(e.entries.map((e) => Object.freeze({ ...e })).sort(fr));
+		this.rev = e.rev, this.nextOrder = e.nextOrder, this.last = e.last ?? null, this.entries = Object.freeze(e.entries.map((e) => Object.freeze({ ...e })).sort(Dr));
 	}
 	has(e) {
 		return this.entries.some((t) => t.id === e);
@@ -166,7 +166,7 @@ var fr = (e, t) => t.priority - e.priority || e.order - t.order, pr = class e {
 	}
 };
 // scripts/queue/queue-network.ts
-function mr(...[e, t]) {
+function Or(...[e, t]) {
 	switch (e) {
 		case "join":
 		case "change":
@@ -180,14 +180,14 @@ function mr(...[e, t]) {
 		case "resync": return { action: e };
 	}
 }
-function hr(e) {
+function kr(e) {
 	if (!e || typeof e != "object" || !("action" in e)) return null;
 	let { action: t } = e;
 	switch (t) {
 		case "join":
 		case "change": {
 			let n = Number("priority" in e ? e.priority : void 0);
-			return rr(n) ? {
+			return vr(n) ? {
 				action: t,
 				priority: n
 			} : null;
@@ -203,11 +203,11 @@ function hr(e) {
 		default: return null;
 	}
 }
-var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ */ new Set([
+var Ar = class extends Error {}, jr = class extends Error {}, Mr = /* @__PURE__ */ new Set([
 	"not-host",
 	"not-ready",
 	"error"
-]), yr = class e {
+]), Nr = class e {
 	static socket = null;
 	#e;
 	#t = !1;
@@ -229,8 +229,8 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 		return e - this.#r < 700 || (this.#r = e, !1);
 	}
 	async request(...e) {
-		let t = mr(...e), n = await this.#a(t);
-		return n.reason === "not-host" && (n = await this.#a(t)), !n.ok && !n.notified && n.reason && vr.has(n.reason) && ui.notifications.warn(game.i18n.localize("playerQueue.notify.retry")), n;
+		let t = Or(...e), n = await this.#a(t);
+		return n.reason === "not-host" && (n = await this.#a(t)), !n.ok && !n.notified && n.reason && Mr.has(n.reason) && ui.notifications.warn(game.i18n.localize("playerQueue.notify.retry")), n;
 	}
 	async #a(t) {
 		let n = game.users.activeGM;
@@ -264,7 +264,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 			ok: !1,
 			reason: "invalid"
 		};
-		let n = game.users.get(t), r = hr(e);
+		let n = game.users.get(t), r = kr(e);
 		if (!n || !r) return {
 			ok: !1,
 			reason: "invalid"
@@ -272,11 +272,11 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 		try {
 			return await this.#o(r, n, t);
 		} catch (e) {
-			if (e instanceof gr) return {
+			if (e instanceof Ar) return {
 				ok: !1,
 				reason: "error"
 			};
-			if (e instanceof _r) return {
+			if (e instanceof jr) return {
 				ok: !1,
 				reason: "not-host"
 			};
@@ -292,7 +292,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 					ok: !1,
 					reason: "throttled"
 				};
-				let i = await this.#c((n) => pr.setPriority(n, t, r, e.action === "join"), {
+				let i = await this.#c((n) => A.setPriority(n, t, r, e.action === "join"), {
 					type: e.action,
 					ids: [n],
 					by: n
@@ -306,7 +306,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 					reason: "unchanged"
 				};
 			}
-			case "leave": return await this.#c((e) => pr.remove(e, [n]), {
+			case "leave": return await this.#c((e) => A.remove(e, [n]), {
 				type: "leave",
 				ids: [n],
 				by: n
@@ -318,13 +318,13 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 					reason: "forbidden"
 				};
 				let r = e.userId;
-				return { ok: await this.#c((e) => pr.remove(e, [r]), {
+				return { ok: await this.#c((e) => A.remove(e, [r]), {
 					type: e.action,
 					ids: [r],
 					by: n
 				}) };
 			}
-			case "clear": return t.isGM ? (await this.#c(pr.clear, {
+			case "clear": return t.isGM ? (await this.#c(A.clear, {
 				type: "clear",
 				ids: [],
 				by: n
@@ -348,10 +348,10 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	}
 	#c(e, t) {
 		let { model: n } = this.#e, r = this.#n.then(async () => {
-			if (!this.isHost) throw new _r();
+			if (!this.isHost) throw new jr();
 			if (!this.#t) {
 				let e = await this.#l();
-				if (!this.isHost) throw new _r();
+				if (!this.isHost) throw new jr();
 				e && n.shouldAdopt(e) && this.#e.applyState(e), this.#t = !0;
 			}
 			let r = n.createDraft();
@@ -363,38 +363,38 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	}
 	async #l() {
 		try {
-			let e = globalThis.CONFIG?.Setting?.documentClass, t = k + ".queueState";
+			let e = globalThis.CONFIG?.Setting?.documentClass, t = O + ".queueState";
 			if (e?.database?.get) {
 				let n = (await e.database.get(e, { query: { key: t } }, game.user)).find((e) => e.key === t && !e.user);
-				if (n) return pr.normalize(n.value);
+				if (n) return A.normalize(n.value);
 			}
-			return pr.normalize(game.settings.get?.(k, "queueState"));
+			return A.normalize(game.settings.get?.(O, "queueState"));
 		} catch (e) {
-			throw console.error("[PlayerQueue] Cannot synchronize new host", e), new gr("Queue state could not be read", { cause: e });
+			throw console.error("[PlayerQueue] Cannot synchronize new host", e), new Ar("Queue state could not be read", { cause: e });
 		}
 	}
 	async #u(e) {
 		try {
-			await game.settings.set(k, "queueState", structuredClone(e));
+			await game.settings.set(O, "queueState", structuredClone(e));
 		} catch (e) {
-			throw console.error("[PlayerQueue] Error saving queue state:", e), new gr("Queue state could not be saved", { cause: e });
+			throw console.error("[PlayerQueue] Error saving queue state:", e), new Ar("Queue state could not be saved", { cause: e });
 		}
 	}
-}, br = class {
+}, Pr = class {
 	#e = /* @__PURE__ */ new Map();
 	#t = /* @__PURE__ */ new Map();
 	#n(e) {
 		let t = this.#e.get(e);
-		return t || (t = new Audio(`modules/${k}/assets/${e}`), t.preload = "auto", this.#e.set(e, t)), t;
+		return t || (t = new Audio(`modules/${O}/assets/${e}`), t.preload = "auto", this.#e.set(e, t)), t;
 	}
 	play(e, t = !1) {
 		try {
-			if (!A("enableSounds") || A("soundOnlyForSelf") && !t) return;
-			let n = ir[e];
-			if (n && !A(n)) return;
-			let r = A("soundVolume") / 100;
+			if (!k("enableSounds") || k("soundOnlyForSelf") && !t) return;
+			let n = yr[e];
+			if (n && !k(n)) return;
+			let r = k("soundVolume") / 100;
 			if (r <= 0) return;
-			let i = this.#n(ar(e).sound);
+			let i = this.#n(br(e).sound);
 			i.currentTime = 0, i.volume = r, i.play().catch(() => {});
 		} catch (e) {
 			console.error("Error playing priority sound:", e);
@@ -404,28 +404,28 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 		let n = Date.now();
 		n - (this.#t.get(e) ?? 0) < 1500 || (this.#t.set(e, n), this.play(t, !1));
 	}
-}, { ApplicationV2: xr, HandlebarsApplicationMixin: Sr } = foundry.applications.api, Cr = {
+}, { ApplicationV2: Fr, HandlebarsApplicationMixin: Ir } = foundry.applications.api, Lr = {
 	low: "playerQueue.dialog.joinTitleLow",
 	medium: "playerQueue.dialog.joinTitleMedium",
 	high: "playerQueue.dialog.joinTitleHigh"
-}, wr = {
+}, Rr = {
 	low: "playerQueue.dialog.changeTitleLow",
 	medium: "playerQueue.dialog.changeTitleMedium",
 	high: "playerQueue.dialog.changeTitleHigh"
-}, Tr = [
+}, zr = [
 	{
 		cls: "low",
-		priority: er.LOW
+		priority: hr.LOW
 	},
 	{
 		cls: "medium",
-		priority: er.MEDIUM
+		priority: hr.MEDIUM
 	},
 	{
 		cls: "high",
-		priority: er.HIGH
+		priority: hr.HIGH
 	}
-], Er = class e extends Sr(xr) {
+], Br = class e extends Ir(Fr) {
 	static DEFAULT_OPTIONS = {
 		id: "player-queue-dialog",
 		classes: ["pq-queue-window"],
@@ -448,7 +448,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 		}
 	};
 	static PARTS = { main: {
-		template: `modules/${k}/templates/queue-window.hbs`,
+		template: `modules/${O}/templates/queue-window.hbs`,
 		scrollable: [".pq-body"]
 	} };
 	#e;
@@ -458,7 +458,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	}
 	async _prepareContext(e) {
 		let t = this.#e.queue, n = game.user.isGM, r = (e) => game.i18n.localize(e), i = t.find((e) => e.id === game.user.id), a = t.map((e, t) => {
-			let n = ar(e.priority);
+			let n = br(e.priority);
 			return {
 				id: e.id,
 				name: e.name,
@@ -466,16 +466,16 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 				color: n.color,
 				priority: e.priority,
 				priorityName: r(n.name),
-				icon: or(e.priority),
+				icon: xr(e.priority),
 				position: t + 1,
 				isNext: t === 0,
 				isMe: e.id === game.user.id
 			};
-		}), o = (e) => Tr.map(({ cls: t, priority: n }) => ({
+		}), o = (e) => zr.map(({ cls: t, priority: n }) => ({
 			cls: t,
 			value: n.value,
 			color: n.color,
-			icon: or(n.value),
+			icon: xr(n.value),
 			text: r(n.name),
 			title: r(e[t]),
 			active: i?.priority === n.value
@@ -488,16 +488,16 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 				name: t[0].name,
 				avatar: t[0].avatar
 			} : null,
-			fallbackAvatar: $n,
-			joinButtons: o(Cr),
-			changeButtons: o(wr),
+			fallbackAvatar: mr,
+			joinButtons: o(Lr),
+			changeButtons: o(Rr),
 			countText: game.i18n.format("playerQueue.dialog.playerCount", { count: t.length }),
 			announceLabel: r("playerQueue.dialog.announce"),
 			removeLabel: r("playerQueue.dialog.remove")
 		};
 	}
 	applyThemeOverride() {
-		sr(this.element);
+		Sr(this.element);
 	}
 	#n() {
 		let e = document.activeElement;
@@ -519,11 +519,11 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	}
 	static #r(e, t) {
 		let n = Number(t.dataset.priority);
-		rr(n) && this.#e.joinQueueWithPriority(n);
+		vr(n) && this.#e.joinQueueWithPriority(n);
 	}
 	static #i(e, t) {
 		let n = Number(t.dataset.priority);
-		rr(n) && this.#e.changePriority(n);
+		vr(n) && this.#e.changePriority(n);
 	}
 	static #a() {
 		this.#e.leaveQueue();
@@ -539,12 +539,12 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 		let { userId: n } = t.dataset;
 		n && this.#e.removePlayerFromQueue(n);
 	}
-}, Dr = `${k}-position`, Or = 10, kr = 50, Ar = 250, jr = 500, Mr = {
+}, Vr = `${O}-position`, Hr = 10, Ur = 50, Wr = 250, Gr = 500, Kr = {
 	ArrowLeft: [-1, 0],
 	ArrowRight: [1, 0],
 	ArrowUp: [0, -1],
 	ArrowDown: [0, 1]
-}, Nr = class {
+}, qr = class {
 	#e;
 	#t = null;
 	constructor(e) {
@@ -559,11 +559,11 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 			this.destroy();
 			return;
 		}
-		let t = !!A("queueCompact");
+		let t = !!k("queueCompact");
 		e && e.classList.contains("compact") !== t && (this.destroy(), e = null), e ||= this.#r(t), t ? this.#l(e) : this.#u(e);
 	}
 	#n() {
-		if (A("queueDuringScene") !== "top") return !1;
+		if (k("queueDuringScene") !== "top") return !1;
 		let e = window.visualNovelScene?.state;
 		return !!e?.isActive && !e.minimized;
 	}
@@ -575,9 +575,9 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	}
 	#r(e) {
 		let t = document.createElement("div");
-		t.id = "floating-queue", t.className = "floating-queue", t.setAttribute("role", "region"), t.setAttribute("aria-label", game.i18n.localize("playerQueue.dialog.title")), t.classList.add(A("queueOrientation")), t.classList.toggle("compact", e), t.style.setProperty("--queue-size", A("queueSize") + "px"), t.style.setProperty("--queue-max-items", String(A("queueMaxItems")));
-		let n = Xe(Dr);
-		return n && typeof n == "object" && "x" in n && typeof n.x == "number" && Number.isFinite(n.x) && "y" in n && typeof n.y == "number" && Number.isFinite(n.y) ? (t.style.position = "fixed", t.style.left = Math.min(Math.max(0, n.x), window.innerWidth - 60) + "px", t.style.top = Math.min(Math.max(0, n.y), window.innerHeight - 60) + "px") : this.#i(t, A("queuePosition")), document.body.appendChild(t), this.#a(t), t;
+		t.id = "floating-queue", t.className = "floating-queue", t.setAttribute("role", "region"), t.setAttribute("aria-label", game.i18n.localize("playerQueue.dialog.title")), t.classList.add(k("queueOrientation")), t.classList.toggle("compact", e), t.style.setProperty("--queue-size", k("queueSize") + "px"), t.style.setProperty("--queue-max-items", String(k("queueMaxItems")));
+		let n = c(Vr);
+		return n && typeof n == "object" && "x" in n && typeof n.x == "number" && Number.isFinite(n.x) && "y" in n && typeof n.y == "number" && Number.isFinite(n.y) ? (t.style.position = "fixed", t.style.left = Math.min(Math.max(0, n.x), window.innerWidth - 60) + "px", t.style.top = Math.min(Math.max(0, n.y), window.innerHeight - 60) + "px") : this.#i(t, k("queuePosition")), document.body.appendChild(t), this.#a(t), t;
 	}
 	#i(e, t) {
 		Object.assign(e.style, {
@@ -621,10 +621,10 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 			};
 			n.addEventListener("pointermove", s), n.addEventListener("pointerup", c), n.addEventListener("pointercancel", c);
 		}, { signal: t }), n.addEventListener("keydown", (t) => {
-			let n = Mr[t.key];
+			let n = Kr[t.key];
 			if (!n) return;
 			t.preventDefault();
-			let r = t.shiftKey ? kr : Or, { left: i, top: a } = this.#o(e);
+			let r = t.shiftKey ? Ur : Hr, { left: i, top: a } = this.#o(e);
 			this.#s(e, i + n[0] * r, a + n[1] * r), this.#c(e);
 		}, { signal: t });
 	}
@@ -647,14 +647,14 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	}
 	#c(e) {
 		let { left: t, top: n } = e.getBoundingClientRect();
-		nn(Dr, {
+		ze(Vr, {
 			x: t,
 			y: n
 		});
 	}
 	#l(e) {
-		let t = this.#e.queue, n = t[0], r = ar(n.priority), i = e.querySelector(".queue-compact");
-		i || (i = document.createElement("button"), i.type = "button", i.className = "queue-compact", i.innerHTML = "<i class=\"fas fa-users\" aria-hidden=\"true\"></i><span class=\"queue-compact-count\"></span><img class=\"queue-compact-flag\" alt=\"\" aria-hidden=\"true\" draggable=\"false\">", i.addEventListener("click", () => this.#e.toggleQueue()), e.prepend(i)), i.style.setProperty("--queue-color", r.color), i.querySelector(".queue-compact-count").textContent = String(t.length), this.#g(i.querySelector(".queue-compact-flag"), or(n.priority));
+		let t = this.#e.queue, n = t[0], r = br(n.priority), i = e.querySelector(".queue-compact");
+		i || (i = document.createElement("button"), i.type = "button", i.className = "queue-compact", i.innerHTML = "<i class=\"fas fa-users\" aria-hidden=\"true\"></i><span class=\"queue-compact-count\"></span><img class=\"queue-compact-flag\" alt=\"\" aria-hidden=\"true\" draggable=\"false\">", i.addEventListener("click", () => this.#e.toggleQueue()), e.prepend(i)), i.style.setProperty("--queue-color", r.color), i.querySelector(".queue-compact-count").textContent = String(t.length), this.#g(i.querySelector(".queue-compact-flag"), xr(n.priority));
 		let a = game.i18n.format("playerQueue.floatingQueue.compactLabel", {
 			count: t.length,
 			name: n.name
@@ -662,7 +662,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 		i.title = a, i.setAttribute("aria-label", a);
 	}
 	#u(e) {
-		let t = this.#e.queue, n = A("queueMaxItems"), r = game.user.isGM, i = !cr(), a = this.#d(e);
+		let t = this.#e.queue, n = k("queueMaxItems"), r = game.user.isGM, i = !Cr(), a = this.#d(e);
 		a.classList.toggle("scrollable", t.length > n);
 		let o = /* @__PURE__ */ new Map();
 		a.querySelectorAll(".queue-player:not(.leaving)").forEach((e) => {
@@ -698,7 +698,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	#f(e, t) {
 		let n = e.target;
 		if (!(n instanceof HTMLElement) || !n.matches(".queue-player")) return;
-		let r = Mr[e.key];
+		let r = Kr[e.key];
 		if (e.key === "Enter" || e.key === " ") e.preventDefault(), n.click();
 		else if (game.user.isGM && (e.key === "Delete" || e.key === "Backspace")) e.preventDefault(), n.dataset.userId && this.#e.removePlayerFromQueue(n.dataset.userId);
 		else if (r) {
@@ -716,7 +716,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 			height: e.offsetHeight + "px",
 			margin: "0",
 			pointerEvents: "none"
-		}), e.classList.remove("entering", "is-next"), e.classList.add("leaving"), e.setAttribute("aria-hidden", "true"), e.tabIndex = -1, e.addEventListener("animationend", () => e.remove(), { once: !0 }), setTimeout(() => e.remove(), jr)) : e.remove();
+		}), e.classList.remove("entering", "is-next"), e.classList.add("leaving"), e.setAttribute("aria-hidden", "true"), e.tabIndex = -1, e.addEventListener("animationend", () => e.remove(), { once: !0 }), setTimeout(() => e.remove(), Gr)) : e.remove();
 	}
 	#m(e, t) {
 		for (let [n, r] of e) {
@@ -724,14 +724,14 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 			if (!e) continue;
 			let i = r.getBoundingClientRect(), a = e.left - i.left, o = e.top - i.top;
 			Math.abs(a) < 1 && Math.abs(o) < 1 || r.animate([{ transform: `translate(${a}px, ${o}px)` }, { transform: "none" }], {
-				duration: Ar,
+				duration: Wr,
 				easing: "ease-out"
 			});
 		}
 	}
 	#h(e, t, n) {
-		let r = ar(t.priority);
-		e.style.border = `3px solid ${r.color}`, e.style.setProperty("--queue-color", r.color), e.dataset.priority = String(t.priority), e.title = ur(`${t.name} (${n + 1})`, t.priority) + (game.user.isGM ? "\n" + game.i18n.localize("playerQueue.widget.gmActions") : ""), e.setAttribute("aria-label", lr(t, n)), e.classList.toggle("is-next", n === 0), e.querySelector(".queue-position").textContent = String(n + 1), this.#g(e.querySelector(".priority-flag"), or(t.priority));
+		let r = br(t.priority);
+		e.style.border = `3px solid ${r.color}`, e.style.setProperty("--queue-color", r.color), e.dataset.priority = String(t.priority), e.title = Tr(`${t.name} (${n + 1})`, t.priority) + (game.user.isGM ? "\n" + game.i18n.localize("playerQueue.widget.gmActions") : ""), e.setAttribute("aria-label", wr(t, n)), e.classList.toggle("is-next", n === 0), e.querySelector(".queue-position").textContent = String(n + 1), this.#g(e.querySelector(".priority-flag"), xr(t.priority));
 		let i = e.querySelector(".queue-portrait");
 		i.src.endsWith(t.avatar) || (i.src = t.avatar);
 	}
@@ -743,7 +743,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 		i.className = `queue-player ${n ? "gm-clickable" : ""}`, i.dataset.userId = e.id, i.setAttribute("role", "button"), i.tabIndex = 0;
 		let a = document.createElement("img");
 		a.className = "queue-portrait", a.src = e.avatar, a.alt = "", a.draggable = !1, a.onerror = () => {
-			a.onerror = null, a.src = $n;
+			a.onerror = null, a.src = mr;
 		}, i.appendChild(a);
 		let o = document.createElement("img");
 		o.className = "priority-flag", o.alt = "", o.draggable = !1, o.setAttribute("aria-hidden", "true"), i.appendChild(o);
@@ -754,19 +754,19 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 			t.preventDefault(), t.stopPropagation(), this.#e.removePlayerFromQueue(e.id);
 		})), i;
 	}
-}, Pr = null, j = class e {
-	static ID = k;
-	static PRIORITIES = er;
-	static VALID_PRIORITIES = nr;
-	static FALLBACK_AVATAR = $n;
-	static getPriorityData = ar;
-	static priorityIconUrl = or;
-	static setting = A;
+}, Jr = null, j = class e {
+	static ID = O;
+	static PRIORITIES = hr;
+	static VALID_PRIORITIES = _r;
+	static FALLBACK_AVATAR = mr;
+	static getPriorityData = br;
+	static priorityIconUrl = xr;
+	static setting = k;
 	static get socket() {
-		return yr.socket;
+		return Nr.socket;
 	}
 	static set socket(e) {
-		yr.socket = e;
+		Nr.socket = e;
 	}
 	isLoaded;
 	model;
@@ -775,13 +775,13 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	dialog;
 	widget;
 	constructor() {
-		this.isLoaded = !1, this.model = new pr(), this.network = new yr(this), this.sound = new br(), this.dialog = null, this.widget = new Nr(this);
+		this.isLoaded = !1, this.model = new A(), this.network = new Nr(this), this.sound = new Pr(), this.dialog = null, this.widget = new qr(this);
 	}
 	static initialize() {
-		return Pr = new e(), window.PlayerQueue = e, window.playerQueue = Pr, Pr;
+		return Jr = new e(), window.PlayerQueue = e, window.playerQueue = Jr, Jr;
 	}
 	static get instance() {
-		return Pr;
+		return Jr;
 	}
 	get queue() {
 		return this.model.entries;
@@ -798,7 +798,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	async loadQueue() {
 		if (!this.isLoaded) {
 			try {
-				this.model.adopt(pr.normalize(A("queueState")));
+				this.model.adopt(A.normalize(k("queueState")));
 			} catch (e) {
 				console.error("Error loading queue:", e);
 			}
@@ -846,7 +846,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	}
 	onStateSetting(e) {
 		if (!this.isLoaded) return;
-		let t = pr.normalize(e);
+		let t = A.normalize(e);
 		this.model.shouldAdopt(t) && this.applyState(t);
 	}
 	updateTheme(e) {
@@ -859,10 +859,10 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 		this.isOpen ? await this.dialog?.close() : await this.openQueue();
 	}
 	async openQueue() {
-		this.dialog ??= new Er(this), await this.dialog.render({ force: !0 });
+		this.dialog ??= new Br(this), await this.dialog.render({ force: !0 });
 	}
 	async joinQueueWithPriority(e) {
-		if (!nr.has(e)) return;
+		if (!_r.has(e)) return;
 		if (this.model.has(game.user.id)) {
 			await this.changePriority(e);
 			return;
@@ -872,14 +872,14 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 		t.ok && t.changed !== !1 && this.playPrioritySound(e, !0);
 	}
 	async changePriority(e) {
-		if (!nr.has(e)) return;
+		if (!_r.has(e)) return;
 		let t = this.model.get(game.user.id);
 		if (!t || t.priority === e || this.network.isLocallyThrottled()) return;
 		let n = await this.network.request("change", { priority: e });
 		n.ok && n.changed !== !1 && this.playPrioritySound(e, !0);
 	}
 	async toggleHand() {
-		this.isInQueue(game.user.id) ? await this.leaveQueue() : await this.joinQueueWithPriority(er.LOW.value);
+		this.isInQueue(game.user.id) ? await this.leaveQueue() : await this.joinQueueWithPriority(hr.LOW.value);
 	}
 	async leaveQueue() {
 		this.isInQueue(game.user.id) && await this.network.request("leave");
@@ -890,15 +890,15 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	async announcePlayerAndRemove(e) {
 		if (!game.user.isGM) return;
 		let t = this.model.get(e);
-		t && (await this.network.request("announce", { userId: e })).ok && A("announceInChat") && await this.#t(t);
+		t && (await this.network.request("announce", { userId: e })).ok && k("announceInChat") && await this.#t(t);
 	}
 	async #t(e) {
-		let t = ar(e.priority), n = await foundry.applications.handlebars.renderTemplate(`modules/${k}/templates/queue-announce.hbs`, {
+		let t = br(e.priority), n = await foundry.applications.handlebars.renderTemplate(`modules/${O}/templates/queue-announce.hbs`, {
 			name: e.name,
 			avatar: e.avatar,
-			fallbackAvatar: $n,
+			fallbackAvatar: mr,
 			color: t.color,
-			icon: or(e.priority),
+			icon: xr(e.priority),
 			priorityName: `${game.i18n.localize(t.name)} ${game.i18n.localize("playerQueue.priority.suffix")}`,
 			text: game.i18n.localize("playerQueue.chat.speakingNow")
 		});
@@ -906,7 +906,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 			user: game.user.id,
 			speaker: { alias: game.i18n.localize("playerQueue.chat.systemAlias") },
 			content: n,
-			flags: { [k]: { announce: {
+			flags: { [O]: { announce: {
 				userId: e.id,
 				priority: e.priority
 			} } }
@@ -924,7 +924,7 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	updateFloatingQueue() {
 		this.widget.update();
 	}
-}, Fr = [
+}, Yr = [
 	"vn-background-manager",
 	"vn-effects-manager",
 	"vn-music-manager",
@@ -932,57 +932,97 @@ var gr = class extends Error {}, _r = class extends Error {}, vr = /* @__PURE__ 
 	"vn-presets-manager",
 	"vn-adventure-io-manager",
 	"vn-sequence-editor"
-].map((e) => "styles/visual-dialog/dialog/" + e + ".css"), Ir = /* @__PURE__ */ new Map();
-async function Lr() {
+].map((e) => "styles/visual-dialog/dialog/" + e + ".css"), Xr = /* @__PURE__ */ new Map();
+async function Zr() {
 	let e = Array.from(document.querySelectorAll("link[rel=\"stylesheet\"]")), t = e.find((e) => e.getAttribute("href")?.includes("styles/visual-dialog/vn-sequence.css"));
-	await Promise.all(Fr.map((n) => {
-		if (Ir.has(n)) return Ir.get(n);
+	await Promise.all(Yr.map((n) => {
+		if (Xr.has(n)) return Xr.get(n);
 		if (e.some((e) => e.getAttribute("href")?.includes(n))) return;
 		let r = document.createElement("link");
-		return r.rel = "stylesheet", r.href = "modules/player-queue/" + n, Ir.set(n, new Promise((e, t) => {
+		return r.rel = "stylesheet", r.href = "modules/player-queue/" + n, Xr.set(n, new Promise((e, t) => {
 			r.onload = () => e(), r.onerror = () => {
-				Ir.delete(n), r.remove(), t(/* @__PURE__ */ Error("Cannot load " + n));
+				Xr.delete(n), r.remove(), t(/* @__PURE__ */ Error("Cannot load " + n));
 			};
-		})), document.head.insertBefore(r, t ?? null), Ir.get(n);
+		})), document.head.insertBefore(r, t ?? null), Xr.get(n);
 	}));
 }
-async function Rr() {
-	let [e] = await Promise.all([import("./vn-dialog-builder-Bn7k1BvB.js"), Lr()]);
+async function Qr() {
+	let [e] = await Promise.all([import("./vn-dialog-builder-BvneBQYB.js"), Zr()]);
 	return e;
 }
+// scripts/updates.ts
+var $r;
+function ei() {
+	if (!game.user?.isGM) return;
+	let e = game.modules.get(O)?.version;
+	if (e && game.settings.get("player-queue", "dismissedVersion") !== e) return ti();
+}
+function ti() {
+	return $r ??= ni().catch((e) => {
+		console.error(O, e), ui.notifications.error(game.i18n.localize("playerQueue.updates.error"));
+	}).finally(() => {
+		$r = void 0;
+	}), $r;
+}
+async function ni() {
+	let e = game.modules.get(O)?.version;
+	if (!e) return;
+	let t = await fetch(`modules/${O}/lang/updates/${encodeURIComponent(e)}.json`);
+	if (!t.ok) throw Error(`${t.url} — HTTP ${t.status}`);
+	let n = await t.json(), r = (n[game.i18n.lang] ?? n.en).map(({ title: e, items: t }) => {
+		let n = t.length === 1 ? `<p>${i(t[0])}</p>` : `<ul>${t.map((e) => `<li>${i(e)}</li>`).join("")}</ul>`;
+		return `<section><h3>${i(e)}</h3>${n}</section>`;
+	}).join("");
+	await foundry.applications.api.DialogV2.wait({
+		window: {
+			title: `Player Queue ${e} · ${game.i18n.localize("playerQueue.updates.label")}`,
+			icon: "fas fa-bullhorn"
+		},
+		position: { width: Math.min(580, window.innerWidth - 24) },
+		content: `<div class="pq-updates">${r}</div>`,
+		buttons: [{
+			action: "later",
+			label: game.i18n.localize("playerQueue.updates.close"),
+			default: !0
+		}, {
+			action: "dismiss",
+			label: game.i18n.localize("playerQueue.updates.dismiss")
+		}]
+	}) === "dismiss" && await game.settings.set(O, "dismissedVersion", e);
+}
 // scripts/effect-filters.ts
-var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications.api, M = (e) => game.i18n.localize(e), Vr = De, Hr = le, Ur = Rt, Wr = lt, Gr = ht, Kr = Mn, qr = An, Jr = a, Yr = (e, t) => (e[t] ?? []).slice(1).map((e) => M(e.label)), Xr = (e) => {
-	let [t, n] = e.split(":"), r = M(Ur[t]), i = Gr[t]?.find((e) => e.id === n);
+var { ApplicationV2: ri, HandlebarsApplicationMixin: ii } = foundry.applications.api, M = (e) => game.i18n.localize(e), ai = it, oi = Dt, si = ee, ci = Ee, li = pe, di = qn, fi = Gn, pi = on, mi = (e, t) => (e[t] ?? []).slice(1).map((e) => M(e.label)), hi = (e) => {
+	let [t, n] = e.split(":"), r = M(si[t]), i = li[t]?.find((e) => e.id === n);
 	return i ? `${r} · ${M(i.label)}` : r;
-}, Zr = [
+}, gi = [
 	{
 		id: "visual",
 		icon: "fa-mountain-sun",
-		ids: fn,
-		iconOf: (e) => Hr[e],
-		label: (e) => g(M(Vr[e])),
-		variants: (e) => Yr(Jr, e)
+		ids: Kt,
+		iconOf: (e) => oi[e],
+		label: (e) => jt(M(ai[e])),
+		variants: (e) => mi(pi, e)
 	},
 	{
 		id: "particle",
 		icon: "fa-snowflake",
-		ids: [...At, ...Qt],
-		iconOf: (e) => Wr[e.split(":")[0]],
-		label: Xr,
-		variants: (e) => Yr(Gr, e)
+		ids: [...ce, ...ge],
+		iconOf: (e) => ci[e.split(":")[0]],
+		label: hi,
+		variants: (e) => mi(li, e)
 	},
 	{
 		id: "charfx",
 		icon: "fa-user-astronaut",
-		iconOf: (e) => Kr[e],
-		ids: jn.flatMap((e) => e.fx),
+		iconOf: (e) => di[e],
+		ids: Kn.flatMap((e) => e.fx),
 		label: (e) => M(`vn.charFx.${e}`),
-		variants: (e) => Yr(qr, e)
+		variants: (e) => mi(fi, e)
 	}
-], Qr = () => {
-	let e = game.settings.get(k, "fxDisabled");
+], _i = () => {
+	let e = game.settings.get(O, "fxDisabled");
 	return Array.isArray(e) ? e : [];
-}, $r = class e extends Br(zr) {
+}, vi = class e extends ii(ri) {
 	static DEFAULT_OPTIONS = {
 		id: "player-queue-effect-filters",
 		tag: "form",
@@ -1002,15 +1042,15 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 		},
 		actions: { showPanel: e.#r }
 	};
-	static PARTS = { main: { template: `modules/${k}/templates/effect-filters.hbs` } };
+	static PARTS = { main: { template: `modules/${O}/templates/effect-filters.hbs` } };
 	async _prepareContext(e) {
-		let t = new Set(Qr().map(he));
-		return { kinds: Zr.map((e, n) => {
-			let r = e.ids.filter((e) => e !== "none"), i = St.map((n) => ({
+		let t = new Set(_i().map(mt));
+		return { kinds: gi.map((e, n) => {
+			let r = e.ids.filter((e) => e !== "none"), i = Oe.map((n) => ({
 				tier: n,
 				title: M(`fxFilters.tiers.${n}`),
 				hint: M(`fxFilters.tierHints.${n}`),
-				items: r.filter((t) => m(e.id, t) === n).map((n) => {
+				items: r.filter((t) => Ut(e.id, t) === n).map((n) => {
 					let r = e.variants(n);
 					return {
 						key: `${e.id}:${n}`,
@@ -1036,7 +1076,7 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 		}) };
 	}
 	_onRender(e, t) {
-		super._onRender?.(e, t), sr(this.element);
+		super._onRender?.(e, t), Sr(this.element);
 		let n = this.element;
 		if (n.dataset.bound) return this.#t();
 		n.dataset.bound = "1", n.addEventListener("change", (e) => this.#e(e)), n.addEventListener("input", (e) => {
@@ -1077,10 +1117,10 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 		});
 	}
 	static async #i(e, t, n) {
-		let r = [...t.querySelectorAll("input[name=\"off\"]:checked")].map((e) => e.value).sort(), i = Math.min(30, Math.max(1, Math.round(Number(t.querySelector("[name=\"particleIntensityMax\"]")?.value) || 30))), a = JSON.stringify([[...Qr()].sort(), game.settings.get("player-queue", "particleIntensityMax") ?? 30]);
-		JSON.stringify([r, i]) !== a && (await game.settings.set(k, "fxDisabled", r), await game.settings.set(k, "particleIntensityMax", i), window.visualNovelScene?.applyEffectFilters());
+		let r = [...t.querySelectorAll("input[name=\"off\"]:checked")].map((e) => e.value).sort(), i = Math.min(30, Math.max(1, Math.round(Number(t.querySelector("[name=\"particleIntensityMax\"]")?.value) || 30))), a = JSON.stringify([[..._i()].sort(), game.settings.get("player-queue", "particleIntensityMax") ?? 30]);
+		JSON.stringify([r, i]) !== a && (await game.settings.set(O, "fxDisabled", r), await game.settings.set(O, "particleIntensityMax", i), window.visualNovelScene?.applyEffectFilters());
 	}
-}, { ApplicationV2: ei } = foundry.applications.api, N = (e) => game.i18n.localize(e), P = x, ti = [
+}, { ApplicationV2: yi } = foundry.applications.api, N = (e) => game.i18n.localize(e), P = i, bi = [
 	{
 		id: "queue",
 		icon: "fa-hand",
@@ -1188,10 +1228,20 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 			]
 		}, {
 			id: "sceneEditor",
-			items: [{
-				key: "keepSceneEditorOpen",
-				control: "toggle"
-			}]
+			items: [
+				{
+					key: "keepSceneEditorOpen",
+					control: "toggle"
+				},
+				{
+					key: "effectThumbnails",
+					control: "toggle"
+				},
+				{
+					key: "overlaySnap",
+					control: "toggle"
+				}
+			]
 		}]
 	},
 	{
@@ -1221,7 +1271,7 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 			},
 			{
 				id: "nameplateMemory",
-				items: Object.values(Ye).map((e) => ({
+				items: Object.values(fe).map((e) => ({
 					key: e,
 					control: "checkbox",
 					world: !0
@@ -1285,12 +1335,12 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 				action: "openSceneDefaults",
 				icon: "fa-pen"
 			}, {
-				key: rn,
+				key: te,
 				control: "toggle"
 			}]
 		}]
 	}
-], ni = Object.values(ir), ri = (e) => e.groups.flatMap((e) => "custom" in e ? ni : e.items.filter((e) => e.control !== "button").map((e) => e.key)), ii = class e extends ei {
+], xi = Object.values(yr), Si = (e) => e.groups.flatMap((e) => "custom" in e ? xi : e.items.filter((e) => e.control !== "button").map((e) => e.key)), Ci = class e extends yi {
 	static DEFAULT_OPTIONS = {
 		id: "player-queue-settings",
 		classes: ["pq-settings"],
@@ -1305,6 +1355,7 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 			height: 660
 		},
 		actions: {
+			showUpdates: ti,
 			showSection: e.#x,
 			resetSection: e.#w,
 			openSceneDefaults: e.#C,
@@ -1313,7 +1364,7 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 			openEffectFilters: e.#E
 		}
 	};
-	#e = ti[0].id;
+	#e = bi[0].id;
 	#t = {};
 	#n = 0;
 	#r;
@@ -1321,12 +1372,12 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 		return !!game.user.can?.("SETTINGS_MODIFY") || !!game.user.isGM;
 	}
 	#a() {
-		return ti.filter((e) => (!e.world || this.#i) && (!e.gm || game.user.isGM));
+		return bi.filter((e) => (!e.world || this.#i) && (!e.gm || game.user.isGM));
 	}
 	async _prepareContext() {
 		this.#t = {};
-		for (let e of this.#a()) for (let t of ri(e)) this.#t[t] = game.settings.get(k, t);
-		return { plates: this.#i ? await Xt() : [] };
+		for (let e of this.#a()) for (let t of Si(e)) this.#t[t] = game.settings.get(O, t);
+		return { plates: this.#i ? await xn() : [] };
 	}
 	async _renderHTML(e) {
 		let t = this.#a();
@@ -1341,6 +1392,7 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
             </button>`).join("")}</nav>
                 <div class="pqs-main">${t.map((t) => this.#o(t, e)).join("")}</div>
                 <footer class="pqs-foot">
+                    <button type="button" class="vn-ui-button" data-action="showUpdates"><i class="fas fa-bullhorn" aria-hidden="true"></i>${P(N("playerQueue.updates.label"))}</button>
                     <span class="pqs-status" role="status" aria-live="polite">
                         <i class="fas fa-circle-info" aria-hidden="true"></i><span>${P(N("settingsApp.autosave"))}</span>
                     </span>
@@ -1351,7 +1403,7 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 		t.innerHTML = e;
 	}
 	_onRender(e, t) {
-		super._onRender?.(e, t), sr(this.element);
+		super._onRender?.(e, t), Sr(this.element);
 		let n = this.element;
 		n.dataset.bound || (n.dataset.bound = "1", n.addEventListener("change", (e) => this.#p(e)), n.addEventListener("input", (e) => {
 			e.target instanceof HTMLInputElement && e.target.type === "range" && this.#g(e.target);
@@ -1368,7 +1420,7 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
                         <h2>${P(N(`settingsApp.sections.${e.id}.title`))}</h2>
                         <p>${P(N(`settingsApp.sections.${e.id}.desc`))}</p>
                     </div>
-                    <button type="button" class="pqs-reset" data-action="resetSection" data-section="${e.id}"
+                    <button type="button" class="vn-ui-button pqs-reset" data-action="resetSection" data-section="${e.id}"
                             title="${P(N("settingsApp.resetTitle"))}">
                         <i class="fas fa-rotate-left" aria-hidden="true"></i><span>${P(N(e.id === "sceneDefaults" ? "settingsApp.sceneDefaultsReset" : "settingsApp.reset"))}</span>
                     </button>
@@ -1377,7 +1429,7 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
             </section>`;
 	}
 	#s(e, t) {
-		let n = P(g(N(`settings.${e.key}.name`))), r = P(N(`settings.${e.key}.hint`)), i = e.world ? `<span class="pqs-badge" title="${P(N("settingsApp.worldTitle"))}">${P(N("settingsApp.world"))}</span>` : "", a = e.needs ? ` data-needs="${e.needs}"` : "", o = e.control === "plates" || e.control === "fonts", s = e.control === "toggle" || e.control === "checkbox" ? "label" : "div";
+		let n = P(jt(N(`settings.${e.key}.name`))), r = P(N(`settings.${e.key}.hint`)), i = e.world ? `<span class="pqs-badge" title="${P(N("settingsApp.worldTitle"))}">${P(N("settingsApp.world"))}</span>` : "", a = e.needs ? ` data-needs="${e.needs}"` : "", o = e.control === "plates" || e.control === "fonts", s = e.control === "toggle" || e.control === "checkbox" ? "label" : "div";
 		return `
             <${s} class="pqs-row${o ? " is-wide" : ""}" data-key="${e.key}"${a}>
                 <span class="pqs-text">
@@ -1394,35 +1446,35 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
                 ${n(t)}
             </label>`).join("")}</span>`;
 		switch (e.control) {
-			case "toggle": return `<span class="pqs-switch"><input type="checkbox" role="switch" data-setting="${r}"${i ? " checked" : ""}><span class="pqs-track" aria-hidden="true"></span></span>`;
+			case "toggle": return `<span class="vn-ui-switch"><input type="checkbox" role="switch" data-setting="${r}"${i ? " checked" : ""}></span>`;
 			case "checkbox": return `<input class="pqs-checkbox" type="checkbox" data-setting="${r}"${i ? " checked" : ""}>`;
 			case "range": return `<span class="pqs-range"><input type="range" data-setting="${r}" min="${a?.min}" max="${a?.max}" step="${a?.step}" value="${i}" aria-label="${t}"><output data-unit="${e.unit ?? ""}">${i}${e.unit ?? ""}</output></span>`;
-			case "segmented": return c("pqs-seg", (e) => `<span>${s(e)}</span>`);
+			case "segmented": return c("vn-ui-segments", (e) => `<span>${s(e)}</span>`);
 			case "corner": return `${c("pqs-corner", () => "<i aria-hidden=\"true\"></i>")}<span class="pqs-corner-name" data-corner-name></span>`;
-			case "select": return `<select class="pqs-select" data-setting="${r}" aria-label="${t}">${Object.keys(o).map((e) => `<option value="${e}"${i === e ? " selected" : ""}>${s(e)}</option>`).join("")}</select>`;
+			case "select": return `<select class="pqs-select vn-ui-field" data-setting="${r}" aria-label="${t}">${Object.keys(o).map((e) => `<option value="${e}"${i === e ? " selected" : ""}>${s(e)}</option>`).join("")}</select>`;
 			case "folder": return `<file-picker type="folder" noupload data-setting="${r}" value="${P(i)}"></file-picker>`;
-			case "button": return `<button type="button" class="pqs-btn" data-action="${e.action}"><i class="fas ${e.icon}" aria-hidden="true"></i><span>${P(N(`settings.${r}.label`))}</span></button>`;
+			case "button": return `<button type="button" class="vn-ui-button" data-action="${e.action}"><i class="fas ${e.icon}" aria-hidden="true"></i><span>${P(N(`settings.${r}.label`))}</span></button>`;
 			case "plates": return this.#l(e, n.plates, i);
 			case "fonts": return this.#u(e, i);
-			case "color": return `<span class="pqs-color"><input type="color" data-setting="${r}" value="${P(i || "#fff8e0")}" aria-label="${t}"><button type="button" class="pqs-btn" data-action="resetNameplateColor"${i ? "" : " disabled"}>${P(N("settings.nameplateColor.defaultColor"))}</button></span>`;
+			case "color": return `<span class="pqs-color"><input class="vn-ui-field" type="color" data-setting="${r}" value="${P(i || "#fff8e0")}" aria-label="${t}"><button type="button" class="vn-ui-button" data-action="resetNameplateColor"${i ? "" : " disabled"}>${P(N("settings.nameplateColor.defaultColor"))}</button></span>`;
 			default: return "";
 		}
 	}
 	#l(e, t, n) {
-		let r = Dt(n), i = (t, n, i) => `
+		let r = Nt(n), i = (t, n, i) => `
             <label class="pqs-plate">
-                <input type="radio" name="pqs-${e.key}" data-setting="${e.key}" value="${P(t)}"${Dt(t) === r ? " checked" : ""}>
+                <input type="radio" name="pqs-${e.key}" data-setting="${e.key}" value="${P(t)}"${Nt(t) === r ? " checked" : ""}>
                 <span class="pqs-plate-img">${i}</span>
                 <span class="pqs-plate-name">${P(n)}</span>
-            </label>`, a = [i("", N("settingsApp.plateDefault"), "<i class=\"fas fa-image\" aria-hidden=\"true\"></i>"), i(se, N("settingsApp.plateNone"), "<i class=\"fas fa-ban\" aria-hidden=\"true\"></i>")].join(""), o = Wt(t).map(({ label: e, paths: t }) => {
-			let n = t.map((e) => i(e, yt(e), `<img src="${P(encodeURI(Dt(e)))}" alt="" loading="lazy" draggable="false">`)).join("");
+            </label>`, a = [i("", N("settingsApp.plateDefault"), "<i class=\"fas fa-image\" aria-hidden=\"true\"></i>"), i(ht, N("settingsApp.plateNone"), "<i class=\"fas fa-ban\" aria-hidden=\"true\"></i>")].join(""), o = f(t).map(({ label: e, paths: t }) => {
+			let n = t.map((e) => i(e, vn(e), `<img src="${P(encodeURI(Nt(e)))}" alt="" loading="lazy" draggable="false">`)).join("");
 			return `
                 <span class="pqs-plate-theme" role="group" aria-label="${P(e)}">
                     <span class="pqs-plate-theme-title" aria-hidden="true">${P(e)}</span>
                     <span class="pqs-plate-grid">${n}</span>
                 </span>`;
 		}).join("");
-		return `<span class="pqs-plates" role="radiogroup" aria-label="${P(g(N("settings.nameplateImage.name")))}">
+		return `<span class="pqs-plates" role="radiogroup" aria-label="${P(jt(N("settings.nameplateImage.name")))}">
             <span class="pqs-plate-grid">${a}</span>
             ${o}
         </span>`;
@@ -1433,15 +1485,15 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
                 <input type="radio" name="pqs-${e.key}" data-setting="${e.key}" value="${r}"${(t || "") === r ? " checked" : ""}>
                 <span class="pqs-font-sample"${a}>${n}</span>
                 <small>${P(i)}</small>
-            </label>`, i = [r("", N("settingsApp.fontDefault"), ""), ...Object.entries(Bt).map(([e, t]) => r(e, t.label, ` style="font-family:${P(Nt(e))};font-weight:${t.weight};font-size:${Math.min(1.2, 1.2 * t.scale).toFixed(2)}em"`))];
-		return `<span class="pqs-fonts" role="radiogroup" aria-label="${P(g(N("settings.nameplateFont.name")))}">${i.join("")}</span>`;
+            </label>`, i = [r("", N("settingsApp.fontDefault"), ""), ...Object.entries(Xt).map(([e, t]) => r(e, t.label, ` style="font-family:${P(Ne(e))};font-weight:${t.weight};font-size:${Math.min(1.2, 1.2 * t.scale).toFixed(2)}em"`))];
+		return `<span class="pqs-fonts" role="radiogroup" aria-label="${P(jt(N("settings.nameplateFont.name")))}">${i.join("")}</span>`;
 	}
 	#d(e) {
-		return `<div class="pqs-prios">${Object.values(er).map((t) => {
-			let n = ir[t.value], r = P(N(t.name));
+		return `<div class="pqs-prios">${Object.values(hr).map((t) => {
+			let n = yr[t.value], r = P(N(t.name));
 			return `
                 <div class="pqs-prio" style="--c:${t.color};" data-needs="${e.needs}">
-                    <img src="${P(or(t.value))}" alt="" aria-hidden="true" draggable="false">
+                    <img src="${P(xr(t.value))}" alt="" aria-hidden="true" draggable="false">
                     <strong>${r}</strong>
                     <small>${P(t.sound)}</small>
                     <span class="pqs-prio-ctl">
@@ -1449,9 +1501,8 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
                                 title="${P(N("settingsApp.playSound"))}" aria-label="${P(N("settingsApp.playSound"))}: ${r}">
                             <i class="fas fa-play" aria-hidden="true"></i>
                         </button>
-                        <label class="pqs-switch" title="${r}">
+                        <label class="vn-ui-switch" title="${r}">
                             <input type="checkbox" role="switch" data-setting="${n}" aria-label="${r}"${this.#t[n] ? " checked" : ""}>
-                            <span class="pqs-track" aria-hidden="true"></span>
                         </label>
                     </span>
                 </div>`;
@@ -1474,9 +1525,9 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 		let n = this.#t[e];
 		this.#t[e] = t, this.#v();
 		try {
-			await game.settings.set(k, e, t), this.#h(N("settingsApp.saved"), !0);
+			await game.settings.set(O, e, t), this.#h(N("settingsApp.saved"), !0);
 		} catch (t) {
-			console.error(`${k} | не удалось сохранить настройку ${e}`, t), this.#t[e] = n, ui.notifications.error(N("settingsApp.saveFailed")), this.render();
+			console.error(`${O} | не удалось сохранить настройку ${e}`, t), this.#t[e] = n, ui.notifications.error(N("settingsApp.saveFailed")), this.render();
 		}
 	}
 	#h(e, t) {
@@ -1531,7 +1582,7 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 	}
 	static async #C() {
 		if (!game.user.isGM) return;
-		let { VNDialogBuilder: e } = await Rr();
+		let { VNDialogBuilder: e } = await Qr();
 		this.#r ??= e.forDefaults(), await this.#r.openDefaultsDialog();
 	}
 	static async #w(e, t) {
@@ -1547,30 +1598,30 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 			rejectClose: !1
 		})) return;
 		let i = [];
-		for (let e of ri(n)) {
-			let t = game.settings.settings.get(`${k}.${e}`);
+		for (let e of Si(n)) {
+			let t = game.settings.settings.get(`${O}.${e}`);
 			if (t && (t.scope !== "world" || this.#i)) try {
-				await game.settings.set(k, e, t.default);
+				await game.settings.set(O, e, t.default);
 			} catch (t) {
-				console.error(`${k} | не удалось сбросить настройку ${e}`, t), i.push(e);
+				console.error(`${O} | не удалось сбросить настройку ${e}`, t), i.push(e);
 			}
 		}
 		if (r) {
 			this.#r?.close();
 			try {
-				await je({});
+				await l({});
 			} catch (e) {
-				console.error(`${k} | Could not reset scene defaults`, e), i.push("sceneDefaults");
+				console.error(`${O} | Could not reset scene defaults`, e), i.push("sceneDefaults");
 			}
 		}
 		i.length && ui.notifications.error(N("settingsApp.saveFailed")), await this.render(), i.length || this.#h(N("settingsApp.resetDone"), !0);
 	}
 	static #T(e, t) {
 		let n = Number(t.dataset.priority);
-		rr(n) && j.instance?.playPrioritySound(n, !0);
+		vr(n) && j.instance?.playPrioritySound(n, !0);
 	}
 	static #E() {
-		new $r().render({ force: !0 });
+		new vi().render({ force: !0 });
 	}
 	static open() {
 		let e = foundry.applications.instances?.get(this.DEFAULT_OPTIONS.id);
@@ -1580,15 +1631,20 @@ var { ApplicationV2: zr, HandlebarsApplicationMixin: Br } = foundry.applications
 	}
 };
 // scripts/settings.ts
-function ai() {
+function wi() {
 	let e = (e, t) => game.settings.register(j.ID, e, t), t = () => j.instance?.widget.rebuild();
 	game.settings.registerMenu(j.ID, "moduleSettings", {
 		name: "settings.moduleSettings.name",
 		label: "settings.moduleSettings.label",
 		hint: "settings.moduleSettings.hint",
 		icon: "fas fa-gear",
-		type: ii,
+		type: Ci,
 		restricted: !1
+	}), e("dismissedVersion", {
+		scope: "user",
+		config: !1,
+		type: String,
+		default: ""
 	}), e("queueState", {
 		scope: "world",
 		config: !1,
@@ -1736,6 +1792,21 @@ function ai() {
 		config: !1,
 		type: Boolean,
 		default: !1
+	}), e("effectThumbnails", {
+		name: "settings.effectThumbnails.name",
+		hint: "settings.effectThumbnails.hint",
+		scope: "client",
+		config: !1,
+		type: Boolean,
+		default: !0
+	}), e("overlaySnap", {
+		name: "settings.overlaySnap.name",
+		hint: "settings.overlaySnap.hint",
+		scope: "client",
+		config: !1,
+		type: Boolean,
+		default: !1,
+		onChange: _e
 	}), e("darkTheme", {
 		name: "settings.darkTheme.name",
 		hint: "settings.darkTheme.hint",
@@ -1751,7 +1822,7 @@ function ai() {
 		config: !1,
 		type: String,
 		default: "modules/player-queue/assets/dialog name labels/name_label_drakkenheim.webp",
-		onChange: (e) => Be(e)
+		onChange: (e) => yt(e)
 	}), e("nameplateFont", {
 		name: "settings.nameplateFont.name",
 		hint: "settings.nameplateFont.hint",
@@ -1761,9 +1832,9 @@ function ai() {
 		default: "",
 		choices: {
 			"": game.i18n.localize("settings.nameplateFont.defaultFont"),
-			...Object.fromEntries(Object.entries(Bt).map(([e, t]) => [e, t.label]))
+			...Object.fromEntries(Object.entries(Xt).map(([e, t]) => [e, t.label]))
 		},
-		onChange: (e) => Ue(e)
+		onChange: (e) => Ct(e)
 	}), e("nameplateColor", {
 		name: "settings.nameplateColor.name",
 		hint: "settings.nameplateColor.hint",
@@ -1771,8 +1842,8 @@ function ai() {
 		config: !1,
 		type: String,
 		default: "",
-		onChange: (e) => ie(e)
-	}), tt(), ln(), e("backgroundFolder", {
+		onChange: (e) => zt(e)
+	}), s(), On(), e("backgroundFolder", {
 		scope: "world",
 		config: !1,
 		type: String,
@@ -1791,7 +1862,7 @@ function ai() {
 		config: !1,
 		type: Boolean,
 		default: !0,
-		onChange: f
+		onChange: Qt
 	}), e("liteMode", {
 		name: "settings.liteMode.name",
 		hint: "settings.liteMode.hint",
@@ -1882,8 +1953,327 @@ function ai() {
 		} })
 	});
 }
+// scripts/visual-dialog/scene/vn-speakers.ts
+var Ti = class e {
+	scene;
+	constructor(e) {
+		this.scene = e;
+	}
+	static sidePosition(e) {
+		let t = e.closest(".vn-side");
+		return t.hasClass("vn-left-side") ? "left" : t.hasClass("vn-center-side") ? "center" : t.hasClass("vn-right-side") ? "right" : null;
+	}
+	_restoreSpeakers(e) {
+		let t = null;
+		for (let n of h.POSITIONS) {
+			let r = e[n], i = this.scene.state.getIdsForPosition(n).includes(r ?? "") ? r : null;
+			this.scene.state.speakers[n] = i;
+			let a = this._renderSpeaker(n, i);
+			i && (t = a);
+		}
+		this._focusSpeaker(t);
+	}
+	setActiveSpeaker(t, n = !0, r = null) {
+		if (!this.scene._changes.canApply(n) || (r ??= e.sidePosition(this._speakerPortrait(t)), !r || !h.POSITIONS.includes(r) || !this.scene.state.getIdsForPosition(r).includes(t))) return;
+		let i = this.scene.state.toggleSpeaker(t, r);
+		this._focusSpeaker(this._renderSpeaker(r, this.scene.state.speakers[r])), this.scene._changes.commit("setSpeaker", {
+			tokenId: t,
+			position: r,
+			active: i
+		}, n, { defer: !0 });
+	}
+	_applyExplicitSpeaker(e, t, n) {
+		t && h.POSITIONS.includes(t) && (!n || this.scene.state.getIdsForPosition(t).includes(e)) && (this.scene.state.speakers[t] = n ? e : null, this._focusSpeaker(this._renderSpeaker(t, this.scene.state.speakers[t])));
+	}
+	setExclusiveSpeaker(t, n = !0) {
+		if (!this.scene._changes.canApply(n)) return;
+		let r = e.sidePosition(this._speakerPortrait(t));
+		if (!r || !this.scene.state.getIdsForPosition(r).includes(t)) return;
+		let i;
+		for (let e of h.POSITIONS) {
+			let n = e === r ? t : null;
+			this.scene.state.speakers[e] = n;
+			let a = this._renderSpeaker(e, n);
+			n && (i = a);
+		}
+		this._focusSpeaker(i), this.scene._changes.commit("setExclusiveSpeaker", { tokenId: t }, n, { defer: !0 });
+	}
+	_speakerPortrait(e, t = this.scene.$overlay) {
+		return t.find(`.vn-character[data-token-id="${CSS.escape(e)}"]`);
+	}
+	_renderSpeaker(e, t) {
+		let n = this.scene.$overlay.find(`.vn-${e}-side`);
+		if (n.find(".vn-character.active").removeClass("active"), n.find(".vn-row-promoted").removeClass("vn-row-promoted"), !t) return null;
+		let r = this._speakerPortrait(t, n);
+		return r.addClass("active").closest(".vn-back-row").addClass("vn-row-promoted"), r[0];
+	}
+	_focusSpeaker(e) {
+		this.scene._atmosphere?.onSpeakerChange(e ?? null), this.scene._reapplyCameraDof();
+	}
+	focusQueuedSpeaker(e) {
+		if (!game.user.isGM || !this.scene.state.isActive) return !1;
+		let t = (e) => {
+			let t = Ln(e);
+			return Pn(t) ?? canvas?.tokens?.get(t)?.actor?.id;
+		}, n = game.users.get(e)?.character?.id;
+		if (!n) return !1;
+		let r = null;
+		for (let e of h.POSITIONS) {
+			let i = this.scene.state.getIdsForPosition(e).find((e) => t(e) === n);
+			if (i) {
+				r = {
+					tokenId: i,
+					pos: e
+				};
+				break;
+			}
+		}
+		if (!r) return !1;
+		let i = new Set(game.users.map((e) => e.character?.id).filter(Boolean));
+		for (let e of h.POSITIONS) {
+			let n = this.scene.state.speakers[e];
+			n && e !== r.pos && i.has(t(n)) && this.setActiveSpeaker(n, !0, e);
+		}
+		return this.scene.state.speakers[r.pos] !== r.tokenId && this.setActiveSpeaker(r.tokenId, !0, r.pos), !0;
+	}
+}, Ei = class e {
+	static selector = ".vn-character";
+	#e;
+	#t = null;
+	constructor(e) {
+		this.#e = e;
+	}
+	cancelExit() {
+		this.#t?.abort(), this.#t = null;
+	}
+	detachListeners() {
+		document.removeEventListener("wheel", this.#o);
+	}
+	#n(e) {
+		let t = this.#e.state.visibility[e] ?? "visible", n = h.VISIBILITY_CYCLE;
+		this.#e.applyVisibility(e, n[(n.indexOf(t) + 1) % n.length], !0);
+	}
+	async #r(e) {
+		if (!game.user.isGM || !e || this.#t) return;
+		let t = e.dataset.tokenId, n = Ti.sidePosition($(e));
+		if (!n || !t || !this.#e.state.getIdsForPosition(n).includes(t)) return;
+		let r = this.#t = new AbortController(), { signal: i } = r, a = (e) => game.i18n.localize(e), o = Object.entries(Ge).map(([e, { icon: t }]) => ({
+			action: e,
+			label: a(`vn.portraitExit.types.${e}`),
+			icon: `fas ${t}`
+		}));
+		o.push({
+			action: "cancel",
+			label: a("vn.dialog.btnCancel"),
+			icon: "fas fa-times",
+			default: !0
+		});
+		try {
+			let r = await _({
+				classes: ["vn-confirm-dialog", "vn-portrait-exit-dialog"],
+				window: {
+					title: game.i18n.format("vn.portraitExit.title", { name: e.dataset.name }),
+					icon: "fas fa-person-walking-arrow-right"
+				},
+				position: { width: 440 },
+				modal: !0,
+				buttons: o
+			}, { onRender: (e) => {
+				let t = () => e.close();
+				i.aborted ? t() : (i.addEventListener("abort", t, { once: !0 }), e.addEventListener("close", () => i.removeEventListener("abort", t), { once: !0 }));
+			} });
+			if (i.aborted || typeof r != "string" || !e.isConnected || !Object.hasOwn(Ge, r) || !this.#e.state.getIdsForPosition(n).includes(t)) return;
+			let { leftIds: a, centerIds: s, rightIds: c } = this.#e.state, l = {
+				leftIds: a,
+				centerIds: s,
+				rightIds: c
+			};
+			l[`${n}Ids`] = l[`${n}Ids`].filter((e) => e !== t), l.speakers = { ...this.#e.state.speakers }, l.speakers[n] === t && (l.speakers[n] = null), l.transition = {
+				type: "cut",
+				portraitExit: {
+					tokenId: t,
+					position: n,
+					type: r
+				}
+			}, this.#e.updateSceneLayout(l);
+		} finally {
+			this.#t === r && (this.#t = null);
+		}
+	}
+	#i(e, t) {
+		$(document).on(`click${e}`, "#vn-scene-overlay .vn-portrait-fx", (e) => {
+			e.preventDefault(), e.stopPropagation();
+			let n = e.currentTarget, r = n.closest(t), i = r?.dataset.tokenId;
+			r && i && this.#e.state.hasToken(i) && Ce(this.#e.$overlay[0], n, this.#e.state.charFx[i], (e) => this.#e.setPortraitEffect(i, e), {
+				image: r.querySelector("img.vn-character-img"),
+				actions: [
+					[
+						"fa-arrows-left-right",
+						"vn.overlay.flip",
+						() => this.#e.applyFlip(i, !this.#e.state.flipped[i])
+					],
+					[
+						"fa-eye",
+						"vn.overlay.visibility",
+						() => {
+							this.#n(i);
+						}
+					],
+					...[-1, 1].map((e) => [
+						e > 0 ? "fa-magnifying-glass-plus" : "fa-magnifying-glass-minus",
+						e > 0 ? "vn.dialog.larger" : "vn.dialog.smaller",
+						() => this.#e.setCharacterScale(i, (this.#e.state.portraitScales[i] ?? 1) + e * .05)
+					])
+				],
+				settings: this.#e.state.charFxSettings[i],
+				onChange: (e) => this.#e.setPortraitEffect(i, this.#e.state.charFx[i] ?? "none", !0, e)
+			});
+		}), $(document).on(`click${e}`, "#vn-scene-overlay .vn-portrait-remove", (e) => (e.stopPropagation(), this.#r(e.currentTarget.closest(t))));
+	}
+	#a(e) {
+		let t = Pn(e);
+		(t ? game.actors.get(t) : canvas?.tokens?.get(e)?.actor)?.sheet?.render(!0);
+	}
+	attachListeners(t) {
+		let n = e.selector;
+		game.user.isGM && this.#i(t, n), $(document).on(`click${t}`, n, (e) => {
+			e.preventDefault(), e.stopPropagation();
+			let t = $(e.currentTarget).data("token-id");
+			game.user.isGM && e.shiftKey ? this.#a(t) : e.ctrlKey ? this.#e.setExclusiveSpeaker(t, !0) : this.#e.setActiveSpeaker(t, !0);
+		}), $(document).on(`mousedown${t}`, n, (e) => {
+			if (!game.user.isGM || e.button !== 1) return;
+			e.preventDefault(), e.stopImmediatePropagation();
+			let t = $(e.currentTarget).data("token-id"), n = !this.#e.state.flipped[t];
+			this.#e.applyFlip(t, n);
+		}), $(document).on(`contextmenu${t}`, n, (e) => {
+			if (!game.user.isGM) return;
+			e.preventDefault(), e.stopImmediatePropagation();
+			let t = $(e.currentTarget).data("token-id");
+			this.#n(t);
+		}), document.addEventListener("wheel", this.#o, { passive: !1 });
+	}
+	#o = (t) => {
+		if (!game.user.isGM || !t.altKey) return;
+		let n = t.target instanceof Element && t.target.closest(e.selector);
+		if (!n) return;
+		t.preventDefault(), t.stopImmediatePropagation();
+		let r = n.dataset.tokenId, i = this.#e.state.portraitScales[r] ?? 1, a = t.deltaY > 0 ? -.05 : .05;
+		this.#e.setCharacterScale(r, i + a);
+	};
+}, F = class {
+	static get instance() {
+		return j.instance;
+	}
+	static get available() {
+		return !!j.instance;
+	}
+	static getQueue() {
+		return j.instance?.queue ?? this._getFromSettings();
+	}
+	static _getFromSettings() {
+		try {
+			return A.normalize(game.settings.get("player-queue", "queueState")).entries;
+		} catch {
+			return [];
+		}
+	}
+	static getPriorityData(e) {
+		return j.getPriorityData(e);
+	}
+	static get queueInScene() {
+		try {
+			return game.settings.get("player-queue", "queueDuringScene") === "top";
+		} catch {
+			return !0;
+		}
+	}
+	static refreshFloating() {
+		j.instance?.updateFloatingQueue();
+	}
+	static getPriorityIcon(e) {
+		return j.priorityIconUrl(e);
+	}
+	static buildActorIndex(e) {
+		let t = /* @__PURE__ */ new Map();
+		if (!e?.length) return t;
+		for (let n of e) {
+			let e = game.users.get(n.id)?.character?.id;
+			e && t.set(e, n);
+		}
+		return t;
+	}
+	static resolveActorPriority(e, t) {
+		if (!this.available || !e) return null;
+		let n;
+		if (t instanceof Map) n = t.get(e.id);
+		else {
+			if (!t?.length) return null;
+			n = t.find((t) => game.users.get(t.id)?.character?.id === e.id);
+		}
+		return n ? {
+			...this.getPriorityData(n.priority),
+			priority: n.priority
+		} : null;
+	}
+	static joinWithPriority(e) {
+		vr(e) && this.instance?.joinQueueWithPriority(e);
+	}
+	static leaveQueue() {
+		this.instance?.leaveQueue?.();
+	}
+	static announceAndRemove(e) {
+		this.instance?.announcePlayerAndRemove?.(e);
+	}
+	static removeFromQueue(e) {
+		this.instance?.removePlayerFromQueue?.(e);
+	}
+}, Di = class {
+	pickerOpen = !1;
+	#e;
+	constructor(e) {
+		this.#e = e;
+	}
+	closePicker() {
+		return this.pickerOpen ? (this.#t(!1, !0), !0) : !1;
+	}
+	attachListeners(e, { QUEUE_HAND: t, QUEUE_ITEM: n }) {
+		$(document).on(`click${e}`, t, (e) => {
+			e.stopPropagation(), this.#t(!this.pickerOpen, !this.pickerOpen);
+		}), $(document).on(`click${e}`, ".vn-queue-pick", (e) => {
+			e.stopPropagation(), F.joinWithPriority(Number(e.currentTarget.dataset.priority)), this.#t(!1, !0);
+		}), $(document).on(`click${e}`, ".vn-queue-lower", (e) => {
+			e.stopPropagation(), F.leaveQueue(), this.#t(!1, !0);
+		}), $(document).on(`mousedown${e}`, (e) => {
+			let t = e.target;
+			this.pickerOpen && t instanceof Element && !t.closest(".vn-queue-hand-wrap") && this.#t(!1);
+		}), game.user.isGM && ($(document).on(`click${e}`, n, (e) => {
+			e.stopPropagation(), F.announceAndRemove($(e.currentTarget).data("user-id"));
+		}), $(document).on(`contextmenu${e}`, n, (e) => {
+			e.preventDefault(), e.stopPropagation(), F.removeFromQueue($(e.currentTarget).data("user-id"));
+		}));
+	}
+	#t(e, t = !1) {
+		this.pickerOpen !== e && (this.pickerOpen = e, this.refresh(), t && (e ? document.querySelector(".vn-queue-pick.active") ?? document.querySelector(".vn-queue-pick") : document.querySelector(".vn-queue-hand"))?.focus());
+	}
+	refresh() {
+		let e = F.getQueue(), t = document.activeElement?.closest?.(".vn-queue-display") ? document.activeElement : null, n = t instanceof HTMLElement ? t.matches(".vn-queue-pick") ? `.vn-queue-pick[data-priority="${t.dataset.priority}"]` : t.matches(".vn-queue-lower") ? ".vn-queue-lower" : t.matches(".vn-queue-hand") ? ".vn-queue-hand" : null : null;
+		$(".vn-queue-display").html(this.#e.queueDisplay(e)), n && document.querySelector(`.vn-queue-display ${n}`)?.focus(), this.#n(e);
+	}
+	#n(e) {
+		if (!F.available) return;
+		let t = F.buildActorIndex(e);
+		document.querySelectorAll(".vn-character").forEach((e) => {
+			let n = Ln(e.dataset.tokenId), r = Pn(n), i = r ? game.actors.get(r) : canvas?.tokens?.get(n)?.actor;
+			e.classList.remove("queue-priority-0", "queue-priority-1", "queue-priority-2");
+			let a = F.resolveActorPriority(i, t);
+			a ? (e.style.setProperty("--queue-color", a.color), e.classList.add(`queue-priority-${a.priority}`)) : e.style.removeProperty("--queue-color");
+			let o = e.querySelector(":scope > .vn-queue-mark");
+			a ? o ? Number(o.dataset.priority) !== a.priority && (o.dataset.priority = String(a.priority), o.src = F.getPriorityIcon(a.priority)) : e.insertAdjacentHTML("beforeend", this.#e.queueMark(a.priority)) : o?.remove();
+		});
+	}
+};
 // scripts/visual-dialog/scene/vn-scene-layout.ts
-function oi(e, t) {
+function Oi(e, t) {
 	let n = (n) => e[n] !== t[n];
 	return {
 		intensityChanged: n("particleIntensity"),
@@ -1892,36 +2282,35 @@ function oi(e, t) {
 		gustsChanged: n("particleGusts"),
 		wrapChanged: n("particleWrap"),
 		tempoChanged: n("particleTempo"),
-		motionChanged: JSON.stringify(kt(t.particleEffect, e.particleEffectSettings)) !== JSON.stringify(kt(t.particleEffect, t.particleEffectSettings)),
+		motionChanged: JSON.stringify(Te(t.particleEffect, e.particleEffectSettings)) !== JSON.stringify(Te(t.particleEffect, t.particleEffectSettings)),
 		appearanceChanged: n("particleScale") || n("particleOpacity") || n("particleTintColor") || n("particleTintStrength") || n("particleSolidTexture"),
 		layerChanged: n("particlesLayer"),
 		mixChanged: e.particlesLayer === "mix" != (t.particlesLayer === "mix")
 	};
 }
-function si(e, t, n = (e) => ({ ...e })) {
-	let r = Ie(t), i = { ...e }, a = sn.map((t) => JSON.stringify(e[t]));
-	function o(t) {
-		let n = r[t];
+function ki(e, t, n = (e) => ({ ...e })) {
+	let r = { ...e };
+	function i(t, n) {
 		n !== void 0 && (e[t] = n);
 	}
-	for (let e of p) o(e);
-	r.flipped && (e.flipped = n(r.flipped)), r.portraitScales && (e.portraitScales = n(r.portraitScales));
-	let s = (t) => i[t] !== e[t];
+	for (let e of ae) i(e, t[e]);
+	t.flipped && (e.flipped = n(t.flipped)), t.portraitScales && (e.portraitScales = n(t.portraitScales));
+	let a = (t) => r[t] !== e[t];
 	return {
-		castChanged: sn.some((t, n) => JSON.stringify(e[t]) !== a[n]),
-		bgChanged: !!(i.background && s("background")),
-		frameChanged: Object.entries(e.frame ?? {}).some(([e, t]) => i.frame?.[e] !== t),
-		particleChanged: s("particleEffect"),
-		visualChanged: s("visualEffect"),
-		...oi(i, e),
-		angleChanged: s("visualAngle"),
-		dimmingChanged: s("backgroundOverlay") || s("vignette") || s("groundFog"),
-		lightsChanged: JSON.stringify(i.lights) !== JSON.stringify(e.lights),
-		visualAppearanceChanged: Object.keys(ne).some((e) => e !== "visualAngle" && s(e)),
+		castChanged: !ut(r, e),
+		bgChanged: !!(r.background && a("background")),
+		frameChanged: Object.entries(e.frame ?? {}).some(([e, t]) => r.frame?.[e] !== t),
+		particleChanged: a("particleEffect"),
+		visualChanged: a("visualEffect"),
+		...Oi(r, e),
+		angleChanged: a("visualAngle"),
+		dimmingChanged: a("backgroundOverlay") || a("vignette") || a("groundFog"),
+		lightsChanged: JSON.stringify(r.lights) !== JSON.stringify(e.lights),
+		visualAppearanceChanged: Object.keys(Qe).some((e) => e !== "visualAngle" && a(e)),
 		newLayer: e.particlesLayer
 	};
 }
-var ci = class {
+var Ai = class {
 	_revision;
 	_loading;
 	_entrances;
@@ -1949,7 +2338,7 @@ var ci = class {
 	invalidate(e = !1) {
 		e && (this._pendingChanges = null), this._revision++, this._loading.abort(), this._loading = new AbortController();
 		let t = this.getOverlay()?.[0];
-		w.cancel(t), e && t?.querySelectorAll(".vn-character:is(.vn-entering, .vn-exiting, [data-entrance-pending], [data-exit-pending])").forEach((e) => w.enterCharacter(e, "none")), clearTimeout(this._quickTransitionTimer), t?.classList.remove("vn-tr-live");
+		x.cancel(t), e && t?.querySelectorAll(".vn-character:is(.vn-entering, .vn-exiting, [data-entrance-pending], [data-exit-pending])").forEach((e) => x.enterCharacter(e, "none")), clearTimeout(this._quickTransitionTimer), t?.classList.remove("vn-tr-live");
 		for (let [e, t] of this._entrances) clearTimeout(e), t.style.visibility = "";
 		return this._entrances.clear(), this._revision;
 	}
@@ -1966,46 +2355,46 @@ var ci = class {
 		let t = this.getOverlay()?.[0];
 		t && (t.style.setProperty("--vn-tr-live", `${e.exit}ms`), t.style.setProperty("--vn-tr-fx", `${Math.min(220, Math.max(100, Math.round(e.bg * .25)))}ms`), t.classList.add("vn-tr-live"), clearTimeout(this._quickTransitionTimer), this._quickTransitionTimer = setTimeout(() => t.classList.remove("vn-tr-live"), e.bg + e.exit + e.enter + 600));
 	}
-	async _updateSide(e, n, r, i, a) {
-		let o = this.state.characterEntrance, s = o !== "none" && r.enter > 0, c = this.state.getIdsForPosition(e), l = this.resolveTokens(c, this.state.portraitImages, this.state.portraitNames), u = this.getOverlay()?.[0]?.querySelector(`.vn-${e}-side`);
-		if (!u) return;
-		let d = u.querySelectorAll(".vn-character"), f = Array.from(d).map((e) => e.dataset.tokenId), p = l.map((e) => e.id || `actor-${e.actor?.id}`);
-		for (let e of d) p.includes(e.dataset.tokenId) && e.matches(".vn-exiting, [data-exit-pending]") && w.enterCharacter(e, "none");
-		if (f.length === p.length && f.every((e, t) => e === p[t])) return;
-		let m = new Set(f), h = new Set(p), g = Array.from(d).filter((e) => !h.has(e.dataset.tokenId)), _ = new Set(p.filter((e) => !m.has(e)));
-		if (g.length && await Promise.all(g.map((t) => {
-			let n = a.findLast((n) => n.position === e && n.tokenId === t.dataset.tokenId);
-			return w.exitCharacter(t, r.exit, n?.type);
-		})), !this.isCurrent(i)) return;
-		let { useMultiRow: v } = this.html.computeRowLayout(c.length, e);
-		if (u.classList.toggle("vn-multi-row", v), l.length) {
-			let a = new Map(Array.from(u.querySelectorAll(".vn-character")).filter((e) => h.has(e.dataset.tokenId)).map((e) => [e.dataset.tokenId, e])), c = document.createElement("div");
-			c.innerHTML = this.html.sideCharacters(l, e, n);
-			for (let e of c.querySelectorAll(".vn-character")) {
-				let t = a.get(e.dataset.tokenId);
+	async _updateSide(e, t, n, r, i) {
+		let a = this.state.characterEntrance, o = a !== "none" && n.enter > 0, s = this.state.getIdsForPosition(e), c = this.resolveTokens(s, this.state.portraitImages, this.state.portraitNames), l = this.getOverlay()?.[0]?.querySelector(`.vn-${e}-side`);
+		if (!l) return;
+		let u = l.querySelectorAll(".vn-character"), d = Array.from(u).map((e) => e.dataset.tokenId), f = c.map((e) => e.id || `actor-${e.actor?.id}`);
+		for (let e of u) f.includes(e.dataset.tokenId) && e.matches(".vn-exiting, [data-exit-pending]") && x.enterCharacter(e, "none");
+		if (d.length === f.length && d.every((e, t) => e === f[t])) return;
+		let p = new Set(d), m = new Set(f), h = Array.from(u).filter((e) => !m.has(e.dataset.tokenId)), g = new Set(f.filter((e) => !p.has(e)));
+		if (h.length && await Promise.all(h.map((t) => {
+			let r = i.findLast((n) => n.position === e && n.tokenId === t.dataset.tokenId);
+			return x.exitCharacter(t, n.exit, r?.type);
+		})), !this.isCurrent(r)) return;
+		let { useMultiRow: _ } = this.html.computeRowLayout(s.length, e);
+		if (l.classList.toggle("vn-multi-row", _), c.length) {
+			let i = new Map(Array.from(l.querySelectorAll(".vn-character")).filter((e) => m.has(e.dataset.tokenId)).map((e) => [e.dataset.tokenId, e])), s = document.createElement("div");
+			s.innerHTML = this.html.sideCharacters(c, e, t);
+			for (let e of s.querySelectorAll(".vn-character")) {
+				let t = i.get(e.dataset.tokenId);
 				if (t) {
 					for (let n of ["vn-row-front", "vn-row-back"]) t.classList.toggle(n, e.classList.contains(n));
 					e.replaceWith(t);
 				}
 			}
-			u.replaceChildren(...c.childNodes), u.classList.remove("empty"), t(u);
-			let d = this.state.speakers[e];
-			u.querySelectorAll(".vn-character").forEach((e) => {
+			l.replaceChildren(...s.childNodes), l.classList.remove("empty"), Cn(l);
+			let u = this.state.speakers[e];
+			l.querySelectorAll(".vn-character").forEach((e) => {
 				let t = e.dataset.tokenId, n = e.querySelector(".vn-character-img");
-				n && n.style.setProperty("--flip-x", this.state.flipped[t] ? "-1" : "1"), _.has(t) && s && (e.style.visibility = "hidden");
-			}), u.offsetHeight, d && u.querySelector(`.vn-character[data-token-id="${d}"]`)?.classList.add("active");
-			let f = 0;
-			u.querySelectorAll(".vn-character").forEach((e) => {
-				if (_.has(e.dataset.tokenId)) {
-					if (s) {
+				n && n.style.setProperty("--flip-x", this.state.flipped[t] ? "-1" : "1"), g.has(t) && o && (e.style.visibility = "hidden");
+			}), l.offsetHeight, u && l.querySelector(`.vn-character[data-token-id="${u}"]`)?.classList.add("active");
+			let d = 0;
+			l.querySelectorAll(".vn-character").forEach((e) => {
+				if (g.has(e.dataset.tokenId)) {
+					if (o) {
 						let t = setTimeout(() => {
-							this._entrances.delete(t), this.isCurrent(i) && e.isConnected && w.enterCharacter(e, o, r.enter);
-						}, f++ * r.stagger);
+							this._entrances.delete(t), this.isCurrent(r) && e.isConnected && x.enterCharacter(e, a, n.enter);
+						}, d++ * n.stagger);
 						this._entrances.set(t, e);
-					} else w.enterCharacter(e, "none");
+					} else x.enterCharacter(e, "none");
 				}
 			});
-		} else u.innerHTML = "", u.classList.add("empty");
+		} else l.innerHTML = "", l.classList.add("empty");
 	}
 	applyParticles({ particleChanged: e, intensityChanged: t, depthChanged: n, windChanged: r, gustsChanged: i, layerChanged: a, mixChanged: o, wrapChanged: s, appearanceChanged: c, tempoChanged: l, motionChanged: u }) {
 		let { particleEffect: d, particleIntensity: f, particlesLayer: p, particleWind: m, particleGusts: h, particleScale: g, particleOpacity: _, particleTempo: v, particleTintColor: y, particleTintStrength: ee, particleSolidTexture: te } = this.state;
@@ -2021,14 +2410,14 @@ var ci = class {
 		if (!this.isCurrent(n)) return;
 		let { signal: s } = this._loading, c = () => {
 			this.isCurrent(n) && this.settlePortraits({ ...this.state.speakers });
-		}, l = (e = t) => Promise.all(S.POSITIONS.map((t) => this._updateSide(t, r, e, n, o))), u = e.visualChanged || e.visualAppearanceChanged || e.angleChanged || e.particleChanged || e.frameChanged || e.dimmingChanged || e.lightsChanged, d = u && w.LOOK_TYPES.includes(t.type) || w.STAGE_TYPES.includes(t.type), f = t.cover && (i && a || u || t.type === "sweep" && !i), p = [T.readyOverlays(this.state.overlays, s), this.atmosphere.stageLights(this.state.lights, this.state.overlays, s)].filter(Boolean), m = p.length ? Promise.all(p) : null;
-		if (d || f) {
-			let r = d ? T.stepUrls([{
+		}, l = (e = t) => Promise.all(h.POSITIONS.map((t) => this._updateSide(t, r, e, n, o))), u = t.wholeStage || e.visualChanged || e.visualAppearanceChanged || e.angleChanged || e.particleChanged || e.frameChanged || e.dimmingChanged || e.lightsChanged, d = u && x.LOOK_TYPES.includes(t.type) || x.STAGE_TYPES.includes(t.type), f = t.cover && (i && a || u || t.type === "sweep" && !i), p = [w.readyOverlays(this.state.overlays, s), this.atmosphere.stageLights(this.state.lights, this.state.overlays, s)].filter(Boolean), m = p.length ? Promise.all(p) : null, g = t.wholeStage && t.type === "cut";
+		if (d || f || g) {
+			let r = d ? w.stepUrls([{
 				...this.state.toPayload(),
 				overlays: []
 			}]) : [this.state.background];
-			if (await Promise.all([m, ...r.map((e) => T.ready(e, null, s))]), !this.isCurrent(n)) return;
-			let a = i && this.state.background && T.isVideo(this.state.background) ? await w.prepareVideo(this.state.background, s) : null;
+			if (await Promise.all([m, ...r.map((e) => w.ready(e, null, s))]), !this.isCurrent(n)) return;
+			let a = i && this.state.background && kn(this.state.background) ? await x.prepareVideo(this.state.background, s) : null;
 			try {
 				if (!this.isCurrent(n)) return;
 				let r = async () => {
@@ -2037,37 +2426,37 @@ var ci = class {
 						exit: 0,
 						enter: 0,
 						stagger: 0
-					}), c(), this.isCurrent(n) && await Dn(this.getOverlay()[0].querySelector(".vn-bg-layer"), s));
+					}), c(), this.isCurrent(n) && await Hn(this.getOverlay()[0].querySelector(".vn-bg-layer"), s));
 				}, i = this.getOverlay()[0];
-				d ? await w.stage(i, t, r) : await w.cover(i, t, r);
+				g ? await r() : d ? await x.stage(i, t, r) : await x.cover(i, t, r);
 			} finally {
-				a && !a.isConnected && w.releaseVideos(a);
+				a && !a.isConnected && x.releaseVideos(a);
 			}
 			this.isCurrent(n) && (this._pendingChanges = null);
 			return;
 		}
-		if (m && await Promise.all([m, i && T.ready(this.state.background, null, s)]), !this.isCurrent(n)) return;
-		let h, g = () => {
-			this.isCurrent(n) && (this._beginQuickTransition(t), this._applyAtmosphere(e), this.applyCharFx(), this.background.fadeOverlay(this.getOverlay(), this.state.backgroundOverlay, this.state.background), this.applyCaption(), this.applyOverlays?.(), h = l().then(c));
+		if (m && await Promise.all([m, i && w.ready(this.state.background, null, s)]), !this.isCurrent(n)) return;
+		let _, v = () => {
+			this.isCurrent(n) && (this._beginQuickTransition(t), this._applyAtmosphere(e), this.applyCharFx(), this.background.fadeOverlay(this.getOverlay(), this.state.backgroundOverlay, this.state.background), this.applyCaption(), this.applyOverlays?.(), _ = l().then(c));
 		};
 		i ? await this.background.switchWithTransition(this.getOverlay(), this.state.background, this.state.backgroundOverlay, this.atmosphere, t, () => this.isCurrent(n), {
-			start: g,
+			start: v,
 			signal: s
-		}) : (g(), this.background.applyBackground(this.getOverlay(), this.state.background, this.state.backgroundOverlay)), await h, this.isCurrent(n) && (this._pendingChanges = null);
+		}) : (v(), this.background.applyBackground(this.getOverlay(), this.state.background, this.state.backgroundOverlay)), await _, this.isCurrent(n) && (this._pendingChanges = null);
 	}
 };
 // scripts/visual-dialog/scene/vn-atmosphere-controls.ts
-function li(e, t) {
+function ji(e, t) {
 	let n = {};
 	for (let r of Object.keys(t)) {
 		let i = t[r];
 		if (i == null) continue;
-		let a = ge[r].normalize(i);
+		let a = Ye[r].normalize(i);
 		e[r] !== a && (n[r] = r === "particleEffectSettings" ? structuredClone(a) : a);
 	}
 	return n;
 }
-var di = class {
+var Mi = class {
 	scene;
 	constructor(e) {
 		this.scene = e;
@@ -2093,19 +2482,19 @@ var di = class {
 		};
 	}
 	setParticleSettings(e, t = !0) {
-		if (!this.scene._changes.canApply(t) || !Oe(e)) return;
-		let n = this._applyParticleSettings(e);
-		n && this.scene._changes.commit("setParticleSettings", { settings: n }, t);
+		if (!this.scene._changes.canApply(t) || !n(e)) return;
+		let r = this._applyParticleSettings(e);
+		r && this.scene._changes.commit("setParticleSettings", { settings: r }, t);
 	}
 	_setParticleSetting(e, t, n) {
-		if (this.scene._changes.canApply(n) && ge[e].check(t)) return this._applyParticleSettings({ [e]: t })?.[e];
+		if (this.scene._changes.canApply(n) && Ye[e].check(t)) return this._applyParticleSettings({ [e]: t })?.[e];
 	}
 	_applyParticleSettings(e) {
-		let t = { ...this.scene.state }, n = li(t, e);
-		if (Object.keys(n).length) return Object.assign(this.scene.state, n), this.scene._layout.applyParticles(oi(t, this.scene.state)), this.scene._effectsUI.syncSettings(), n;
+		let t = { ...this.scene.state }, n = ji(t, e);
+		if (Object.keys(n).length) return Object.assign(this.scene.state, n), this.scene._layout.applyParticles(Oi(t, this.scene.state)), this.scene._effectsUI.syncSettings(), n;
 	}
 	setParticleDepth(e, t = !0) {
-		if (!u.includes(e)) return;
+		if (!Le.includes(e)) return;
 		let n = this._setParticleSetting("particleDepth", e, t);
 		n !== void 0 && this.scene._changes.commit("setParticleDepth", { depth: n }, t);
 	}
@@ -2123,22 +2512,22 @@ var di = class {
 	}
 	setParticleEffect(e, t = !0) {
 		if (!this.scene._changes.canApply(t) || typeof e != "string") return;
-		let n = ft(e);
-		o(n) && (this.scene.state.particleEffect = n, this.scene._atmosphere.setParticles(this.scene.state.particleEffect, this.scene.state.particleIntensity, this.scene.state.particlesLayer, this._particleLook()), this._syncAtmosphereUI(), this.scene._changes.commit("setParticleEffect", { particle: n }, t));
+		let n = je(e);
+		ln(n) && (this.scene.state.particleEffect = n, this.scene._atmosphere.setParticles(this.scene.state.particleEffect, this.scene.state.particleIntensity, this.scene.state.particlesLayer, this._particleLook()), this._syncAtmosphereUI(), this.scene._changes.commit("setParticleEffect", { particle: n }, t));
 	}
 	setVisualEffect(e, t = !0) {
-		this.scene._changes.canApply(t) && (e = Re(e), ze(e) && (this.scene.state.visualEffect = e, this.scene._atmosphere.setVisual(this.scene.state.visualEffect), this._syncAtmosphereUI(), this.scene._changes.commit("setVisualEffect", { visual: e }, t)));
+		this.scene._changes.canApply(t) && (e = ct(e), Ht(e) && (this.scene.state.visualEffect = e, this.scene._atmosphere.setVisual(this.scene.state.visualEffect), this._syncAtmosphereUI(), this.scene._changes.commit("setVisualEffect", { visual: e }, t)));
 	}
 	setVisualAngle(e, t = !0) {
-		this.scene._changes.canApply(t) && (this.scene.state.visualAngle = Vt(e), this.scene._atmosphere.setVisualAngle(this.scene.state.visualAngle), this.scene._effectsUI.syncSettings(), this.scene._changes.commit("setVisualAngle", { angle: this.scene.state.visualAngle }, t));
+		this.scene._changes.canApply(t) && (this.scene.state.visualAngle = It(e), this.scene._atmosphere.setVisualAngle(this.scene.state.visualAngle), this.scene._effectsUI.syncSettings(), this.scene._changes.commit("setVisualAngle", { angle: this.scene.state.visualAngle }, t));
 	}
 	setVisualSettings(e, t = !0) {
-		if (!this.scene._changes.canApply(t) || !y(e)) return;
-		let n = li(this.scene.state, e);
+		if (!this.scene._changes.canApply(t) || !tn(e)) return;
+		let n = ji(this.scene.state, e);
 		Object.keys(n).length && (Object.assign(this.scene.state, n), this.scene._atmosphere.setVisualAppearance(this.scene.state), Object.hasOwn(n, "visualAngle") && this.scene._atmosphere.setVisualAngle(this.scene.state.visualAngle), this.scene._effectsUI.syncSettings(), this.scene._changes.commit("setVisualSettings", { visualSettings: n }, t));
 	}
 	setParticlesLayer(e, t = !0) {
-		if (!ye.includes(e)) return;
+		if (!Ue.includes(e)) return;
 		let n = this._setParticleSetting("particlesLayer", e, t);
 		n !== void 0 && this.scene._changes.commit("setParticlesLayer", { layer: n }, t);
 	}
@@ -2158,7 +2547,7 @@ var di = class {
 	_syncAtmosphereUI() {
 		this._applyParticlesLayerUI(), this.scene._effectsUI.syncButtons(), this.scene._effectsUI.syncSettings();
 	}
-}, fi = class {
+}, Ni = class {
 	_scaleEmit;
 	scene;
 	constructor(e) {
@@ -2169,15 +2558,12 @@ var di = class {
 		this._scaleEmit = Object.create(null);
 	}
 	setPortraitScale(e, t = !0) {
-		if (!this.scene._changes.canApply(t) || !ge.portraitScale.check(e)) return;
-		this.scene.state.portraitScale = ge.portraitScale.normalize(e), this.scene._portraits.applyTransforms();
-		let n = document.getElementById("reset-size");
-		n && (n.textContent = Math.round(this.scene.state.portraitScale * 100) + "%"), this.scene._changes.commit("setPortraitScale", { scale: this.scene.state.portraitScale }, t);
+		this.scene._changes.canApply(t) && Ye.portraitScale.check(e) && (this.scene.state.portraitScale = Ye.portraitScale.normalize(e), this.scene._portraits.applyTransforms(), this.scene._changes.commit("setPortraitScale", { scale: this.scene.state.portraitScale }, t));
 	}
 	setCharacterScale(e, t, n = !0) {
-		if (!this.scene._changes.canApply(n) || !ge.portraitScale.check(t)) return;
-		let { MIN: r, MAX: i } = Ct;
-		t = kn(Math.round(t * 20) / 20, r, i), this.scene._changes.isLocal(n) && this.scene.state.portraitScales[e] === t || (this.scene.state.portraitScales[e] = t, this.scene._portraits.applyScale(e, t), this.scene._changes.canBroadcast(n) && this._emitCharacterScale(e, t), this.scene._changes.persist(n, { defer: !0 }));
+		if (!this.scene._changes.canApply(n) || !Ye.portraitScale.check(t)) return;
+		let { MIN: r, MAX: i } = $t;
+		t = Wn(Math.round(t * 20) / 20, r, i), this.scene._changes.isLocal(n) && this.scene.state.portraitScales[e] === t || (this.scene.state.portraitScales[e] = t, this.scene._portraits.applyScale(e, t), this.scene._changes.canBroadcast(n) && this._emitCharacterScale(e, t), this.scene._changes.persist(n, { defer: !0 }));
 	}
 	_emitCharacterScale(e, t) {
 		let n = this._scaleEmit ??= Object.create(null);
@@ -2197,10 +2583,10 @@ var di = class {
 		let t = { ...e };
 		if (!canvas?.tokens) return t;
 		for (let [n, r] of Object.entries(e)) {
-			let e = xn(n);
-			if (!vn(e)) {
+			let e = Ln(n);
+			if (!Pn(e)) {
 				let n = canvas.tokens.get(e)?.actor?.id;
-				n && t[`actor-${n}`] === void 0 && (t[`actor-${n}`] = r);
+				n && t[Fn(n)] === void 0 && (t[Fn(n)] = r);
 			}
 		}
 		return t;
@@ -2218,107 +2604,25 @@ var di = class {
 		}, n));
 	}
 	setPortraitEffect(e, t, n = !0, r) {
-		if (!this.scene._changes.canApply(n) || !this.scene.state.hasToken(e) || !Nn.includes(t)) return;
-		let i = this.scene.state.charFxSettings[e] ?? {}, a = r === void 0 ? i : ve(r);
+		if (!this.scene._changes.canApply(n) || !this.scene.state.hasToken(e) || !Jn.includes(t)) return;
+		let i = this.scene.state.charFxSettings[e] ?? {}, a = r === void 0 ? i : Je(r);
 		((this.scene.state.charFx[e] ?? "none") !== t || JSON.stringify(i) !== JSON.stringify(a)) && (Object.keys(a).length ? this.scene.state.charFxSettings[e] = a : delete this.scene.state.charFxSettings[e], t === "none" ? delete this.scene.state.charFx[e] : this.scene.state.charFx[e] = t, this.scene._portraits.applyEffects(e), this.scene._changes.commit("setPortraitEffect", {
 			tokenId: e,
 			fx: t,
 			portraitSettings: a
 		}, n));
 	}
-}, pi = class e {
-	scene;
-	constructor(e) {
-		this.scene = e;
-	}
-	static sidePosition(e) {
-		let t = e.closest(".vn-side");
-		return t.hasClass("vn-left-side") ? "left" : t.hasClass("vn-center-side") ? "center" : t.hasClass("vn-right-side") ? "right" : null;
-	}
-	_restoreSpeakers(e) {
-		let t = null;
-		for (let n of S.POSITIONS) {
-			let r = e[n], i = this.scene.state.getIdsForPosition(n).includes(r ?? "") ? r : null;
-			this.scene.state.speakers[n] = i;
-			let a = this._renderSpeaker(n, i);
-			i && (t = a);
-		}
-		this._focusSpeaker(t);
-	}
-	setActiveSpeaker(t, n = !0, r = null) {
-		if (!this.scene._changes.canApply(n) || (r ??= e.sidePosition(this._speakerPortrait(t)), !r || !S.POSITIONS.includes(r) || !this.scene.state.getIdsForPosition(r).includes(t))) return;
-		let i = this.scene.state.toggleSpeaker(t, r);
-		this._focusSpeaker(this._renderSpeaker(r, this.scene.state.speakers[r])), this.scene._changes.commit("setSpeaker", {
-			tokenId: t,
-			position: r,
-			active: i
-		}, n, { defer: !0 });
-	}
-	_applyExplicitSpeaker(e, t, n) {
-		t && S.POSITIONS.includes(t) && (!n || this.scene.state.getIdsForPosition(t).includes(e)) && (this.scene.state.speakers[t] = n ? e : null, this._focusSpeaker(this._renderSpeaker(t, this.scene.state.speakers[t])));
-	}
-	setExclusiveSpeaker(t, n = !0) {
-		if (!this.scene._changes.canApply(n)) return;
-		let r = e.sidePosition(this._speakerPortrait(t));
-		if (!r || !this.scene.state.getIdsForPosition(r).includes(t)) return;
-		let i;
-		for (let e of S.POSITIONS) {
-			let n = e === r ? t : null;
-			this.scene.state.speakers[e] = n;
-			let a = this._renderSpeaker(e, n);
-			n && (i = a);
-		}
-		this._focusSpeaker(i), this.scene._changes.commit("setExclusiveSpeaker", { tokenId: t }, n, { defer: !0 });
-	}
-	_speakerPortrait(e, t = this.scene.$overlay) {
-		return t.find(`.vn-character[data-token-id="${CSS.escape(e)}"]`);
-	}
-	_renderSpeaker(e, t) {
-		let n = this.scene.$overlay.find(`.vn-${e}-side`);
-		if (n.find(".vn-character.active").removeClass("active"), n.find(".vn-row-promoted").removeClass("vn-row-promoted"), !t) return null;
-		let r = this._speakerPortrait(t, n);
-		return r.addClass("active").closest(".vn-back-row").addClass("vn-row-promoted"), r[0];
-	}
-	_focusSpeaker(e) {
-		this.scene._atmosphere?.onSpeakerChange(e ?? null), this.scene._reapplyCameraDof();
-	}
-	focusQueuedSpeaker(e) {
-		if (!game.user.isGM || !this.scene.state.isActive) return !1;
-		let t = (e) => {
-			let t = xn(e);
-			return vn(t) ?? canvas?.tokens?.get(t)?.actor?.id;
-		}, n = game.users.get(e)?.character?.id;
-		if (!n) return !1;
-		let r = null;
-		for (let e of S.POSITIONS) {
-			let i = this.scene.state.getIdsForPosition(e).find((e) => t(e) === n);
-			if (i) {
-				r = {
-					tokenId: i,
-					pos: e
-				};
-				break;
-			}
-		}
-		if (!r) return !1;
-		let i = new Set(game.users.map((e) => e.character?.id).filter(Boolean));
-		for (let e of S.POSITIONS) {
-			let n = this.scene.state.speakers[e];
-			n && e !== r.pos && i.has(t(n)) && this.setActiveSpeaker(n, !0, e);
-		}
-		return this.scene.state.speakers[r.pos] !== r.tokenId && this.setActiveSpeaker(r.tokenId, !0, r.pos), !0;
-	}
 };
 // scripts/visual-dialog/visual-effects/atmosphere/utils.ts
-function F(e) {
+function I(e) {
 	return Math.random() * e;
 }
-function I(e) {
+function L(e) {
 	return -e / 2 + Math.random() * e;
 }
 // scripts/visual-dialog/visual-effects/atmosphere/config/particles.ts
-var L = "modules/player-queue/assets/effects/particles";
-function mi({ count: e, sizeMin: t, sizeRange: n, ratio: r, fall: i, volley: a, variants: o }) {
+var R = "modules/player-queue/assets/effects/particles";
+function Pi({ count: e, sizeMin: t, sizeRange: n, ratio: r, fall: i, volley: a, variants: o }) {
 	let s = (e, t) => ({
 		w: e * r,
 		h: e,
@@ -2330,73 +2634,73 @@ function mi({ count: e, sizeMin: t, sizeRange: n, ratio: r, fall: i, volley: a, 
 		sizeRange: n,
 		variants: o,
 		spawn: (e) => s(e, {
-			left: F(100),
-			top: F(100),
-			delay: F(9),
-			duration: i + F(2)
+			left: I(100),
+			top: I(100),
+			delay: I(9),
+			duration: i + I(2)
 		}),
 		motionSpawns: {
 			hover: (e) => s(e, {
-				left: 8 + F(84),
-				top: 14 + F(66),
-				delay: F(12),
-				duration: 22 + F(16)
+				left: 8 + I(84),
+				top: 14 + I(66),
+				delay: I(12),
+				duration: 22 + I(16)
 			}),
 			volley: (e) => s(e, {
-				left: F(100),
-				top: F(100),
-				delay: F(8),
-				duration: a + F(1.2)
+				left: I(100),
+				top: I(100),
+				delay: I(8),
+				duration: a + I(1.2)
 			})
 		}
 	};
 }
-var hi = [
+var Fi = [
 	1,
 	2,
 	3,
 	4
-].map((e) => `${L}/feathers/black_feather_${e}.webp`), gi = [
+].map((e) => `${R}/feathers/black_feather_${e}.webp`), Ii = [
 	1,
 	2,
 	3,
 	4
-].map((e) => `${L}/feathers/white_feather_${e}.webp`), _i = [
+].map((e) => `${R}/feathers/white_feather_${e}.webp`), Li = [
 	1,
 	2,
 	3,
 	4
-].map((e) => `${L}/page_fragments/page_fragment_${e}.webp`), vi = [
+].map((e) => `${R}/page_fragments/page_fragment_${e}.webp`), Ri = [
 	1,
 	2,
 	3,
 	4
-].map((e) => `${L}/parchment_scraps/parchment_scrap_${e}.webp`), yi = [
+].map((e) => `${R}/parchment_scraps/parchment_scrap_${e}.webp`), zi = [
 	1,
 	2,
 	3
-].map((e) => `${L}/snowflakes/snowflake_${e}.webp`), bi = [
+].map((e) => `${R}/snowflakes/snowflake_${e}.webp`), Bi = [
 	1,
 	2,
 	3,
 	4,
 	5,
 	6
-].map((e) => `${L}/leaves/leaf_${e}.webp`), xi = (e) => ({ leaflets: t }) => [`${L}/clover/${e}_${t}.webp`], Si = [
+].map((e) => `${R}/leaves/leaf_${e}.webp`), Vi = (e) => ({ leaflets: t }) => [`${R}/clover/${e}_${t}.webp`], Hi = [
 	1,
 	2,
 	3
-].map((e) => `${L}/fluff/fluff_${e}.webp`), Ci = {
+].map((e) => `${R}/fluff/fluff_${e}.webp`), Ui = {
 	particles: {
 		count: 25,
 		sizeMin: 2,
 		sizeRange: 4,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			bottom: -5,
-			delay: F(20),
-			duration: 12 + F(18),
-			drift: I(60)
+			delay: I(20),
+			duration: 12 + I(18),
+			drift: L(60)
 		}),
 		variants: {
 			cosmic: {
@@ -2404,12 +2708,12 @@ var hi = [
 				sizeMin: 3,
 				sizeRange: 5,
 				spawn: () => ({
-					left: F(100),
-					top: F(100),
-					delay: F(18) - 14,
-					duration: 10 + F(15),
-					drift: I(60),
-					driftY: I(50)
+					left: I(100),
+					top: I(100),
+					delay: I(18) - 14,
+					duration: 10 + I(15),
+					drift: L(60),
+					driftY: L(50)
 				})
 			},
 			settle: {
@@ -2417,11 +2721,11 @@ var hi = [
 				sizeMin: 1.5,
 				sizeRange: 2.5,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					top: -5,
-					delay: F(14),
-					duration: 22 + F(16),
-					drift: I(40)
+					delay: I(14),
+					duration: 22 + I(16),
+					drift: L(40)
 				})
 			},
 			stars: {
@@ -2429,12 +2733,12 @@ var hi = [
 				sizeMin: 1,
 				sizeRange: 2.5,
 				spawn: () => ({
-					left: F(100),
-					top: F(100),
-					delay: F(8),
-					duration: 3 + F(5),
-					drift: I(24),
-					driftY: I(24)
+					left: I(100),
+					top: I(100),
+					delay: I(8),
+					duration: 3 + I(5),
+					drift: L(24),
+					driftY: L(24)
 				})
 			},
 			motes: {
@@ -2442,12 +2746,12 @@ var hi = [
 				sizeMin: 2,
 				sizeRange: 3,
 				spawn: () => ({
-					left: F(100),
-					top: F(100),
-					delay: F(8),
-					duration: 12 + F(12),
-					drift: I(50),
-					driftY: I(36)
+					left: I(100),
+					top: I(100),
+					delay: I(8),
+					duration: 12 + I(12),
+					drift: L(50),
+					driftY: L(36)
 				})
 			}
 		}
@@ -2457,11 +2761,11 @@ var hi = [
 		sizeMin: 2,
 		sizeRange: 6,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			top: -5,
-			delay: F(15),
-			duration: 8 + F(12),
-			drift: I(80)
+			delay: I(15),
+			duration: 8 + I(12),
+			drift: L(80)
 		}),
 		variants: {
 			heavy: {
@@ -2469,11 +2773,11 @@ var hi = [
 				sizeMin: 2,
 				sizeRange: 5,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					top: -5,
-					delay: F(8),
-					duration: 5 + F(6),
-					drift: I(60)
+					delay: I(8),
+					duration: 5 + I(6),
+					drift: L(60)
 				})
 			},
 			flurry: {
@@ -2481,11 +2785,11 @@ var hi = [
 				sizeMin: 2,
 				sizeRange: 4,
 				spawn: () => ({
-					left: F(130) - 25,
+					left: I(130) - 25,
 					top: -5,
-					delay: F(5),
-					duration: 1.8 + F(2.4),
-					drift: 280 + F(360)
+					delay: I(5),
+					duration: 1.8 + I(2.4),
+					drift: 280 + I(360)
 				})
 			},
 			dust: {
@@ -2493,11 +2797,11 @@ var hi = [
 				sizeMin: 1,
 				sizeRange: 1.8,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					top: -5,
-					delay: F(12),
-					duration: 14 + F(14),
-					drift: I(36)
+					delay: I(12),
+					duration: 14 + I(14),
+					drift: L(36)
 				})
 			},
 			flakes: {
@@ -2505,25 +2809,25 @@ var hi = [
 				sizeMin: 9,
 				sizeRange: 9,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					top: -5,
-					delay: F(18),
-					duration: 14 + F(10),
-					drift: I(120)
+					delay: I(18),
+					duration: 14 + I(10),
+					drift: L(120)
 				})
 			},
 			blizzard: {
 				count: 170,
 				spawn: () => {
-					let e = .9 + F(1.3);
+					let e = .9 + I(1.3);
 					return {
 						w: e,
 						h: e * 4.5,
-						left: F(100),
+						left: I(100),
 						top: -5,
-						delay: F(4),
-						duration: 1.1 + F(1.3),
-						drift: I(50)
+						delay: I(4),
+						duration: 1.1 + I(1.3),
+						drift: L(50)
 					};
 				}
 			},
@@ -2532,14 +2836,14 @@ var hi = [
 				sizeMin: 11,
 				sizeRange: 10,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					top: -5,
-					delay: F(14),
-					duration: 14 + F(10),
-					drift: I(100),
-					rotation: I(360)
+					delay: I(14),
+					duration: 14 + I(10),
+					drift: L(100),
+					rotation: L(360)
 				}),
-				images: yi
+				images: zi
 			}
 		}
 	},
@@ -2610,23 +2914,23 @@ var hi = [
 		sizeMin: 24,
 		sizeRange: 18,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			top: -5,
-			delay: F(14),
-			duration: 9 + F(9),
-			drift: I(150),
-			rotation: F(720) - 360
+			delay: I(14),
+			duration: 9 + I(9),
+			drift: L(150),
+			rotation: I(720) - 360
 		}),
-		images: bi,
+		images: Bi,
 		variants: { gale: {
 			count: 34,
 			spawn: () => ({
-				left: F(130) - 25,
+				left: I(130) - 25,
 				top: -5,
-				delay: F(8),
-				duration: 3.5 + F(4),
-				drift: 260 + F(380),
-				rotation: F(1440) - 720
+				delay: I(8),
+				duration: 3.5 + I(4),
+				drift: 260 + I(380),
+				rotation: I(1440) - 720
 			})
 		} }
 	},
@@ -2635,14 +2939,14 @@ var hi = [
 		sizeMin: 48,
 		sizeRange: 24,
 		spawn: (e) => ({
-			w: e * Pn,
+			w: e * Yn,
 			h: e,
-			left: F(100),
+			left: I(100),
 			top: -8,
-			delay: -F(12),
-			duration: 9 + F(6),
-			drift: I(160),
-			rotation: I(425)
+			delay: -I(12),
+			duration: 9 + I(6),
+			drift: L(160),
+			rotation: L(425)
 		})
 	},
 	clover: {
@@ -2650,27 +2954,27 @@ var hi = [
 		sizeMin: 30,
 		sizeRange: 18,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			top: -6,
-			delay: -F(16),
-			duration: 12 + F(8),
-			drift: I(110),
-			rotation: I(360)
+			delay: -I(16),
+			duration: 12 + I(8),
+			drift: L(110),
+			rotation: L(360)
 		}),
-		images: xi("common"),
+		images: Vi("common"),
 		variants: { magic: {
 			count: 14,
 			sizeMin: 38,
 			sizeRange: 20,
 			spawn: () => ({
-				left: F(100),
-				top: 10 + F(90),
-				delay: -F(18),
-				duration: 12 + F(8),
-				drift: I(70),
-				rotation: I(210)
+				left: I(100),
+				top: 10 + I(90),
+				delay: -I(18),
+				duration: 12 + I(8),
+				drift: L(70),
+				rotation: L(210)
 			}),
-			images: xi("magic")
+			images: Vi("magic")
 		} }
 	},
 	fluff: {
@@ -2678,27 +2982,27 @@ var hi = [
 		sizeMin: 34,
 		sizeRange: 26,
 		spawn: () => ({
-			left: F(100),
-			top: 10 + F(90),
-			delay: F(20),
-			duration: 16 + F(14),
-			drift: I(180),
-			driftY: I(60),
-			rotation: I(80)
+			left: I(100),
+			top: 10 + I(90),
+			delay: I(20),
+			duration: 16 + I(14),
+			drift: L(180),
+			driftY: L(60),
+			rotation: L(80)
 		}),
-		images: Si
+		images: Hi
 	},
 	smoke: {
 		count: 30,
 		sizeMin: 90,
 		sizeRange: 110,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			bottom: -12,
-			delay: F(14),
-			duration: 12 + F(10),
-			drift: I(160),
-			rotation: I(120)
+			delay: I(14),
+			duration: 12 + I(10),
+			drift: L(160),
+			rotation: L(120)
 		}),
 		variants: { steam: {
 			count: 28,
@@ -2707,12 +3011,12 @@ var hi = [
 			spawn: (e) => ({
 				w: e * .72,
 				h: e * 1.18,
-				left: F(100),
+				left: I(100),
 				bottom: -12,
-				delay: F(8),
-				duration: 6 + F(6),
-				drift: I(88),
-				rotation: I(35)
+				delay: I(8),
+				duration: 6 + I(6),
+				drift: L(88),
+				rotation: L(35)
 			})
 		} }
 	},
@@ -2721,11 +3025,11 @@ var hi = [
 		sizeMin: 1,
 		sizeRange: 3,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			bottom: -5,
-			delay: F(15),
-			duration: 5 + F(10),
-			drift: I(100)
+			delay: I(15),
+			duration: 5 + I(10),
+			drift: L(100)
 		}),
 		variants: {
 			bonfire: {
@@ -2733,11 +3037,11 @@ var hi = [
 				sizeMin: 1.5,
 				sizeRange: 3,
 				spawn: () => ({
-					left: 34 + F(32),
+					left: 34 + I(32),
 					bottom: -5,
-					delay: F(8),
-					duration: 3.5 + F(5),
-					drift: 60 + F(180)
+					delay: I(8),
+					duration: 3.5 + I(5),
+					drift: 60 + I(180)
 				})
 			},
 			smolder: {
@@ -2745,11 +3049,11 @@ var hi = [
 				sizeMin: 4,
 				sizeRange: 5,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					bottom: -5,
-					delay: F(14),
-					duration: 10 + F(10),
-					drift: I(70)
+					delay: I(14),
+					duration: 10 + I(10),
+					drift: L(70)
 				})
 			}
 		}
@@ -2759,12 +3063,12 @@ var hi = [
 		sizeMin: 3,
 		sizeRange: 4,
 		spawn: () => ({
-			left: 10 + F(80),
-			top: 10 + F(70),
-			delay: F(10),
-			duration: 6 + F(8),
-			drift: I(120),
-			driftY: I(80)
+			left: 10 + I(80),
+			top: 10 + I(70),
+			delay: I(10),
+			duration: 6 + I(8),
+			drift: L(120),
+			driftY: L(80)
 		}),
 		variants: {
 			blue: {},
@@ -2778,22 +3082,22 @@ var hi = [
 		spawn: (e) => ({
 			w: e * 2.5,
 			h: e,
-			left: F(100),
-			top: 12 + F(76),
-			delay: F(12),
-			duration: 16 + F(14),
-			drift: (Math.random() < .5 ? -1 : 1) * (380 + F(520)),
-			driftY: I(90)
+			left: I(100),
+			top: 12 + I(76),
+			delay: I(12),
+			duration: 16 + I(14),
+			drift: (Math.random() < .5 ? -1 : 1) * (380 + I(520)),
+			driftY: L(90)
 		}),
 		viewSpawns: { top: (e) => ({
 			w: e * 2.8,
 			h: e * 1.12,
-			left: F(100),
-			top: F(100),
-			delay: F(12),
-			duration: 18 + F(16),
-			drift: I(1300),
-			driftY: I(800)
+			left: I(100),
+			top: I(100),
+			delay: I(12),
+			duration: 18 + I(16),
+			drift: L(1300),
+			driftY: L(800)
 		}) },
 		variants: {
 			goldfish: {
@@ -2826,10 +3130,10 @@ var hi = [
 			return {
 				w: e * 1.5,
 				h: e,
-				left: t + I(14),
-				top: n + I(16),
-				delay: F(20),
-				duration: 36 + F(24)
+				left: t + L(14),
+				top: n + L(16),
+				delay: I(20),
+				duration: 36 + I(24)
 			};
 		}
 	},
@@ -2840,10 +3144,10 @@ var hi = [
 		spawn: (e) => ({
 			w: e * 1.5,
 			h: e,
-			left: 8 + F(84),
-			top: 10 + F(70),
-			delay: F(20),
-			duration: 30 + F(24)
+			left: 8 + I(84),
+			top: 10 + I(70),
+			delay: I(20),
+			duration: 30 + I(24)
 		})
 	},
 	flies: {
@@ -2853,10 +3157,10 @@ var hi = [
 		spawn: (e) => ({
 			w: e * 1.5,
 			h: e,
-			left: 10 + F(80),
-			top: 12 + F(70),
-			delay: F(20),
-			duration: 30 + F(24)
+			left: 10 + I(80),
+			top: 12 + I(70),
+			delay: I(20),
+			duration: 30 + I(24)
 		})
 	},
 	swords: {
@@ -2866,27 +3170,27 @@ var hi = [
 		spawn: (e) => ({
 			w: e * 3,
 			h: e,
-			left: F(100),
-			top: F(100),
-			delay: F(10),
-			duration: 5 + F(3)
+			left: I(100),
+			top: I(100),
+			delay: I(10),
+			duration: 5 + I(3)
 		}),
 		motionSpawns: {
 			hover: (e) => ({
 				w: e * 3,
 				h: e,
-				left: 8 + F(84),
-				top: 14 + F(66),
-				delay: F(12),
-				duration: 22 + F(16)
+				left: 8 + I(84),
+				top: 14 + I(66),
+				delay: I(12),
+				duration: 22 + I(16)
 			}),
 			volley: (e) => ({
 				w: e * 3,
 				h: e,
-				left: F(100),
-				top: F(100),
-				delay: F(9),
-				duration: 2.4 + F(1.6)
+				left: I(100),
+				top: I(100),
+				delay: I(9),
+				duration: 2.4 + I(1.6)
 			})
 		},
 		variants: {
@@ -2905,27 +3209,27 @@ var hi = [
 		spawn: (e) => ({
 			w: e * 4,
 			h: e,
-			left: F(100),
-			top: F(100),
-			delay: F(8),
-			duration: 3.2 + F(2)
+			left: I(100),
+			top: I(100),
+			delay: I(8),
+			duration: 3.2 + I(2)
 		}),
 		motionSpawns: {
 			hover: (e) => ({
 				w: e * 4,
 				h: e,
-				left: 8 + F(84),
-				top: 14 + F(66),
-				delay: F(12),
-				duration: 22 + F(16)
+				left: 8 + I(84),
+				top: 14 + I(66),
+				delay: I(12),
+				duration: 22 + I(16)
 			}),
 			volley: (e) => ({
 				w: e * 4,
 				h: e,
-				left: F(100),
-				top: F(100),
-				delay: F(7),
-				duration: 1.6 + F(1.1)
+				left: I(100),
+				top: I(100),
+				delay: I(7),
+				duration: 1.6 + I(1.1)
 			})
 		},
 		variants: {
@@ -2933,7 +3237,7 @@ var hi = [
 			legendary: { count: 8 }
 		}
 	},
-	spears: mi({
+	spears: Pi({
 		count: 8,
 		sizeMin: 38,
 		sizeRange: 14,
@@ -2945,7 +3249,7 @@ var hi = [
 			legendary: { count: 5 }
 		}
 	}),
-	daggers: mi({
+	daggers: Pi({
 		count: 12,
 		sizeMin: 42,
 		sizeRange: 16,
@@ -2957,7 +3261,7 @@ var hi = [
 			legendary: { count: 7 }
 		}
 	}),
-	axes: mi({
+	axes: Pi({
 		count: 6,
 		sizeMin: 56,
 		sizeRange: 20,
@@ -2974,32 +3278,32 @@ var hi = [
 		sizeMin: 2,
 		sizeRange: 5,
 		spawn: () => ({
-			left: F(100),
-			top: -5 + F(20),
-			delay: F(12),
-			duration: 8 + F(14),
-			drift: I(40)
+			left: I(100),
+			top: -5 + I(20),
+			delay: I(12),
+			duration: 8 + I(14),
+			drift: L(40)
 		}),
 		variants: {
 			rise: {
 				count: 35,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					bottom: -5,
-					delay: F(12),
-					duration: 8 + F(12),
-					drift: I(50)
+					delay: I(12),
+					duration: 8 + I(12),
+					drift: L(50)
 				})
 			},
 			twinkle: {
 				count: 40,
 				spawn: () => ({
-					left: F(100),
-					top: F(100),
-					delay: F(8),
-					duration: 4 + F(6),
-					drift: I(30),
-					driftY: I(30)
+					left: I(100),
+					top: I(100),
+					delay: I(8),
+					duration: 4 + I(6),
+					drift: L(30),
+					driftY: L(30)
 				})
 			}
 		}
@@ -3009,12 +3313,12 @@ var hi = [
 		sizeMin: 28,
 		sizeRange: 52,
 		spawn: () => ({
-			left: F(100),
-			top: F(100),
-			startPhase: F(1),
-			duration: 12 + F(8),
-			drift: I(110),
-			driftY: 105 + F(155)
+			left: I(100),
+			top: I(100),
+			startPhase: I(1),
+			duration: 12 + I(8),
+			drift: L(110),
+			driftY: 105 + I(155)
 		})
 	},
 	bubbles: {
@@ -3022,11 +3326,11 @@ var hi = [
 		sizeMin: 4,
 		sizeRange: 10,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			bottom: -5,
-			delay: F(15),
-			duration: 8 + F(12),
-			drift: I(60)
+			delay: I(15),
+			duration: 8 + I(12),
+			drift: L(60)
 		}),
 		variants: {
 			abyss: {
@@ -3034,11 +3338,11 @@ var hi = [
 				sizeMin: 3,
 				sizeRange: 8,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					bottom: -5,
-					delay: F(18),
-					duration: 10 + F(14),
-					drift: I(40)
+					delay: I(18),
+					duration: 10 + I(14),
+					drift: L(40)
 				})
 			},
 			champagne: {
@@ -3046,11 +3350,11 @@ var hi = [
 				sizeMin: 2,
 				sizeRange: 3.5,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					bottom: -5,
-					delay: F(6),
-					duration: 4 + F(5),
-					drift: I(24)
+					delay: I(6),
+					duration: 4 + I(5),
+					drift: L(24)
 				})
 			},
 			boil: {
@@ -3058,12 +3362,12 @@ var hi = [
 				sizeMin: 3,
 				sizeRange: 7,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					bottom: -5,
-					delay: F(4),
-					duration: 1.8 + F(2.4),
-					drift: I(30),
-					rise: 35 + F(55)
+					delay: I(4),
+					duration: 1.8 + I(2.4),
+					drift: L(30),
+					rise: 35 + I(55)
 				})
 			}
 		}
@@ -3073,29 +3377,29 @@ var hi = [
 		sizeMin: 18,
 		sizeRange: 20,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			top: -5,
-			delay: F(20),
-			duration: 6 + F(10),
-			drift: I(80)
+			delay: I(20),
+			duration: 6 + I(10),
+			drift: L(80)
 		}),
 		images: [
 			1,
 			2,
 			3,
 			4
-		].map((e) => `${L}/ash/ash_${e}.webp`),
+		].map((e) => `${R}/ash/ash_${e}.webp`),
 		variants: {
 			heavy: {
 				count: 60,
 				sizeMin: 10,
 				sizeRange: 10,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					top: -5,
-					delay: F(10),
-					duration: 4 + F(6),
-					drift: I(110)
+					delay: I(10),
+					duration: 4 + I(6),
+					drift: L(110)
 				})
 			},
 			big: {
@@ -3103,11 +3407,11 @@ var hi = [
 				sizeMin: 36,
 				sizeRange: 22,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					top: -5,
-					delay: F(16),
-					duration: 12 + F(10),
-					drift: I(60)
+					delay: I(16),
+					duration: 12 + I(10),
+					drift: L(60)
 				})
 			}
 		}
@@ -3117,25 +3421,25 @@ var hi = [
 		sizeMin: 16,
 		sizeRange: 16,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			top: -5,
-			delay: F(18),
-			duration: 8 + F(12),
-			drift: I(120),
-			rotation: F(720) - 360
+			delay: I(18),
+			duration: 8 + I(12),
+			drift: L(120),
+			rotation: I(720) - 360
 		}),
-		images: [1, 2].map((e) => `${L}/sakura_petals/sakura_petal_${e}.webp`)
+		images: [1, 2].map((e) => `${R}/sakura_petals/sakura_petal_${e}.webp`)
 	},
 	sparks: {
 		count: 40,
 		sizeMin: 1,
 		sizeRange: 2,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			bottom: -5,
-			delay: F(8),
-			duration: 2 + F(4),
-			drift: I(80)
+			delay: I(8),
+			duration: 2 + I(4),
+			drift: L(80)
 		}),
 		variants: {
 			fountain: {
@@ -3143,12 +3447,12 @@ var hi = [
 				sizeMin: 1.5,
 				sizeRange: 2.5,
 				spawn: () => ({
-					left: 40 + F(20),
+					left: 40 + I(20),
 					bottom: -3,
-					delay: F(4),
-					duration: 1.6 + F(1.8),
-					drift: I(340),
-					rise: 40 + F(45)
+					delay: I(4),
+					duration: 1.6 + I(1.8),
+					drift: L(340),
+					rise: 40 + I(45)
 				})
 			},
 			falling: {
@@ -3156,11 +3460,11 @@ var hi = [
 				sizeMin: 1,
 				sizeRange: 2.5,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					top: -5,
-					delay: F(6),
-					duration: 1.3 + F(2.2),
-					drift: I(120)
+					delay: I(6),
+					duration: 1.3 + I(2.2),
+					drift: L(120)
 				})
 			},
 			electric: {
@@ -3168,11 +3472,11 @@ var hi = [
 				sizeMin: 1,
 				sizeRange: 2,
 				spawn: () => ({
-					left: F(100),
+					left: I(100),
 					bottom: -5,
-					delay: F(6),
-					duration: .8 + F(1.6),
-					drift: I(260)
+					delay: I(6),
+					duration: .8 + I(1.6),
+					drift: L(260)
 				})
 			}
 		}
@@ -3182,12 +3486,12 @@ var hi = [
 		sizeMin: 15,
 		sizeRange: 40,
 		spawn: () => ({
-			left: F(100),
-			top: F(100),
-			delay: F(15),
-			duration: 10 + F(15),
-			drift: I(40),
-			driftY: I(30)
+			left: I(100),
+			top: I(100),
+			delay: I(15),
+			duration: 10 + I(15),
+			drift: L(40),
+			driftY: L(30)
 		}),
 		variants: {
 			ether: {
@@ -3195,12 +3499,12 @@ var hi = [
 				sizeMin: 10,
 				sizeRange: 30,
 				spawn: () => ({
-					left: F(100),
-					top: F(100),
-					delay: F(15),
-					duration: 12 + F(18),
-					drift: I(100),
-					driftY: I(80)
+					left: I(100),
+					top: I(100),
+					delay: I(15),
+					duration: 12 + I(18),
+					drift: L(100),
+					driftY: L(80)
 				})
 			},
 			dream: {
@@ -3208,12 +3512,12 @@ var hi = [
 				sizeMin: 8,
 				sizeRange: 20,
 				spawn: () => ({
-					left: 5 + F(90),
-					top: 5 + F(85),
-					delay: F(12),
-					duration: 12 + F(16),
-					drift: I(80),
-					driftY: I(60)
+					left: 5 + I(90),
+					top: 5 + I(85),
+					delay: I(12),
+					duration: 12 + I(16),
+					drift: L(80),
+					driftY: L(60)
 				})
 			},
 			cool: {},
@@ -3225,44 +3529,44 @@ var hi = [
 		sizeMin: 14,
 		sizeRange: 18,
 		spawn: () => ({
-			left: F(100),
-			top: F(100),
-			delay: F(12),
-			duration: 3 + F(6),
-			drift: I(200),
-			driftY: I(150),
-			rotation: F(720) - 360
+			left: I(100),
+			top: I(100),
+			delay: I(12),
+			duration: 3 + I(6),
+			drift: L(200),
+			driftY: L(150),
+			rotation: I(720) - 360
 		}),
 		images: [
 			1,
 			2,
 			3
-		].map((e) => `${L}/debris_apocalypse/debris_apocalypse_${e}.webp`)
+		].map((e) => `${R}/debris_apocalypse/debris_apocalypse_${e}.webp`)
 	},
 	glass_dust: {
 		count: 25,
 		sizeMin: 13,
 		sizeRange: 14,
 		spawn: () => ({
-			left: F(100),
-			top: F(100),
-			delay: F(14),
-			duration: 5 + F(9),
-			drift: I(80),
-			driftY: I(60)
+			left: I(100),
+			top: I(100),
+			delay: I(14),
+			duration: 5 + I(9),
+			drift: L(80),
+			driftY: L(60)
 		}),
 		images: [
 			1,
 			2,
 			3
-		].map((e) => `${L}/glass_dust/glass_dust_${e}.webp`),
+		].map((e) => `${R}/glass_dust/glass_dust_${e}.webp`),
 		motionSpawns: { fall: () => ({
-			left: F(100),
+			left: I(100),
 			top: -8,
-			delay: F(.7),
-			duration: 1.8 + F(1.4),
-			drift: I(75),
-			rotation: (Math.random() < .5 ? -1 : 1) * (360 + F(540))
+			delay: I(.7),
+			duration: 1.8 + I(1.4),
+			drift: L(75),
+			rotation: (Math.random() < .5 ? -1 : 1) * (360 + I(540))
 		}) }
 	},
 	void_shards: {
@@ -3270,20 +3574,20 @@ var hi = [
 		sizeMin: 28,
 		sizeRange: 28,
 		spawn: () => ({
-			left: F(100),
-			top: F(100),
-			delay: F(16),
-			duration: 6 + F(10),
-			drift: I(120),
-			driftY: I(100),
-			rotation: F(720) - 360
+			left: I(100),
+			top: I(100),
+			delay: I(16),
+			duration: 6 + I(10),
+			drift: L(120),
+			driftY: L(100),
+			rotation: I(720) - 360
 		}),
 		images: [
 			1,
 			2,
 			3,
 			4
-		].map((e) => `${L}/void_shards/void_shard_${e}.webp`)
+		].map((e) => `${R}/void_shards/void_shard_${e}.webp`)
 	},
 	sand_grains: {
 		count: 72,
@@ -3293,10 +3597,10 @@ var hi = [
 			w: e * 3,
 			h: e,
 			left: -5,
-			top: F(100),
-			delay: F(5),
-			duration: 1.2 + F(2.5),
-			driftY: I(25)
+			top: I(100),
+			delay: I(5),
+			duration: 1.2 + I(2.5),
+			driftY: L(25)
 		}),
 		variants: { ground: {
 			count: 80,
@@ -3306,10 +3610,10 @@ var hi = [
 				w: e * 7,
 				h: e,
 				left: -5,
-				top: 80 + F(16),
-				delay: F(4),
-				duration: .8 + F(1.6),
-				driftY: I(10)
+				top: 80 + I(16),
+				delay: I(4),
+				duration: .8 + I(1.6),
+				driftY: L(10)
 			})
 		} }
 	},
@@ -3322,7 +3626,7 @@ var hi = [
 				count: 40
 			}
 		},
-		images: Array.from({ length: 15 }, (e, t) => `${L}/confetti/confetti_${t + 1}.webp`)
+		images: Array.from({ length: 15 }, (e, t) => `${R}/confetti/confetti_${t + 1}.webp`)
 	},
 	ghosts: {
 		count: 42,
@@ -3332,24 +3636,24 @@ var hi = [
 			2,
 			3,
 			4
-		].map((e) => `${L}/ghosts/ghost_${e}.webp`)
+		].map((e) => `${R}/ghosts/ghost_${e}.webp`)
 	},
 	feathers: {
 		count: 14,
 		sizeMin: 40,
 		sizeRange: 38,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			top: -5,
-			delay: F(22),
-			duration: 14 + F(16),
-			drift: I(160),
-			rotation: F(360) - 180
+			delay: I(22),
+			duration: 14 + I(16),
+			drift: L(160),
+			rotation: I(360) - 180
 		}),
-		images: [...hi, ...gi],
+		images: [...Fi, ...Ii],
 		variants: {
-			black: { images: hi },
-			white: { images: gi }
+			black: { images: Fi },
+			white: { images: Ii }
 		}
 	},
 	page_scraps: {
@@ -3357,17 +3661,17 @@ var hi = [
 		sizeMin: 36,
 		sizeRange: 34,
 		spawn: () => ({
-			left: F(100),
+			left: I(100),
 			top: -5,
-			delay: F(20),
-			duration: 10 + F(14),
-			drift: I(180),
-			rotation: F(720) - 360
+			delay: I(20),
+			duration: 10 + I(14),
+			drift: L(180),
+			rotation: I(720) - 360
 		}),
-		images: [..._i, ...vi],
+		images: [...Li, ...Ri],
 		variants: {
-			pages: { images: _i },
-			parchment: { images: vi }
+			pages: { images: Li },
+			parchment: { images: Ri }
 		}
 	},
 	balloons: {
@@ -3377,11 +3681,11 @@ var hi = [
 		spawn: (e) => ({
 			w: e,
 			h: e * 1.25,
-			left: F(100),
+			left: I(100),
 			bottom: -10,
-			delay: F(18),
-			duration: 16 + F(14),
-			drift: I(120)
+			delay: I(18),
+			duration: 16 + I(14),
+			drift: L(120)
 		}),
 		images: [
 			1,
@@ -3390,7 +3694,7 @@ var hi = [
 			4,
 			5,
 			6
-		].map((e) => `${L}/balloons/balloon_${e}.webp`)
+		].map((e) => `${R}/balloons/balloon_${e}.webp`)
 	},
 	meteors: {
 		count: 8,
@@ -3398,10 +3702,10 @@ var hi = [
 		sizeRange: 110,
 		spawn: (e) => ({
 			h: e * .46,
-			left: 18 + F(63),
-			top: 13 + F(59),
-			delay: F(4),
-			duration: 3.8 + F(3.2)
+			left: 18 + I(63),
+			top: 13 + I(59),
+			delay: I(4),
+			duration: 3.8 + I(3.2)
 		}),
 		variants: { comets: {
 			count: 5,
@@ -3409,35 +3713,35 @@ var hi = [
 			sizeRange: 122,
 			spawn: (e) => ({
 				h: e * .46,
-				left: 18 + F(63),
-				top: 13 + F(59),
-				delay: F(5),
-				duration: 5.8 + F(3.8)
+				left: 18 + I(63),
+				top: 13 + I(59),
+				delay: I(5),
+				duration: 5.8 + I(3.8)
 			})
 		} }
 	}
-}, R = (e, t = {}) => ({
+}, z = (e, t = {}) => ({
 	type: "radial",
 	shape: "circle",
 	stops: e,
 	...t
-}), wi = (e) => ({
+}), Wi = (e) => ({
 	type: "linear",
 	stops: [[0, e], [1, e]]
-}), Ti = (e, t) => ({
+}), Gi = (e, t) => ({
 	round: !1,
 	unit: [2, 64],
 	gradient: {
 		type: "linear",
 		stops: [[0, e], [1, t]]
 	}
-}), z = [[0, 0], [1, { drift: 1 }]], Ei = {
-	x: z,
+}), B = [[0, 0], [1, { drift: 1 }]], Ki = {
+	x: B,
 	y: [[0, 0], [1, { vh: 110 }]]
-}, Di = {
-	x: z,
+}, qi = {
+	x: B,
 	y: [[0, 0], [1, { vh: -110 }]]
-}, Oi = {
+}, Ji = {
 	x: [[0, 0], [1, { vw: 115 }]],
 	o: [
 		[0, 0],
@@ -3445,14 +3749,14 @@ var hi = [
 		[.92, .35],
 		[1, 0]
 	]
-}, ki = (...e) => e.map((e) => [e, { drift: e }]), Ai = (...e) => e.map((e) => [e, { driftY: e }]), ji = {
+}, Yi = (...e) => e.map((e) => [e, { drift: e }]), Xi = (...e) => e.map((e) => [e, { driftY: e }]), Zi = {
 	particles: {
 		sprite: {
-			gradient: R([[0, "rgba(255,255,255,0.9)"], [1, "rgba(136,192,208,0.4)"]]),
+			gradient: z([[0, "rgba(255,255,255,0.9)"], [1, "rgba(136,192,208,0.4)"]]),
 			blur: .5
 		},
 		motion: {
-			...Di,
+			...qi,
 			o: [
 				[0, 0],
 				[.1, .6],
@@ -3464,7 +3768,7 @@ var hi = [
 			cosmic: {
 				wind: 0,
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "#fff2ff"],
 						[.35, "#e4bbff"],
 						[.68, "rgba(163,113,255,0.55)"],
@@ -3506,7 +3810,7 @@ var hi = [
 				}
 			},
 			settle: { motion: {
-				...Ei,
+				...Ki,
 				o: [
 					[0, 0],
 					[.12, .55],
@@ -3516,7 +3820,7 @@ var hi = [
 			} },
 			stars: {
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "#fff"],
 						[.4, "rgba(190,215,255,0.7)"],
 						[1, "transparent"]
@@ -3558,7 +3862,7 @@ var hi = [
 			motes: {
 				wind: .4,
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "rgba(255,245,215,1)"],
 						[.5, "rgba(255,228,170,0.75)"],
 						[1, "transparent"]
@@ -3570,8 +3874,8 @@ var hi = [
 					blur: .3
 				},
 				motion: {
-					x: ki(0, .3, .6, 1),
-					y: Ai(0, .3, .6, 1),
+					x: Yi(0, .3, .6, 1),
+					y: Xi(0, .3, .6, 1),
 					s: [
 						[0, .7],
 						[.5, 1.1],
@@ -3593,7 +3897,7 @@ var hi = [
 	},
 	snow: {
 		sprite: {
-			gradient: R([
+			gradient: z([
 				[0, "rgba(255,255,255,0.9)"],
 				[.6, "rgba(200,220,255,0.4)"],
 				[1, "transparent"]
@@ -3601,7 +3905,7 @@ var hi = [
 			blur: .3
 		},
 		motion: {
-			...Ei,
+			...Ki,
 			o: [
 				[0, 0],
 				[.1, .8],
@@ -3612,7 +3916,7 @@ var hi = [
 		variants: {
 			dust: {
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "#fff"],
 						[.45, "rgba(200,230,255,0.6)"],
 						[1, "transparent"]
@@ -3624,7 +3928,7 @@ var hi = [
 					blur: .3
 				},
 				motion: {
-					...Ei,
+					...Ki,
 					o: [
 						[0, 0],
 						[.1, .9],
@@ -3640,7 +3944,7 @@ var hi = [
 			},
 			flakes: {
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "rgba(255,255,255,0.85)"],
 						[.55, "rgba(225,238,255,0.5)"],
 						[1, "transparent"]
@@ -3673,14 +3977,14 @@ var hi = [
 				windTilt: !0,
 				sprite: {
 					unit: [3, 14],
-					gradient: R([
+					gradient: z([
 						[0, "rgba(255,255,255,0.95)"],
 						[.6, "rgba(225,238,255,0.55)"],
 						[1, "transparent"]
 					], { shape: "ellipse" })
 				},
 				motion: {
-					...Ei,
+					...Ki,
 					o: [
 						[0, 0],
 						[.06, .8],
@@ -3708,9 +4012,9 @@ var hi = [
 	},
 	rain: {
 		windTilt: !0,
-		sprite: Ti("rgba(180,200,255,0.6)", "rgba(150,180,240,0.2)"),
+		sprite: Gi("rgba(180,200,255,0.6)", "rgba(150,180,240,0.2)"),
 		motion: {
-			...Ei,
+			...Ki,
 			o: [
 				[0, 0],
 				[.05, .6],
@@ -3719,9 +4023,9 @@ var hi = [
 			]
 		},
 		variants: {
-			drizzle: { sprite: Ti("rgba(200,220,255,0.6)", "rgba(170,195,245,0.18)") },
-			downpour: { sprite: Ti("rgba(175,200,255,0.75)", "rgba(140,170,235,0.22)") },
-			blood: { sprite: Ti("rgba(225,40,50,0.85)", "rgba(150,10,25,0.3)") }
+			drizzle: { sprite: Gi("rgba(200,220,255,0.6)", "rgba(170,195,245,0.18)") },
+			downpour: { sprite: Gi("rgba(175,200,255,0.75)", "rgba(140,170,235,0.22)") },
+			blood: { sprite: Gi("rgba(225,40,50,0.85)", "rgba(150,10,25,0.3)") }
 		}
 	},
 	hail: {
@@ -3736,7 +4040,7 @@ var hi = [
 			}
 		},
 		motion: {
-			...Ei,
+			...Ki,
 			o: [
 				[0, 0],
 				[.04, .85],
@@ -3803,10 +4107,10 @@ var hi = [
 		wind: 1.15,
 		creature: {
 			kind: "card",
-			palettes: Fn
+			palettes: Xn
 		},
 		motion: {
-			...Ei,
+			...Ki,
 			y: [[0, 0], [1, { vh: 118 }]],
 			r: [[0, 0], [1, { rot: 1 }]],
 			sway: {
@@ -3980,7 +4284,7 @@ var hi = [
 	},
 	embers: {
 		sprite: {
-			gradient: R([
+			gradient: z([
 				[0, "rgba(255,200,50,1)"],
 				[.5, "rgba(255,120,20,0.7)"],
 				[.8, "rgba(200,50,0,0.3)"],
@@ -3993,7 +4297,7 @@ var hi = [
 			blur: .5
 		},
 		motion: {
-			x: z,
+			x: B,
 			flight: {
 				type: "updraft",
 				height: 75,
@@ -4015,7 +4319,7 @@ var hi = [
 		},
 		variants: {
 			bonfire: { motion: {
-				x: z,
+				x: B,
 				flight: {
 					type: "updraft",
 					height: 75,
@@ -4037,7 +4341,7 @@ var hi = [
 			} },
 			smolder: {
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "rgba(255,150,50,0.85)"],
 						[.55, "rgba(200,70,10,0.5)"],
 						[1, "transparent"]
@@ -4049,7 +4353,7 @@ var hi = [
 					blur: .8
 				},
 				motion: {
-					x: z,
+					x: B,
 					flight: {
 						type: "updraft",
 						height: 53,
@@ -4070,7 +4374,7 @@ var hi = [
 	},
 	sparks: {
 		sprite: {
-			gradient: R([
+			gradient: z([
 				[0, "rgb(255,220,150)"],
 				[.5, "rgba(255,160,50,0.7)"],
 				[1, "transparent"]
@@ -4082,7 +4386,7 @@ var hi = [
 			blur: .5
 		},
 		motion: {
-			...Di,
+			...qi,
 			o: [
 				[0, 0],
 				[.05, 1],
@@ -4202,7 +4506,7 @@ var hi = [
 			} },
 			electric: {
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "#fff"],
 						[.45, "rgba(150,200,255,0.9)"],
 						[1, "transparent"]
@@ -4245,7 +4549,7 @@ var hi = [
 	fireflies: {
 		wind: .12,
 		sprite: {
-			gradient: R([
+			gradient: z([
 				[0, "rgba(200,255,100,1)"],
 				[.5, "rgba(150,220,50,0.5)"],
 				[1, "transparent"]
@@ -4267,7 +4571,7 @@ var hi = [
 		},
 		variants: {
 			blue: { sprite: {
-				gradient: R([
+				gradient: z([
 					[0, "rgba(170,235,255,1)"],
 					[.5, "rgba(80,170,240,0.5)"],
 					[1, "transparent"]
@@ -4279,7 +4583,7 @@ var hi = [
 				blur: .5
 			} },
 			amber: { sprite: {
-				gradient: R([
+				gradient: z([
 					[0, "rgba(255,228,140,1)"],
 					[.5, "rgba(255,170,50,0.5)"],
 					[1, "transparent"]
@@ -4486,12 +4790,12 @@ var hi = [
 			} }
 		}
 	},
-	spears: Ii(["spear_wood"], ["spear_magic"], ["spear_golden"]),
-	daggers: Ii(["dagger_steel"], ["dagger_magic"], ["dagger_legend"]),
-	axes: Ii(["axe_iron"], ["axe_magic"], ["axe_legend"]),
+	spears: na(["spear_wood"], ["spear_magic"], ["spear_golden"]),
+	daggers: na(["dagger_steel"], ["dagger_magic"], ["dagger_legend"]),
+	axes: na(["axe_iron"], ["axe_magic"], ["axe_legend"]),
 	divine_motes: {
 		sprite: {
-			gradient: R([
+			gradient: z([
 				[0, "rgba(255,255,220,1)"],
 				[.4, "rgba(255,215,100,0.8)"],
 				[.7, "rgba(255,180,60,0.3)"],
@@ -4585,7 +4889,7 @@ var hi = [
 	bubbles: {
 		wind: 0,
 		sprite: {
-			gradient: R([
+			gradient: z([
 				[0, "rgba(200,240,255,0.4)"],
 				[.4, "rgba(100,200,255,0.15)"],
 				[.7, "rgba(60,160,220,0.08)"],
@@ -4598,7 +4902,7 @@ var hi = [
 			blur: .5
 		},
 		motion: {
-			x: z,
+			x: B,
 			y: [[
 				0,
 				0,
@@ -4625,7 +4929,7 @@ var hi = [
 			abyss: {
 				wind: 0,
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "rgba(80,230,255,0.6)"],
 						[.3, "rgba(0,170,220,0.35)"],
 						[.6, "rgba(0,90,140,0.15)"],
@@ -4677,7 +4981,7 @@ var hi = [
 				}
 			},
 			champagne: { sprite: {
-				gradient: R([
+				gradient: z([
 					[0, "rgba(255,245,200,0.55)"],
 					[.45, "rgba(255,220,130,0.22)"],
 					[.75, "rgba(255,200,90,0.08)"],
@@ -4743,15 +5047,15 @@ var hi = [
 		}
 	},
 	bokeh: {
-		sprite: Ri([
+		sprite: ia([
 			[0, "rgba(255,225,160,0.7)"],
 			[.45, "rgba(255,195,110,0.4)"],
 			[.7, "rgba(255,170,80,0.12)"],
 			[1, "transparent"]
 		], "rgba(255,210,140,0.25)", "rgba(255,195,110,0.5)"),
 		motion: {
-			x: ki(0, 1),
-			y: Ai(0, 1),
+			x: Yi(0, 1),
+			y: Xi(0, 1),
 			s: [[0, .8], [1, 1.2]],
 			o: [
 				[0, 0],
@@ -4763,7 +5067,7 @@ var hi = [
 		variants: {
 			ether: {
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "rgba(200,220,255,0.75)"],
 						[.3, "rgba(170,120,255,0.45)"],
 						[.6, "rgba(110,220,220,0.2)"],
@@ -4793,8 +5097,8 @@ var hi = [
 					}))
 				},
 				motion: {
-					x: ki(0, .2, .5, .8, 1),
-					y: Ai(0, .2, .5, .8, 1),
+					x: Yi(0, .2, .5, .8, 1),
+					y: Xi(0, .2, .5, .8, 1),
 					s: [
 						[0, .5],
 						[.2, .8],
@@ -4813,7 +5117,7 @@ var hi = [
 			},
 			dream: {
 				sprite: {
-					gradient: R([
+					gradient: z([
 						[0, "rgba(225,195,255,0.85)"],
 						[.4, "rgba(190,140,255,0.5)"],
 						[.7, "rgba(150,100,220,0.18)"],
@@ -4833,8 +5137,8 @@ var hi = [
 					blur: 1
 				},
 				motion: {
-					x: ki(0, 1),
-					y: Ai(0, 1),
+					x: Yi(0, 1),
+					y: Xi(0, 1),
 					s: [[0, .6], [1, 1.3]],
 					o: [
 						[0, 0],
@@ -4844,18 +5148,18 @@ var hi = [
 					]
 				}
 			},
-			cool: { sprite: Ri([
+			cool: { sprite: ia([
 				[0, "rgba(185,215,255,0.7)"],
 				[.45, "rgba(120,165,240,0.4)"],
 				[.7, "rgba(100,130,230,0.12)"],
 				[1, "transparent"]
 			], "rgba(170,200,255,0.28)", "rgba(120,165,240,0.5)") },
-			neon: { sprite: { palette: [Ri([
+			neon: { sprite: { palette: [ia([
 				[0, "rgba(255,110,215,0.75)"],
 				[.45, "rgba(230,40,180,0.42)"],
 				[.7, "rgba(190,20,150,0.12)"],
 				[1, "transparent"]
-			], "rgba(255,130,220,0.3)", "rgba(240,50,190,0.55)"), Ri([
+			], "rgba(255,130,220,0.3)", "rgba(240,50,190,0.55)"), ia([
 				[0, "rgba(110,245,255,0.75)"],
 				[.45, "rgba(30,205,240,0.42)"],
 				[.7, "rgba(20,150,220,0.12)"],
@@ -4865,13 +5169,13 @@ var hi = [
 	},
 	sand_grains: {
 		sprite: {
-			gradient: wi("rgba(210,155,70,0.8)"),
+			gradient: Wi("rgba(210,155,70,0.8)"),
 			round: !1,
 			radius: 1,
 			blur: .5
 		},
 		motion: {
-			...Oi,
+			...Ji,
 			flight: {
 				type: "sandGust",
 				shift: 10,
@@ -4879,7 +5183,7 @@ var hi = [
 			}
 		},
 		variants: { ground: { motion: {
-			...Oi,
+			...Ji,
 			flight: {
 				type: "sandGust",
 				shift: 8,
@@ -4888,7 +5192,7 @@ var hi = [
 		} } }
 	},
 	ash: { motion: {
-		x: z,
+		x: B,
 		flight: { type: "ash" },
 		o: [
 			[0, 0],
@@ -4900,7 +5204,7 @@ var hi = [
 	sakura: {
 		solid: !0,
 		motion: {
-			x: z,
+			x: B,
 			r: [[0, 0], [1, { rot: .55 }]],
 			flight: {
 				type: "flutter",
@@ -4925,8 +5229,8 @@ var hi = [
 		}
 	},
 	apocalypse_debris: { motion: {
-		x: ki(0, .3, .6, 1),
-		y: Ai(0, .3, .6, 1),
+		x: Yi(0, .3, .6, 1),
+		y: Xi(0, .3, .6, 1),
 		r: [
 			[0, 0],
 			[.3, { rot: .3 }],
@@ -4978,8 +5282,8 @@ var hi = [
 	void_shards: {
 		wind: 0,
 		motion: {
-			x: ki(0, 1),
-			y: Ai(0, 1),
+			x: Yi(0, 1),
+			y: Xi(0, 1),
 			r: [[0, 0], [1, { rot: 1 }]],
 			s: [
 				[0, .3],
@@ -4998,7 +5302,7 @@ var hi = [
 	feathers: {
 		solid: !0,
 		motion: {
-			x: z,
+			x: B,
 			r: [[0, { rot: .18 }], [1, { rot: .45 }]],
 			flight: {
 				type: "flutter",
@@ -5021,7 +5325,7 @@ var hi = [
 	page_scraps: {
 		solid: !0,
 		motion: {
-			x: z,
+			x: B,
 			r: [[0, 0], [1, { rot: .78 }]],
 			flight: {
 				type: "flutter",
@@ -5050,7 +5354,7 @@ var hi = [
 		depth: !1,
 		wind: .5,
 		motion: {
-			x: z,
+			x: B,
 			y: [[0, 0], [1, { vh: -115 }]],
 			flight: {
 				type: "balloon",
@@ -5078,10 +5382,10 @@ var hi = [
 		depth: !1,
 		wind: 0,
 		meteor: "star",
-		motion: zi(.53, .55, .91),
+		motion: aa(.53, .55, .91),
 		variants: { comets: {
 			meteor: "comet",
-			motion: zi(Math.PI - .61, .48, 1.21)
+			motion: aa(Math.PI - .61, .48, 1.21)
 		} }
 	},
 	confetti: {
@@ -5089,7 +5393,7 @@ var hi = [
 		wind: .5,
 		parts: {
 			piece: { motion: {
-				x: z,
+				x: B,
 				r: [[0, 0], [1, { rot: 1 }]],
 				flight: {
 					type: "flutter",
@@ -5119,13 +5423,13 @@ var hi = [
 					"rgba(160,50,255,0.92)",
 					"rgba(0,210,200,0.92)"
 				].map((e) => ({
-					gradient: wi(e),
+					gradient: Wi(e),
 					round: !1,
 					radius: 2,
 					blur: .5
 				})) },
 				motion: {
-					x: z,
+					x: B,
 					r: [[0, 0], [1, { rot: .7 }]],
 					flight: {
 						type: "flutter",
@@ -5147,7 +5451,7 @@ var hi = [
 			}
 		}
 	}
-}, Mi = {
+}, Qi = {
 	x: [
 		[0, 0],
 		[.35, { drift: .55 }],
@@ -5168,7 +5472,7 @@ var hi = [
 		[.9, .8],
 		[1, 0]
 	]
-}, Ni = {
+}, $i = {
 	sakura: {
 		x: [
 			[0, 0],
@@ -5226,7 +5530,7 @@ var hi = [
 			[1, { rot: 1 }]
 		]
 	}
-}, Pi = {
+}, ea = {
 	piece: {
 		x: [
 			[0, 0],
@@ -5280,7 +5584,7 @@ var hi = [
 		]
 	}
 };
-function Fi(e, t) {
+function ta(e, t) {
 	let { flight: n, ...r } = e.motion;
 	return {
 		...e,
@@ -5290,7 +5594,7 @@ function Fi(e, t) {
 		}
 	};
 }
-function Ii(e, t, n) {
+function na(e, t, n) {
 	let r = (e) => ({
 		kind: "weapon",
 		palettes: e
@@ -5314,7 +5618,7 @@ function Ii(e, t, n) {
 		}
 	};
 }
-var Li = {
+var ra = {
 	fall: {
 		turns: .6,
 		tumble: .5,
@@ -5334,9 +5638,9 @@ var Li = {
 		arc: 5
 	}
 };
-function Ri(e, t, n) {
+function ia(e, t, n) {
 	return {
-		gradient: R(e),
+		gradient: z(e),
 		border: {
 			width: 1,
 			color: t
@@ -5348,7 +5652,7 @@ function Ri(e, t, n) {
 		blur: .5
 	};
 }
-function zi(e, t, n) {
+function aa(e, t, n) {
 	return {
 		flight: {
 			type: "meteor",
@@ -5359,15 +5663,15 @@ function zi(e, t, n) {
 		o: [[0, 1]]
 	};
 }
-function Bi(e, t, n = "classic", r = "side", i) {
-	let a = ji[e];
+function oa(e, t, n = "classic", r = "side", i) {
+	let a = Zi[e];
 	if (!a) return null;
 	let o = t && t !== "all" ? a.variants?.[t] : null, s = o ? {
 		...a,
 		...o
 	} : a;
 	if (s.creature?.kind === "weapon") {
-		let { spin: e = !0, tumble: t = !1, angle: r = 0 } = i ?? {}, a = Object.hasOwn(Li, n) ? n : "fall", { turns: o, tumble: c, ...l } = Li[a], u = {
+		let { spin: e = !0, tumble: t = !1, angle: r = 0 } = i ?? {}, a = Object.hasOwn(ra, n) ? n : "fall", { turns: o, tumble: c, ...l } = ra[a], u = {
 			...s.motion.flight,
 			type: "weapon",
 			mode: a,
@@ -5407,20 +5711,20 @@ function Bi(e, t, n = "classic", r = "side", i) {
 	}
 	if (e === "glass_dust" && n === "fall") return {
 		...s,
-		motion: Mi
+		motion: Qi
 	};
 	if (n === "flutter") return s;
 	if (e === "confetti") {
-		let e = Object.fromEntries(Object.entries(s.parts).map(([e, t]) => [e, Fi(t, Pi[e])]));
+		let e = Object.fromEntries(Object.entries(s.parts).map(([e, t]) => [e, ta(t, ea[e])]));
 		return {
 			...s,
 			parts: e
 		};
 	}
-	return Object.hasOwn(Ni, e) ? Fi(s, Ni[e]) : s;
+	return Object.hasOwn($i, e) ? ta(s, $i[e]) : s;
 }
 // scripts/visual-dialog/visual-effects/atmosphere/systems/canvas/particle-nameplates.ts
-var Vi = ".vn-character-nameplate", Hi = `.vn-side, .vn-character, .vn-row, .vn-orbit-stage, ${Vi}`, Ui = /* @__PURE__ */ new Set([
+var sa = ".vn-character-nameplate", ca = `.vn-side, .vn-character, .vn-row, .vn-orbit-stage, ${sa}`, la = /* @__PURE__ */ new Set([
 	"transform",
 	"translate",
 	"rotate",
@@ -5437,7 +5741,7 @@ var Vi = ".vn-character-nameplate", Hi = `.vn-side, .vn-character, .vn-row, .vn-
 	"bottom",
 	"opacity"
 ]);
-function Wi(e, t) {
+function ua(e, t) {
 	let n = e.getBoundingClientRect();
 	if (!n.width || !n.height || Number(getComputedStyle(e).opacity) === 0) return null;
 	if (!t) return n;
@@ -5449,7 +5753,7 @@ function Wi(e, t) {
 		bottom: Math.max(n.bottom, l + s)
 	};
 }
-function Gi(e, t) {
+function da(e, t) {
 	let { left: n, top: r, width: i, height: a } = e.getBoundingClientRect();
 	if (!i || !a || !t.length) return "";
 	let o = t.map((e) => {
@@ -5458,30 +5762,30 @@ function Gi(e, t) {
 	}).join(""), s = "<rect width=\"1000\" height=\"1000\" fill=\"white\"", c = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"><mask id="plates">${s}/>${o}</mask>${s} mask="url(#plates)"/></svg>`;
 	return `url("data:image/svg+xml,${encodeURIComponent(c)}")`;
 }
-function Ki(e, t, n) {
-	let r = [t, n].filter((e) => e !== void 0), i = new AbortController(), { signal: a } = i, o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), c = null, l = [], u = (t) => t instanceof Element && (t === e || t.matches(Hi)), d = () => {
+function fa(e, t, n) {
+	let r = [t, n].filter((e) => e !== void 0), i = new AbortController(), { signal: a } = i, o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), c = null, l = [], u = (t) => t instanceof Element && (t === e || t.matches(ca)), d = () => {
 		c ??= requestAnimationFrame(f);
 	};
 	function f() {
 		c = null;
 		let i = e.classList.contains("vn-particles-fg") ? t : n, a = document.body.classList.contains("vn-nameplate-has-image"), u = i?.clientWidth ? l.map((e) => {
 			let t = e.parentElement?.dataset.npFrame;
-			return Wi(e, t ? t === "image" : a);
+			return ua(e, t ? t === "image" : a);
 		}).filter((e) => e !== null) : [];
 		for (let e of r) {
-			let t = e === i ? Gi(e, u) : "";
+			let t = e === i ? da(e, u) : "";
 			o.get(e) !== t && (o.set(e, t), e.style.maskImage = t);
 		}
 		for (let e of s) e.playState !== "running" && !e.pending && s.delete(e);
 		i?.clientWidth && s.size && d();
 	}
 	function p(e) {
-		for (let t of e.getAnimations()) (t instanceof CSSTransition ? Ui.has(t.transitionProperty) : t.effect instanceof KeyframeEffect && t.effect.getKeyframes().some((e) => Object.keys(e).some((e) => Ui.has(e)))) && s.add(t);
+		for (let t of e.getAnimations()) (t instanceof CSSTransition ? la.has(t.transitionProperty) : t.effect instanceof KeyframeEffect && t.effect.getKeyframes().some((e) => Object.keys(e).some((e) => la.has(e)))) && s.add(t);
 		d();
 	}
 	let m = new ResizeObserver(d);
 	function h() {
-		m.disconnect(), l = [...e.querySelectorAll(Vi)];
+		m.disconnect(), l = [...e.querySelectorAll(sa)];
 		for (let t of [
 			...r,
 			...l,
@@ -5490,7 +5794,7 @@ function Ki(e, t, n) {
 		d();
 	}
 	let g = new MutationObserver((e) => {
-		e.some(({ type: e, target: t, addedNodes: n, removedNodes: r }) => e === "childList" && (u(t) || [...n, ...r].some((e) => u(e) || e instanceof Element && e.querySelector(Vi)))) ? h() : e.some(({ target: e }) => u(e) || e === document.body) && d();
+		e.some(({ type: e, target: t, addedNodes: n, removedNodes: r }) => e === "childList" && (u(t) || [...n, ...r].some((e) => u(e) || e instanceof Element && e.querySelector(sa)))) ? h() : e.some(({ target: e }) => u(e) || e === document.body) && d();
 	});
 	g.observe(e, {
 		subtree: !0,
@@ -5516,23 +5820,23 @@ function Ki(e, t, n) {
 		u(e) && p(e);
 	}, { signal: a });
 	h();
-	for (let t of [e, ...e.querySelectorAll(Hi)]) p(t);
+	for (let t of [e, ...e.querySelectorAll(ca)]) p(t);
 	return { disconnect() {
 		i.abort(), g.disconnect(), m.disconnect(), c !== null && cancelAnimationFrame(c);
 		for (let e of r) e.style.removeProperty("mask-image");
 	} };
 }
 // scripts/visual-dialog/visual-effects/atmosphere/systems/canvas/particle-canvas.ts
-var qi = 12e6, Ji = (e) => new URL(e, document.baseURI).href, Yi = new URL(
+var pa = 12e6, ma = (e) => new URL(e, document.baseURI).href, ha = new URL(
 	/* @vite-ignore */
 	"./particle-worker.js",
 	import.meta.url
 );
-function Xi(e) {
-	let t = e.clientWidth * e.clientHeight, n = Math.min(window.devicePixelRatio || 1, 2), r = t ? Math.sqrt(qi / t) : n;
+function ga(e) {
+	let t = e.clientWidth * e.clientHeight, n = Math.min(window.devicePixelRatio || 1, 2), r = t ? Math.sqrt(pa / t) : n;
 	return r >= n ? n : Math.max(.5, Math.floor(r * 4) / 4);
 }
-var Zi = class e {
+var _a = class e {
 	res;
 	overlay;
 	wind;
@@ -5560,7 +5864,7 @@ var Zi = class e {
 	static instances = /* @__PURE__ */ new Set();
 	static forceLocal = !1;
 	constructor(t, n = null, r = {}) {
-		this.res = Xi(t), this.overlay = r.overlay ?? null, this.wind = r.wind ?? 0, this.wrap = r.wrap !== !1, this.gusts = r.gusts !== !1, this.parallax = !!r.parallax, this.scale = r.scale ?? 1, this.opacity = r.opacity ?? 100, this.solidTexture = r.solidTexture ?? !1, this.tempo = r.tempo ?? 1, this.tintColor = r.tintColor ?? "#ffffff", this.tintStrength = r.tintStrength ?? 0, this.layers = { back: this.#t(t) }, n && (this.layers.front = this.#t(n)), this.scene = {
+		this.res = ga(t), this.overlay = r.overlay ?? null, this.wind = r.wind ?? 0, this.wrap = r.wrap !== !1, this.gusts = r.gusts !== !1, this.parallax = !!r.parallax, this.scale = r.scale ?? 1, this.opacity = r.opacity ?? 100, this.solidTexture = r.solidTexture ?? !1, this.tempo = r.tempo ?? 1, this.tintColor = r.tintColor ?? "#ffffff", this.tintStrength = r.tintStrength ?? 0, this.layers = { back: this.#t(t) }, n && (this.layers.front = this.#t(n)), this.scene = {
 			kinds: {},
 			ghost: null,
 			items: []
@@ -5575,7 +5879,7 @@ var Zi = class e {
 	setSpriteKind(e, t, n = t.images) {
 		this.scene.kinds[e] ??= n?.length ? {
 			...t,
-			images: n.map(Ji)
+			images: n.map(ma)
 		} : t;
 	}
 	addSprite(e, t, n = "back") {
@@ -5591,7 +5895,7 @@ var Zi = class e {
 	}
 	setGhosts(e, t, n) {
 		this.scene.ghost = {
-			images: e.map(Ji),
+			images: e.map(ma),
 			variant: t,
 			capacity: n
 		};
@@ -5721,7 +6025,7 @@ var Zi = class e {
 		return this.overlay?.classList.contains("vn-vfx-dream") ? 20 : 0;
 	}
 	#o() {
-		let e = Object.fromEntries(Object.entries(this.layers).map(([e, t]) => [e, t.canvas.transferControlToOffscreen()])), t = this.worker = new Worker(Yi, { type: "module" });
+		let e = Object.fromEntries(Object.entries(this.layers).map(([e, t]) => [e, t.canvas.transferControlToOffscreen()])), t = this.worker = new Worker(ha, { type: "module" });
 		t.onmessage = (e) => {
 			this.worker === t && this.#d(e.data);
 		}, t.onerror = (e) => {
@@ -5729,7 +6033,7 @@ var Zi = class e {
 		}, t.postMessage(this.#r(e), Object.values(e));
 	}
 	#s() {
-		let e = this.renderer = new In((t) => {
+		let e = this.renderer = new Zn((t) => {
 			this.renderer === e && this.#d(t);
 		});
 		e.handle(this.#r(Object.fromEntries(Object.entries(this.layers).map(([e, t]) => [e, t.canvas]))));
@@ -5760,7 +6064,7 @@ var Zi = class e {
 		clearTimeout(this.resTimer), this.resTimer = setTimeout(() => {
 			let e = this.layers.back.container;
 			if (!e.clientWidth) return;
-			let t = Xi(e);
+			let t = ga(e);
 			t !== this.res && (this.res = t, this.#f({
 				type: "res",
 				res: t
@@ -5794,7 +6098,7 @@ var Zi = class e {
 		let e = this.overlay;
 		if (e) {
 			let t = this.layers.front?.container, n = null, r = () => {
-				t || e.classList.contains("vn-particles-fg") ? n ??= Ki(e, this.layers.back.container, t) : (n?.disconnect(), n = null);
+				t || e.classList.contains("vn-particles-fg") ? n ??= fa(e, this.layers.back.container, t) : (n?.disconnect(), n = null);
 			}, i = new MutationObserver(() => {
 				this.#f({
 					type: "override",
@@ -5828,15 +6132,15 @@ var Zi = class e {
 		for (let e of Object.values(this.layers)) e.canvas.remove();
 		this.pendingFreeze?.(), this.pendingFreeze = null, e.instances.delete(this);
 	}
-}, Qi = {
+}, va = {
 	flat: 0,
 	soft: .6,
 	deep: 1
-}, $i = .72, ea = (e) => Math.min(Math.max(e, 1), 30, xe());
-function ta(e) {
+}, ya = .72, ba = (e) => Math.min(Math.max(e, 1), 30, un());
+function xa(e) {
 	return {
-		depth: e?.depth && Object.hasOwn(Qi, e.depth) ? e.depth : "flat",
-		wind: _(e?.wind),
+		depth: e?.depth && Object.hasOwn(va, e.depth) ? e.depth : "flat",
+		wind: Dn(e?.wind),
 		gusts: e?.gusts !== !1,
 		wrap: e?.wrap !== !1,
 		scale: e?.scale,
@@ -5848,22 +6152,22 @@ function ta(e) {
 		effectSettings: e?.effectSettings
 	};
 }
-function na(e) {
+function Sa(e) {
 	return e <= .55 ? .5 + e / .55 * .5 : e <= .8 ? 1 - .45 * ((e - .55) / .25) : .55;
 }
-var ra = 1.2;
-function ia(e, t = !1) {
+var Ca = 1.2;
+function wa(e, t = !1) {
 	let n = Math.random() ** 2.4, r = (t) => 1 + e * (t - 1);
 	return {
 		d: n,
 		size: r(.55 + 1.15 * n),
 		speed: r(.6 + .85 * n),
-		alpha: t ? 1 : r(na(n)),
-		blur: e * (t ? n > $i ? ra : 0 : n < .25 ? .6 : n > $i ? 3 : 0),
-		near: n > $i
+		alpha: t ? 1 : r(Sa(n)),
+		blur: e * (t ? n > ya ? Ca : 0 : n < .25 ? .6 : n > ya ? 3 : 0),
+		near: n > ya
 	};
 }
-var aa = class {
+var Ta = class {
 	_type;
 	_engine;
 	_resizePool;
@@ -5871,18 +6175,18 @@ var aa = class {
 		this._type = "none", this._engine = null, this._resizePool = null;
 	}
 	fill(e, t, n = 1, r = null, i = null) {
-		if (this.clear(), this._type = ft(t), this._type === "none") return;
-		let a = ta(i), [o, s] = this._type.split(":");
+		if (this.clear(), this._type = je(t), this._type === "none") return;
+		let a = xa(i), [o, s] = this._type.split(":");
 		if (o === "ghosts") {
 			this._configureGhosts(e, r, s, a), this._startPool(n);
 			return;
 		}
-		let c = ct(this._type, a.effectSettings), l = c?.view ?? "side";
+		let c = he(this._type, a.effectSettings), l = c?.view ?? "side";
 		c && ({type: o, variant: s} = c);
-		let u = Ci[o], d = Lt(this._type, a.effectSettings), f = Bi(o, s, d, l, c);
+		let u = Ui[o], d = ve(this._type, a.effectSettings), f = oa(o, s, d, l, c);
 		if (!u || !f) return;
 		if (o === "cards" && s === "custom") {
-			let e = dt(a.effectSettings?.cards?.deck);
+			let e = se(a.effectSettings?.cards?.deck);
 			e && (f = {
 				...f,
 				...e
@@ -5892,16 +6196,16 @@ var aa = class {
 			...u,
 			...p
 		};
-		m.spawn = m.viewSpawns?.[l] ?? m.motionSpawns?.[d] ?? m.spawn, typeof m.images == "function" && (m.images = m.images(kt(this._type, a.effectSettings))), this._configureSprites(o, s, f, {
+		m.spawn = m.viewSpawns?.[l] ?? m.motionSpawns?.[d] ?? m.spawn, typeof m.images == "function" && (m.images = m.images(Te(this._type, a.effectSettings))), this._configureSprites(o, s, f, {
 			...m,
 			images: m.images
 		}, e, r, a), this._startPool(n);
 	}
 	setIntensity(e) {
-		this._resizePool?.(ea(e), !0);
+		this._resizePool?.(ba(e), !0);
 	}
 	setWind(e, t = !0) {
-		let n = ta({
+		let n = xa({
 			wind: e,
 			gusts: t
 		});
@@ -5920,11 +6224,11 @@ var aa = class {
 		return this._type;
 	}
 	_startPool(e) {
-		this._resizePool(ea(e), !1), this._engine.start();
+		this._resizePool(ba(e), !1), this._engine.start();
 	}
 	_newEngine(e, t, n) {
 		let r = e.closest("#vn-scene-overlay");
-		return this._engine = new Zi(e, t, {
+		return this._engine = new _a(e, t, {
 			overlay: r,
 			wind: n.wind,
 			gusts: n.gusts,
@@ -5939,11 +6243,11 @@ var aa = class {
 		});
 	}
 	_configureSprites(e, t, n, r, i, a, o) {
-		let s = this._newEngine(i, a, o), c = `${e}:${t ?? "all"}`, l = r.images, u = n.depth === !1 ? 0 : Qi[o.depth], d = n.wind ?? 1;
+		let s = this._newEngine(i, a, o), c = `${e}:${t ?? "all"}`, l = r.images, u = n.depth === !1 ? 0 : va[o.depth], d = n.wind ?? 1;
 		if (n.parts) for (let [e, t] of Object.entries(n.parts)) r.mode && r.mode !== `${e}s` || s.setSpriteKind(`${c}:${e}`, t, e === "streamer" ? null : l);
 		else s.setSpriteKind(c, n, l);
 		let f = (t) => {
-			let i = u ? ia(u, n.solid) : null, a, o = c;
+			let i = u ? wa(u, n.solid) : null, a, o = c;
 			if (e === "rain" || e === "hail") {
 				let e = this._rainParams(r, i);
 				a = {
@@ -5995,7 +6299,7 @@ var aa = class {
 		this._resizePool = (e, t) => s.resizeItems(Math.round((r.count || 80) * e), () => f(t));
 	}
 	_configureGhosts(e, t, n, r) {
-		let i = Ci.ghosts, a = this._newEngine(e, t, {
+		let i = Ui.ghosts, a = this._newEngine(e, t, {
 			...r,
 			depth: "flat",
 			wind: 0,
@@ -6021,8 +6325,8 @@ var aa = class {
 			tilt: -Math.atan2(c, window.innerHeight * 1.1) * 180 / Math.PI,
 			width: s(n) * (t?.size ?? 1),
 			height: s(r) * (t?.size ?? 1),
-			left: o ? F(125) - 20 : F(100),
-			delay: F(5),
+			left: o ? I(125) - 20 : I(100),
+			delay: I(5),
 			duration: s(i) / (t?.speed ?? 1)
 		};
 	}
@@ -6032,35 +6336,35 @@ var aa = class {
 			streamer: t,
 			w: 1.5 + Math.random() * 2,
 			h: 10 + Math.random() * 20,
-			left: F(100),
-			delay: F(20),
-			duration: 5 + F(7),
-			drift: I(140),
-			rotation: I(300)
+			left: I(100),
+			delay: I(20),
+			duration: 5 + I(7),
+			drift: L(140),
+			rotation: L(300)
 		};
 		let r = 12 + Math.random() * 9, i = {
 			streamer: t,
 			w: r,
 			h: r,
-			left: F(100),
-			delay: F(20),
-			duration: 5 + F(9),
-			drift: I(100),
-			rotation: F(720) - 360
+			left: I(100),
+			delay: I(20),
+			duration: 5 + I(9),
+			drift: L(100),
+			rotation: I(720) - 360
 		};
 		return n?.length && (i.img = Math.floor(Math.random() * n.length)), i;
 	}
 };
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/storm-bolt.ts
-function oa(e, t, n, r, i) {
+function Ea(e, t, n, r, i) {
 	if (r === 0) return [t];
 	let a = {
 		x: (e.x + t.x) / 2 + (i() - .5) * n,
 		y: (e.y + t.y) / 2
 	};
-	return [...oa(e, a, n * .55, r - 1, i), ...oa(a, t, n * .55, r - 1, i)];
+	return [...Ea(e, a, n * .55, r - 1, i), ...Ea(a, t, n * .55, r - 1, i)];
 }
-function sa(e, t, n, r) {
+function Da(e, t, n, r) {
 	let i = t[0], a = t.at(-1), o = new Path2D();
 	o.moveTo(i.x, i.y);
 	for (let e of t.slice(1)) o.lineTo(e.x, e.y);
@@ -6068,10 +6372,10 @@ function sa(e, t, n, r) {
 	let s = e.createLinearGradient(i.x, i.y, a.x, a.y);
 	s.addColorStop(0, "#ffffff"), s.addColorStop(r ? .6 : .25, "#ecf6ff"), s.addColorStop(1, "rgba(199, 222, 255, 0.18)"), e.strokeStyle = s, e.lineWidth = n, e.stroke(o);
 }
-function ca(e, t, n) {
+function Oa(e, t, n) {
 	let { clientWidth: r, clientHeight: i } = e;
 	if (!r || !i) return null;
-	let a = Bn(String(t)), o = Math.min(r * .5, i * .52) * n, s = i * On(.47, .68, a()) * n, c = r * On(.16, .84, a()), l = document.createElement("canvas");
+	let a = tr(String(t)), o = Math.min(r * .5, i * .52) * n, s = i * Un(.47, .68, a()) * n, c = r * Un(.16, .84, a()), l = document.createElement("canvas");
 	l.className = "vn-storm-bolt", l.setAttribute("aria-hidden", "true"), Object.assign(l.style, {
 		left: `${c - o / 2}px`,
 		top: "0",
@@ -6086,21 +6390,21 @@ function ca(e, t, n) {
 	let f = {
 		x: o / 2,
 		y: 0
-	}, p = [f, ...oa(f, {
-		x: o * On(.28, .72, a()),
+	}, p = [f, ...Ea(f, {
+		x: o * Un(.28, .72, a()),
 		y: s * .89
 	}, o * .38, 4, a)], m = 2 + Math.floor(a() * 3), h = a() < .5 ? -1 : 1;
 	for (let e = 0; e < 3; e++) {
 		let t = p[m + e * 3];
-		sa(d, [t, ...oa(t, {
-			x: o * ((e === 1 ? -h : h) < 0 ? On(.09, .2, a()) : On(.8, .91, a())),
-			y: t.y + s * On(.14, .32, a())
+		Da(d, [t, ...Ea(t, {
+			x: o * ((e === 1 ? -h : h) < 0 ? Un(.09, .2, a()) : Un(.8, .91, a())),
+			y: t.y + s * Un(.14, .32, a())
 		}, o * .2, 3, a)], 1.15 * n, !1);
 	}
-	return sa(d, p, 2.7 * n, !0), l;
+	return Da(d, p, 2.7 * n, !0), l;
 }
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/timed-effect.ts
-var la = class {
+var ka = class {
 	_timers;
 	constructor() {
 		this._timers = /* @__PURE__ */ new Map();
@@ -6121,7 +6425,7 @@ var la = class {
 	stop() {
 		for (let e of this._timers.keys()) this.clear(e);
 	}
-}, { stormLightning: ua, stormFlashRate: da, stormBoltSize: fa } = D, pa = class extends la {
+}, { stormLightning: Aa, stormFlashRate: ja, stormBoltSize: Ma } = E, Na = class extends ka {
 	overlay;
 	_stormLightning;
 	_stormFlashRate;
@@ -6153,7 +6457,7 @@ var la = class {
 			case "ghosts": this._startGhostHaunt(e);
 		}
 	}
-	setSettings({ stormLightning: e = ua.initial, stormFlashRate: t = da.initial, stormBoltSize: n = fa.initial } = {}) {
+	setSettings({ stormLightning: e = Aa.initial, stormFlashRate: t = ja.initial, stormBoltSize: n = Ma.initial } = {}) {
 		this._stormLightning && !e && this.overlay?.querySelector(".vn-storm-bolt")?.remove(), this._stormLightning = e, this._stormFlashRate = t / 100, this._stormBoltSize = n / 100;
 	}
 	stop() {
@@ -6188,7 +6492,7 @@ var la = class {
 		this.interval(() => {
 			let e = Math.random();
 			if (e >= i * a()) return;
-			let t, o = this._stormBoltSize, s = n ? () => t ??= ca(r, e, o) : null;
+			let t, o = this._stormBoltSize, s = n ? () => t ??= Oa(r, e, o) : null;
 			this.#e(r, 150, s), this.timeout(() => {
 				a() > 0 && Math.random() < .5 && this.#e(r, 100, s);
 			}, 300);
@@ -6246,8 +6550,8 @@ var la = class {
 		};
 		r();
 	}
-}, ma = .08;
-function ha(e, t, n) {
+}, Pa = .08;
+function Fa(e, t, n) {
 	let r = e.clientWidth, i = e.clientHeight, a = -t.offsetLeft, o = -t.offsetTop, s = Math.min(20, Math.max(5, Math.round(r / (n ? 190 : 150)))), c = r / s, l = n ? Math.ceil(i / c) : Math.max(3, Math.floor(i / c));
 	return {
 		cols: s,
@@ -6259,13 +6563,13 @@ function ha(e, t, n) {
 		height: t.clientHeight
 	};
 }
-function ga() {
+function Ia() {
 	return 60 + Math.random() * 100;
 }
-function _a(e, t) {
+function La(e, t) {
 	return e * .45 + t * .7 - 10;
 }
-function va({ cols: e, rows: t }, n) {
+function Ra({ cols: e, rows: t }, n) {
 	let r = [];
 	if (n) for (let n = 0; n < t; n++) for (let t = 0; t < e; t++) r.push([t, n]);
 	else {
@@ -6282,29 +6586,29 @@ function va({ cols: e, rows: t }, n) {
 		}
 	}
 	return r.map(([e, t]) => {
-		let r = ga(), i = n ? 10 : 9 + Math.random() * 8;
+		let r = Ia(), i = n ? 10 : 9 + Math.random() * 8;
 		return {
 			col: e,
 			row: t,
 			push: r,
 			duration: i,
-			delay: n ? _a(e, t) : -Math.random() * i
+			delay: n ? La(e, t) : -Math.random() * i
 		};
 	});
 }
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/cubes/cubes-pixi.ts
-var ya = class {
+var za = class {
 	effect;
 	start(e, t) {
 		let n = t === "full", r = .5, i = .5, a = .5, o = .5, s;
-		this.effect = new E({
+		this.effect = new T({
 			load: async () => (await import("./cubes-pixi-mesh-DEr5MxfO.js")).CubesPixiMesh,
 			canvasClass: "vn-cb-pixi",
 			composeBackground: !0,
-			measure: (e, t) => ha(e, t, n),
-			prepare: (e) => va(e, n),
+			measure: (e, t) => Fa(e, t, n),
+			prepare: (e) => Ra(e, n),
 			animate: (e, t, n) => {
-				t !== s && (r += (a - r) * ma, i += (o - i) * ma, s = t), e.render((t - n) / 1e3, r, i);
+				t !== s && (r += (a - r) * Pa, i += (o - i) * Pa, s = t), e.render((t - n) / 1e3, r, i);
 			}
 		}), document.addEventListener("mousemove", (e) => {
 			a = .5 + (e.clientX / window.innerWidth - .5) * 30 / 100, o = .5 + (e.clientY / window.innerHeight - .5) * 30 / 100;
@@ -6316,14 +6620,14 @@ var ya = class {
 	stop() {
 		this.effect?.stop();
 	}
-}, ba = class extends E {
+}, Ba = class extends T {
 	constructor() {
 		super({
 			load: async () => (await import("./kaleidoscope-pixi-mesh-De6abaZA.js")).KaleidoscopePixiMesh,
 			canvasClass: "vn-kd-pixi"
 		});
 	}
-}, xa = 1.35, Sa = class {
+}, Va = 1.35, Ha = class {
 	lifetime;
 	elapsed;
 	floating = !1;
@@ -6332,24 +6636,24 @@ var ya = class {
 	size;
 	surface;
 	start(e, t, n, r) {
-		this.lifetime = new AbortController(), this.elapsed = O(e), this.floating = t === "shards", this.setSettings(r), this.motion = matchMedia("(prefers-reduced-motion: reduce)"), this.motion.addEventListener("change", () => this.#t(), { signal: this.lifetime.signal }), this.#e(e, this.lifetime.signal);
+		this.lifetime = new AbortController(), this.elapsed = D(e), this.floating = t === "shards", this.setSettings(r), this.motion = matchMedia("(prefers-reduced-motion: reduce)"), this.motion.addEventListener("change", () => this.#t(), { signal: this.lifetime.signal }), this.#e(e, this.lifetime.signal);
 	}
-	setSettings({ glassCrackSize: e = D.glassCrackSize.initial } = {}) {
+	setSettings({ glassCrackSize: e = E.glassCrackSize.initial } = {}) {
 		this.floating || e === this.size || (this.size = e, this.#t());
 	}
 	async #e(e, t) {
 		let n;
 		try {
 			if (this.floating) {
-				let { GlassShardsSurface: e } = await import("./glass-shards-pixi-DcOIZUgy.js");
+				let { GlassShardsSurface: e } = await import("./glass-shards-pixi-C2q9xpeh.js");
 				n = new e();
 			} else {
-				let { GlassCrackSurface: e } = await import("./glass-pixi-mesh-B-7D-BlQ.js");
+				let { GlassCrackSurface: e } = await import("./glass-pixi-mesh-e8HxnxGp.js");
 				n = new e();
 			}
 			if (t.aborted || !await n.mount(e, "vn-glass-pixi", t, () => {
 				t.aborted || console.error("VN: Pixi glass WebGL context lost"), this.stop();
-			}, 4096)) return;
+			}, 4096) || t.aborted) return;
 			this.surface = n, this.#n(performance.now());
 		} catch (e) {
 			t.aborted || console.error("VN: Pixi glass failed to start", e);
@@ -6365,7 +6669,7 @@ var ya = class {
 			this.frame = null;
 			try {
 				let t = this.motion.matches, n = this.elapsed(e);
-				this.surface.setAppearance(this.size, t), this.surface.draw(t ? xa : this.floating ? n : Math.min(n, xa)), !t && (this.floating || n < xa) && this.#t();
+				this.surface.setAppearance(this.size, t), this.surface.draw(t ? Va : this.floating ? n : Math.min(n, Va)), !t && (this.floating || n < Va) && this.#t();
 			} catch (e) {
 				console.error("VN: Pixi glass failed to draw", e), this.stop();
 			}
@@ -6374,28 +6678,28 @@ var ya = class {
 	stop() {
 		this.lifetime?.abort(), this.frame != null && cancelAnimationFrame(this.frame), this.frame = null, this.surface?.destroy(), this.surface = null;
 	}
-}, Ca = class extends E {
+}, Ua = class extends T {
 	elapsed;
 	shardSize;
 	constructor() {
 		let e = matchMedia("(prefers-reduced-motion: reduce)");
 		super({
-			load: async () => (await import("./glass-shards-pixi-DcOIZUgy.js")).GlassBackgroundMesh,
+			load: async () => (await import("./glass-shards-pixi-C2q9xpeh.js")).GlassBackgroundMesh,
 			canvasClass: "vn-glass-bg-pixi",
-			animate: (t, n) => t.render(e.matches ? xa : this.elapsed(n), e.matches, this.shardSize),
+			animate: (t, n) => t.render(e.matches ? Va : this.elapsed(n), e.matches, this.shardSize),
 			continuous: !e.matches
 		}), e.addEventListener("change", () => {
 			this.continuous = !e.matches, this.drawFor(50);
 		}, { signal: this.signal });
 	}
 	start(e, t, n, r) {
-		this.elapsed = O(e), this.setSettings(r), super.start(e);
+		this.elapsed = D(e), this.setSettings(r), super.start(e);
 	}
-	setSettings({ glassShardSize: e = D.glassShardSize.initial } = {}) {
+	setSettings({ glassShardSize: e = E.glassShardSize.initial } = {}) {
 		this.shardSize !== e && (this.shardSize = e, this.drawFor(50));
 	}
-}, wa = 1330;
-function Ta(e, t, n, r) {
+}, Wa = 1330;
+function Ga(e, t, n, r) {
 	let i = Array.from({ length: 2 + Math.floor(Math.random() * 2) }, () => (.08 + Math.random() * .84) * e), a = Math.max(4, Math.round((18 + Math.floor(Math.random() * 10)) * r));
 	return Array.from({ length: a }, (e, r) => {
 		let a = Math.random() < .55, o = a ? 2 + Math.random() * 3 : 5 + Math.random() * 9, s = i[r % i.length] + (Math.random() + Math.random() - 1) * 90, c;
@@ -6420,7 +6724,7 @@ function Ta(e, t, n, r) {
 		};
 	});
 }
-function Ea({ dust: e, points: t }) {
+function Ka({ dust: e, points: t }) {
 	let n = document.createElement("canvas");
 	n.width = n.height = 64;
 	let r = n.getContext("2d");
@@ -6431,12 +6735,12 @@ function Ea({ dust: e, points: t }) {
 	}
 	return r.fill(), n;
 }
-var Da = [
+var qa = [
 	.55,
 	.085,
 	.68,
 	.53
-], Oa = class extends la {
+], Ja = class extends ka {
 	overlay;
 	lifetime;
 	debris = [];
@@ -6448,11 +6752,11 @@ var Da = [
 	async #e(e, t, n) {
 		let r;
 		try {
-			let { PixiSceneSurface: i } = await import("./pixi-scene-surface-Bbs8-FX1.js");
-			if (n.aborted) return;
-			r = new i(), await r.mount(e, "vn-quake-pixi", n, () => {
+			let { PixiSceneSurface: i } = await import("./pixi-scene-surface-V1gabqNE.js");
+			if (n.aborted || (r = new i(), !await r.mount(e, "vn-quake-pixi", n, () => {
 				n.aborted || console.error("VN: Pixi earthquake WebGL context lost"), this.stop();
-			}) && (this.surface = r, this.#t(e, t));
+			}) || n.aborted)) return;
+			this.surface = r, this.#t(e, t);
 		} catch (e) {
 			n.aborted || (console.error("VN: Pixi earthquake debris failed", e), this.stop());
 		} finally {
@@ -6475,14 +6779,14 @@ var Da = [
 		}, i = (t) => {
 			this.timeout(() => {
 				let t = Math.random(), a;
-				if (t < .4) r(.7 + Math.random() * .7, !1), this.#n(e, wa, .5), a = wa;
+				if (t < .4) r(.7 + Math.random() * .7, !1), this.#n(e, Wa, .5), a = Wa;
 				else if (t < .75) {
 					let t = 2 + Math.floor(Math.random() * 3), i = 0;
 					for (let a = 0; a < t; a++) {
 						let o = .6 + Math.random() * .9;
 						n(() => {
-							r(o, !0), this.#n(e, wa, .4);
-						}, i), i += a < t - 1 ? 350 + Math.random() * 900 : wa;
+							r(o, !0), this.#n(e, Wa, .4);
+						}, i), i += a < t - 1 ? 350 + Math.random() * 900 : Wa;
 					}
 					a = i;
 				} else a = 3e3 + Math.random() * 2500, r(.9 + Math.random() * .4, !1), n(() => e.classList.add("vn-quake-soft"), a - 700), this.#n(e, a, 1);
@@ -6492,11 +6796,11 @@ var Da = [
 		i(1500);
 	}
 	#n(e, t, n) {
-		let r = performance.now(), i = Ta(e.clientWidth, e.clientHeight, t, n);
+		let r = performance.now(), i = Ga(e.clientWidth, e.clientHeight, t, n);
 		for (let e of i) this.debris.push({
 			...e,
 			start: r + e.delay,
-			image: Ea(e)
+			image: Ka(e)
 		});
 		this.frame ||= requestAnimationFrame(this.#r);
 	}
@@ -6507,7 +6811,7 @@ var Da = [
 		this.debris = this.debris.filter((t) => e < t.start + t.fallMs), t.clearRect();
 		for (let r of this.debris) {
 			if (e < r.start) continue;
-			let i = Vn(Da, (e - r.start) / r.fallMs), a = r.x + r.size / 2 + i * r.drift, o = -r.size / 2 - 4 + i * r.fall;
+			let i = nr(qa, (e - r.start) / r.fallMs), a = r.x + r.size / 2 + i * r.drift, o = -r.size / 2 - 4 + i * r.fall;
 			t.setTransform(n, 0, 0, n, a * n, o * n), t.rotate(i * r.spin * Math.PI / 180), t.globalAlpha = Math.min(1, (1 - i) / .15), t.drawImage(r.image, -r.size / 2, -r.size / 2, r.size, r.size);
 		}
 		t.present(), this.debris.length ? this.frame = requestAnimationFrame(this.#r) : t.resetTextures();
@@ -6518,7 +6822,7 @@ var Da = [
 	stop() {
 		this.lifetime?.abort(), this.#i(), super.stop(), this.overlay?.classList.remove("vn-quake-active", "vn-quake-soft"), this.overlay?.style.removeProperty("--qs"), this.overlay = null;
 	}
-}, B = Object.freeze({
+}, V = Object.freeze({
 	nebula: 0,
 	dark: 1,
 	fissure: 2,
@@ -6526,12 +6830,12 @@ var Da = [
 	water: 4,
 	earth: 5,
 	air: 6
-}), ka = [
-	B.fire,
-	B.water,
-	B.earth,
-	B.air
-], Aa = [
+}), Ya = [
+	V.fire,
+	V.water,
+	V.earth,
+	V.air
+], Xa = [
 	{
 		span: .216,
 		weight: 1
@@ -6544,12 +6848,12 @@ var Da = [
 		span: .418,
 		weight: 4
 	}
-], ja = 6;
-function Ma({ width: e, height: t }, n, r, i, a = Rn.initial, o = Math.random) {
+], Za = 6;
+function Qa({ width: e, height: t }, n, r, i, a = $n.initial, o = Math.random) {
 	if (!e || !t || n.length >= a) return null;
-	let s = ja + 2 * Math.max(0, a - Rn.initial) - n.reduce((e, t) => e + t.weight, 0);
+	let s = Za + 2 * Math.max(0, a - $n.initial) - n.reduce((e, t) => e + t.weight, 0);
 	if (s < 1) return null;
-	let c = o(), l = i ? 2 : c < .38 ? 0 : c < .86 ? 1 : 2, u = Aa.slice(0, l + 1).findLast((e) => e.weight <= s), d = Math.min(t, e * .93), f = u.span * (.91 + .17 * o()), p = (o() < .5 ? -1 : 1) * (.13 + (r === B.fissure ? .53 : .83) * o()), m = Math.min(.4, (Math.cos(p) + Math.abs(Math.sin(p)) * .25) * f * d / e + .046), h = Math.min(.42, (Math.abs(Math.sin(p)) + Math.cos(p) * .25) * f * d / t + .069), g = Math.max(.19, h), _ = i ? Math.max(g + .04, Math.min(.41, 1 - h)) : Math.min(.77, 1 - h), v = null, y = -1e400;
+	let c = o(), l = i ? 2 : c < .38 ? 0 : c < .86 ? 1 : 2, u = Xa.slice(0, l + 1).findLast((e) => e.weight <= s), d = Math.min(t, e * .93), f = u.span * (.91 + .17 * o()), p = (o() < .5 ? -1 : 1) * (.13 + (r === V.fissure ? .53 : .83) * o()), m = Math.min(.4, (Math.cos(p) + Math.abs(Math.sin(p)) * .25) * f * d / e + .046), h = Math.min(.42, (Math.abs(Math.sin(p)) + Math.cos(p) * .25) * f * d / t + .069), g = Math.max(.19, h), _ = i ? Math.max(g + .04, Math.min(.41, 1 - h)) : Math.min(.77, 1 - h), v = null, y = -1e400;
 	for (let r = 0; r < 14; r++) {
 		let r = m + o() * (1 - 2 * m), i = g + o() * (_ - g), a = n.reduce((n, a) => {
 			let o = Math.hypot((r - a.x) * e, (i - a.y) * t) / d;
@@ -6570,7 +6874,7 @@ function Ma({ width: e, height: t }, n, r, i, a = Rn.initial, o = Math.random) {
 	};
 }
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/scene-layers/pixi-scene-effect.ts
-var Na = class {
+var $a = class {
 	#e = new AbortController();
 	#t = null;
 	#n;
@@ -6591,7 +6895,7 @@ var Na = class {
 		this.overlay = e;
 		let i;
 		try {
-			let [{ PixiSceneSurface: a }, o] = await Promise.all([import("./pixi-scene-surface-Bbs8-FX1.js"), t()]);
+			let [{ PixiSceneSurface: a }, o] = await Promise.all([import("./pixi-scene-surface-V1gabqNE.js"), t()]);
 			if (r.aborted || (i = new a(), !await i.mount(e, this.canvasClass, r, () => this.fail(/* @__PURE__ */ Error("WebGL context lost")), this.maxDimension) || r.aborted)) return;
 			this.surface = i, i = null, n(o, this.surface);
 		} catch (e) {
@@ -6629,13 +6933,13 @@ var Na = class {
 		}
 	}
 	dispose() {}
-}, Pa = {
-	[B.nebula]: 4,
-	[B.fire]: 3,
-	[B.water]: 3,
-	[B.earth]: 3,
-	[B.air]: 3
-}, Fa = class extends Na {
+}, eo = {
+	[V.nebula]: 4,
+	[V.fire]: 3,
+	[V.water]: 3,
+	[V.earth]: 3,
+	[V.air]: 3
+}, to = class extends $a {
 	#e = [];
 	variant;
 	reduced;
@@ -6654,24 +6958,24 @@ var Na = class {
 		});
 	}
 	start(e, t = "all", n, r) {
-		this.#a = O(e), this.variant = Object.hasOwn(Ln, t) ? t : "all", this.reduced = matchMedia("(prefers-reduced-motion: reduce)").matches, this.setSettings(r), this.mount(e, () => import("./void-pixi-surfaces-cIOFW2EP.js"), ({ PixiCrack: e }) => {
+		this.#a = D(e), this.variant = Object.hasOwn(Qn, t) ? t : "all", this.reduced = matchMedia("(prefers-reduced-motion: reduce)").matches, this.setSettings(r), this.mount(e, () => import("./void-pixi-surfaces-cIOFW2EP.js"), ({ PixiCrack: e }) => {
 			this.Crack = e, this.reduced ? (this.observeResize(() => this.#l(0)), this.#l(0)) : this.startAnimation(this.#l);
 		});
 	}
 	setSettings(e = {}) {
-		let t = e[Ln[this.variant]] ?? Rn.initial;
+		let t = e[Qn[this.variant]] ?? $n.initial;
 		t !== this.#r && (this.#r = t, this.reduced && this.surface && this.#l(0));
 	}
 	#s(e) {
 		if (!this.surface || this.#e.length >= this.#r) return;
-		let t = B[this.variant] ?? B.nebula;
+		let t = V[this.variant] ?? V.nebula;
 		if (this.variant === "planes") {
-			this.#t.length || (this.#t = [...ka]);
-			let e = new Set(this.#e.map((e) => e.model.kind)), n = e.size === ka.length ? this.#t : this.#t.filter((t) => !e.has(t));
+			this.#t.length || (this.#t = [...Ya]);
+			let e = new Set(this.#e.map((e) => e.model.kind)), n = e.size === Ya.length ? this.#t : this.#t.filter((t) => !e.has(t));
 			if (!n.length) return;
 			t = n[Math.floor(Math.random() * n.length)];
 		}
-		let n = Ma(this.surface, this.#e.map((e) => e.model), t, this.#o, this.#r);
+		let n = Qa(this.surface, this.#e.map((e) => e.model), t, this.#o, this.#r);
 		if (!n) return;
 		let r = new this.Crack({
 			...n,
@@ -6680,7 +6984,7 @@ var Na = class {
 		return this.surface.stage.addChild(r.mesh), this.#e.push(r), this.#o = !1, this.variant === "planes" && this.#t.splice(this.#t.indexOf(t), 1), r;
 	}
 	#c(e) {
-		let t = Pa[e];
+		let t = eo[e];
 		if (!t) return 0;
 		let n = this.#n.get(e), r = n?.remaining.length ? n.remaining : Array.from({ length: t }, (e, t) => t), i = r.filter((t) => !this.#e.some(({ model: n }) => n.kind === e && n.vista === t)), a = i.length ? i : r, o = a.filter((e) => e !== n?.last), s = o.length ? o : a, c = s[Math.floor(Math.random() * s.length)];
 		return r.splice(r.indexOf(c), 1), this.#n.set(e, {
@@ -6714,12 +7018,12 @@ var Na = class {
 		for (let e of this.#e) e.destroy();
 		this.#e.length = 0;
 	}
-}, Ia = class {
+}, no = class {
 	observer;
 	effect;
 	start(e, t) {
 		let n = e.classList.contains("vn-glitch-active");
-		this.effect = new E({
+		this.effect = new T({
 			load: async () => (await import("./vhs-pixi-mesh-BgViWRcc.js")).VhsPixiMesh,
 			canvasClass: "vn-vhs-pixi",
 			prepare: () => t,
@@ -6736,7 +7040,7 @@ var Na = class {
 	stop() {
 		this.observer?.disconnect(), this.effect?.stop();
 	}
-}, La = {
+}, ro = {
 	none: {
 		shape: 6,
 		ring: 0
@@ -6757,13 +7061,13 @@ var Na = class {
 		ring: .034,
 		shape: 4
 	}
-}, V = (e) => Math.round(e * 10) / 10;
-function Ra(e, t = "none") {
+}, H = (e) => Math.round(e * 10) / 10;
+function io(e, t = "none") {
 	let n = e?.oldTvFrame;
-	return n && n !== "none" && Object.hasOwn(La, n) ? n : t;
+	return n && n !== "none" && Object.hasOwn(ro, n) ? n : t;
 }
-function za(e, t, n, r = t / n) {
-	let i = La[e] ?? La.none;
+function ao(e, t, n, r = t / n) {
+	let i = ro[e] ?? ro.none;
 	if (!("left" in i)) return {
 		x: 0,
 		y: 0,
@@ -6782,35 +7086,35 @@ function za(e, t, n, r = t / n) {
 		shape: i.shape
 	};
 }
-var Ba = ({ x: e, y: t, w: n, h: r, shape: i }, a) => ({
+var oo = ({ x: e, y: t, w: n, h: r, shape: i }, a) => ({
 	x: e - a,
 	y: t - a,
 	w: n + 2 * a,
 	h: r + 2 * a,
 	shape: i
 });
-function H({ x: e, y: t, w: n, h: r, shape: i }) {
+function so({ x: e, y: t, w: n, h: r, shape: i }) {
 	let a = 2 / i;
 	return Array.from({ length: 160 }, (i, o) => {
 		let s = o / 160 * Math.PI * 2, c = Math.cos(s), l = Math.sin(s), u = e + n / 2 + Math.sign(c) * Math.abs(c) ** a * n / 2, d = t + r / 2 + Math.sign(l) * Math.abs(l) ** a * r / 2;
-		return `${o ? "L" : "M"}${V(u)} ${V(d)}`;
+		return `${o ? "L" : "M"}${H(u)} ${H(d)}`;
 	}).join("") + "Z";
 }
-var Va = (e) => H(Ba(e, e.ring)) + H(e), Ha = (e, t, n) => `<clipPath id="vnTvBody"><path clip-rule="evenodd" d="M0 0H${e}V${t}H0Z${H(Ba(n, n.ring))}"/></clipPath>`;
-function Ua(e, t, n, r) {
+var co = (e) => so(oo(e, e.ring)) + so(e), lo = (e, t, n) => `<clipPath id="vnTvBody"><path clip-rule="evenodd" d="M0 0H${e}V${t}H0Z${so(oo(n, n.ring))}"/></clipPath>`;
+function uo(e, t, n, r) {
 	let i = Array.from({ length: 9 }, (r, i) => {
 		let a = (-135 + i * 33.75) * Math.PI / 180;
-		return `<circle cx="${V(e + Math.sin(a) * n * 1.3)}" cy="${V(t - Math.cos(a) * n * 1.3)}" r="${V(n * .06)}" fill="#e8d9b0" opacity=".7"/>`;
+		return `<circle cx="${H(e + Math.sin(a) * n * 1.3)}" cy="${H(t - Math.cos(a) * n * 1.3)}" r="${H(n * .06)}" fill="#e8d9b0" opacity=".7"/>`;
 	}).join(""), a = r * Math.PI / 180;
 	return `${i}
-        <circle cx="${V(e + n * .08)}" cy="${V(t + n * .14)}" r="${V(n * 1.04)}" fill="#000" opacity=".45"/>
-        <circle cx="${V(e)}" cy="${V(t)}" r="${V(n)}" fill="url(#vnTvKnob)"/>
-        <circle cx="${V(e)}" cy="${V(t)}" r="${V(n * .86)}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="${V(n * .18)}" stroke-dasharray="1.6 2.2"/>
-        <circle cx="${V(e)}" cy="${V(t)}" r="${V(n * .62)}" fill="url(#vnTvKnobTop)"/>
-        <line x1="${V(e)}" y1="${V(t)}" x2="${V(e + Math.sin(a) * n * .55)}" y2="${V(t - Math.cos(a) * n * .55)}" stroke="#1b1409" stroke-width="${V(Math.max(1.5, n * .1))}" stroke-linecap="round"/>`;
+        <circle cx="${H(e + n * .08)}" cy="${H(t + n * .14)}" r="${H(n * 1.04)}" fill="#000" opacity=".45"/>
+        <circle cx="${H(e)}" cy="${H(t)}" r="${H(n)}" fill="url(#vnTvKnob)"/>
+        <circle cx="${H(e)}" cy="${H(t)}" r="${H(n * .86)}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="${H(n * .18)}" stroke-dasharray="1.6 2.2"/>
+        <circle cx="${H(e)}" cy="${H(t)}" r="${H(n * .62)}" fill="url(#vnTvKnobTop)"/>
+        <line x1="${H(e)}" y1="${H(t)}" x2="${H(e + Math.sin(a) * n * .55)}" y2="${H(t - Math.cos(a) * n * .55)}" stroke="#1b1409" stroke-width="${H(Math.max(1.5, n * .1))}" stroke-linecap="round"/>`;
 }
-var Wa = "\n    <filter id=\"vnTvBlur\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feGaussianBlur stdDeviation=\"9\"/></filter>\n    <filter id=\"vnTvGlow\" x=\"-200%\" y=\"-200%\" width=\"500%\" height=\"500%\"><feGaussianBlur stdDeviation=\"3\"/></filter>\n    <radialGradient id=\"vnTvKnob\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#f0e8d6\"/><stop offset=\".6\" stop-color=\"#8c8470\"/><stop offset=\"1\" stop-color=\"#4b4637\"/></radialGradient>\n    <radialGradient id=\"vnTvKnobTop\" cx=\".4\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#d7cfbb\"/><stop offset=\"1\" stop-color=\"#6d6652\"/></radialGradient>";
-function Ga(e, t, n) {
+var fo = "\n    <filter id=\"vnTvBlur\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feGaussianBlur stdDeviation=\"9\"/></filter>\n    <filter id=\"vnTvGlow\" x=\"-200%\" y=\"-200%\" width=\"500%\" height=\"500%\"><feGaussianBlur stdDeviation=\"3\"/></filter>\n    <radialGradient id=\"vnTvKnob\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#f0e8d6\"/><stop offset=\".6\" stop-color=\"#8c8470\"/><stop offset=\"1\" stop-color=\"#4b4637\"/></radialGradient>\n    <radialGradient id=\"vnTvKnobTop\" cx=\".4\" cy=\".35\" r=\".8\"><stop offset=\"0\" stop-color=\"#d7cfbb\"/><stop offset=\"1\" stop-color=\"#6d6652\"/></radialGradient>";
+function po(e, t, n) {
 	let r = t, i = n.x + n.w + n.ring + .04 * r, a = e - i - .04 * r, o = "";
 	if (a > .12 * r) {
 		let e = {
@@ -6820,14 +7124,14 @@ function Ga(e, t, n) {
 			h: n.h * .5
 		}, t = Math.min(.05 * r, a * .22), s = i + a / 2;
 		o = `
-            <rect x="${V(e.x)}" y="${V(e.y)}" width="${V(e.w)}" height="${V(e.h)}" rx="${V(.015 * r)}" fill="url(#vnTvCloth)" stroke="#2a190b" stroke-width="${V(.008 * r)}"/>
-            <rect x="${V(e.x)}" y="${V(e.y)}" width="${V(e.w)}" height="${V(e.h)}" rx="${V(.015 * r)}" fill="url(#vnTvGrilleShade)"/>
-            ${Ua(s, n.y + n.h * .7, t, -40)}
-            ${Ua(s, n.y + n.h * .7 + t * 2.9, t, 55)}`;
+            <rect x="${H(e.x)}" y="${H(e.y)}" width="${H(e.w)}" height="${H(e.h)}" rx="${H(.015 * r)}" fill="url(#vnTvCloth)" stroke="#2a190b" stroke-width="${H(.008 * r)}"/>
+            <rect x="${H(e.x)}" y="${H(e.y)}" width="${H(e.w)}" height="${H(e.h)}" rx="${H(.015 * r)}" fill="url(#vnTvGrilleShade)"/>
+            ${uo(s, n.y + n.h * .7, t, -40)}
+            ${uo(s, n.y + n.h * .7 + t * 2.9, t, 55)}`;
 	}
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${e}" height="${t}" viewBox="0 0 ${e} ${t}">
         <defs>
-            ${Ha(e, t, n)}${Wa}
+            ${lo(e, t, n)}${fo}
             <linearGradient id="vnTvWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94603a"/><stop offset=".5" stop-color="#744626"/><stop offset="1" stop-color="#52311a"/></linearGradient>
             <linearGradient id="vnTvSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
             <linearGradient id="vnTvMask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050505"/><stop offset="1" stop-color="#1c1a18"/></linearGradient>
@@ -6844,35 +7148,35 @@ function Ga(e, t, n) {
             <rect width="${e}" height="${t}" fill="url(#vnTvWood)"/>
             <rect width="${e}" height="${t}" filter="url(#vnTvGrain)" opacity=".55"/>
             <rect width="${e}" height="${t}" fill="url(#vnTvSheen)"/>
-            <path d="${H(Ba(n, n.ring))}" fill="none" stroke="#000" stroke-opacity=".75" stroke-width="${V(.05 * r)}" filter="url(#vnTvBlur)"/>
+            <path d="${so(oo(n, n.ring))}" fill="none" stroke="#000" stroke-opacity=".75" stroke-width="${H(.05 * r)}" filter="url(#vnTvBlur)"/>
         </g>
-        <path d="${H(Ba(n, n.ring + .006 * r))}" fill="none" stroke="#d2a859" stroke-width="${V(.006 * r)}"/>
-        <path d="${Va(n)}" fill-rule="evenodd" fill="url(#vnTvMask)"/>
-        <path d="${H(n)}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="${V(.006 * r)}"/>
+        <path d="${so(oo(n, n.ring + .006 * r))}" fill="none" stroke="#d2a859" stroke-width="${H(.006 * r)}"/>
+        <path d="${co(n)}" fill-rule="evenodd" fill="url(#vnTvMask)"/>
+        <path d="${so(n)}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="${H(.006 * r)}"/>
         <rect x="1" y="1" width="${e - 2}" height="${t - 2}" fill="none" stroke="rgba(255,230,190,.18)" stroke-width="2"/>
         ${o}
     </svg>`;
 }
-function Ka(e, t, n) {
+function mo(e, t, n) {
 	let r = t, i = n.y + n.h + n.ring + .022 * r, a = t - i - .03 * r, o = "";
 	if (a > .05 * r) {
 		let e = i + a / 2, t = a * .42, s = Math.min(.05 * r, n.w * .035), c = Array.from({ length: 6 }, (r, i) => {
 			let a = n.x + n.w * .12 + i * s * 1.3;
-			return `<rect x="${V(a)}" y="${V(e - t / 2)}" width="${V(s)}" height="${V(t)}" rx="2" fill="#e6e0cf" stroke="rgba(0,0,0,.4)"/>
-                <rect x="${V(a)}" y="${V(e + t / 2 - t * .18)}" width="${V(s)}" height="${V(t * .18)}" rx="2" fill="#000" opacity=".22"/>`;
-		}).join(""), l = n.x + n.w * .56, u = Array.from({ length: Math.floor(n.w * .2 / (.02 * r)) }, (t, n) => `<rect x="${V(l + n * .02 * r)}" y="${V(e - a * .3)}" width="${V(.006 * r)}" height="${V(a * .6)}" rx="1" fill="#2c2a25" opacity=".8"/>`).join(""), d = a * .34;
+			return `<rect x="${H(a)}" y="${H(e - t / 2)}" width="${H(s)}" height="${H(t)}" rx="2" fill="#e6e0cf" stroke="rgba(0,0,0,.4)"/>
+                <rect x="${H(a)}" y="${H(e + t / 2 - t * .18)}" width="${H(s)}" height="${H(t * .18)}" rx="2" fill="#000" opacity=".22"/>`;
+		}).join(""), l = n.x + n.w * .56, u = Array.from({ length: Math.floor(n.w * .2 / (.02 * r)) }, (t, n) => `<rect x="${H(l + n * .02 * r)}" y="${H(e - a * .3)}" width="${H(.006 * r)}" height="${H(a * .6)}" rx="1" fill="#2c2a25" opacity=".8"/>`).join(""), d = a * .34;
 		o = `
-            <rect x="${V(n.x)}" y="${V(i)}" width="${V(n.w)}" height="${V(a)}" rx="${V(.012 * r)}" fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.35)" stroke-width="${V(.003 * r)}"/>
-            <circle cx="${V(n.x + n.w * .05)}" cy="${V(e)}" r="${V(a * .28)}" fill="#3c3a36" stroke="rgba(255,255,255,.3)"/>
-            <circle cx="${V(n.x + n.w * .05)}" cy="${V(e - a * .4)}" r="${V(a * .1)}" fill="#ff5a44" filter="url(#vnTvGlow)"/>
-            <circle cx="${V(n.x + n.w * .05)}" cy="${V(e - a * .4)}" r="${V(a * .07)}" fill="#ff8c78"/>
+            <rect x="${H(n.x)}" y="${H(i)}" width="${H(n.w)}" height="${H(a)}" rx="${H(.012 * r)}" fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.35)" stroke-width="${H(.003 * r)}"/>
+            <circle cx="${H(n.x + n.w * .05)}" cy="${H(e)}" r="${H(a * .28)}" fill="#3c3a36" stroke="rgba(255,255,255,.3)"/>
+            <circle cx="${H(n.x + n.w * .05)}" cy="${H(e - a * .4)}" r="${H(a * .1)}" fill="#ff5a44" filter="url(#vnTvGlow)"/>
+            <circle cx="${H(n.x + n.w * .05)}" cy="${H(e - a * .4)}" r="${H(a * .07)}" fill="#ff8c78"/>
             ${c}${u}
-            ${Ua(n.x + n.w - .05 * r, e, d, 35)}
-            ${Ua(n.x + n.w - .15 * r, e, d, -50)}`;
+            ${uo(n.x + n.w - .05 * r, e, d, 35)}
+            ${uo(n.x + n.w - .15 * r, e, d, -50)}`;
 	}
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${e}" height="${t}" viewBox="0 0 ${e} ${t}">
         <defs>
-            ${Ha(e, t, n)}${Wa}
+            ${lo(e, t, n)}${fo}
             <linearGradient id="vnTvMask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#242321"/></linearGradient>
             <linearGradient id="vnTvPlastic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc8b4"/><stop offset="1" stop-color="#a8a08b"/></linearGradient>
             <linearGradient id="vnTvSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
@@ -6885,19 +7189,19 @@ function Ka(e, t, n) {
             <rect width="${e}" height="${t}" fill="url(#vnTvPlastic)"/>
             <rect width="${e}" height="${t}" filter="url(#vnTvSpeckle)" opacity=".5"/>
             <rect width="${e}" height="${t}" fill="url(#vnTvSheen)"/>
-            <path d="${H(Ba(n, n.ring))}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="${V(.05 * r)}" filter="url(#vnTvBlur)"/>
+            <path d="${so(oo(n, n.ring))}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="${H(.05 * r)}" filter="url(#vnTvBlur)"/>
         </g>
-        <path d="${H(Ba(n, n.ring + .016 * r))}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="${V(.003 * r)}"/>
-        <path d="${H(Ba(n, n.ring + .006 * r))}" fill="none" stroke="#ece6d6" stroke-opacity=".6" stroke-width="${V(.004 * r)}"/>
-        <path d="${Va(n)}" fill-rule="evenodd" fill="url(#vnTvMask)"/>
-        <path d="${H(n)}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="${V(.006 * r)}"/>
+        <path d="${so(oo(n, n.ring + .016 * r))}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="${H(.003 * r)}"/>
+        <path d="${so(oo(n, n.ring + .006 * r))}" fill="none" stroke="#ece6d6" stroke-opacity=".6" stroke-width="${H(.004 * r)}"/>
+        <path d="${co(n)}" fill-rule="evenodd" fill="url(#vnTvMask)"/>
+        <path d="${so(n)}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="${H(.006 * r)}"/>
         ${o}
     </svg>`;
 }
-var qa = {
-	wood: Ga,
-	plastic: Ka
-}, Ja = class {
+var ho = {
+	wood: po,
+	plastic: mo
+}, go = class {
 	overlay;
 	#e = document.createElement("div");
 	#t = new ResizeObserver(() => this.#r());
@@ -6906,22 +7210,22 @@ var qa = {
 		this.overlay = e, this.#e.className = "vn-tv-frame", this.#e.setAttribute("aria-hidden", "true");
 	}
 	setType(e) {
-		e !== this.#n && (this.#n = e, this.overlay.classList.remove("vn-tv-wood", "vn-tv-plastic"), this.#t.disconnect(), qa[e] ? (this.overlay.classList.add(`vn-tv-${e}`), this.overlay.append(this.#e), this.#t.observe(this.overlay), this.#r()) : this.#e.remove());
+		e !== this.#n && (this.#n = e, this.overlay.classList.remove("vn-tv-wood", "vn-tv-plastic"), this.#t.disconnect(), ho[e] ? (this.overlay.classList.add(`vn-tv-${e}`), this.overlay.append(this.#e), this.#t.observe(this.overlay), this.#r()) : this.#e.remove());
 	}
 	#r() {
 		let e = this.overlay.clientWidth, t = this.overlay.clientHeight;
-		e && t && qa[this.#n] && (this.#e.innerHTML = qa[this.#n](e, t, za(this.#n, e, t)));
+		e && t && ho[this.#n] && (this.#e.innerHTML = ho[this.#n](e, t, ao(this.#n, e, t)));
 	}
 	destroy() {
 		this.setType("none");
 	}
-}, Ya = class {
+}, _o = class {
 	#e = "none";
 	frame;
 	effect;
 	start(e, t = "all", n, r) {
 		let i = matchMedia("(prefers-reduced-motion: reduce)").matches;
-		this.frame = new Ja(e), this.#e = Ra(r), this.frame.setType(this.#e), this.effect = new E({
+		this.frame = new go(e), this.#e = io(r), this.frame.setType(this.#e), this.effect = new T({
 			load: async () => (await import("./old-tv-pixi-mesh-Cp98Xyzm.js")).OldTvPixiMesh,
 			canvasClass: "vn-crt-pixi",
 			prepare: (n, r) => ({
@@ -6934,7 +7238,7 @@ var qa = {
 		}), this.effect.start(e);
 	}
 	setSettings(e) {
-		let t = Ra(e);
+		let t = io(e);
 		t !== this.#e && (this.#e = t, this.frame.setType(t), this.effect.refresh());
 	}
 	stop() {
@@ -6942,7 +7246,7 @@ var qa = {
 	}
 	#t(e, t, n) {
 		if (this.#e === "none" || t.contained) {
-			let { shape: e } = za("none", 1, 1);
+			let { shape: e } = ao("none", 1, 1);
 			return {
 				box: [
 					0,
@@ -6953,7 +7257,7 @@ var qa = {
 				shape: e
 			};
 		}
-		let r = e.getBoundingClientRect(), i = n.getBoundingClientRect(), a = r.width / (e.clientWidth || 1) || 1, { x: o, y: s, w: c, h: l, shape: u } = za(this.#e, e.clientWidth, e.clientHeight);
+		let r = e.getBoundingClientRect(), i = n.getBoundingClientRect(), a = r.width / (e.clientWidth || 1) || 1, { x: o, y: s, w: c, h: l, shape: u } = ao(this.#e, e.clientWidth, e.clientHeight);
 		return {
 			box: [
 				o + (r.left - i.left) / a,
@@ -6964,10 +7268,10 @@ var qa = {
 			shape: u
 		};
 	}
-}, Xa = class {
+}, vo = class {
 	effect;
 	start(e) {
-		this.effect = new E({
+		this.effect = new T({
 			load: async () => (await import("./peephole-pixi-mesh-CRPelbut.js")).PeepholePixiMesh,
 			canvasClass: "vn-peephole-pixi",
 			animate: (e) => e.render(),
@@ -6977,10 +7281,10 @@ var qa = {
 	stop() {
 		this.effect?.stop();
 	}
-}, Za = class {
+}, yo = class {
 	effect;
 	start(e) {
-		this.effect = new E({
+		this.effect = new T({
 			load: async () => (await import("./drunk-pixi-mesh-DEeemAAe.js")).DrunkPixiMesh,
 			canvasClass: "vn-drunk-pixi",
 			prepare: (e, t) => {
@@ -6998,7 +7302,7 @@ var qa = {
 	stop() {
 		this.effect?.stop();
 	}
-}, Qa = class extends E {
+}, bo = class extends T {
 	constructor() {
 		super({
 			load: async () => (await import("./rain-glass-pixi-mesh-CenuSpAi.js")).RainGlassPixiMesh,
@@ -7006,7 +7310,7 @@ var qa = {
 			composeBackground: !0
 		});
 	}
-}, $a = class {
+}, xo = class {
 	reducedMotion;
 	current;
 	from;
@@ -7028,10 +7332,10 @@ var qa = {
 	}
 	set(e) {
 		let t = e / 100;
-		if (t !== this.target) return this.from = this.current, this.target = t, this.elapsed = Un(), this.duration = this.reducedMotion.matches ? 0 : this.baseDuration + this.durationPerUnit * Math.abs(t - this.from), this.duration || (this.current = t), this.duration;
+		if (t !== this.target) return this.from = this.current, this.target = t, this.elapsed = ir(), this.duration = this.reducedMotion.matches ? 0 : this.baseDuration + this.durationPerUnit * Math.abs(t - this.from), this.duration || (this.current = t), this.duration;
 	}
-}, { floodColor: eo, floodLevel: to, eclipsePhase: no, mirrorWorldColor: ro } = D;
-function io(e) {
+}, { floodColor: So, floodLevel: Co, eclipsePhase: wo, mirrorWorldColor: To } = E;
+function Eo(e) {
 	let t = Number.parseInt(e.slice(1), 16);
 	return [
 		t >> 16,
@@ -7039,7 +7343,7 @@ function io(e) {
 		t & 255
 	].map((e) => e / 255);
 }
-var ao = io(ro.initial), oo = class {
+var Do = Eo(To.initial), Oo = class {
 	effect;
 	flood;
 	level;
@@ -7047,9 +7351,9 @@ var ao = io(ro.initial), oo = class {
 	color;
 	tint;
 	start(e, t, n, r) {
-		this.flood = n === "flood", this.level = this.flood ? ["floodLevel", to.initial] : ["eclipsePhase", no.initial];
+		this.flood = n === "flood", this.level = this.flood ? ["floodLevel", Co.initial] : ["eclipsePhase", wo.initial];
 		let [i, a] = this.level;
-		this.progress = new $a(r[i] ?? a), this.color = r.floodColor ?? eo.initial, this.tint = io(this.color), this.effect = new E({
+		this.progress = new xo(r[i] ?? a), this.color = r.floodColor ?? So.initial, this.tint = Eo(this.color), this.effect = new T({
 			load: async () => (await import("./cinematic-look-pixi-mesh-EIIzIcaR.js")).CinematicLookPixiMesh,
 			canvasClass: "vn-grade-pixi vn-adjustable-look-pixi",
 			animate: (e, t) => e.renderAdjustable(this.flood, this.progress.at(t), this.progress.reducedMotion.matches ? 0 : t / 1e3, this.tint),
@@ -7058,8 +7362,8 @@ var ao = io(ro.initial), oo = class {
 		}), this.effect.start(e), this.drawFor(0);
 	}
 	setSettings(e) {
-		let [t, n] = this.level, r = this.progress.set(e[t] ?? n), i = e.floodColor ?? eo.initial;
-		this.flood && i !== this.color ? (this.color = i, this.tint = io(i), this.drawFor(r ?? 0)) : r !== void 0 && this.drawFor(r);
+		let [t, n] = this.level, r = this.progress.set(e[t] ?? n), i = e.floodColor ?? So.initial;
+		this.flood && i !== this.color ? (this.color = i, this.tint = Eo(i), this.drawFor(r ?? 0)) : r !== void 0 && this.drawFor(r);
 	}
 	drawFor(e) {
 		let t = this.flood && this.progress.target > 0 && !this.progress.reducedMotion.matches;
@@ -7068,38 +7372,38 @@ var ao = io(ro.initial), oo = class {
 	stop() {
 		this.effect.stop();
 	}
-}, so = "vn-vfx-cinematic-settled", co = class {
+}, ko = "vn-vfx-cinematic-settled", Ao = class {
 	effect;
 	overlay;
 	type;
 	mirrorColor;
 	mirrorTint;
 	start(e, t, n, r = {}) {
-		let i = n === "eclipse", a = i && t === "sun", o = n === "paper_map", s = i ? a ? 7.4 : 6.1 : o ? 3.5 : 2.5, c = matchMedia("(prefers-reduced-motion: reduce)").matches, l = O(e), u = !1, d = c;
-		this.overlay = e, this.type = n, this.setSettings(r), this.effect = new E({
+		let i = n === "eclipse", a = i && t === "sun", o = n === "paper_map", s = i ? a ? 7.4 : 6.1 : o ? 3.5 : 2.5, c = matchMedia("(prefers-reduced-motion: reduce)").matches, l = D(e), u = !1, d = c;
+		this.overlay = e, this.type = n, this.setSettings(r), this.effect = new T({
 			load: async () => o ? (await import("./paper-map-pixi-mesh-Hnzir3uh.js")).PaperMapPixiMesh : (await import("./cinematic-look-pixi-mesh-EIIzIcaR.js")).CinematicLookPixiMesh,
 			canvasClass: o ? "vn-grade-pixi vn-paper-map-pixi" : "vn-grade-pixi vn-cinematic-pixi",
 			animate: (t, n) => {
 				let r = d ? 1 : u ? Math.min(1, l(n) / s) : 0;
-				t.render(r, i, a, this.mirrorTint), !d && r === 1 && (d = !0, e.classList.add(so), this.effect.continuous = !1);
+				t.render(r, i, a, this.mirrorTint), !d && r === 1 && (d = !0, e.classList.add(ko), this.effect.continuous = !1);
 			},
 			mount: (e, t) => {
 				t.appendChild(e), u = !0;
 			},
 			continuous: !c
-		}), c && e.classList.add(so), this.effect.start(e);
+		}), c && e.classList.add(ko), this.effect.start(e);
 	}
-	setSettings({ mirrorWorldColor: e = ro.initial }) {
-		this.type === "mirror_world" && e !== this.mirrorColor && (this.mirrorColor = e, this.mirrorTint = io(e).map((e, t) => e / ao[t]), this.overlay.classList.contains(so) && this.effect?.drawFor(100));
+	setSettings({ mirrorWorldColor: e = To.initial }) {
+		this.type === "mirror_world" && e !== this.mirrorColor && (this.mirrorColor = e, this.mirrorTint = Eo(e).map((e, t) => e / Do[t]), this.overlay.classList.contains(ko) && this.effect?.drawFor(100));
 	}
 	stop() {
-		this.overlay?.classList.remove(so), this.effect?.stop();
+		this.overlay?.classList.remove(ko), this.effect?.stop();
 	}
-}, lo = class {
+}, jo = class {
 	effect;
 	start(e) {
-		let t = O(e), n = matchMedia("(prefers-reduced-motion: reduce)").matches;
-		this.effect = new E({
+		let t = D(e), n = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		this.effect = new T({
 			load: async () => (await import("./stained-glass-pixi-mesh-Df-1vzsO.js")).StainedGlassPixiMesh,
 			canvasClass: "vn-stained-glass-pixi",
 			animate: (e, r) => e.render(n ? 0 : t(r)),
@@ -7109,25 +7413,25 @@ var ao = io(ro.initial), oo = class {
 	stop() {
 		this.effect?.stop();
 	}
-}, { gravitySize: uo, gravityRefraction: fo, gravityRingColor: po } = D, mo = 1.8, ho = class {
+}, { gravitySize: Mo, gravityRefraction: No, gravityRingColor: Po } = E, Fo = 1.8, Io = class {
 	#e = [.5, .35];
 	effect;
 	#t;
 	#n;
 	#r;
 	start(e, t, n, r) {
-		this.#t = O(e), this.#n = matchMedia("(prefers-reduced-motion: reduce)").matches, this.setSettings(r), this.effect = new E({
+		this.#t = D(e), this.#n = matchMedia("(prefers-reduced-motion: reduce)").matches, this.setSettings(r), this.effect = new T({
 			load: async () => (await import("./gravity-collapse-pixi-mesh-DkmKTvRf.js")).GravityCollapsePixiMesh,
 			canvasClass: "vn-gravity-collapse-pixi",
 			composeBackground: !0,
 			continuous: !this.#n,
 			animate: (e, t) => {
-				let n = this.#n ? 0 : this.#t(t), r = this.#n ? 1 : Math.min(n / mo, 1);
+				let n = this.#n ? 0 : this.#t(t), r = this.#n ? 1 : Math.min(n / Fo, 1);
 				e.render(n, r, this.#e, this.#r);
 			}
 		}), this.effect.start(e);
 	}
-	setSettings({ gravitySize: e = uo.initial, gravityRefraction: t = fo.initial, gravityRingColor: n = po.initial } = {}) {
+	setSettings({ gravitySize: e = Mo.initial, gravityRefraction: t = No.initial, gravityRingColor: n = Po.initial } = {}) {
 		let r = this.#r;
 		(r?.size !== e || r.refraction !== t || r.ringColor !== n) && (this.#r = {
 			size: e,
@@ -7136,19 +7440,19 @@ var ao = io(ro.initial), oo = class {
 		}, this.#n && this.effect?.drawFor(100));
 	}
 	replayAt(e, t) {
-		this.#e = [e, t], this.#t = O(this.effect.overlay), this.#n && this.effect.drawFor(100);
+		this.#e = [e, t], this.#t = D(this.effect.overlay), this.#n && this.effect.drawFor(100);
 	}
 	stop() {
 		this.effect.stop();
 	}
-}, go = /* @__PURE__ */ "warm.cold.dawn.day.sunset.dusk.overcast.heat.candlelit.torchlit.windowlight.forest.cave.moonlight.sandstorm.frost.fog.dark.abyss.noir.memory.old_film.neon.carnival.blood_moon.sacred:lunar.fire.apocalypse.hologram.storm.dream.underwater.eldritch.planes.corruption.shadow_intrigue.cosmic_horror.ghosts.void_breach.earthquake.dark_sorcery".split("."), _o = /* @__PURE__ */ new Set([
+}, Lo = /* @__PURE__ */ "warm.cold.dawn.day.sunset.dusk.overcast.heat.candlelit.torchlit.windowlight.forest.cave.moonlight.sandstorm.frost.fog.dark.abyss.noir.memory.old_film.neon.carnival.blood_moon.sacred:lunar.fire.apocalypse.hologram.storm.dream.underwater.eldritch.planes.corruption.shadow_intrigue.cosmic_horror.ghosts.void_breach.earthquake.dark_sorcery".split("."), Ro = /* @__PURE__ */ new Set([
 	"vnCosmicBgWarp",
 	"vnCorruptionDistort",
 	"vnIntrigueBgBreath",
 	"vnGhostsBgBreath",
 	"vnGhostsShadowsBg",
 	"vnVoidBgSlow"
-]), vo = /* @__PURE__ */ new Set([
+]), zo = /* @__PURE__ */ new Set([
 	"heat",
 	"dream",
 	"eldritch",
@@ -7156,19 +7460,19 @@ var ao = io(ro.initial), oo = class {
 	"shadow_intrigue",
 	"ghosts",
 	"void_breach"
-]), yo = [
+]), Bo = [
 	.42,
 	0,
 	.58,
 	1
-], bo = class {
+], Vo = class {
 	snowDepth;
 	effect;
 	observer;
-	start(e, t, n, { snowDepth: r = D.snowDepth.initial } = {}) {
-		this.snowDepth = n === "frost" && t === "blizzard" ? new $a(r) : null;
-		let i = n === "heat" ? "ground" : n === "fire" && t === "room" ? "room" : null, a = n === "underwater", o = n === "planes" && t === "fey", s = a || o, c = s ? matchMedia("(prefers-reduced-motion: reduce)") : null, l = performance.now(), u = vo.has(n) || i === "room" || n === "cosmic_horror" && t === "eye", d = c ? !c.matches : u, f = e.querySelector(".vn-fx-flash"), p = n === "storm", m;
-		this.effect = new E({
+	start(e, t, n, { snowDepth: r = E.snowDepth.initial } = {}) {
+		this.snowDepth = n === "frost" && t === "blizzard" ? new xo(r) : null;
+		let i = n === "heat" ? "ground" : n === "fire" && t === "room" ? "room" : null, a = n === "underwater", o = n === "planes" && t === "fey", s = a || o, c = s ? matchMedia("(prefers-reduced-motion: reduce)") : null, l = performance.now(), u = zo.has(n) || i === "room" || n === "cosmic_horror" && t === "eye", d = c ? !c.matches : u, f = e.querySelector(".vn-fx-flash"), p = n === "storm", m;
+		this.effect = new T({
 			load: async () => {
 				let e = await import("./color-grade-pixi-mesh-Ceh2pGLa.js");
 				return m = e.describeGrade, e.ColorGradePixiMesh;
@@ -7196,14 +7500,14 @@ var ao = io(ro.initial), oo = class {
 					return;
 				}
 				let v = h.animation?.playState;
-				v !== "running" && v !== "paused" && u && !i && r >= (h.findAfter ?? 0) && (h.findAfter = r + 200, h.animation = _.getAnimations().find((e) => e instanceof CSSAnimation && _o.has(e.animationName)), h.keys = (h.animation?.effect)?.getKeyframes().map(({ computedOffset: e, filter: t }) => ({
+				v !== "running" && v !== "paused" && u && !i && r >= (h.findAfter ?? 0) && (h.findAfter = r + 200, h.animation = _.getAnimations().find((e) => e instanceof CSSAnimation && Ro.has(e.animationName)), h.keys = (h.animation?.effect)?.getKeyframes().map(({ computedOffset: e, filter: t }) => ({
 					at: e,
 					grade: m(String(t))
 				})));
 				let y = h.animation?.effect?.getComputedTiming().progress;
 				if (y != null && h.keys && h.keys.length > 1) {
 					let e = h.keys.findIndex((e) => e.at >= y), n = h.keys[Math.max(0, e - 1)], r = h.keys[Math.max(1, e)];
-					t.render(g, n.grade, r.grade, Vn(yo, (y - n.at) / (r.at - n.at)));
+					t.render(g, n.grade, r.grade, nr(Bo, (y - n.at) / (r.at - n.at)));
 				} else h.grade && t.render(g, h.grade);
 			},
 			continuous: d,
@@ -7215,14 +7519,14 @@ var ao = io(ro.initial), oo = class {
 			attributeFilter: ["class"]
 		})), this.effect.start(e);
 	}
-	setSettings({ snowDepth: e = D.snowDepth.initial }) {
+	setSettings({ snowDepth: e = E.snowDepth.initial }) {
 		let t = this.snowDepth?.set(e);
 		t !== void 0 && this.effect.drawFor(t + 100);
 	}
 	stop() {
 		this.observer?.disconnect(), this.effect?.stop();
 	}
-}, xo = class {
+}, Ho = class {
 	overlay;
 	entity;
 	surface;
@@ -7230,7 +7534,7 @@ var ao = io(ro.initial), oo = class {
 	start(e, t, n, r) {
 		this.overlay = e, this.setSettings(r);
 	}
-	setSettings({ cosmicEntity: e = D.cosmicEntity.initial }) {
+	setSettings({ cosmicEntity: e = E.cosmicEntity.initial }) {
 		e !== this.entity && (this.stop(), this.entity = e, this.overlay.classList.add(`vn-vfx-cosmic-entity-${e}`), this.#t(e, this.#e));
 	}
 	async #t(e, t) {
@@ -7238,7 +7542,7 @@ var ao = io(ro.initial), oo = class {
 			t === this.#e && this.overlay.classList.add("vn-cosmic-entity-fallback");
 		};
 		try {
-			let { startCosmicEntity: r } = await import("./cosmic-entity-pixi-DCwicO22.js");
+			let { startCosmicEntity: r } = await import("./cosmic-entity-pixi-DGm5aKPm.js");
 			t === this.#e && (this.surface = r(this.overlay, e, n));
 		} catch (e) {
 			if (t !== this.#e) return;
@@ -7248,10 +7552,10 @@ var ao = io(ro.initial), oo = class {
 	stop() {
 		this.#e++, this.surface?.stop(), this.surface = null, this.entity && this.overlay.classList.remove(`vn-vfx-cosmic-entity-${this.entity}`), this.overlay.classList.remove("vn-cosmic-entity-fallback"), this.entity = null;
 	}
-}, So = 1e3 / 30 - 1.5, Co = 9.2, wo = 18.4, To = {
+}, Uo = 1e3 / 30 - 1.5, Wo = 9.2, Go = 18.4, Ko = {
 	all: "cosmicHorizonOffset",
 	extinction: "cosmicLightRemaining"
-}, Eo = class extends Na {
+}, qo = class extends $a {
 	#e;
 	#t;
 	#n = -1e400;
@@ -7267,9 +7571,9 @@ var ao = io(ro.initial), oo = class {
 		});
 	}
 	start(e, t = "all", n, r = {}) {
-		if (this.#t = O(e), this.#i = To[t], this.#o = t === "extinction" ? wo : Co, this.#i) {
-			let e = r[this.#i] ?? D[this.#i].initial;
-			this.#a = new $a(e, {
+		if (this.#t = D(e), this.#i = Ko[t], this.#o = t === "extinction" ? Go : Wo, this.#i) {
+			let e = r[this.#i] ?? E[this.#i].initial;
+			this.#a = new xo(e, {
 				baseDuration: 850,
 				durationPerUnit: 9200
 			});
@@ -7280,14 +7584,14 @@ var ao = io(ro.initial), oo = class {
 	}
 	setSettings(e = {}) {
 		if (!this.#a || !this.#i) return;
-		let t = e[this.#i] ?? D[this.#i].initial;
+		let t = e[this.#i] ?? E[this.#i].initial;
 		this.#a.set(t) === 0 && this.surface && this.#l(performance.now());
 	}
 	#s = () => {
 		this.stopAnimation(), this.#l(performance.now()), this.#r.matches || this.startAnimation(this.#c);
 	};
 	#c = (e) => {
-		e - this.#n >= So && this.#l(e);
+		e - this.#n >= Uo && this.#l(e);
 	};
 	#l(e) {
 		let { surface: t } = this;
@@ -7304,7 +7608,7 @@ var ao = io(ro.initial), oo = class {
 	dispose() {
 		this.#e?.destroy(), this.#e = null;
 	}
-}, Do = 3.2, Oo = class extends Na {
+}, Jo = 3.2, Yo = class extends $a {
 	#e;
 	#t;
 	constructor() {
@@ -7315,14 +7619,14 @@ var ao = io(ro.initial), oo = class {
 		});
 	}
 	start(e, t) {
-		this.#t = O(e), this.mount(e, () => import("./heavenly-path-mesh-Bw1UEmDz.js"), ({ HeavenlyPathMesh: e }, n) => {
+		this.#t = D(e), this.mount(e, () => import("./heavenly-path-mesh-Bw1UEmDz.js"), ({ HeavenlyPathMesh: e }, n) => {
 			this.#e = new e(t, n.stage), matchMedia("(prefers-reduced-motion: reduce)").matches ? (this.observeResize(() => this.#n(0, !0)), this.#n(0, !0)) : this.startAnimation(this.#n);
 		});
 	}
 	#n = (e, t = !1) => {
 		let { surface: n } = this;
 		if (this.#e && this.overlay && n?.width && n.height && !this.overlay.classList.contains("minimized")) try {
-			let r = t ? 0 : this.#t(e), i = t ? 1 : Math.min(1, r / Do);
+			let r = t ? 0 : this.#t(e), i = t ? 1 : Math.min(1, r / Jo);
 			this.#e.render(n, r, i);
 		} catch (e) {
 			this.fail(e);
@@ -7331,7 +7635,7 @@ var ao = io(ro.initial), oo = class {
 	dispose() {
 		this.#e?.destroy(), this.#e = null;
 	}
-}, { ruptureLength: ko, ruptureAperture: Ao, ruptureOffset: jo, ruptureTilt: Mo, ruptureRefraction: No } = D, Po = class extends Na {
+}, { ruptureLength: Xo, ruptureAperture: Zo, ruptureOffset: Qo, ruptureTilt: $o, ruptureRefraction: es } = E, ts = class extends $a {
 	#e;
 	#t;
 	#n;
@@ -7348,12 +7652,12 @@ var ao = io(ro.initial), oo = class {
 		});
 	}
 	start(e, t, n, r) {
-		this.#n = O(e, () => this.#s && !this.#t?.loading), this.#a = Gn(t), this.#o = matchMedia("(prefers-reduced-motion: reduce)").matches, this.mount(e, () => import("./space-rupture-mesh-DJ6LvGxu.js"), ({ SpaceRuptureMesh: e }, t) => {
+		this.#n = D(e, () => this.#s && !this.#t?.loading), this.#a = or(t), this.#o = matchMedia("(prefers-reduced-motion: reduce)").matches, this.mount(e, () => import("./space-rupture-mesh-DJ6LvGxu.js"), ({ SpaceRuptureMesh: e }, t) => {
 			this.#e = new e(t.stage, this.#a), this.#o ? (this.observeResize(() => this.#u(performance.now())), this.#u(performance.now())) : this.startAnimation(this.#u);
 		}), this.setSettings(r);
 	}
 	setSettings(e = {}) {
-		let t = (e.ruptureLength ?? ko.initial) / 100, n = (e.ruptureAperture ?? Ao.initial) / 100, r = (e.ruptureOffset ?? jo.initial) / 100, i = (e.ruptureTilt ?? Mo.initial) * Math.PI / 180, a = (e.visualLayerStrength ?? 100) * (e.ruptureRefraction ?? No.initial) / 1e4, o = this.#r, s = t !== o?.span || n !== o?.opening || r !== o?.offset || i !== o?.tilt, c = a !== this.#i;
+		let t = (e.ruptureLength ?? Xo.initial) / 100, n = (e.ruptureAperture ?? Zo.initial) / 100, r = (e.ruptureOffset ?? Qo.initial) / 100, i = (e.ruptureTilt ?? $o.initial) * Math.PI / 180, a = (e.visualLayerStrength ?? 100) * (e.ruptureRefraction ?? es.initial) / 1e4, o = this.#r, s = t !== o?.span || n !== o?.opening || r !== o?.offset || i !== o?.tilt, c = a !== this.#i;
 		this.#r = {
 			span: t,
 			opening: n,
@@ -7363,7 +7667,7 @@ var ao = io(ro.initial), oo = class {
 	}
 	#c(e, t) {
 		let n = this.overlay;
-		n && (e ? this.#t ? this.#o && t && this.#t.drawFor(100) : (this.#t = new E({
+		n && (e ? this.#t ? this.#o && t && this.#t.drawFor(100) : (this.#t = new T({
 			load: async () => (await import("./space-rupture-refraction-1jbjRoJh.js")).SpaceRuptureRefraction,
 			canvasClass: "vn-space-rupture-refraction",
 			prepare: (e, t) => t,
@@ -7373,7 +7677,7 @@ var ao = io(ro.initial), oo = class {
 		}), this.#t.start(n)) : (this.#t?.stop(), this.#t = null));
 	}
 	#l(e) {
-		return Wn(this.#o ? 0 : this.#n(e), this.#a, this.#o);
+		return ar(this.#o ? 0 : this.#n(e), this.#a, this.#o);
 	}
 	#u = (e) => {
 		let { surface: t } = this;
@@ -7386,44 +7690,61 @@ var ao = io(ro.initial), oo = class {
 	dispose() {
 		this.#t?.stop(), this.#t = null, this.#e?.destroy(), this.#e = null;
 	}
-}, Fo = class extends Na {
+}, ns = class extends $a {
 	#e;
 	#t;
 	#n;
-	constructor() {
+	#r;
+	constructor(e) {
 		super({
-			label: "backlight",
-			canvasClass: "vn-backlight-pixi",
+			label: e,
+			canvasClass: `vn-${e}-pixi`,
 			maxDimension: 1120
-		});
+		}), this.#e = `vn-${e}-rendered`;
 	}
 	start(e) {
-		this.#t = O(e), this.#n = matchMedia("(prefers-reduced-motion: reduce)"), this.mount(e, () => import("./backlight-mesh-D_Y_J0eJ.js"), ({ BacklightMesh: e }, t) => {
-			this.#e = new e(t.stage), this.#n.addEventListener("change", this.#r, { signal: this.signal }), this.observeResize(() => {
-				this.#n.matches && this.#i(performance.now());
-			}), this.#r();
+		this.#n = D(e), this.#r = matchMedia("(prefers-reduced-motion: reduce)"), this.mount(e, () => this.loadMesh(), (e, t) => {
+			this.#t = new e(t.stage), this.#r.addEventListener("change", this.#i, { signal: this.signal }), this.observeResize(() => {
+				this.#r.matches && this.#a(performance.now());
+			}), this.#i();
 		});
 	}
-	#r = () => {
-		this.#i(performance.now()), this.#n.matches ? this.stopAnimation() : this.startAnimation(this.#i);
+	#i = () => {
+		this.#a(performance.now()), this.#r.matches ? this.stopAnimation() : this.startAnimation(this.#a);
 	};
-	#i = (e) => {
+	#a = (e) => {
 		let { surface: t, overlay: n } = this;
-		if (this.#e && n && t?.width && t.height && !n.classList.contains("minimized")) try {
-			let r = this.#n.matches ? 2.5 : this.#t(e);
-			this.#e.render(t, r), n.classList.contains("vn-backlight-rendered") || n.classList.add("vn-backlight-rendered");
+		if (this.#t && n && t?.width && t.height && !n.classList.contains("minimized")) try {
+			let r = this.#r.matches ? this.settledSeconds : this.#n(e);
+			this.#t.render(t, r), n.classList.contains(this.#e) || n.classList.add(this.#e);
 		} catch (e) {
 			this.fail(e);
 		}
 	};
 	dispose() {
-		this.overlay?.classList.remove("vn-backlight-rendered"), this.#e?.destroy(), this.#e = null;
+		this.overlay?.classList.remove(this.#e), this.#t?.destroy(), this.#t = null;
 	}
-}, { lensFlareX: Io, lensFlareY: Lo } = D, Ro = 3, zo = class extends Na {
+}, rs = class extends ns {
+	settledSeconds = 2.5;
+	constructor() {
+		super("backlight");
+	}
+	async loadMesh() {
+		return (await import("./backlight-mesh-DLgFyaeY.js")).BacklightMesh;
+	}
+}, is = class extends ns {
+	settledSeconds = 3;
+	constructor() {
+		super("dark-flame");
+	}
+	async loadMesh() {
+		return (await import("./dark-flame-mesh-65idSB_o.js")).DarkFlameMesh;
+	}
+}, { lensFlareX: as, lensFlareY: os } = E, ss = 3, cs = class extends $a {
 	#e;
 	#t;
 	#n;
-	#r = [Io.initial / 100, Lo.initial / 100];
+	#r = [as.initial / 100, os.initial / 100];
 	constructor() {
 		super({
 			label: "lens flare",
@@ -7432,13 +7753,13 @@ var ao = io(ro.initial), oo = class {
 		});
 	}
 	start(e, t, n, r) {
-		this.#t = O(e), this.#n = matchMedia("(prefers-reduced-motion: reduce)"), this.setSettings(r, e), this.mount(e, () => import("./lens-flare-mesh-DenC0Ui2.js"), ({ LensFlareMesh: e }, n) => {
+		this.#t = D(e), this.#n = matchMedia("(prefers-reduced-motion: reduce)"), this.setSettings(r, e), this.mount(e, () => import("./lens-flare-mesh-DenC0Ui2.js"), ({ LensFlareMesh: e }, n) => {
 			this.#e = new e(n.stage, t), this.#n.addEventListener("change", this.#i, { signal: this.signal }), this.observeResize(() => {
 				this.#n.matches && this.#a(performance.now());
 			}), this.#i();
 		});
 	}
-	setSettings({ lensFlareX: e = Io.initial, lensFlareY: t = Lo.initial } = {}, n = this.overlay) {
+	setSettings({ lensFlareX: e = as.initial, lensFlareY: t = os.initial } = {}, n = this.overlay) {
 		this.#r = [e / 100, t / 100], n?.style.setProperty("--vn-lens-x", `${e}%`), n?.style.setProperty("--vn-lens-y", `${t}%`), this.#e && this.#n.matches && this.#a(performance.now());
 	}
 	#i = () => {
@@ -7447,7 +7768,7 @@ var ao = io(ro.initial), oo = class {
 	#a = (e) => {
 		let { surface: t, overlay: n } = this;
 		if (this.#e && n && t?.width && t.height && !n.classList.contains("minimized")) try {
-			let r = this.#n.matches ? Ro : this.#t(e);
+			let r = this.#n.matches ? ss : this.#t(e);
 			this.#e.render(t, r, this.#r), n.classList.contains("vn-lens-flare-rendered") || n.classList.add("vn-lens-flare-rendered");
 		} catch (e) {
 			this.fail(e);
@@ -7456,7 +7777,7 @@ var ao = io(ro.initial), oo = class {
 	dispose() {
 		this.overlay?.classList.remove("vn-lens-flare-rendered"), this.overlay?.style.removeProperty("--vn-lens-x"), this.overlay?.style.removeProperty("--vn-lens-y"), this.#e?.destroy(), this.#e = null;
 	}
-}, Bo = class extends Na {
+}, ls = class extends $a {
 	#e;
 	#t;
 	#n;
@@ -7479,13 +7800,13 @@ var ao = io(ro.initial), oo = class {
 	}
 	start(e, t, n, r) {
 		let i = t === "astral";
-		(i || t === "deep_ethereal") && (this.maxDimension = 3840), this.#t = performance.now(), this.#r = this.#t, this.#n = matchMedia("(prefers-reduced-motion: reduce)"), i && this.setSettings(r), this.mount(e, async () => i ? import("./astral-scene-5krWDl-q.js") : import("./planes-mesh-vgdrLgPn.js"), (e, n) => {
+		(i || t === "deep_ethereal") && (this.maxDimension = 3840), this.#t = performance.now(), this.#r = this.#t, this.#n = matchMedia("(prefers-reduced-motion: reduce)"), i && this.setSettings(r), this.mount(e, async () => i ? import("./astral-scene-5krWDl-q.js") : import("./planes-mesh-CEymyP7M.js"), (e, n) => {
 			this.#e = "AstralScene" in e ? new e.AstralScene(n.stage) : new e.PlanesMesh(n.stage, t), i && this.#s(), this.#n.addEventListener("change", this.#c, { signal: this.signal }), this.observeResize(() => {
 				this.#n.matches && this.#l(performance.now());
 			}), this.#c();
 		});
 	}
-	setSettings({ astralParallax: e = D.astralParallax.initial } = {}) {
+	setSettings({ astralParallax: e = E.astralParallax.initial } = {}) {
 		this.#i = e === !0, this.#i || (this.#o.x = this.#o.y = 0);
 	}
 	#s() {
@@ -7495,7 +7816,7 @@ var ao = io(ro.initial), oo = class {
 		window.addEventListener("pointermove", (e) => {
 			if (!t || !this.#i || this.#n.matches || e.pointerType !== "mouse") return;
 			let { left: n, top: r, width: i, height: a } = t.getBoundingClientRect();
-			i && a && (this.#o.x = kn((e.clientX - n) * 2 / i - 1, -1, 1), this.#o.y = kn((e.clientY - r) * 2 / a - 1, -1, 1));
+			i && a && (this.#o.x = Wn((e.clientX - n) * 2 / i - 1, -1, 1), this.#o.y = Wn((e.clientY - r) * 2 / a - 1, -1, 1));
 		}, {
 			signal: e,
 			passive: !0
@@ -7523,86 +7844,53 @@ var ao = io(ro.initial), oo = class {
 	dispose() {
 		this.overlay?.classList.remove("vn-planes-rendered"), this.#e?.destroy(), this.#e = null;
 	}
-}, Vo = class extends Na {
-	#e;
-	#t;
-	#n;
-	constructor() {
-		super({
-			label: "dark flame",
-			canvasClass: "vn-dark-flame-pixi",
-			maxDimension: 1120
-		});
-	}
-	start(e) {
-		this.#t = O(e), this.#n = matchMedia("(prefers-reduced-motion: reduce)"), this.mount(e, () => import("./dark-flame-mesh-BFNMFwyb.js"), ({ DarkFlameMesh: e }, t) => {
-			this.#e = new e(t.stage), this.#n.addEventListener("change", this.#r, { signal: this.signal }), this.observeResize(() => {
-				this.#n.matches && this.#i(performance.now());
-			}), this.#r();
-		});
-	}
-	#r = () => {
-		this.#i(performance.now()), this.#n.matches ? this.stopAnimation() : this.startAnimation(this.#i);
-	};
-	#i = (e) => {
-		let { surface: t, overlay: n } = this;
-		if (this.#e && n && t?.width && t.height && !n.classList.contains("minimized")) try {
-			let r = this.#n.matches ? 3 : this.#t(e);
-			this.#e.render(t, r), n.classList.contains("vn-dark-flame-rendered") || n.classList.add("vn-dark-flame-rendered");
-		} catch (e) {
-			this.fail(e);
-		}
-	};
-	dispose() {
-		this.overlay?.classList.remove("vn-dark-flame-rendered"), this.#e?.destroy(), this.#e = null;
-	}
-}, Ho = [
+}, us = [
 	"vn-fx-tint",
 	"vn-fx-rays",
 	"vn-fx-edges",
 	"vn-fx-flash",
 	"vn-fx-scan"
-], Uo = [
-	...Ho,
+], ds = [
+	...us,
 	"vn-fx-bloom",
 	"vn-vignette",
 	"vn-ground-fog",
 	"vn-ambient-light",
 	"vn-fx-grain"
-], Wo = [
-	...Ho,
+], fs = [
+	...us,
 	"vn-fx-bloom",
 	"vn-ambient-light",
 	"vn-fx-grain"
-].map((e) => `.${e}`).join(", "), Go = /* @__PURE__ */ new Map([
-	["flood", oo],
-	["eclipse:phase", oo],
-	["cubes", ya],
-	["kaleidoscope", ba],
-	["vhs", Ia],
-	["old_tv", Ya],
-	["peephole", Xa],
-	["drunk", Za],
-	["rain_glass", Qa],
-	["mirror_world", co],
-	["eclipse", co],
-	["paper_map", co],
-	["stained_glass", lo],
-	["glass_shatter:background", Ca],
-	["gravity_collapse", ho]
-]), Ko = /* @__PURE__ */ new Map([
-	["glass_shatter", Sa],
-	["earthquake", Oa],
-	["void_breach", Fa],
-	["cosmic_horror:eye", xo],
-	["cosmic_horror", Eo],
-	["heavenly_path", Oo],
-	["space_rupture", Po],
-	["backlight", Fo],
-	["lens_flare", zo],
-	["planes", Bo],
-	["dark_sorcery:flame", Vo]
-]), qo = new Set(go), Jo = class {
+].map((e) => `.${e}`).join(", "), ps = /* @__PURE__ */ new Map([
+	["flood", Oo],
+	["eclipse:phase", Oo],
+	["cubes", za],
+	["kaleidoscope", Ba],
+	["vhs", no],
+	["old_tv", _o],
+	["peephole", vo],
+	["drunk", yo],
+	["rain_glass", bo],
+	["mirror_world", Ao],
+	["eclipse", Ao],
+	["paper_map", Ao],
+	["stained_glass", jo],
+	["glass_shatter:background", Ua],
+	["gravity_collapse", Io]
+]), ms = /* @__PURE__ */ new Map([
+	["glass_shatter", Ha],
+	["earthquake", Ja],
+	["void_breach", to],
+	["cosmic_horror:eye", Ho],
+	["cosmic_horror", qo],
+	["heavenly_path", Yo],
+	["space_rupture", ts],
+	["backlight", rs],
+	["lens_flare", cs],
+	["planes", ls],
+	["dark_sorcery:flame", is]
+]), hs = new Set(Lo), gs = class {
 	_cues;
 	_visual;
 	_effect;
@@ -7613,14 +7901,14 @@ var ao = io(ro.initial), oo = class {
 	_scenePaint;
 	_strengthAnimations;
 	constructor() {
-		this._cues = new pa(), this._overlayEl = null, this._visual = "none", this._effect = null, this._strengthAnimations = [];
+		this._cues = new Na(), this._overlayEl = null, this._visual = "none", this._effect = null, this._strengthAnimations = [];
 	}
 	apply(e, t, n = {}) {
 		this._removeEffect(), this._overlayEl = e;
-		let r = Re(String(t || "none")), i = v(r), [a, o] = r.split(":"), [s, c] = i.split(":"), l = e.classList.contains("vn-lite");
+		let r = ct(String(t || "none")), i = pn(r), [a, o] = r.split(":"), [s, c] = i.split(":"), l = e.classList.contains("vn-lite");
 		if (this._visual = l || a === "none" ? "none" : r, this._effectSettings = n, this._syncForeground(n), this._setSceneLayers(l ? null : e), l || a === "none") return;
 		e.classList.add(`vn-vfx-${a}`), o && o !== "all" && e.classList.add(`vn-vfx-${a}-${o}`), e.classList.add(`vn-vfx-${s}`), c && c !== "all" && e.classList.add(`vn-vfx-${s}-${c}`), this._ensureFXLayers(e), this._syncMonochrome(n), this._syncHologramScan(n), this._syncFlashlight(n), this._syncVhsInterface(n), this.setLayerAppearance(n), this.setBackgroundEnabled(n.visualBackground !== !1);
-		let u = Ko.get(i) ?? (Go.has(i) ? null : Ko.get(s));
+		let u = ms.get(i) ?? (ps.has(i) ? null : ms.get(s));
 		u && (this._effect = new u(), this._effect.start(e, c, s, n)), this._cues.start(e, s, c, n);
 	}
 	setEffectSettings(e) {
@@ -7628,24 +7916,24 @@ var ao = io(ro.initial), oo = class {
 	}
 	_syncForeground({ visualForeground: e = !1 } = {}) {
 		let t = this._visual !== "none" && !this._overlayEl?.classList.contains("vn-lite");
-		this._overlayEl?.classList.toggle("vn-visual-fg", t && e === !0 && Fe(this._visual));
+		this._overlayEl?.classList.toggle("vn-visual-fg", t && e === !0 && dt(this._visual));
 	}
 	_syncMonochrome({ monochromeAmount: e = 100 }) {
 		if (this._visual !== "monochrome") return;
 		let t = this._overlayEl.style;
 		e > 0 ? t.setProperty("--vn-monochrome-filter", `grayscale(${e}%)`) : t.removeProperty("--vn-monochrome-filter");
 	}
-	_syncHologramScan({ hologramScanColor: e = D.hologramScanColor.initial }) {
+	_syncHologramScan({ hologramScanColor: e = E.hologramScanColor.initial }) {
 		if (this._visual !== "hologram") return;
-		let { classList: t, style: n } = this._overlayEl, r = e !== D.hologramScanColor.initial;
+		let { classList: t, style: n } = this._overlayEl, r = e !== E.hologramScanColor.initial;
 		t.toggle("vn-vfx-hologram-custom-scan", r), r ? n.setProperty("--vn-hologram-scan-color", e) : n.removeProperty("--vn-hologram-scan-color");
 	}
 	_syncVhsInterface(e) {
-		if (!Object.hasOwn(zn, this._visual)) return;
-		let t = zn[this._visual];
-		this._overlayEl.classList.toggle("vn-vfx-vhs-hide-ui", (e[t] ?? D[t].initial) === !1);
+		if (!Object.hasOwn(er, this._visual)) return;
+		let t = er[this._visual];
+		this._overlayEl.classList.toggle("vn-vfx-vhs-hide-ui", (e[t] ?? E[t].initial) === !1);
 	}
-	_syncFlashlight({ flashlightTilt: e = D.flashlightTilt.initial, flashlightWidth: t = D.flashlightWidth.initial }) {
+	_syncFlashlight({ flashlightTilt: e = E.flashlightTilt.initial, flashlightWidth: t = E.flashlightWidth.initial }) {
 		if (this._visual !== "flashlight") return;
 		let { style: n } = this._overlayEl;
 		n.setProperty("--vn-flashlight-tilt", `${e}deg`), n.setProperty("--vn-flashlight-width", String(t / 100));
@@ -7653,19 +7941,19 @@ var ao = io(ro.initial), oo = class {
 	setLayerAppearance({ visualLayerStrength: e = 100, visualTintColor: t = "#ffffff", visualTintStrength: n = 0, visualBrightness: r, visualContrast: i, visualSaturation: a, visualTemperature: o = 0 }) {
 		let s = this._overlayEl;
 		if (!s || this._visual === "none") return;
-		s.style.setProperty("--vn-visual-layer-tint", gn(t, n));
-		let c = Sn({
+		s.style.setProperty("--vn-visual-layer-tint", Mn(t, n));
+		let c = Rn({
 			brightness: r,
 			contrast: i,
 			saturation: a
-		}, Cn(o));
+		}, zn(o));
 		if (s.style.setProperty("--vn-visual-layer-grade", c.join(" ")), e === 100) {
 			this._clearStrength();
 			return;
 		}
 		s.style.setProperty("--vn-visual-layer-strength", String(e / 100));
 		let l = `opacity(${e}%)`, u = [{ filter: l }, { filter: l }];
-		this._strengthAnimations.length ? this._strengthAnimations.forEach((e) => e.effect.setKeyframes(u)) : this._strengthAnimations = Array.from(s.querySelectorAll(Wo), (e) => {
+		this._strengthAnimations.length ? this._strengthAnimations.forEach((e) => e.effect.setKeyframes(u)) : this._strengthAnimations = Array.from(s.querySelectorAll(fs), (e) => {
 			let t = new KeyframeEffect(e, u, {
 				duration: 1,
 				fill: "both",
@@ -7681,9 +7969,9 @@ var ao = io(ro.initial), oo = class {
 			this._stopBackgroundEffects();
 			return;
 		}
-		let n = v(this._visual), [r, i] = n.split(":");
-		!this._grade && (qo.has(n) || qo.has(r)) && (this._grade = new bo(), this._grade.start(t, i, r, this._effectSettings));
-		let a = Go.get(n) ?? Go.get(r);
+		let n = pn(this._visual), [r, i] = n.split(":");
+		!this._grade && (hs.has(n) || hs.has(r)) && (this._grade = new Vo(), this._grade.start(t, i, r, this._effectSettings));
+		let a = ps.get(n) ?? ps.get(r);
 		a && !this._backgroundEffect && (this._backgroundEffect = new a(), this._backgroundEffect.start(t, i, r, this._effectSettings));
 	}
 	_clearStrength() {
@@ -7718,11 +8006,11 @@ var ao = io(ro.initial), oo = class {
 	}
 	_ensureFXLayers(e) {
 		let t = e.querySelector(".vn-bg-layer"), n = t?.closest(".vn-orbit-stage, .vn-frame-media") ?? t, r = n?.parentElement === e ? n.nextSibling : null;
-		for (let t of Ho) if (!e.querySelector(`.${t}`)) {
+		for (let t of us) if (!e.querySelector(`.${t}`)) {
 			let n = document.createElement("div");
 			n.className = t, r ? e.insertBefore(n, r) : e.prepend(n);
 		}
-		for (let t of Uo) {
+		for (let t of ds) {
 			let n = e.querySelector(`.${t}`);
 			if (n && !n.querySelector(":scope > .vn-fx-before")) for (let e of ["before", "after"]) {
 				let t = document.createElement("span");
@@ -7730,7 +8018,7 @@ var ao = io(ro.initial), oo = class {
 			}
 		}
 	}
-}, Yo = class e {
+}, _s = class e {
 	_overlayEl;
 	_bgLayer;
 	_mouseX;
@@ -7808,7 +8096,7 @@ var ao = io(ro.initial), oo = class {
 			"old_tv",
 			"peephole"
 		].some((e) => this._overlayEl?.classList.contains(`vn-vfx-${e}`)), n = this._frameZoom === "on", r = this._frameDrift === "left" || this._frameDrift === "right", i = this._overlayEl.hasAttribute("data-frame-contain"), a = this._enabled && !this._isAnimated && !t && !i;
-		if (this._motionPreference?.matches || this._overlayEl.classList.contains("minimized") || !(a || n || r)) this._currentX = .5, this._currentY = .5, this._bgLayer.style.transform !== "" && (this._bgLayer.style.transform = ""), this._lastTransform = "";
+		if (this._motionPreference?.matches || this._overlayEl.classList.contains("minimized") || !(a || n || r)) this._currentX = .5, this._currentY = .5, this._bgLayer.style.transform !== "" && (this._bgLayer.style.transform = "", tt(this._overlayEl, "")), this._lastTransform = "";
 		else {
 			let t = (Date.now() - this._zoomStart) / 1e3, o = Math.min(t / e.ZOOM_DURATION, 1), s = n || a && this._frameZoom === "inherit" ? o * e.MAX_ZOOM_EXTRA : 0, c = (i ? 1 : e.BASE_SCALE) + s, l = this._mouseX - this._currentX, u = this._mouseY - this._currentY;
 			if (a && (Math.abs(l) > 5e-4 || Math.abs(u) > 5e-4) && (this._currentX += l * e.LERP_FACTOR, this._currentY += u * e.LERP_FACTOR), a && this._frameDrift === "inherit" && this._kbEnabled && this._kbDirectionX) {
@@ -7821,11 +8109,11 @@ var ao = io(ro.initial), oo = class {
 				dy: 0,
 				scale: 1
 			}, f = r ? (this._frameDrift === "left" ? 1 : -1) * 12 * Math.min(t / 24, 1) : 0, p = (a ? (this._currentX - .5) * this._maxShift : 0) + d.dx + this._kbOffsetX + f, m = (a ? (this._currentY - .5) * this._maxShift : 0) + d.dy + this._kbOffsetY, h = c * d.scale, g = `translate3d(${-p.toFixed(2)}px,${-m.toFixed(2)}px,0) scale(${h.toFixed(4)})`;
-			g !== this._lastTransform && (this._bgLayer.style.transform = g, this._lastTransform = g);
+			(g !== this._lastTransform || this._bgLayer.style.transform === "") && (this._bgLayer.style.transform = g, tt(this._overlayEl, g), this._lastTransform = g);
 		}
 		this._rafId = requestAnimationFrame(() => this._tick());
 	}
-}, Xo = class e {
+}, vs = class e {
 	static LERP_FACTOR = .018;
 	static MAX_SHIFT = 8;
 	static SPEAKER_SCALE_BONUS = .015;
@@ -7870,7 +8158,7 @@ var ao = io(ro.initial), oo = class {
 	reset() {
 		this._targetDx = 0, this._targetDy = 0, this._targetScale = 1, this._currentDx = 0, this._currentDy = 0, this._currentScale = 1;
 	}
-}, Zo = 3e3, Qo = class {
+}, ys = 3e3, bs = class {
 	_active;
 	_particle;
 	_visual;
@@ -7885,22 +8173,22 @@ var ao = io(ro.initial), oo = class {
 	_lightList;
 	_lightAngle;
 	_visualAngle;
-	static PARTICLE_TYPES = At;
-	static PARTICLE_LABELS = Rt;
-	static PARTICLE_ICONS = lt;
-	static PARTICLE_GROUPS = at;
-	static PARTICLE_VARIANTS = ht;
-	static VISUAL_TYPES = fn;
-	static VISUAL_LABELS = De;
-	static VISUAL_ICONS = le;
-	static VISUAL_VARIANTS = a;
-	static VISUAL_GROUPS = te;
+	static PARTICLE_TYPES = ce;
+	static PARTICLE_LABELS = ee;
+	static PARTICLE_ICONS = Ee;
+	static PARTICLE_GROUPS = ye;
+	static PARTICLE_VARIANTS = pe;
+	static VISUAL_TYPES = Kt;
+	static VISUAL_LABELS = it;
+	static VISUAL_ICONS = Dt;
+	static VISUAL_VARIANTS = on;
+	static VISUAL_GROUPS = nn;
 	constructor() {
-		this._active = !1, this._particle = "particles", this._look = null, this._visual = "none", this._overlayEl = null, this._particles = new aa(), this._visualFX = new Jo(), this._parallax = new Yo(), this._camera = new Xo(), this._lights = new Ot(), this._lightList = [], this._lightAngle = new rt(), this._visualAngle = 0, this._parallax.setCameraSystem(this._camera);
+		this._active = !1, this._particle = "particles", this._look = null, this._visual = "none", this._overlayEl = null, this._particles = new Ta(), this._visualFX = new gs(), this._parallax = new _s(), this._camera = new vs(), this._lights = new wt(), this._lightList = [], this._lightAngle = new Bt(), this._visualAngle = 0, this._parallax.setCameraSystem(this._camera);
 	}
 	init(e, t = "particles", n = "none", r = 1, i = "back", a = null, o = 0, s = {}) {
 		if (!e) return;
-		this._active = !0, this._overlayEl = e, this._visualAngle = Vt(o);
+		this._active = !0, this._overlayEl = e, this._visualAngle = It(o);
 		let c = game.settings.get("player-queue", "liteMode");
 		this.setParticles(t, r, i, a), this.setVisual(n, s), this.setLights(this._lightList);
 		let l = game.settings.get("player-queue", "parallaxEnabled"), u = game.settings.get("player-queue", "parallaxDepth"), d = game.settings.get("player-queue", "cameraEnabled"), f = game.settings.get("player-queue", "kenBurnsDirection");
@@ -7919,24 +8207,24 @@ var ao = io(ro.initial), oo = class {
 		this._lightList = e, this._active && this._overlayEl && (game.settings.get("player-queue", "liteMode") ? this._lights.destroy() : this._lights.apply(this._overlayEl, e));
 	}
 	prepareLights(e, t, n) {
-		return this._lightList = t, this._hasLights(t) ? (this._lights.apply(e, t), Hn(this._lights.ready(), {
+		return this._lightList = t, this._hasLights(t) ? (this._lights.apply(e, t), rr(this._lights.ready(), {
 			signal: n,
-			timeout: Zo
+			timeout: ys
 		})) : null;
 	}
 	warmLights(e, t) {
-		let n = this._hasLights(e) ? Ot.warm() : null;
-		return n && Hn(n, {
+		let n = this._hasLights(e) ? wt.warm() : null;
+		return n && rr(n, {
 			signal: t,
-			timeout: Zo
+			timeout: ys
 		});
 	}
 	stageLights(e, t, n) {
 		if (!this._hasLights(e)) return null;
-		let r = this._active && this._overlayEl ? this._lights.stage(this._overlayEl, e, t) : Ot.warm();
-		return r && Hn(r, {
+		let r = this._active && this._overlayEl ? this._lights.stage(this._overlayEl, e, t) : wt.warm();
+		return r && rr(r, {
 			signal: n,
-			timeout: Zo
+			timeout: ys
 		});
 	}
 	_hasLights(e) {
@@ -7952,30 +8240,30 @@ var ao = io(ro.initial), oo = class {
 		this._visualFX.apply(this._overlayEl, n, this._visualSettings), this._lightAngle.set(this._overlayEl, n, this._visualAngle);
 	}
 	_renderedVisual() {
-		return game.settings.get("player-queue", "liteMode") || fe("visual", this._visual) ? "none" : this._visual;
+		return game.settings.get("player-queue", "liteMode") || t("visual", this._visual) ? "none" : this._visual;
 	}
 	_readVisualSettings(e = {}) {
-		return Object.fromEntries(Object.entries(ne).map(([t, n]) => [t, e[t] ?? n]));
+		return Object.fromEntries(Object.entries(Qe).map(([t, n]) => [t, e[t] ?? n]));
 	}
 	setVisualAppearance(e) {
 		let t = this._visualSettings;
 		this._visualSettings = this._readVisualSettings(e);
 		let { visualLayerStrength: n, visualBackground: r, visualTintColor: i, visualTintStrength: a } = this._visualSettings;
-		(t?.visualLayerStrength !== n || t?.visualTintColor !== i || t?.visualTintStrength !== a || Object.keys(vt).some((e) => t?.[e] !== this._visualSettings?.[e])) && this._visualFX.setLayerAppearance(this._visualSettings), this._visualFX.setEffectSettings(this._visualSettings), t?.visualBackground !== r && this._visualFX.setBackgroundEnabled(r);
+		(t?.visualLayerStrength !== n || t?.visualTintColor !== i || t?.visualTintStrength !== a || Object.keys(_n).some((e) => t?.[e] !== this._visualSettings?.[e])) && this._visualFX.setLayerAppearance(this._visualSettings), this._visualFX.setEffectSettings(this._visualSettings), t?.visualBackground !== r && this._visualFX.setBackgroundEnabled(r);
 	}
 	setVisualAngle(e) {
-		this._visualAngle = Vt(e), this._active && this._overlayEl && this._lightAngle.set(this._overlayEl, this._renderedVisual(), this._visualAngle);
+		this._visualAngle = It(e), this._active && this._overlayEl && this._lightAngle.set(this._overlayEl, this._renderedVisual(), this._visualAngle);
 	}
-	setParticles(e, t = 1, n = "back", r) {
+	setParticles(e, n = 1, r = "back", i) {
 		if (!this._active || !this._overlayEl) return;
-		this._particle = e, r !== void 0 && (this._look = r);
-		let i = this._overlayEl.querySelector(".vn-particles");
-		if (!i || game.settings.get("player-queue", "liteMode") || fe("particle", e)) {
+		this._particle = e, i !== void 0 && (this._look = i);
+		let a = this._overlayEl.querySelector(".vn-particles");
+		if (!a || game.settings.get("player-queue", "liteMode") || t("particle", e)) {
 			this._particles.clear();
 			return;
 		}
-		let a = n === "mix" ? this._overlayEl.querySelector(".vn-particles-upper") : null;
-		this._particles.fill(i, e, t, a, this._look);
+		let o = r === "mix" ? this._overlayEl.querySelector(".vn-particles-upper") : null;
+		this._particles.fill(a, e, n, o, this._look);
 	}
 	setParticleIntensity(e) {
 		this._particles.setIntensity(e);
@@ -8024,86 +8312,19 @@ var ao = io(ro.initial), oo = class {
 	get active() {
 		return this._active;
 	}
-}, U = class {
-	static get instance() {
-		return j.instance;
-	}
-	static get available() {
-		return !!j.instance;
-	}
-	static getQueue() {
-		return j.instance?.queue ?? this._getFromSettings();
-	}
-	static _getFromSettings() {
-		try {
-			return pr.normalize(game.settings.get("player-queue", "queueState")).entries;
-		} catch {
-			return [];
-		}
-	}
-	static getPriorityData(e) {
-		return j.getPriorityData(e);
-	}
-	static get queueInScene() {
-		try {
-			return game.settings.get("player-queue", "queueDuringScene") === "top";
-		} catch {
-			return !0;
-		}
-	}
-	static refreshFloating() {
-		j.instance?.updateFloatingQueue();
-	}
-	static getPriorityIcon(e) {
-		return j.priorityIconUrl(e);
-	}
-	static buildActorIndex(e) {
-		let t = /* @__PURE__ */ new Map();
-		if (!e?.length) return t;
-		for (let n of e) {
-			let e = game.users.get(n.id)?.character?.id;
-			e && t.set(e, n);
-		}
-		return t;
-	}
-	static resolveActorPriority(e, t) {
-		if (!this.available || !e) return null;
-		let n;
-		if (t instanceof Map) n = t.get(e.id);
-		else {
-			if (!t?.length) return null;
-			n = t.find((t) => game.users.get(t.id)?.character?.id === e.id);
-		}
-		return n ? {
-			...this.getPriorityData(n.priority),
-			priority: n.priority
-		} : null;
-	}
-	static joinWithPriority(e) {
-		rr(e) && this.instance?.joinQueueWithPriority(e);
-	}
-	static leaveQueue() {
-		this.instance?.leaveQueue?.();
-	}
-	static announceAndRemove(e) {
-		this.instance?.announcePlayerAndRemove?.(e);
-	}
-	static removeFromQueue(e) {
-		this.instance?.removePlayerFromQueue?.(e);
-	}
-}, W = Object.freeze({
+}, U = Object.freeze({
 	LOCAL: "local",
 	SOCKET: "socket",
 	RESTORE: "restore",
 	PREVIEW: "preview"
 });
-function $o(e = !0) {
-	if (e === !0) return W.LOCAL;
-	if (e === !1) return W.PREVIEW;
-	if (Object.values(W).includes(e)) return e;
+function xs(e = !0) {
+	if (e === !0) return U.LOCAL;
+	if (e === !1) return U.PREVIEW;
+	if (Object.values(U).includes(e)) return e;
 	throw TypeError("Unknown VN scene change source");
 }
-var es = class e {
+var Ss = class e {
 	static PUBLIC_KEY = "activeScene";
 	static PRIVATE_KEY = "privateActiveScene";
 	scene;
@@ -8115,7 +8336,7 @@ var es = class e {
 		this.scene = e, this._writes = Promise.resolve(), this._latest = /* @__PURE__ */ new Map(), this._pending = null, this._timer = void 0;
 	}
 	isLocal(e = !0) {
-		return $o(e) === W.LOCAL;
+		return xs(e) === U.LOCAL;
 	}
 	canApply(e = !0) {
 		return !this.isLocal(e) || !!game.user.isGM;
@@ -8127,7 +8348,7 @@ var es = class e {
 		return this.canBroadcast(e);
 	}
 	setPrivate(e, t = !0) {
-		let n = $o(t), r = !!e && !!game.user.isGM && (n === W.LOCAL || n === W.RESTORE), i = r !== this.scene._gmOnly;
+		let n = xs(t), r = !!e && !!game.user.isGM && (n === U.LOCAL || n === U.RESTORE), i = r !== this.scene._gmOnly;
 		return i && (this.flushPending(), this.scene._cancelScaleEmits?.()), this.scene._gmOnly = r, i;
 	}
 	emit(e, t, n = !0) {
@@ -8150,14 +8371,14 @@ var es = class e {
 		return n ? (this.cancelPending(), this._pending = a, this._timer = setTimeout(() => this.flushPending(), 400), Promise.resolve(!0)) : (this.cancelPending(), this._enqueue(a));
 	}
 	_enqueue(t) {
-		let { key: n, snapshot: i } = t, a = Symbol();
-		return this._latest.set(n, a), this._writes = this._writes.then(async () => {
+		let { key: n, snapshot: r } = t, i = Symbol();
+		return this._latest.set(n, i), this._writes = this._writes.then(async () => {
 			for (let t = 0; t < 2; t++) try {
-				return await game.settings.set(r, n, i), n === e.PUBLIC_KEY && await game.settings.set(r, e.PRIVATE_KEY, {}), this._showFailure(!1), !0;
+				return await game.settings.set(Ze, n, r), n === e.PUBLIC_KEY && await game.settings.set(Ze, e.PRIVATE_KEY, {}), this._showFailure(!1), !0;
 			} catch (e) {
-				if (this._latest.get(n) !== a) return !1;
+				if (this._latest.get(n) !== i) return !1;
 				if (t === 0) {
-					if (await new Promise((e) => setTimeout(e, 200)), this._latest.get(n) !== a) return !1;
+					if (await new Promise((e) => setTimeout(e, 200)), this._latest.get(n) !== i) return !1;
 					continue;
 				}
 				return console.error("VN: Failed to persist scene:", e), this._showFailure(!0), globalThis.ui?.notifications?.error(game.i18n.localize("vn.dialog.persistFailure")), !1;
@@ -8185,43 +8406,44 @@ var es = class e {
 	}
 	savedScene() {
 		if (game.user.isGM) {
-			let t = game.settings.get(r, e.PRIVATE_KEY);
-			if (Kn(t) && t.gmOnly) return t;
+			let t = game.settings.get(Ze, e.PRIVATE_KEY);
+			if (sr(t) && t.gmOnly) return t;
 		}
-		let t = game.settings.get(r, e.PUBLIC_KEY);
-		return Kn(t) ? t : void 0;
+		let t = game.settings.get(Ze, e.PUBLIC_KEY);
+		return sr(t) ? t : void 0;
 	}
-}, ts = {
+}, Cs = {
+	seed: (e) => Number.isInteger(e),
 	offset: (e) => typeof e == "number" && Number.isFinite(e) && e >= 0,
-	paused: Yn,
+	paused: ur,
 	level: (e) => typeof e == "number" && Number.isFinite(e) && e >= 0 && e <= 1,
-	uuid: Zn,
-	cue: Yn,
-	playing: Yn,
-	tokenId: Zn,
-	position: (e) => e == null || Se.includes(e),
-	active: Yn,
-	scale: pe.portraitScale,
-	enabled: Yn,
-	flip: Yn,
-	particle: pe.particleEffect,
-	visual: pe.visualEffect,
-	layer: pe.particlesLayer,
-	intensity: pe.particleIntensity,
-	depth: pe.particleDepth,
-	wind: pe.particleWind,
-	angle: pe.visualAngle,
-	gusts: pe.particleGusts,
-	wrap: pe.particleWrap,
-	settings: Oe,
-	visualSettings: y,
-	portraitSettings: Kn,
-	frameSettings: ue,
-	visibility: Zn,
-	fx: (e) => typeof e == "string" && Nn.includes(e),
+	uuid: fr,
+	cue: ur,
+	playing: ur,
+	tokenId: fr,
+	position: (e) => e == null || Ke.includes(e),
+	active: ur,
+	scale: b.portraitScale,
+	enabled: ur,
+	flip: ur,
+	particle: b.particleEffect,
+	visual: b.visualEffect,
+	layer: b.particlesLayer,
+	intensity: b.particleIntensity,
+	depth: b.particleDepth,
+	wind: b.particleWind,
+	angle: b.visualAngle,
+	gusts: b.particleGusts,
+	wrap: b.particleWrap,
+	settings: n,
+	visualSettings: tn,
+	portraitSettings: sr,
+	frameSettings: ke,
+	visibility: fr,
+	fx: (e) => typeof e == "string" && Jn.includes(e),
 	urls: Array.isArray
-}, G = W.SOCKET, ns = (e) => Object.entries(e).every(([e, t]) => !Object.hasOwn(ts, e) || ts[e](t));
-function K(e, t, n = ns) {
+}, W = U.SOCKET, ws = (e) => Object.entries(e).every(([e, t]) => !Object.hasOwn(Cs, e) || Cs[e](t));
+function G(e, t, n = ws) {
 	return {
 		gmOnly: !0,
 		required: e,
@@ -8229,61 +8451,54 @@ function K(e, t, n = ns) {
 		execute: t
 	};
 }
-var rs = class e {
+var Ts = class e {
 	static SCHEMA = {
-		sceneTransport: K([
+		sceneStopCues: G([], (e) => e._audio.stopCues(!1)),
+		sceneTransport: G([
 			"uuid",
 			"offset",
 			"paused"
 		], (e, t) => e._audio.transport(t)),
-		sceneVolume: K(["uuid", "level"], (e, t) => e._audio.volume(t.uuid, t.level)),
-		sceneAudio: K([
+		sceneVolume: G(["uuid", "level"], (e, t) => e._audio.volume(t.uuid, t.level)),
+		sceneAudio: G([
 			"uuid",
 			"cue",
 			"playing"
 		], (e, t) => e._audio.control(t)),
-		open: K([
-			"leftIds",
-			"centerIds",
-			"rightIds"
-		], (e, t) => e.createScene(t, G), pn),
-		close: K([], (e) => e.closeScene(G)),
-		setSpeaker: K(["tokenId"], (e, t) => {
-			t.active === void 0 ? e.setActiveSpeaker(t.tokenId, G, t.position) : e._applyExplicitSpeaker(t.tokenId, t.position, t.active);
+		open: G(st, (e, t) => e.createScene(t, W), pt),
+		close: G([], (e) => e.closeScene(W)),
+		setSpeaker: G(["tokenId"], (e, t) => {
+			t.active === void 0 ? e.setActiveSpeaker(t.tokenId, W, t.position) : e._applyExplicitSpeaker(t.tokenId, t.position, t.active);
 		}),
-		updateScene: K([
-			"leftIds",
-			"centerIds",
-			"rightIds"
-		], (e, t) => {
-			e.updateSceneLayout(t, G, { replaySceneSounds: t.replaySceneSounds === !0 }), t.portraitScale != null && e.setPortraitScale(Number(t.portraitScale), G);
-		}, pn),
-		minimize: K([], (e) => e.setMinimized(!0, G, !0, !0)),
-		maximize: K([], (e) => e.setMinimized(!1, G, !0, !0)),
-		flipPortrait: K(["tokenId", "flip"], (e, t) => e.applyFlip(t.tokenId, !!t.flip, G)),
-		setPortraitScale: K(["scale"], (e, t) => e.setPortraitScale(Number(t.scale), G)),
-		setCharacterScale: K(["tokenId", "scale"], (e, t) => e.setCharacterScale(t.tokenId, Number(t.scale), G)),
-		setExclusiveSpeaker: K(["tokenId"], (e, t) => e.setExclusiveSpeaker(t.tokenId, G)),
-		setBackgroundOverlay: K(["enabled"], (e, t) => e.setBackgroundOverlay(!!t.enabled, G)),
-		setVignette: K(["enabled"], (e, t) => e.setVignette(!!t.enabled, G)),
-		setGroundFog: K(["enabled"], (e, t) => e.setGroundFog(!!t.enabled, G)),
-		setFrameSettings: K(["frameSettings"], (e, t) => e.setFrameSettings(t.frameSettings, G)),
-		shakeFrame: K([], (e) => e.shakeFrame(G)),
-		setParticleEffect: K(["particle"], (e, t) => e.setParticleEffect(t.particle, G)),
-		setVisualEffect: K(["visual"], (e, t) => e.setVisualEffect(t.visual, G)),
-		setParticlesLayer: K(["layer"], (e, t) => e.setParticlesLayer(t.layer, G)),
-		setParticleIntensity: K(["intensity"], (e, t) => e.setParticleIntensity(Number(t.intensity), G)),
-		setParticleDepth: K(["depth"], (e, t) => e.setParticleDepth(t.depth, G)),
-		setParticleWind: K(["wind"], (e, t) => e.setParticleWind(Number(t.wind), G)),
-		setVisualAngle: K(["angle"], (e, t) => e.setVisualAngle(t.angle, G)),
-		setVisualSettings: K(["visualSettings"], (e, t) => e.setVisualSettings(t.visualSettings, G)),
-		setParticleGusts: K(["gusts"], (e, t) => e.setParticleGusts(!!t.gusts, G)),
-		setParticleWrap: K(["wrap"], (e, t) => e.setParticleWrap(t.wrap, G)),
-		setParticleSettings: K(["settings"], (e, t) => e.setParticleSettings(t.settings, G)),
-		setVisibility: K(["tokenId", "visibility"], (e, t) => e.applyVisibility(t.tokenId, t.visibility, G)),
-		setPortraitEffect: K(["tokenId", "fx"], (e, t) => e.setPortraitEffect(t.tokenId, t.fx, G, t.portraitSettings)),
-		preload: K(["urls"], (e, t) => e.preloadImages(t.urls.filter(Zn).slice(0, 200))),
-		reportStatus: K([], (e) => e._clientStatus.request())
+		updateScene: G(st, (e, t) => {
+			e.updateSceneLayout(t, W, { replaySceneSounds: t.replaySceneSounds === !0 });
+		}, pt),
+		minimize: G([], (e) => e.setMinimized(!0, W, !0, !0)),
+		maximize: G([], (e) => e.setMinimized(!1, W, !0, !0)),
+		flipPortrait: G(["tokenId", "flip"], (e, t) => e.applyFlip(t.tokenId, !!t.flip, W)),
+		setPortraitScale: G(["scale"], (e, t) => e.setPortraitScale(Number(t.scale), W)),
+		setCharacterScale: G(["tokenId", "scale"], (e, t) => e.setCharacterScale(t.tokenId, Number(t.scale), W)),
+		setExclusiveSpeaker: G(["tokenId"], (e, t) => e.setExclusiveSpeaker(t.tokenId, W)),
+		setBackgroundOverlay: G(["enabled"], (e, t) => e.setBackgroundOverlay(!!t.enabled, W)),
+		setVignette: G(["enabled"], (e, t) => e.setVignette(!!t.enabled, W)),
+		setGroundFog: G(["enabled"], (e, t) => e.setGroundFog(!!t.enabled, W)),
+		setFrameSettings: G(["frameSettings"], (e, t) => e.setFrameSettings(t.frameSettings, W)),
+		shakeFrame: G([], (e) => e.shakeFrame(W)),
+		setParticleEffect: G(["particle"], (e, t) => e.setParticleEffect(t.particle, W)),
+		setVisualEffect: G(["visual"], (e, t) => e.setVisualEffect(t.visual, W)),
+		setParticlesLayer: G(["layer"], (e, t) => e.setParticlesLayer(t.layer, W)),
+		setParticleIntensity: G(["intensity"], (e, t) => e.setParticleIntensity(Number(t.intensity), W)),
+		setParticleDepth: G(["depth"], (e, t) => e.setParticleDepth(t.depth, W)),
+		setParticleWind: G(["wind"], (e, t) => e.setParticleWind(Number(t.wind), W)),
+		setVisualAngle: G(["angle"], (e, t) => e.setVisualAngle(t.angle, W)),
+		setVisualSettings: G(["visualSettings"], (e, t) => e.setVisualSettings(t.visualSettings, W)),
+		setParticleGusts: G(["gusts"], (e, t) => e.setParticleGusts(!!t.gusts, W)),
+		setParticleWrap: G(["wrap"], (e, t) => e.setParticleWrap(t.wrap, W)),
+		setParticleSettings: G(["settings"], (e, t) => e.setParticleSettings(t.settings, W)),
+		setVisibility: G(["tokenId", "visibility"], (e, t) => e.applyVisibility(t.tokenId, t.visibility, W)),
+		setPortraitEffect: G(["tokenId", "fx"], (e, t) => e.setPortraitEffect(t.tokenId, t.fx, W, t.portraitSettings)),
+		preload: G(["urls"], (e, t) => e.preloadImages(t.urls.filter(fr).slice(0, 200))),
+		reportStatus: G([], (e) => e._clientStatus.request())
 	};
 	_scene;
 	_socket;
@@ -8325,30 +8540,44 @@ var rs = class e {
 	_execute(t, n) {
 		return (0, e.SCHEMA[t]?.execute)?.(this._scene, n);
 	}
-}, is = class {
-	constructor() {
-		this._entries = /* @__PURE__ */ new Map();
+}, Es = class {
+	#e;
+	toggle(e, t, n) {
+		let r = t.hidden;
+		if (this.close(), !r) return !1;
+		t.hidden = !1;
+		let i = (t) => {
+			t.target instanceof Node && !e.contains(t.target) && this.close();
+		};
+		return document.addEventListener("click", i, !0), this.#e = () => {
+			document.removeEventListener("click", i, !0);
+			let e = !t.hidden && t.isConnected;
+			return t.hidden = !0, n?.(), e;
+		}, !0;
 	}
-	toggle(e, t, n, r = null) {
-		let i = t.hidden;
-		if (this._remove(n), t.hidden = !i, !i) return;
-		r?.();
-		let a = (r) => {
-			e.contains(r.target) || (t.hidden = !0, this._remove(n));
-		}, o = setTimeout(() => document.addEventListener("click", a, !0), 0);
-		this._entries.set(n, {
-			listener: a,
-			timer: o
-		});
+	close() {
+		let e = this.#e;
+		return this.#e = void 0, e?.() ?? !1;
 	}
-	_remove(e) {
-		let t = this._entries.get(e);
-		t && (clearTimeout(t.timer), document.removeEventListener("click", t.listener, !0), this._entries.delete(e));
-	}
-	clear() {
-		for (let e of this._entries.keys()) this._remove(e);
-	}
-}, q = (e) => game.i18n.localize(e), as = (e) => Math.floor(e / 60) + ":" + String(Math.floor(e % 60)).padStart(2, "0"), os = class {
+}, K = (e) => q("vn.deck." + e), Ds = (e) => e.id ? "cue:" + e.id : e.uuid;
+function Os(e) {
+	let t = (e, t) => `<i class="fas fa-${e}" title="${q("vn.mix." + t)}"></i>`, n = e.mode ?? "sequence";
+	return [
+		e.channel && t({
+			music: "music",
+			environment: "leaf",
+			interface: "desktop"
+		}[e.channel], e.channel),
+		Sn(e).length > 1 && t({
+			sequence: "list-ol",
+			random: "shuffle",
+			together: "layer-group"
+		}[n], n),
+		e.duck && t("volume-low", "duck") + " " + e.duck + "%",
+		(e.delay || e.gap || e.gapMax) && t("clock", e.delay ? "delay" : "gap")
+	].filter(Boolean).join(" ");
+}
+var q = (e) => game.i18n.localize(e), ks = (e) => Math.floor(e / 60) + ":" + String(Math.floor(e % 60)).padStart(2, "0"), As = class {
 	_scene;
 	_playing;
 	_draftMusic;
@@ -8360,11 +8589,32 @@ var rs = class e {
 	_pausedSounds;
 	_playback;
 	_playbackRevision;
-	_pickers;
+	picker = new Es();
 	_namespace;
 	_timer;
+	previous = /* @__PURE__ */ new Map();
+	batching = !1;
+	batch(e) {
+		if (this.batching) return e();
+		this.batching = !0;
+		try {
+			e();
+		} finally {
+			this.batching = !1, this.mix(), this.updatePanel();
+		}
+	}
+	mix() {
+		if (this.batching) return;
+		let e = [
+			...this._playing.values(),
+			...this._draftMusic.values(),
+			...this._cues.values(),
+			...this._draftCues.values()
+		], t = Math.max(0, ...e.map((e) => e.duck));
+		for (let e of [...this._playing.values(), ...this._draftMusic.values()]) e.setVolume(e.level, e.duck ? 1 : 1 - t / 100);
+	}
 	constructor(e) {
-		this._scene = e, this._playing = /* @__PURE__ */ new Map(), this._draftMusic = /* @__PURE__ */ new Map(), this._draftCues = /* @__PURE__ */ new Map(), this._monitor = /* @__PURE__ */ new Map(), this._cues = /* @__PURE__ */ new Map(), this._failed = /* @__PURE__ */ new Set(), this._once = /* @__PURE__ */ new Set(), this._pausedSounds = null, this._playback = Promise.resolve(), this._playbackRevision = 0, this._pickers = new is(), this._namespace = null;
+		this._scene = e, this._playing = /* @__PURE__ */ new Map(), this._draftMusic = /* @__PURE__ */ new Map(), this._draftCues = /* @__PURE__ */ new Map(), this._monitor = /* @__PURE__ */ new Map(), this._cues = /* @__PURE__ */ new Map(), this._failed = /* @__PURE__ */ new Set(), this._once = /* @__PURE__ */ new Set(), this._pausedSounds = null, this._playback = Promise.resolve(), this._playbackRevision = 0, this._namespace = null;
 	}
 	get music() {
 		return this._scene._gmOnly ? this._draftMusic : this._playing;
@@ -8381,7 +8631,7 @@ var rs = class e {
 		r && !i?.hidden && (this._monitor.set(r, {
 			level: i?.level ?? r.level,
 			hidden: n === void 0
-		}), r.setVolume(n ?? 0));
+		}), r.setVolume(n ?? 0), this.mix());
 	}
 	clearDraft() {
 		for (let e of [this._draftMusic, this._draftCues]) {
@@ -8389,10 +8639,7 @@ var rs = class e {
 			e.clear();
 		}
 		for (let [e, t] of this._monitor) e.setVolume(t.level);
-		this._monitor.clear();
-	}
-	get currentMusicUuid() {
-		return [...this._playing.values()].find((e) => e.track.loop)?.track.uuid ?? null;
+		this._monitor.clear(), this.mix();
 	}
 	start(e) {
 		if (e) return this.transition([{
@@ -8415,7 +8662,7 @@ var rs = class e {
 	observe(e, { restore: t = !1, replayOnce: n = !1 } = {}) {
 		if (++this._playbackRevision, t && game.user.isGM && e.some((e) => e.loop && !e.muted) && !this._pausedSounds) try {
 			let e = JSON.parse(sessionStorage.getItem(this._pauseKey()) ?? "null");
-			Array.isArray(e) && (this._pausedSounds = e.filter((e) => Kn(e) && typeof e.uuid == "string" && (e.pausedTime === null || typeof e.pausedTime == "number")));
+			Array.isArray(e) && (this._pausedSounds = e.filter((e) => sr(e) && typeof e.uuid == "string" && (e.pausedTime === null || typeof e.pausedTime == "number")));
 		} catch {}
 		this._render(e, {
 			restore: t,
@@ -8423,48 +8670,60 @@ var rs = class e {
 		});
 	}
 	_set(e, t, n) {
-		let { uuid: r } = t;
-		if (e.get(r)?.stop(), e.delete(r), e === this._playing && this._failed.delete(r), n) {
-			let n = new We();
-			e.set(r, n), n.play(t, () => {
-				e.get(r) === n && (n.failed && e === this._playing && this._failed.add(r), this._monitor.delete(n), e.delete(r), this.updatePanel());
+		let { uuid: r } = t, i = e.get(r);
+		if (i && (i.stop(), this._monitor.delete(i)), e.delete(r), e === this._playing && this._failed.delete(r), n) {
+			let n = new gt(t, t.seed ?? 0, () => {
+				e.get(r) === n && (n.current?.loaded && t.mode === "random" && this.previous.set(r, n.current.track.uuid), this.mix());
+			}, () => {
+				e.get(r) === n && (n.failed && e === this._playing && this._failed.add(r), this._monitor.delete(n), e.delete(r), this.mix(), this.updatePanel());
 			});
+			e.set(r, n), n.start();
 		}
-		this.updatePanel();
+		this.mix(), this.updatePanel();
 	}
 	_render(e, { replayOnce: t = !1, restore: n = !1 } = {}) {
-		for (let t of this._playing.keys()) e.some((e) => e.uuid === t && !e.muted) || this._set(this._playing, {
-			uuid: t,
-			loop: !1
-		}, !1);
-		this.syncCues(t), this._renderTracks(e, t, n), this.updatePanel();
+		this.batch(() => {
+			let r = new Set(e.filter((e) => !e.muted).map((e) => e.uuid));
+			for (let e of this._playing.keys()) r.has(e) || this._set(this._playing, {
+				uuid: e,
+				loop: !1
+			}, !1);
+			this.syncCues(t), this._renderTracks(e, t, n);
+		});
 	}
 	syncCues(e = !1, t = this._cues) {
-		for (let n of t.keys()) (e || !this._scene.state.soundCues?.some((e) => e.uuid === n)) && this._set(t, {
-			uuid: n,
-			loop: !1
-		}, !1);
+		for (let n of t.keys()) {
+			let r = this._scene.state.soundCues?.find((e) => Ds(e) === n), i = t.get(n);
+			e || !r || !js({
+				...r,
+				loop: !!r.loop
+			}, i.track) || !!r.loop !== i.track.loop ? this._set(t, {
+				uuid: n,
+				loop: !1
+			}, !1) : (i.track.clipVolumes = r.clipVolumes, i.setVolume(bn(r)));
+		}
+		this.mix();
 	}
 	_renderTracks(e, t, n) {
 		for (let r of e) {
 			let e = this._playing.get(r.uuid);
-			r.muted || (e && e.track.volume !== r.volume && (e.setVolume(Yt(r)), e.track = {
+			r.muted || (e && (e.track.volume !== r.volume || e.track.clipVolumes !== r.clipVolumes) && (e.track.clipVolumes = r.clipVolumes, e.setVolume(bn(r)), e.track = {
 				...e.track,
 				volume: r.volume
-			}), !r.loop && (n || !t && this._once.has(r.uuid)) || r.loop && e?.track.loop || this._set(this._playing, r, !0));
+			}), e && !r.loop && (e.track.loop || !js(e.track, r)) && this._set(this._playing, r, !1), !r.loop && (n || !t && this._once.has(r.uuid)) || r.loop && e?.track.loop && js(r, e.track) || this._set(this._playing, r, !0));
 		}
-		this._once = new Set(e.filter((e) => !e.loop).map((e) => e.uuid));
+		this.mix(), this._once = new Set(e.filter((e) => !e.loop).map((e) => e.uuid));
 	}
 	silence() {
 		++this._playbackRevision;
 		for (let e of [...this._playing.values(), ...this._cues.values()]) e.stop();
-		this._playing.clear(), this._cues.clear(), this._failed.clear(), this._once.clear();
+		this._playing.clear(), this._cues.clear(), this._failed.clear(), this._once.clear(), this.previous.clear();
 	}
 	musicStatus() {
-		let e = n(this._scene.state).filter((e) => e.loop && !e.muted);
+		let e = S(this._scene.state).filter((e) => e.loop && !e.muted);
 		if (!e.length) return "idle";
 		if (game.audio.locked) return "locked";
-		if (e.some((e) => Ve(ot(e.uuid)) <= 0)) return "muted";
+		if (e.some((e) => Sn(e).some((t) => Yt(e.channel ?? ot(t)) <= 0))) return "muted";
 		if (e.some((e) => this._failed.has(e.uuid))) return "failed";
 		let t = e.map((e) => this._playing.get(e.uuid));
 		return t.some((e) => !e?.loaded) ? "loading" : t.every((e) => e.paused) ? "paused" : "playing";
@@ -8496,9 +8755,9 @@ var rs = class e {
 			this._pausedSounds?.length ? sessionStorage.setItem(this._pauseKey(), JSON.stringify(this._pausedSounds)) : sessionStorage.removeItem(this._pauseKey());
 		} catch {}
 	}
-	async _applyTracks(e, { resumePaused: t, replayOnce: n }) {
-		let r = e.some((e) => e.loop && !e.muted && Te(e.uuid)?.sound.path);
-		if (this._render(e, { replayOnce: n }), r && this._pausedSounds === null) {
+	async _applyTracks(e, { resumePaused: t, replayOnce: n, playlistOnly: r }) {
+		let i = e.some((e) => e.loop && !e.muted && Sn(e).some((e) => Rt(e) || vt(e)?.sound.path));
+		if (r || this._render(e, { replayOnce: n }), i && this._pausedSounds === null) {
 			this._pausedSounds = [];
 			for (let e of game.playlists.contents) for (let t of e.sounds.contents) {
 				let n = `Playlist.${e.id}.PlaylistSound.${t.id}`;
@@ -8513,10 +8772,10 @@ var rs = class e {
 				}), this._savePaused());
 			}
 		}
-		if (t && !r && this._pausedSounds) {
+		if (t && !i && this._pausedSounds) {
 			let e = [];
 			for (let t of this._pausedSounds) {
-				let n = Te(t.uuid)?.sound;
+				let n = vt(t.uuid)?.sound;
 				n && !n.playing && n.pausedTime === t.pausedTime && (await this._updateSound(n, {
 					playing: !0,
 					pausedTime: t.pausedTime
@@ -8526,30 +8785,48 @@ var rs = class e {
 		}
 	}
 	_musicRow(e) {
-		let t = x(e.uuid), n = this._voice(e.uuid), r = n && !n.paused, i = x(Te(e.uuid)?.sound.name || q("vn.dialog.cueMissing")), a = q(r ? "vn.sounds.pause" : n ? "vn.sounds.resume" : "vn.sounds.play"), o = Ut(n?.level ?? Yt(e));
-		return `<div class="vn-live-track" data-uuid="${t}">
-            <div class="vn-live-title"><span title="${i}">${i}</span><small>${q(e.loop ? "vn.dialog.musicLoop" : "vn.dialog.musicOnce")}</small></div>
+		let t = i(e.uuid), n = this._voice(e.uuid), r = n && !n.paused, a = i(e.label || hn(n?.current?.track.uuid ?? Sn(e)[0])), o = this._failed.has(e.uuid) && !n, s = q(r ? "vn.sounds.pause" : n ? "vn.sounds.resume" : "vn.sounds.play"), c = d(n?.level ?? bn(e));
+		return `<div class="vn-live-track${r ? " is-running" : ""}${o ? " is-failed" : ""}" data-uuid="${t}" data-named="${!!e.label}">
+            <button type="button" class="vn-live-title" aria-expanded="false" title="${K("unfold")}">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i><span title="${a}">${a}</span>
+                <small>${Os(e)} ${o ? K("error") : e.muted && !n ? K("muted") : K(e.loop ? "repeat" : "once")}</small>
+            </button>
             <div class="vn-live-controls">
-                <button type="button" class="vn-sound-item${r ? " playing" : ""}" data-cue="false" data-uuid="${t}" title="${a}" aria-label="${a}">
+                <button type="button" class="vn-sound-item${r ? " playing" : ""}" data-cue="false" data-uuid="${t}" title="${s}" aria-label="${s}">
                     <i class="fas ${r ? "fa-pause" : "fa-play"}"></i></button>
                 <button type="button" class="vn-track-stop" title="${q("vn.sounds.stop")}" aria-label="${q("vn.sounds.stop")}"${n ? "" : " disabled"}><i class="fas fa-stop"></i></button>
                 <input class="vn-track-seek" type="range" min="0" max="1" value="0" step="any" disabled aria-label="${q("vn.sounds.seek")}">
                 <output>0:00 / –:–</output>
             </div>
             <label class="vn-live-volume" title="${q("vn.dialog.layerVolume")}"><i class="fas fa-volume-low"></i>
-                <input type="range" min="0" max="100" value="${o}" data-uuid="${t}" aria-label="${q("vn.dialog.layerVolume")}"><output>${o}%</output>
+                <input type="range" min="0" max="100" value="${c}" data-uuid="${t}" aria-label="${q("vn.dialog.layerVolume")}"><output>${c}%</output>
             </label>
+            <div class="vn-live-details" hidden></div>
         </div>`;
 	}
+	_toggleDetails(e) {
+		let t = e.querySelector(".vn-live-details"), n = e.querySelector(".vn-live-title");
+		if (t.hidden) {
+			let n = S(this._scene.state).find((t) => t.uuid === e.dataset.uuid);
+			if (!n) return;
+			let r = Sn(n).map((e, t) => {
+				let r = n.clipVolumes?.[t] ?? 100;
+				return `<li>${i(hn(e))}${r === 100 ? "" : " (" + r + "%)"}</li>`;
+			}).join("");
+			t.innerHTML = `${i(St(n))}<ol aria-label="${q("vn.mix.sources")}">${r}</ol>`;
+		}
+		t.hidden = !t.hidden, n.setAttribute("aria-expanded", String(!t.hidden)), n.title = K(t.hidden ? "unfold" : "fold");
+	}
 	_items() {
-		let { state: e } = this._scene, t = n(e).map((e) => this._musicRow(e)).join(""), r = (e.soundCues ?? []).map((e) => {
-			let t = !!this._voice(e.uuid, !0), n = x(e.label || Te(e.uuid)?.sound.name || q("vn.dialog.cueMissing"));
-			return `<button type="button" class="vn-sound-item${t ? " playing" : ""}" data-cue="true" data-uuid="${x(e.uuid)}" title="${n}" aria-pressed="${t}">
-                <i class="fas ${t ? "fa-stop-circle" : "fa-play-circle"}"></i><span>${n}</span></button>`;
+		let { state: e } = this._scene, t = S(e).map((e) => this._musicRow(e)).join(""), n = (e.soundCues ?? []).map((e) => {
+			let t = !!this._voice(Ds(e), !0), n = i(e.label || hn(Sn(e)[0]));
+			return `<button type="button" class="vn-sound-item${t ? " playing" : ""}" data-cue="true" data-uuid="${i(Ds(e))}" title="${n}" aria-label="${n}" aria-pressed="${t}">
+                <i class="fas ${t ? "fa-stop-circle" : "fa-play-circle"}"></i><span>${n}</span><small>${e.loop ? "<i class=\"fas fa-repeat\"></i> " : ""}${Os(e)}</small><small class="vn-cue-time"></small></button>`;
 		}).join("");
-		if (!t && !r) return "";
-		let i = (e, t) => `<div class="vn-sounds-picker-header"><i class="fas ${e}"></i> ${q(t)}</div>`;
-		return (this._scene._gmOnly ? `<div class="vn-live-private">${q("vn.sounds.private")}</div>` : "") + (t ? `<section>${i("fa-music", "vn.sounds.music")}${t}</section>` : "") + (r ? `<section>${i("fa-volume-up", "vn.sounds.cues")}${r}</section>` : "");
+		if (!t && !n) return "";
+		let r = (e, t, n = "") => `<div class="vn-sounds-picker-header"><i class="fas ${e}"></i> ${q(t)}${n}</div>`, a = `<button type="button" class="vn-stop-cues" title="${K("stopCues")}" aria-label="${K("stopCues")}">
+            <i class="fas fa-stop"></i> ${K("stopCues")}</button>`;
+		return (this._scene._gmOnly ? `<div class="vn-live-private">${q("vn.sounds.private")}</div>` : "") + (t ? `<section>${r("fa-music", "vn.sounds.music")}${t}</section>` : "") + (n ? `<section>${r("fa-bolt", "vn.sounds.cues", a)}${n}</section>` : "");
 	}
 	buildToolbarHTML() {
 		let e = this._items();
@@ -8559,89 +8836,119 @@ var rs = class e {
         </div>`;
 	}
 	_progress(e) {
+		for (let t of e.querySelectorAll(".vn-sound-item.playing[data-cue=true]")) {
+			let e = this._voice(t.dataset.uuid, !0);
+			t.classList.toggle("is-waiting", !!e?.waiting), t.querySelector(".vn-cue-time").textContent = e?.waiting ? ks(e.secondsLeft) : e?.loaded ? e.duration ? ks(Math.max(0, e.duration - e.position)) : K("playing") : K("loading"), t.style.setProperty("--played", (e?.duration ? e.position / e.duration * 100 : 0) + "%"), e?.current && (t.title = hn(e.current.track.uuid));
+		}
 		for (let t of e.querySelectorAll(".vn-live-track")) {
 			let e = this._voice(t.dataset.uuid), n = t.querySelector(".vn-track-seek");
 			if (n.dataset.scrubbing) continue;
-			let r = e?.duration ?? 0, i = e?.position ?? 0;
-			n.disabled = !r, n.max = String(r || 1), n.value = String(i), n.nextElementSibling.textContent = as(i) + " / " + (r ? as(r) : "–:–");
+			let r = e?.duration ?? 0, i = e?.position ?? 0, a = t.querySelector("span");
+			e?.current && (a.title = hn(e.current.track.uuid), t.dataset.named !== "true" && (a.textContent = a.title)), t.classList.toggle("is-waiting", !!e?.waiting), n.disabled = !r, n.max = String(r || 1), n.value = String(i), n.nextElementSibling.textContent = e?.waiting ? K("waiting") + " " + ks(e.secondsLeft) : e && !e.loaded ? K("loading") : e ? ks(i) + " / " + (r ? ks(r) : "–:––") : "–:––";
 		}
 	}
 	updatePanel() {
+		if (this.batching) return;
 		let e = this._scene.$overlay?.[0]?.querySelector(".vn-sounds-wrap");
 		if (!e) return;
 		let t = this._items();
 		e.hidden = !t;
 		let n = e.querySelector(".vn-sounds-picker");
-		t || (n.hidden = !0), e.querySelector(".vn-sounds-list").innerHTML = t, n.hidden || this._progress(n);
-	}
-	transport({ uuid: e, offset: t, paused: r }, i = !1) {
-		let { state: a, _gmOnly: o } = this._scene;
-		if (!a.isActive || (i ? !game.user.isGM : o)) return;
-		let s = n(a).find((t) => t.uuid === e);
-		if (!s) return;
-		if (!this.music.has(e)) {
-			if (!this._voice(e) && (r || s.muted)) return;
-			o && this._override(e, !1), this._set(this.music, s, !0);
+		t || this.picker.close();
+		let r = e.querySelector(".vn-sounds-list"), i = document.activeElement, a = "button,input", o = i && r.contains(i) ? [...r.querySelectorAll(a)].indexOf(i) : -1, s = n.scrollTop, c = new Map(Array.from(r.querySelectorAll(".vn-live-details:not([hidden]) ol"), (e) => [e.closest(".vn-live-track").dataset.uuid, e.scrollTop]));
+		if (r.innerHTML = t, c.size) for (let e of r.querySelectorAll(".vn-live-track")) {
+			let t = c.get(e.dataset.uuid);
+			t !== void 0 && (this._toggleDetails(e), e.querySelector("ol").scrollTop = t);
 		}
-		let c = this.music.get(e)?.transport(t, r);
-		return i && !o && this._scene.emitSocketEvent("sceneTransport", {
+		n.hidden || (this._progress(n), o >= 0 && r.querySelectorAll(a)[o]?.focus({ preventScroll: !0 }), n.scrollTop = s);
+	}
+	transport({ uuid: e, offset: t, paused: n }, r = !1) {
+		let { state: i, _gmOnly: a } = this._scene;
+		if (!i.isActive || (r ? !game.user.isGM : a)) return;
+		let o = S(i).find((t) => t.uuid === e);
+		if (!o) return;
+		if (!this.music.has(e)) {
+			if (!this._voice(e) && (n || o.muted)) return;
+			a && this._override(e, !1), this._set(this.music, o, !0);
+		}
+		let s = this.music.get(e)?.transport(t, n);
+		return r && !a && this._scene.emitSocketEvent("sceneTransport", {
 			uuid: e,
 			offset: t,
-			paused: r
-		}), this.updatePanel(), c;
+			paused: n
+		}), this.updatePanel(), s;
 	}
 	_monitorVolume(e, t) {
 		let n = this.music.get(e);
-		n ? n.setVolume(t) : this._scene._gmOnly && this._override(e, !1, t);
+		n ? (n.setVolume(t), this.mix()) : this._scene._gmOnly && this._override(e, !1, t);
 	}
-	volume(e, t, r = !1) {
-		let { state: i } = this._scene;
-		if (!i.isActive || (r ? !game.user.isGM : this._scene._gmOnly)) return;
-		let a = n(i);
-		if (!a.some((t) => t.uuid === e)) return;
-		i.musicTracks = a.map((n) => n.uuid === e ? {
+	volume(e, t, n = !1) {
+		let { state: r } = this._scene;
+		if (!r.isActive || (n ? !game.user.isGM : this._scene._gmOnly)) return;
+		let i = S(r);
+		if (!i.some((t) => t.uuid === e)) return;
+		r.musicTracks = i.map((n) => n.uuid === e ? {
 			...n,
 			volume: t
 		} : n);
-		let o = this.music.get(e);
-		o && (o.track = {
-			...o.track,
+		let a = this.music.get(e);
+		a && (a.track = {
+			...a.track,
 			volume: t
-		}), this._monitorVolume(e, t), r ? (this._scene._gmOnly || this._scene.emitSocketEvent("sceneVolume", {
+		}), this._monitorVolume(e, t), n ? (this._scene._gmOnly || this._scene.emitSocketEvent("sceneVolume", {
 			uuid: e,
 			level: t
 		}), this._scene._changes.persist()) : this.updatePanel();
 	}
+	stopCues(e = !0) {
+		if (!this._scene.state.isActive || e && !game.user.isGM) return;
+		let t = e && this._scene._gmOnly;
+		this.batch(() => {
+			if (t) for (let e of this._scene.state.soundCues ?? []) this._override(Ds(e), !0);
+			let e = t ? this._draftCues : this._cues;
+			for (let t of e.keys()) this._set(e, {
+				uuid: t,
+				loop: !1
+			}, !1);
+		}), e && !t && this._scene.emitSocketEvent("sceneStopCues", {});
+	}
 	playCue(e) {
-		this.toggle(e, !0);
+		let t = this._scene.state.soundCues?.find((t) => t.uuid === e || Ds(t) === e);
+		t && this.toggle(Ds(t), !0);
+	}
+	nextSeed(e, t = e.uuid) {
+		return Zt(e, this.previous.get(t));
 	}
 	toggle(e, t) {
 		if (!game.user.isGM) return;
-		let n = !this._voice(e, t);
-		this.control({
+		let n = !this._voice(e, t), r = this._scene.state, i = t ? r.soundCues?.find((t) => Ds(t) === e) : S(r).find((t) => t.uuid === e);
+		if (!i) return;
+		let a = {
 			uuid: e,
 			cue: t,
-			playing: n
-		}, !0), this._scene._gmOnly || this._scene.emitSocketEvent("sceneAudio", {
-			uuid: e,
-			cue: t,
-			playing: n
-		});
+			playing: n,
+			seed: this.nextSeed(i, e)
+		};
+		this.control(a, !0), this._scene._gmOnly || this._scene.emitSocketEvent("sceneAudio", a);
 	}
-	control({ uuid: e, cue: t, playing: r }, i = !1) {
+	control({ uuid: e, cue: t, playing: n, seed: r }, i = !1) {
 		let a = this._scene.state;
 		if (!a.isActive || (i ? !game.user.isGM : this._scene._gmOnly)) return;
-		let o = n(a), s = (t ? a.soundCues : o)?.find((t) => t.uuid === e);
-		s && (this._scene._gmOnly ? (this._override(e, t), this._set(t ? this.cues : this.music, {
+		let o = S(a), s = t ? a.soundCues?.find((t) => Ds(t) === e || t.uuid === e) : o.find((t) => t.uuid === e);
+		if (!s) return;
+		let c = {
 			...s,
-			loop: !t && "loop" in s && s.loop
-		}, r)) : !t && "loop" in s && s.loop ? (a.musicTracks = o.map((e) => e === s ? {
+			seed: r,
+			loop: !!s.loop
+		};
+		t && (e = Ds(s), c.uuid = e, c.sources = Sn(s)), this._scene._gmOnly ? (this._override(e, t), this._set(t ? this.cues : this.music, c, n)) : !t && "loop" in s && s.loop ? (a.musicTracks = o.map((e) => e === s ? {
 			...e,
-			muted: !r
-		} : e), i ? (this.transition(a.musicTracks), this._scene._changes.persist()) : this.observe(a.musicTracks)) : this._set(t ? this._cues : this._playing, {
-			...s,
-			loop: !1
-		}, r));
+			seed: r,
+			muted: !n
+		} : e), i ? (this._render(a.musicTracks), this._schedule(a.musicTracks, {
+			resumePaused: !0,
+			playlistOnly: !0
+		}), this._scene._changes.persist()) : this.observe(a.musicTracks)) : this._set(t ? this._cues : this._playing, c, n);
 	}
 	attachListeners(e) {
 		this.detachListeners();
@@ -8649,17 +8956,17 @@ var rs = class e {
 		$(document).on(`click${t}`, ".vn-sounds-btn", (e) => {
 			e.stopPropagation();
 			let t = e.currentTarget.closest(".vn-sounds-wrap"), n = t?.querySelector(".vn-sounds-picker");
-			t && n && (clearInterval(this._timer), this._pickers.toggle(t, n, "sounds", () => {
-				this.updatePanel(), this._timer = setInterval(() => {
-					n.hidden || !n.isConnected ? clearInterval(this._timer) : this._progress(n);
-				}, 250);
-			}));
+			t && n && this.picker.toggle(t, n, () => clearInterval(this._timer)) && (this.updatePanel(), n.hidden || (this._timer = setInterval(() => {
+				n.isConnected ? this._progress(n) : this.picker.close();
+			}, 250)));
 		}), $(document).on(`input${t} change${t}`, ".vn-live-volume input", (e) => {
 			let t = e.currentTarget, n = t.dataset.uuid;
 			t.nextElementSibling.textContent = t.value + "%";
-			let r = Mt(t.valueAsNumber);
+			let r = Me(t.valueAsNumber);
 			e.type === "input" ? this._monitorVolume(n, r) : this.volume(n, r, !0);
-		}), $(document).on(`click${t}`, ".vn-sound-item", (e) => {
+		}), $(document).on(`click${t}`, ".vn-live-title", (e) => {
+			this._toggleDetails(e.currentTarget.closest(".vn-live-track"));
+		}), $(document).on(`click${t}`, ".vn-stop-cues", () => this.stopCues()), $(document).on(`click${t}`, ".vn-sound-item", (e) => {
 			let { uuid: t, cue: n } = e.currentTarget.dataset;
 			if (!t) return;
 			let r = n === "false" && this._voice(t);
@@ -8675,7 +8982,7 @@ var rs = class e {
 			let t = e.currentTarget, n = t.closest(".vn-live-track").dataset.uuid, r = this._voice(n);
 			if (!r?.duration) return;
 			let i = t.valueAsNumber;
-			e.type === "input" ? (t.dataset.scrubbing = "true", t.nextElementSibling.textContent = as(i) + " / " + as(r.duration)) : (delete t.dataset.scrubbing, this.transport({
+			e.type === "input" ? (t.dataset.scrubbing = "true", t.nextElementSibling.textContent = ks(i) + " / " + ks(r.duration)) : (delete t.dataset.scrubbing, this.transport({
 				uuid: n,
 				offset: i,
 				paused: r.paused
@@ -8683,9 +8990,14 @@ var rs = class e {
 		});
 	}
 	detachListeners() {
-		clearInterval(this._timer), this._namespace && $(document).off(this._namespace), this._namespace = null, this._pickers.clear();
+		this._namespace && $(document).off(this._namespace), this._namespace = null, this.picker.close();
 	}
-}, ss = [
+};
+function js(e, t) {
+	return e.mode === t.mode && e.channel === t.channel && e.delay === t.delay && e.gap === t.gap && e.gapMax === t.gapMax && e.duck === t.duck && JSON.stringify(Sn(e)) === JSON.stringify(Sn(t));
+}
+// scripts/visual-dialog/scene/vn-client-status.ts
+var Ms = [
 	"idle",
 	"playing",
 	"paused",
@@ -8693,11 +9005,11 @@ var rs = class e {
 	"locked",
 	"muted",
 	"failed"
-], cs = [
+], Ns = [
 	"ok",
 	"loading",
 	"failed"
-], ls = {
+], Ps = {
 	idle: "idle",
 	playing: "ok",
 	paused: "ok",
@@ -8705,15 +9017,15 @@ var rs = class e {
 	locked: "bad",
 	muted: "bad",
 	failed: "bad"
-}, us = {
+}, Fs = {
 	ok: "ok",
 	loading: "warn",
 	failed: "bad"
-}, ds = 1500, fs = 1e4, ps = (e) => typeof e == "number" && Number.isInteger(e) && e >= 0 ? Math.min(e, 9999) : null;
-function ms(e) {
-	if (!Kn(e)) return null;
-	let { open: t, music: n, assets: r } = e, i = ps(e.pending), a = ps(e.failed);
-	return typeof t != "boolean" || i === null || a === null || !ss.includes(n) || !cs.includes(r) ? null : {
+}, Is = 1500, Ls = 1e4, Rs = (e) => typeof e == "number" && Number.isInteger(e) && e >= 0 ? Math.min(e, 9999) : null;
+function zs(e) {
+	if (!sr(e)) return null;
+	let { open: t, music: n, assets: r } = e, i = Rs(e.pending), a = Rs(e.failed);
+	return typeof t != "boolean" || i === null || a === null || !Ms.includes(n) || !Ns.includes(r) ? null : {
 		open: t,
 		music: n,
 		assets: r,
@@ -8721,10 +9033,10 @@ function ms(e) {
 		failed: a
 	};
 }
-function hs(e) {
+function Bs(e) {
 	return e.report ? e.stale ? "stale" : e.report.open ? "live" : "closed" : "none";
 }
-var gs = class {
+var Vs = class {
 	_scene;
 	_reports = /* @__PURE__ */ new Map();
 	_timer;
@@ -8739,7 +9051,7 @@ var gs = class {
 		this._scene = e;
 	}
 	start() {
-		this._reports.clear(), clearInterval(this._timer), this._timer = setInterval(() => this.tick(), ds), this.tick();
+		this._reports.clear(), clearInterval(this._timer), this._timer = setInterval(() => this.tick(), Is), this.tick();
 	}
 	stop() {
 		clearInterval(this._timer), this._timer = void 0;
@@ -8760,7 +9072,7 @@ var gs = class {
 		this._sent.key = "", this.tick();
 	}
 	collect() {
-		let { pending: e, failed: t } = T.progress();
+		let { pending: e, failed: t } = w.progress();
 		return {
 			open: !0,
 			music: this._scene._audio.musicStatus(),
@@ -8778,7 +9090,7 @@ var gs = class {
 		}
 		if (this._scene._gmOnly) return;
 		let t = this.collect(), n = JSON.stringify(t), r = Date.now(), { host: i, key: a, at: o } = this._sent;
-		i === e.id && a === n && r - o < fs || this._send(e.id, t);
+		i === e.id && a === n && r - o < Ls || this._send(e.id, t);
 	}
 	_send(e, t) {
 		let n = this._scene._socketHandler?.socket;
@@ -8793,7 +9105,7 @@ var gs = class {
 			ok: !1,
 			reason: "invalid"
 		};
-		let n = ms(e);
+		let n = zs(e);
 		return n ? (this._reports.set(t, {
 			report: n,
 			at: Date.now()
@@ -8814,41 +9126,43 @@ var gs = class {
 			};
 		});
 	}
-}, J = (e) => e.currentTarget, _s = class {
+}, J = (e) => e.currentTarget, Hs = class {
 	_scene;
-	_pickers;
+	picker = new Es();
 	_namespace;
 	_fineTune;
 	constructor(e) {
-		this._scene = e, this._pickers = new is(), this._namespace = null, this._fineTune = null;
+		this._scene = e, this._namespace = null, this._fineTune = null;
 	}
 	syncSettings() {
 		let e = this._scene.$overlay?.[0];
-		oe(e, this._scene.state);
+		qe(e, this._scene.state);
 		let { particleEffect: t, particleEffectSettings: n } = this._scene.state;
-		de(e, t, n), xt(e, t, n), Ee(e, this._scene.state), re(e?.querySelector(".vn-frame-picker"), this._scene.state);
+		v(e, t, n), we(e, t, n), Re(e, this._scene.state);
+		let r = e?.querySelector(".vn-frame-picker");
+		Xe(r, this._scene.state), r && !r.hidden && Wt(r, this._scene.state.background);
 	}
 	syncButtons() {
-		let t = this._scene.$overlay?.[0];
-		if (!t) return;
-		let [n, r = "all"] = (this._scene.state.particleEffect || "particles").split(":"), [i, a = "all"] = (this._scene.state.visualEffect || "none").split(":");
-		for (let e of t.querySelectorAll(".vn-effects-current")) {
-			let t = e.dataset.axis;
-			e.textContent = st(t, this._scene.state[`${t}Effect`]);
+		let e = this._scene.$overlay?.[0];
+		if (!e) return;
+		let [t, n = "all"] = (this._scene.state.particleEffect || "particles").split(":"), [r, i = "all"] = (this._scene.state.visualEffect || "none").split(":");
+		for (let t of e.querySelectorAll(".vn-effects-current")) {
+			let e = t.dataset.axis;
+			t.innerHTML = rn(e, this._scene.state[`${e}Effect`], this._scene.state.cosmicEntity);
 		}
-		let o = t.querySelector(".vn-particle-cycle-btn");
-		o && (o.classList.toggle("active", n !== "none"), o.querySelector("i").className = "fas " + e("particle", n), o.title = game.i18n.format("vn.atmosphere.particleButtonTitle", { effect: st("particle", this._scene.state.particleEffect) })), t.querySelectorAll(".vn-atmo-item[data-particle]").forEach((e) => e.classList.toggle("active", e.dataset.particle === n)), Gt(t, "particle", n, r);
-		let s = t.querySelector(".vn-visual-cycle-btn");
-		s && (s.classList.toggle("active", i !== "none"), s.querySelector("i").className = "fas " + e("visual", i), s.title = game.i18n.format("vn.atmosphere.visualButtonTitle", { effect: st("visual", this._scene.state.visualEffect) })), t.querySelectorAll(".vn-atmo-item[data-visual]").forEach((e) => e.classList.toggle("active", e.dataset.visual === i)), Gt(t, "visual", i, a), ce(t, this._scene.state.visualEffect);
+		let a = e.querySelector(".vn-particle-cycle-btn");
+		a && (a.classList.toggle("active", t !== "none"), a.querySelector("i").className = "fas " + Ot("particle", t), a.title = game.i18n.format("vn.atmosphere.particleButtonTitle", { effect: at("particle", this._scene.state.particleEffect) })), e.querySelectorAll(".vn-atmo-item[data-particle]").forEach((e) => e.classList.toggle("active", e.dataset.particle === t)), Lt(e, "particle", t, n);
+		let s = e.querySelector(".vn-visual-cycle-btn");
+		s && (s.classList.toggle("active", r !== "none"), s.querySelector("i").className = "fas " + Ot("visual", r), s.title = game.i18n.format("vn.atmosphere.visualButtonTitle", { effect: at("visual", this._scene.state.visualEffect) })), e.querySelectorAll(".vn-atmo-item[data-visual]").forEach((e) => e.classList.toggle("active", e.dataset.visual === r)), Lt(e, "visual", r, i), o(e, this._scene.state.visualEffect);
 	}
-	attachListeners(e) {
+	attachListeners(t) {
 		this.detachListeners();
-		let t = this._namespace = e + "Effects";
-		this._fineTune = new AbortController(), be(document, {
+		let n = this._namespace = t + "Effects";
+		this._fineTune = new AbortController(), de(document, {
 			scope: "#vn-scene-overlay",
 			signal: this._fineTune.signal
-		});
-		for (let [e, n, r] of [
+		}), De(document, this._fineTune.signal, (e) => this._scene.setFrameSettings(e));
+		for (let [e, t, r] of [
 			[
 				".vn-particle-cycle-btn",
 				"particle",
@@ -8864,59 +9178,63 @@ var gs = class {
 				"frame",
 				".vn-frame-picker"
 			]
-		]) $(document).on(`click${t}`, e, (e) => {
+		]) $(document).on(`click${n}`, e, (e) => {
 			e.stopPropagation();
-			let t = J(e).closest(".vn-atmo-wrap"), i = t?.querySelector(r);
-			i && this._pickers.toggle(t, i, n);
+			let n = J(e).closest(".vn-atmo-wrap"), i = n?.querySelector(r);
+			n && i && this.picker.toggle(n, i) && t === "frame" && Wt(i, this._scene.state.background);
 		});
-		let n = (e) => this._scene.setParticleSettings(Pe(e));
-		$(document).on(`change${t}`, "#vn-scene-overlay .vn-particle-settings-switch input", (e) => xt(J(e).closest("#vn-scene-overlay"), this._scene.state.particleEffect)), $(document).on(`change${t}`, "#vn-scene-overlay .vn-visual-settings-switch input", (e) => dn(J(e).closest("#vn-scene-overlay"), this._scene.state.visualEffect)), $(document).on(`click${t}`, "#vn-scene-overlay button[data-particle-setting]", (e) => n(J(e))), $(document).on(`input${t}`, "#vn-scene-overlay input[type=\"range\"][data-particle-setting]", (e) => {
+		let r = (e) => this._scene.setParticleSettings(le(e));
+		$(document).on(`change${n}`, "#vn-scene-overlay .vn-particle-settings-switch input", (e) => we(J(e).closest("#vn-scene-overlay"), this._scene.state.particleEffect)), $(document).on(`change${n}`, "#vn-scene-overlay .vn-visual-settings-switch input", (e) => re(J(e).closest("#vn-scene-overlay"), this._scene.state.visualEffect)), $(document).on(`click${n}`, "#vn-scene-overlay button[data-particle-setting]", (e) => r(J(e))), $(document).on(`input${n}`, "#vn-scene-overlay input[type=\"range\"][data-particle-setting]", (e) => {
 			let t = J(e);
-			zt(t), t.dataset.particleSetting === "particleWind" && n(t);
-		}), $(document).on(`change${t}`, "#vn-scene-overlay input[data-particle-setting]", (e) => n(J(e))), $(document).on(`input${t}`, "#vn-scene-overlay input[type=\"range\"][data-particle-option]", (e) => me(J(e))), $(document).on(`change${t}`, "#vn-scene-overlay [data-particle-option]", (e) => {
+			We(t), t.dataset.particleSetting === "particleWind" && r(t);
+		}), $(document).on(`change${n}`, "#vn-scene-overlay input[data-particle-setting]", (e) => r(J(e))), $(document).on(`input${n}`, "#vn-scene-overlay input[type=\"range\"][data-particle-option]", (e) => oe(J(e))), $(document).on(`change${n}`, "#vn-scene-overlay [data-particle-option]", (e) => {
 			let { particleEffect: t, particleEffectSettings: n } = this._scene.state, r = J(e);
-			this._scene.setParticleSettings({ particleEffectSettings: mt(n, t, r.dataset.particleOption, r.value) });
-		}), $(document).on(`click${t}`, "#vn-scene-overlay .vn-particle-settings-reset", () => {
-			this._scene.setParticleSettings(Et);
-		}), $(document).on(`input${t}`, "#vn-scene-overlay .vn-visual-angle", (e) => this._scene.setVisualAngle(Number(J(e).value), !0)), $(document).on(`click${t}`, "#vn-scene-overlay .vn-visual-angle-reset", () => this._scene.setVisualAngle(0, !0)), $(document).on(`input${t}`, "#vn-scene-overlay input[type=\"range\"][data-visual-setting]", (e) => {
+			this._scene.setParticleSettings({ particleEffectSettings: y(n, t, r.dataset.particleOption, r.value) });
+		}), $(document).on(`click${n}`, "#vn-scene-overlay .vn-particle-settings-reset", () => {
+			this._scene.setParticleSettings(ne);
+		}), $(document).on(`input${n}`, "#vn-scene-overlay .vn-visual-angle", (e) => this._scene.setVisualAngle(Number(J(e).value), !0)), $(document).on(`click${n}`, "#vn-scene-overlay .vn-visual-angle-reset", () => this._scene.setVisualAngle(0, !0)), $(document).on(`input${n}`, "#vn-scene-overlay input[type=\"range\"][data-visual-setting]", (e) => {
 			let t = J(e);
-			i(t);
+			Ie(t);
 			let n = t.dataset.visualSetting;
 			[
 				"flashlightTilt",
 				"flashlightWidth",
 				"lensFlareX",
 				"lensFlareY"
-			].includes(n) && this._scene.setVisualSettings(Le(t));
-		}), $(document).on(`change${t}`, "#vn-scene-overlay [data-visual-setting]", (e) => this._scene.setVisualSettings(Le(J(e)))), $(document).on(`click${t}`, "#vn-scene-overlay .vn-visual-settings-reset", () => this._scene.setVisualSettings(ne)), $(document).on(`input${t}`, "#vn-scene-overlay input[data-frame-control]", (e) => {
-			let t = J(e);
-			Ce(t), wn(t.closest("#vn-scene-overlay"), {
+			].includes(n) && this._scene.setVisualSettings(Ve(t));
+		}), $(document).on(`change${n}`, "#vn-scene-overlay [data-visual-setting]", (e) => this._scene.setVisualSettings(Ve(J(e)))), $(document).on(`click${n}`, "#vn-scene-overlay .vn-visual-settings-reset", () => this._scene.setVisualSettings(Qe)), $(document).on(`input${n}`, "#vn-scene-overlay input[data-frame-control]", (t) => {
+			let n = J(t);
+			Bn(n.closest("#vn-scene-overlay"), {
 				...this._scene.state.frame,
-				...He(t)
+				...e(n)
 			});
-		}), $(document).on(`change${t}`, "#vn-scene-overlay [data-frame-control]", (e) => this._scene.setFrameSettings({ frame: He(J(e)) })), $(document).on(`change${t}`, "#vn-scene-overlay [data-frame-toggle]", (e) => {
+		}), $(document).on(`change${n}`, "#vn-scene-overlay [data-frame-control]", (t) => this._scene.setFrameSettings({ frame: e(J(t)) })), $(document).on(`change${n}`, "#vn-scene-overlay [data-frame-toggle]", (e) => {
 			let t = J(e);
 			this._scene.setFrameSettings({ [t.dataset.frameToggle]: t.checked });
-		}), $(document).on(`click${t}`, "#vn-scene-overlay .vn-frame-reset", () => this._scene.setFrameSettings(Ne)), $(document).on(`click${t}`, "#vn-scene-overlay .vn-framing-reset", () => this._scene.setFrameSettings({ frame: En })), $(document).on(`click${t}`, "#vn-scene-overlay .vn-frame-shake-now", () => this._scene.shakeFrame()), $(document).on(`click${t}`, "#vn-scene-overlay .vn-atmo-item", (e) => {
+		}), $(document).on(`click${n}`, "#vn-scene-overlay .vn-atmo-item", (e) => {
 			let t = J(e), n = t.closest(".vn-atmo-item-group");
 			if (n) {
-				bt(n, t.closest(".vn-atmosphere-picker-grid"));
+				ft(n, t.closest(".vn-atmosphere-picker-grid"));
 				return;
 			}
 			let { particle: r, visual: i } = t.dataset;
 			r ? this._scene.setParticleEffect(r) : i && this._scene.setVisualEffect(i);
-		}), $(document).on(`click${t}`, "#vn-scene-overlay .vn-variant-option", (e) => {
+		}), $(document).on(`click${n}`, "#vn-scene-overlay .vn-variant-option", (e) => {
 			e.stopPropagation();
 			let t = J(e).closest(".vn-atmo-item-group"), n = t?.dataset.variantBase, r = J(e).dataset.variant;
 			if (!n || !r) return;
+			if (n === "cosmic_entity" && qt(r)) {
+				this._scene.setVisualSettings({ cosmicEntity: r }), this._scene.state.visualEffect !== n && this._scene.setVisualEffect(n), lt(t, !1), t.querySelector(".vn-atmo-item")?.focus();
+				return;
+			}
 			let i = r === "all" ? n : `${n}:${r}`;
-			t.dataset.variantAxis === "visual" ? this._scene.setVisualEffect(i) : this._scene.setParticleEffect(i);
+			t.dataset.variantAxis === "visual" ? this._scene.setVisualEffect(i) : this._scene.setParticleEffect(i), t.querySelector(".vn-atmo-item")?.focus();
 		});
 	}
 	detachListeners() {
-		this._namespace && $(document).off(this._namespace), this._namespace = null, this._fineTune?.abort(), this._fineTune = null, this._pickers.clear();
+		this._namespace && $(document).off(this._namespace), this._namespace = null, this._fineTune?.abort(), this._fineTune = null, this.picker.close();
 	}
-}, vs = (e) => game.i18n.localize(e), ys = class {
+}, Us = (e) => game.i18n.localize(e), Ws = class {
 	_sidebar = null;
 	_placeholder = null;
 	_wasExpanded = !1;
@@ -8924,7 +9242,7 @@ var gs = class {
 		return !!this._sidebar;
 	}
 	buildToolbarHTML() {
-		return `<button type="button" class="vn-toolbar-btn vn-sidebar-button" title="${vs("vn.toolbar.sidebar")}"><i class="fas fa-table-list"></i></button>`;
+		return `<button type="button" class="vn-toolbar-btn vn-sidebar-button" title="${Us("vn.toolbar.sidebar")}"><i class="fas fa-table-list"></i></button>`;
 	}
 	toggle() {
 		this._sidebar ? this.close() : this.open();
@@ -8957,7 +9275,7 @@ var gs = class {
 	_syncButton(e) {
 		document.querySelectorAll("#vn-scene-overlay .vn-sidebar-button").forEach((t) => t.classList.toggle("active", e));
 	}
-}, Y = (e) => game.i18n.localize(e), bs = {
+}, Y = (e) => game.i18n.localize(e), Gs = {
 	idle: "fa-minus",
 	playing: "fa-music",
 	paused: "fa-pause",
@@ -8965,11 +9283,11 @@ var gs = class {
 	locked: "fa-lock",
 	muted: "fa-volume-xmark",
 	failed: "fa-triangle-exclamation"
-}, xs = {
+}, Ks = {
 	ok: "fa-check",
 	loading: "fa-circle-notch fa-spin",
 	failed: "fa-triangle-exclamation"
-}, Ss = {
+}, qs = {
 	none: {
 		tone: "idle",
 		icon: "fa-minus",
@@ -8985,11 +9303,11 @@ var gs = class {
 		icon: "fa-question",
 		key: "vn.status.stale"
 	}
-}, Cs = ["bad", "warn"];
-function ws(e) {
-	let t = hs(e);
+}, Js = ["bad", "warn"];
+function Ys(e) {
+	let t = Bs(e);
 	if (t !== "live") {
-		let { key: e, ...n } = Ss[t], r = {
+		let { key: e, ...n } = qs[t], r = {
 			...n,
 			text: Y(e)
 		};
@@ -9001,27 +9319,27 @@ function ws(e) {
 	let { report: n } = e, { music: r, assets: i, pending: a, failed: o } = n, s = i === "failed" ? o : a;
 	return {
 		music: {
-			tone: ls[r],
-			icon: bs[r],
+			tone: Ps[r],
+			icon: Gs[r],
 			text: Y(`vn.status.musicState.${r}`)
 		},
 		assets: {
-			tone: us[i],
-			icon: xs[i],
+			tone: Fs[i],
+			icon: Ks[i],
 			text: Y(`vn.status.assetState.${i}`) + (i === "ok" ? "" : ` (${s})`)
 		}
 	};
 }
-function Ts(e) {
-	let t = e.flatMap((e) => Object.values(ws(e)).map((e) => e.tone));
-	return Cs.find((e) => t.includes(e)) ?? "ok";
+function Xs(e) {
+	let t = e.flatMap((e) => Object.values(Ys(e)).map((e) => e.tone));
+	return Js.find((e) => t.includes(e)) ?? "ok";
 }
-function Es(e) {
+function Zs(e) {
 	if (!e.length) return `<div class="vn-status-empty">${Y("vn.status.empty")}</div>`;
-	let t = (e, t) => `<span class="vn-status-dot" data-tone="${t.tone}" title="${x(`${e}: ${t.text}`)}" role="img" aria-label="${x(`${e}: ${t.text}`)}"><i class="fas ${t.icon}"></i></span>`, n = e.map((e) => {
-		let { music: n, assets: r } = ws(e), i = (hs(e) === "live" ? [n, r].filter((e) => Cs.includes(e.tone)) : [n]).map((e) => e.text).join(" · ");
-		return `<div class="vn-status-row" data-user="${x(e.id)}">
-            <span class="vn-status-name"><span>${x(e.name)}${e.isGM ? " <i class=\"fas fa-crown\" aria-hidden=\"true\"></i>" : ""}</span>${i ? `<small>${x(i)}</small>` : ""}</span>
+	let t = (e, t) => `<span class="vn-status-dot" data-tone="${t.tone}" title="${i(`${e}: ${t.text}`)}" role="img" aria-label="${i(`${e}: ${t.text}`)}"><i class="fas ${t.icon}"></i></span>`, n = e.map((e) => {
+		let { music: n, assets: r } = Ys(e), a = (Bs(e) === "live" ? [n, r].filter((e) => Js.includes(e.tone)) : [n]).map((e) => e.text).join(" · ");
+		return `<div class="vn-status-row" data-user="${i(e.id)}">
+            <span class="vn-status-name"><span>${i(e.name)}${e.isGM ? " <i class=\"fas fa-crown\" aria-hidden=\"true\"></i>" : ""}</span>${a ? `<small>${i(a)}</small>` : ""}</span>
             ${t(Y("vn.status.col.music"), n)}${t(Y("vn.status.col.assets"), r)}
         </div>`;
 	}).join("");
@@ -9029,10 +9347,10 @@ function Es(e) {
         <span title="${Y("vn.status.col.music")}"><i class="fas fa-music"></i></span>
         <span title="${Y("vn.status.col.assets")}"><i class="fas fa-image"></i></span></div>${n}`;
 }
-var Ds = class {
+var Qs = class {
 	_status;
 	_scene;
-	_pickers = new is();
+	picker = new Es();
 	_drawn = /* @__PURE__ */ new WeakMap();
 	_namespace = null;
 	constructor(e, t) {
@@ -9052,10 +9370,10 @@ var Ds = class {
 		let e = this._scene.$overlay?.[0]?.querySelector(".vn-status-wrap");
 		if (!e) return;
 		let t = this._status.rows();
-		e.querySelector(".vn-status-button").dataset.tone = Ts(t);
+		e.querySelector(".vn-status-button").dataset.tone = Xs(t);
 		let n = e.querySelector(".vn-status-list");
 		if (e.querySelector(".vn-status-picker").hidden) return;
-		let r = Es(t);
+		let r = Zs(t);
 		this._drawn.get(n) !== r && (this._drawn.set(n, r), n.innerHTML = r);
 	}
 	attachListeners(e) {
@@ -9064,15 +9382,13 @@ var Ds = class {
 		$(document).on(`click${t}`, ".vn-status-button", (e) => {
 			e.stopPropagation();
 			let t = e.currentTarget.closest(".vn-status-wrap"), n = t?.querySelector(".vn-status-picker");
-			t && n && this._pickers.toggle(t, n, "status", () => {
-				this.update(), this._scene.emitSocketEvent("reportStatus", {});
-			});
+			t && n && this.picker.toggle(t, n) && (this.update(), this._scene.emitSocketEvent("reportStatus", {}));
 		});
 	}
 	detachListeners() {
-		this._namespace && $(document).off(this._namespace), this._namespace = null, this._pickers.clear();
+		this._namespace && $(document).off(this._namespace), this._namespace = null, this.picker.close();
 	}
-}, X = x, Os = class {
+}, X = i, $s = class {
 	constructor(e, t) {
 		this._scene = e, this._rowConfig = t;
 	}
@@ -9108,29 +9424,29 @@ var Ds = class {
 		return o;
 	}
 	character(e, t, n = null) {
-		let r = this._scene.state, i = e.id || `actor-${e.actor.id}`, a = e.actor.img || e.document?.texture?.src || "icons/svg/mystery-man.svg", o = U.resolveActorPriority(e.actor, t), s = o ? `queue-priority-${o.priority}` : "", c = n ? `vn-row-${n}` : "", l = r.visibility?.[i] ?? "visible", u = l === "hidden" ? "vn-character-hidden" : l === "name-hidden" ? "vn-character-name-hidden" : "", d = l === "visible" ? e.name : "???", f = r.portraitScales[i], p = r.flipped[i] ? "-1" : "1", m = (o ? `--queue-color: ${o.color};` : "") + (f === void 0 ? "" : `--char-scale: ${f};`) + `--flip-x: ${p};`, h = l === "visible", g = `<img class="vn-character-img" src="${X(a)}" alt="${h ? X(e.name) : ""}" loading="lazy" style="--flip-x: ${p}">`, _ = game.user.isGM ? X(game.i18n.localize("vn.portraitExit.button")) : "";
+		let r = this._scene.state, i = e.id || Fn(e.actor.id), a = e.actor.img || e.document?.texture?.src || "icons/svg/mystery-man.svg", o = F.resolveActorPriority(e.actor, t), s = o ? `queue-priority-${o.priority}` : "", c = n ? `vn-row-${n}` : "", l = r.visibility?.[i] ?? "visible", u = l === "hidden" ? "vn-character-hidden" : l === "name-hidden" ? "vn-character-name-hidden" : "", d = l === "visible" ? e.name : "???", f = r.portraitScales[i], p = r.flipped[i] ? "-1" : "1", m = (o ? `--queue-color: ${o.color};` : "") + (f === void 0 ? "" : `--char-scale: ${f};`) + `--flip-x: ${p};`, h = l === "visible", g = `<img class="vn-character-img" src="${X(a)}" alt="${h ? X(e.name) : ""}" loading="lazy" style="--flip-x: ${p}">`, _ = game.user.isGM ? X(game.i18n.localize("vn.portraitExit.button")) : "";
 		return `<div class="vn-character ${s} ${c} ${u}" data-token-id="${X(i)}" data-actor-id="${X(e.actor.id)}" data-name="${X(e.name)}"${h ? ` title="${X(e.name)}"` : ""} style="${m}">
             <div class="vn-speaking-indicator"><span></span><span></span><span></span></div>
-            ${Me.wrapHTML(g)}
+            ${ue.wrapHTML(g)}
             <div class="vn-character-nameplate"><span class="vn-nameplate-text">${X(d)}</span></div>
             <div class="vn-character-glow"></div>${this.queueMark(o?.priority)}
-            ${game.user.isGM ? Ft("vn-portrait-control vn-portrait-fx", r.charFx[i]) : ""}
+            ${game.user.isGM ? Pt("vn-portrait-control vn-portrait-fx", r.charFx[i]) : ""}
             ${_ ? `<button type="button" class="vn-portrait-control vn-portrait-remove" aria-haspopup="dialog" title="${_}" aria-label="${_}"><i class="fas fa-person-walking-arrow-right" aria-hidden="true"></i></button>` : ""}</div>`;
 	}
 	queueMark(e) {
-		return e == null ? "" : `<img class="vn-queue-mark" data-priority="${e}" src="${U.getPriorityIcon(e)}" alt="" draggable="false">`;
+		return e == null ? "" : `<img class="vn-queue-mark" data-priority="${e}" src="${F.getPriorityIcon(e)}" alt="" draggable="false">`;
 	}
 	queueDisplay(e) {
 		let t = game.user.isGM;
-		if (!U.queueInScene || !e?.length && t) return "";
+		if (!F.queueInScene || !e?.length && t) return "";
 		let n = t ? "" : this.handControl(e);
 		return `<div class="vn-queue-container">
             <div class="vn-queue-title"><i class="fas fa-users"></i> ${game.i18n.localize("vn.queue.title")}</div>
             <div class="vn-queue-items">${e.map((e, n) => {
-			let r = U.getPriorityData(e.priority), i = t ? `&#10;${game.i18n.localize("vn.queue.itemHint")}` : "";
+			let r = F.getPriorityData(e.priority), i = t ? `&#10;${game.i18n.localize("vn.queue.itemHint")}` : "";
 			return `<div class="vn-queue-item${t ? " gm-clickable" : ""}" title="${X(e.name)} — ${game.i18n.localize(r.name)}${i}" data-user-id="${X(e.id)}" style="border-color: ${r.color};">
-                    <img class="vn-queue-portrait" src="${X(e.avatar)}" alt="${X(e.name)}" onerror="this.onerror=null;this.src='${_n}'" loading="lazy" draggable="false">
-                    <img class="vn-queue-flag" src="${U.getPriorityIcon(e.priority)}" alt="" draggable="false">
+                    <img class="vn-queue-portrait" src="${X(e.avatar)}" alt="${X(e.name)}" onerror="this.onerror=null;this.src='${Nn}'" loading="lazy" draggable="false">
+                    <img class="vn-queue-flag" src="${F.getPriorityIcon(e.priority)}" alt="" draggable="false">
                     <span class="vn-queue-number">${n + 1}</span></div>`;
 		}).join("")}</div>${n}</div>`;
 	}
@@ -9143,8 +9459,8 @@ var Ds = class {
 		].map((e, r) => {
 			let i = n?.priority === r, a = t(`playerQueue.dialog.${n ? "changeTitle" : "joinTitle"}${e}`);
 			return `<button type="button" class="vn-queue-pick${i ? " active" : ""}" data-priority="${r}"
-                    style="--c: ${U.getPriorityData(r).color};" title="${a}" aria-label="${a}" aria-pressed="${i}">
-                    <img src="${U.getPriorityIcon(r)}" alt="" draggable="false"></button>`;
+                    style="--c: ${F.getPriorityData(r).color};" title="${a}" aria-label="${a}" aria-pressed="${i}">
+                    <img src="${F.getPriorityIcon(r)}" alt="" draggable="false"></button>`;
 		}).join("")}
             ${n ? `<button type="button" class="vn-queue-lower" title="${t("vn.queue.lowerHand")}" aria-label="${t("vn.queue.lowerHand")}"><i class="fas fa-xmark"></i></button>` : ""}
         </div>` : "";
@@ -9152,58 +9468,59 @@ var Ds = class {
             <button type="button" class="vn-queue-hand${n ? " raised" : ""}" title="${i}" aria-label="${i}"
                 aria-haspopup="true" aria-expanded="${r}"><i class="fas fa-hand"></i></button>${a}</div>`;
 	}
-	scene(t) {
-		let n = this._scene.state, r = U.getQueue(), i = game.user.isGM, a = (e) => game.i18n.localize(e), o = S.POSITIONS.map((e) => {
-			let n = t[e] || [], i = this.computeRowLayout(n.length, e);
-			return `<div class="vn-side vn-${e}-side ${n.length ? "" : "empty"} ${i.useMultiRow ? "vn-multi-row" : ""}">${this.sideCharacters(n, e, r, i)}</div>`;
-		}).join(""), s = i ? `
+	scene(e) {
+		let t = this._scene.state, n = F.getQueue(), r = game.user.isGM, i = (e) => game.i18n.localize(e), a = h.POSITIONS.map((t) => {
+			let r = e[t] || [], i = this.computeRowLayout(r.length, t);
+			return `<div class="vn-side vn-${t}-side ${r.length ? "" : "empty"} ${i.useMultiRow ? "vn-multi-row" : ""}">${this.sideCharacters(r, t, n, i)}</div>`;
+		}).join(""), o = r ? `
             <button type="button" class="vn-size-button" id="decrease-size" title="${game.i18n.localize("vn.toolbar.sizeDecrease")}"><i class="fas fa-minus"></i></button>
-            <button type="button" class="vn-size-button vn-size-reset" id="reset-size" title="${game.i18n.localize("vn.toolbar.sizeReset")}">${Math.round(n.portraitScale * 100)}%</button>
+            <button type="button" class="vn-size-button vn-size-reset" id="reset-size" title="${game.i18n.localize("vn.toolbar.sizeReset")}">${Math.round(t.portraitScale * 100)}%</button>
             <button type="button" class="vn-size-button" id="increase-size" title="${game.i18n.localize("vn.toolbar.sizeIncrease")}"><i class="fas fa-plus"></i></button>
             <button type="button" class="vn-size-button" id="size-dialog" title="${game.i18n.localize("vn.toolbar.sizeSettings")}"><i class="fas fa-sliders-h"></i></button>
-        ` : "", c = (e, t) => `<div class="vn-help-hint"><kbd class="vn-help-key">${e}</kbd><span>${a(t)}</span></div>`, l = i ? c(a("vn.help.k_click"), "vn.help.d_click") + c(a("vn.help.k_ctrlClick"), "vn.help.d_ctrlClick") + c(a("vn.help.k_shiftClick"), "vn.help.d_shiftClick") + c(a("vn.help.k_midClick"), "vn.help.d_midClick") + c(a("vn.help.k_rightClick"), "vn.help.d_rightClick") + c(a("vn.help.k_altWheel"), "vn.help.d_altWheel") : c(a("vn.help.k_close"), "vn.help.d_close") + c(a("vn.help.k_sidebar"), "vn.help.d_sidebar"), u = i ? `<section class="vn-help-section vn-help-overlays" aria-labelledby="vn-help-overlays-title">
-            <div class="vn-help-popup-title" id="vn-help-overlays-title">${a("vn.help.overlays.title")}</div>
-            <p class="vn-help-note"><i class="fas fa-layer-group" aria-hidden="true"></i> ${a("vn.help.overlays.enable")}</p>
-            ${c(a("vn.help.overlays.shiftWheel"), "vn.help.overlays.scale")}
-            ${c(a("vn.help.k_altWheel"), "vn.help.overlays.rotate")}
-            ${c("V", "vn.help.overlays.visibility")}
-            ${c("D", "vn.help.overlays.duplicate")}
-            ${c("Delete", "vn.help.overlays.remove")}
-        </section>` : "", d = i ? this._scene._generateStatusButtonHTML() : "", f = `<div class="vn-size-controls" data-private-label="${a("vn.dialog.gmOnlyLabel")}">${s}${d}<div class="vn-help-wrap">
+        ` : "", s = (e, t) => `<div class="vn-help-hint"><kbd class="vn-help-key">${e}</kbd><span>${i(t)}</span></div>`, c = r ? s(i("vn.help.k_click"), "vn.help.d_click") + s(i("vn.help.k_ctrlClick"), "vn.help.d_ctrlClick") + s(i("vn.help.k_shiftClick"), "vn.help.d_shiftClick") + s(i("vn.help.k_midClick"), "vn.help.d_midClick") + s(i("vn.help.k_rightClick"), "vn.help.d_rightClick") + s(i("vn.help.k_altWheel"), "vn.help.d_altWheel") : s(i("vn.help.k_close"), "vn.help.d_close") + s(i("vn.help.k_sidebar"), "vn.help.d_sidebar"), l = r ? `<section class="vn-help-section vn-help-overlays" aria-labelledby="vn-help-overlays-title">
+            <div class="vn-help-popup-title" id="vn-help-overlays-title">${i("vn.help.overlays.title")}</div>
+            <p class="vn-help-note"><i class="fas fa-layer-group" aria-hidden="true"></i> ${i("vn.help.overlays.enable")}</p>
+            ${s(i("vn.help.overlays.shiftWheel"), "vn.help.overlays.scale")}
+            <div class="vn-help-hint"><kbd class="vn-help-key">${i("vn.help.overlays.altDrag")}</kbd><span class="vn-help-alt-drag">${i(Mt())}</span></div>
+            ${s(i("vn.help.k_altWheel"), "vn.help.overlays.rotate")}
+            ${s("V", "vn.help.overlays.visibility")}
+            ${s("L", "vn.help.overlays.lock")}
+            ${s("D", "vn.help.overlays.duplicate")}
+            ${s("Delete", "vn.help.overlays.remove")}
+        </section>` : "", u = r ? this._scene._generateStatusButtonHTML() : "", d = `<div class="vn-size-controls" data-private-label="${i("vn.dialog.gmOnlyLabel")}">${o}${u}<div class="vn-help-wrap">
             <button type="button" class="vn-size-button" title="${game.i18n.localize("vn.help.btnTitle")}"><i class="fas fa-question"></i></button>
             <div class="vn-help-popup">
-                <div class="vn-help-popup-title">${a(i ? "vn.help.titleGM" : "vn.help.titlePlayer")}</div>
+                <div class="vn-help-popup-title">${i(r ? "vn.help.titleGM" : "vn.help.titlePlayer")}</div>
+                ${c}
                 ${l}
-                ${u}
             </div>
-        </div></div>`, p = n.particleEffect || "particles", [m] = p.split(":"), h = n.visualEffect || "none", [g] = h.split(":"), _ = Zt("particle", p), v = Zt("visual", h), y = (e, t, n) => `<button type="button" class="vn-toolbar-btn ${e}" title="${n}"><i class="fas ${t}"></i></button>`, te = `<div class="vn-atmo-wrap vn-frame-wrap">
-                    ${y("vn-frame-btn", "fa-film", a("vn.frame.title"))}
+        </div></div>`, f = t.particleEffect || "particles", [p] = f.split(":"), m = t.visualEffect || "none", [g] = m.split(":"), _ = sn("particle", f), v = sn("visual", m, t.cosmicEntity), y = (e, t, n) => `<button type="button" class="vn-toolbar-btn ${e}" title="${n}"><i class="fas ${t}"></i></button>`, ee = `<div class="vn-atmo-wrap vn-frame-wrap">
+                    ${y("vn-frame-btn", "fa-film", i("vn.frame.title"))}
                     <div class="vn-atmosphere-picker vn-frame-picker" hidden>
-                        <div class="vn-atmosphere-picker-header"><i class="fas fa-film"></i> ${a("vn.frame.title")}</div>
-                        ${Ge(n)}
+                        <div class="vn-atmosphere-picker-header"><i class="fas fa-film"></i> ${i("vn.frame.title")}</div>
+                        ${dn(t, "live")}
                     </div>
-                </div>`, ne = (e, t, n, r, i, o, s) => `
+                </div>`, te = (e, n, r, a, o, s, c) => `
                 <div class="vn-atmo-wrap vn-atmo-settings-wrap">
-                    ${t}
+                    ${n}
                     <div class="vn-atmosphere-picker vn-${e}-picker vn-atmo-settings-picker" hidden>
                         <div class="vn-atmo-settings-columns">
                             <div class="vn-atmo-settings-list">
-                                <div class="vn-atmosphere-picker-header"><i class="fas ${n}"></i> ${a(r)} <span class="vn-effects-current" data-axis="${e}">${X(st(e, e === "particle" ? p : h))}</span></div>
-                                <div class="vn-atmosphere-picker-grid">${i}</div>
+                                <div class="vn-atmosphere-picker-header"><i class="fas ${r}"></i> ${i(a)} <span class="vn-effects-current" data-axis="${e}">${rn(e, e === "particle" ? f : m, t.cosmicEntity)}</span></div>
+                                <div class="vn-atmosphere-picker-grid">${o}</div>
                             </div>
                             <div class="vn-atmo-settings-panel">
-                                <div class="vn-atmosphere-picker-header"><i class="fas fa-sliders"></i> ${a(o)}</div>
-                                ${s}
+                                <div class="vn-atmosphere-picker-header"><i class="fas fa-sliders"></i> ${i(s)}</div>
+                                ${c}
                             </div>
                         </div>
                     </div>
-                </div>`, re = i ? `<div class="vn-toolbar">
+                </div>`, ne = r ? `<div class="vn-toolbar">
                 ${y("vn-settings-button", "fa-cog", game.i18n.localize("vn.toolbar.settings"))}
-                ${ne("particle", y("vn-particle-cycle-btn" + (m === "none" ? "" : " active"), e("particle", m), game.i18n.format("vn.atmosphere.particleButtonTitle", { effect: st("particle", p) })), "fa-star", "vn.atmosphere.particlesHeader", _, "vn.bg.particleSettings", wt(n))}
-                ${ne("visual", y("vn-visual-cycle-btn" + (g === "none" ? "" : " active"), e("visual", g), game.i18n.format("vn.atmosphere.visualButtonTitle", { effect: st("visual", h) })), "fa-wand-sparkles", "vn.atmosphere.visualHeader", v, "vn.bg.visualSettings", ee(n, { scope: "live" }))}
-                ${te}
-                ${y("vn-frame-shake-now", "fa-wave-square", a("vn.frame.shakeNow"))}
-                ${y("vn-overlays-edit-button", "fa-layer-group", a("vn.toolbar.editOverlays"))}
+                ${te("particle", y("vn-particle-cycle-btn" + (p === "none" ? "" : " active"), Ot("particle", p), game.i18n.format("vn.atmosphere.particleButtonTitle", { effect: at("particle", f) })), "fa-star", "vn.atmosphere.particlesHeader", _, "vn.bg.particleSettings", me(t))}
+                ${te("visual", y("vn-visual-cycle-btn" + (g === "none" ? "" : " active"), Ot("visual", g), game.i18n.format("vn.atmosphere.visualButtonTitle", { effect: at("visual", m) })), "fa-wand-sparkles", "vn.atmosphere.visualHeader", v, "vn.bg.visualSettings", Tn(t, { scope: "live" }))}
+                ${ee}
+                ${y("vn-overlays-edit-button", "fa-layer-group", i("vn.toolbar.editOverlays"))}
                 ${this._scene._generateSoundsWrapHTML()}
                 ${y("vn-minimize-all-button", "fa-window-minimize", game.i18n.localize("vn.toolbar.minimizeAll"))}
                 ${y("vn-minimize-self-button", "fa-eye-slash", game.i18n.localize("vn.toolbar.minimizeSelf"))}
@@ -9213,30 +9530,30 @@ var Ds = class {
             </div>` : `<div class="vn-toolbar">
                 ${this._scene._generateSidebarButtonHTML()}
                 ${y("vn-close-button", "fa-times", game.i18n.localize("vn.toolbar.closePlayer"))}
-            </div>`, ie = i ? `<div class="vn-maximized-actions">
+            </div>`, re = r ? `<div class="vn-maximized-actions">
             <button type="button" class="vn-toolbar-btn vn-maximize-all-button" title="${game.i18n.localize("vn.toolbar.maximizeAll")}"><i class="fas fa-window-maximize"></i></button>
             <button type="button" class="vn-toolbar-btn vn-maximize-self-button" title="${game.i18n.localize("vn.toolbar.maximizeSelf")}"><i class="fas fa-eye"></i></button>
-        </div>` : "", ae = this._scene.inactiveLook ?? {}, oe = [
+        </div>` : "", ie = this._scene.inactiveLook ?? {}, ae = [
 			this._scene.liteMode && "vn-lite",
-			ae.dim === !1 && "vn-no-dim",
-			ae.blur === !1 && "vn-no-blur",
-			n.vignette === !1 && "vn-no-vignette",
-			n.groundFog === !1 && "vn-no-fog",
-			n.particlesLayer === "front" && "vn-particles-fg"
+			ie.dim === !1 && "vn-no-dim",
+			ie.blur === !1 && "vn-no-blur",
+			t.vignette === !1 && "vn-no-vignette",
+			t.groundFog === !1 && "vn-no-fog",
+			t.particlesLayer === "front" && "vn-particles-fg"
 		].filter(Boolean).join(" ");
-		return `<div id="vn-scene-overlay"${oe ? ` class="${oe}"` : ""}>
-            ${bn()}<div class="vn-background-overlay"></div>
+		return `<div id="vn-scene-overlay"${ae ? ` class="${ae}"` : ""}>
+            ${In()}<div class="vn-background-overlay"></div>
             <div class="vn-fx-tint"></div><div class="vn-fx-rays"></div><div class="vn-fx-edges"></div><div class="vn-fx-scan"></div><div class="vn-fx-flash"></div>
             <div class="vn-vignette"></div><div class="vn-ambient-light"></div><div class="vn-particles"></div><div class="vn-particles vn-particles-upper"></div><div class="vn-ground-fog"></div>
-            <div class="vn-fx-bloom"></div>${Jn("back")}
-            ${f}
-            <div class="vn-queue-display">${this.queueDisplay(r)}</div>
-            ${o}${Jn("front")}<div class="vn-caption" hidden><div class="vn-caption-text"></div></div><div class="vn-fx-grain"></div>${re}
-            <div class="vn-maximized-bar"><span class="vn-scene-title"><i class="fas fa-theater-masks"></i> ${game.i18n.localize("vn.scene.title")}</span>${ie}</div>
+            <div class="vn-fx-bloom"></div>${lr("back")}
+            ${d}
+            <div class="vn-queue-display">${this.queueDisplay(n)}</div>
+            ${a}${lr("front")}<div class="vn-caption" hidden><div class="vn-caption-text"></div></div><div class="vn-fx-grain"></div>${ne}
+            <div class="vn-maximized-bar"><span class="vn-scene-title"><i class="fas fa-theater-masks"></i> ${game.i18n.localize("vn.scene.title")}</span>${re}</div>
             <div class="vn-sidebar-dock" hidden></div>
         </div>`;
 	}
-}, ks = (e) => game.i18n.localize(e), As = class e {
+}, ec = (e) => game.i18n.localize(e), tc = class e {
 	constructor(e) {
 		this._scene = e, this._preset = null;
 	}
@@ -9252,7 +9569,7 @@ var Ds = class {
 	static nameHtml(e, t, n = "") {
 		return `<div class="vn-seq-head">
             <i class="fas ${t} vn-seq-head-icon"></i>
-            <input type="text" class="vn-seq-name" maxlength="80" spellcheck="false" value="${x(e.nameValue())}" placeholder="${x(e.namePlaceholder?.() ?? "")}" title="${ks(e.nameTitleKey)}">
+            <input type="text" class="vn-seq-name" maxlength="80" spellcheck="false" value="${i(e.nameValue())}" placeholder="${i(e.namePlaceholder?.() ?? "")}" title="${ec(e.nameTitleKey)}">
             ${n}
         </div>`;
 	}
@@ -9307,7 +9624,7 @@ var Ds = class {
 		let e = this._preset.id, t = this._scene._sceneLifetime, n = await C.update(e, this._scene.state);
 		if (t !== this._scene._sceneLifetime || this._preset?.id !== e) return;
 		let r = n?.find((t) => t.id === e);
-		r ? (this._preset = r, this.adopt(r), ui.notifications.info(game.i18n.format("vn.presetLink.saved", { name: r.name }))) : (ui.notifications.warn(ks("vn.presetLink.gone")), this.stop(), this._scene._persistStateDebounced());
+		r ? (this._preset = r, this.adopt(r), ui.notifications.info(game.i18n.format("vn.presetLink.saved", { name: r.name }))) : (ui.notifications.warn(ec("vn.presetLink.gone")), this.stop(), this._scene._persistStateDebounced());
 	}
 	_bar() {
 		return this._scene.$overlay?.[0]?.querySelector(".vn-seq-bar--single") ?? null;
@@ -9316,24 +9633,24 @@ var Ds = class {
 		let t = this._scene.$overlay?.[0];
 		if (!t || !this.active) return;
 		t.querySelector(".vn-seq-bar--single")?.remove();
-		let n = `<button type="button" class="vn-seq-btn vn-preset-link-save" title="${ks("vn.presetLink.save")}"><i class="fas fa-floppy-disk"></i></button>`;
-		t.insertAdjacentHTML("beforeend", `<div class="vn-seq-bar vn-seq-bar--single">${e.nameHtml(this, "fa-bookmark", n)}</div>`), e.wireName(this._bar(), this);
+		let n = `<button type="button" class="vn-seq-btn vn-preset-link-save" title="${ec("vn.presetLink.save")}"><i class="fas fa-floppy-disk"></i></button>`;
+		t.insertAdjacentHTML("beforeend", `<div class="vn-seq-bar vn-seq-bar--single">${e.nameHtml(this, "fa-bookmark", n)}</div>`), e.wireName(this._bar(), this), this._syncBar();
 	}
 	_syncBar() {
-		e.syncName(this._bar(), this);
+		e.syncName(this._bar(), this), u(this._bar(), this._preset?.journalUuid);
 	}
 	attachListeners(e) {
 		$(document).on(`click${e}`, ".vn-preset-link-save", (e) => {
 			e.stopPropagation(), this.save().catch((e) => {
-				console.error("VN: live preset save failed", e), ui.notifications.error(ks("vn.dialog.libraryWriteError"));
+				console.error("VN: live preset save failed", e), ui.notifications.error(ec("vn.dialog.libraryWriteError"));
 			});
 		});
 	}
-}, Z = (e) => game.i18n.localize(e), js = class e {
+}, Z = (e) => game.i18n.localize(e), nc = class e {
 	_scene;
 	_source = null;
 	_activeId = null;
-	_pickerOutside = null;
+	_dropdown = new Es();
 	_adding = !1;
 	constructor(e) {
 		this._scene = e;
@@ -9345,10 +9662,10 @@ var Ds = class {
 		return this._source;
 	}
 	start(e, t) {
-		game.user.isGM && this._scene.state.isActive && (this._source = e, this._activeId = ut(e, t), this._mountBar());
+		game.user.isGM && this._scene.state.isActive && (this._source = e, this._activeId = _t(e, t), this._mountBar());
 	}
 	sync(e) {
-		this._source && (this._source = e, this._activeId && !Je(e, this._activeId) && (this._activeId = null), this._row() ? this._syncBar() : this._mountBar());
+		this._source && (this._source = e, this._activeId && !$e(e, this._activeId) && (this._activeId = null), this._row() ? this._syncBar() : this._mountBar());
 	}
 	stop() {
 		this._source = null, this._activeId = null, this._unmountBar();
@@ -9356,16 +9673,16 @@ var Ds = class {
 	async select(e) {
 		let t = this._source;
 		if (!t || !game.user.isGM) return;
-		if (this._closePicker(), this._scene._sequence.active) {
+		if (this.closePicker(), this._scene._sequence.active) {
 			await this._scene._sequence.go(this._scene._sequence.index, {
 				apply: !0,
 				stateId: e
 			});
 			return;
 		}
-		let n = ut(t, e);
+		let n = _t(t, e);
 		this._activeId = n, this._syncBar(), this._scene.updateSceneLayout({
-			...c(en(t, n)),
+			...Be(mn(t, n)),
 			transition: { type: "dissolve" }
 		}), this._scene._persistStateDebounced();
 	}
@@ -9389,7 +9706,7 @@ var Ds = class {
 	async _renameActive(t) {
 		let n = this._source;
 		if (!n) return;
-		let r = this._activeId, i = Je(n, r)?.name ?? e._baseName(n), a = t.trim().slice(0, 80);
+		let r = this._activeId, i = $e(n, r)?.name ?? e._baseName(n), a = t.trim().slice(0, 80);
 		r && !a || a === i || !r && !a && !n.baseStateName || await this._write((e, t) => C.renameSceneState(e, t, r, a)), this._syncBar();
 	}
 	async addFromScene() {
@@ -9399,7 +9716,7 @@ var Ds = class {
 		let t = this._row()?.querySelector(".vn-state-add");
 		t && (t.disabled = !0);
 		try {
-			let t = this._scene.state.toPayload(), n = Je(e, this._activeId) ?? e, r = await C.makeState({
+			let t = this._scene.state.toPayload(), n = $e(e, this._activeId) ?? e, r = await C.makeState({
 				...t,
 				thumbnailData: n.background === t.background ? n.thumbnailData : null
 			}, game.i18n.format("vn.sceneStates.newName", { n: (e.states?.length ?? 0) + 1 }));
@@ -9412,7 +9729,7 @@ var Ds = class {
 	async saveActive() {
 		let e = this._source;
 		if (!e || !this._activeId) return !1;
-		let t = Je(e, this._activeId);
+		let t = $e(e, this._activeId);
 		if (!t) return !1;
 		let n = this._scene.state.toPayload(), r = await C.makeState({
 			...n,
@@ -9430,9 +9747,9 @@ var Ds = class {
 		return e.baseStateName?.trim() || Z("vn.sceneStates.base");
 	}
 	static _optionsHtml(t, n) {
-		let r = (e, t, n, r) => `<button type="button" class="vn-state-option${n ? " active" : ""}" data-state-id="${x(e)}" aria-pressed="${n}">
-            <span class="vn-state-option-icon">${r ? `<img src="${x(r)}" alt="" loading="lazy" draggable="false">` : "<i class=\"fas fa-image\"></i>"}</span>
-            <span>${x(t)}</span>
+		let r = (e, t, n, r) => `<button type="button" class="vn-state-option${n ? " active" : ""}" data-state-id="${i(e)}" aria-pressed="${n}">
+            <span class="vn-state-option-icon">${r ? `<img src="${i(r)}" alt="" loading="lazy" draggable="false">` : "<i class=\"fas fa-image\"></i>"}</span>
+            <span>${i(t)}</span>
         </button>`;
 		return r("", e._baseName(t), !n, t.thumbnailData ?? (t.background && t.background !== "none" ? t.background : null)) + (t.states ?? []).map((e) => r(e.id, e.name, e.id === n, e.thumbnailData ?? (e.background && e.background !== "none" ? e.background : null))).join("");
 	}
@@ -9454,12 +9771,12 @@ var Ds = class {
 		}), this._syncBar();
 	}
 	_unmountBar() {
-		this._closePicker(), this._bar()?.querySelectorAll(".vn-state-controls, .vn-state-picker").forEach((e) => e.remove());
+		this.closePicker(), this._bar()?.querySelectorAll(".vn-state-controls, .vn-state-picker").forEach((e) => e.remove());
 	}
 	_syncBar(t = !1) {
 		let n = this._source;
 		if (!n) return;
-		let r = Je(n, this._activeId), i = this._row();
+		let r = $e(n, this._activeId), i = this._row();
 		if (!i) return;
 		let a = i.querySelector(".vn-state-name");
 		(t || document.activeElement !== a) && (a.value = r?.name ?? e._baseName(n)), i.querySelector(".vn-state-toggle").setAttribute("aria-expanded", String(!this._picker()?.hidden));
@@ -9479,35 +9796,25 @@ var Ds = class {
 	}
 	_togglePicker() {
 		let e = this._bar(), t = this._picker(), n = this._source;
-		if (!e || !t || !n) return;
-		let r = !t.hidden;
-		this._closePicker(), this._scene._sequence.closePicker(), r || (t.innerHTML = this._pickerHtml(), t.hidden = !1, this._syncBar(), this._pickerOutside = (t) => {
-			t.target instanceof Node && !e.contains(t.target) && this._closePicker();
-		}, setTimeout(() => {
-			this._pickerOutside && document.addEventListener("click", this._pickerOutside, !0);
-		}, 0));
+		e && t && n && (this._scene._sequence.closePicker(), this._dropdown.toggle(e, t, () => {
+			this._row()?.querySelector(".vn-state-toggle")?.setAttribute("aria-expanded", "false");
+		}) && this._syncBar());
 	}
 	closePicker() {
-		let e = this._picker();
-		return !e || e.hidden ? !1 : (this._closePicker(), !0);
-	}
-	_closePicker() {
-		this._pickerOutside && document.removeEventListener("click", this._pickerOutside, !0), this._pickerOutside = null;
-		let e = this._picker();
-		e && (e.hidden = !0), this._row()?.querySelector(".vn-state-toggle")?.setAttribute("aria-expanded", "false");
+		return this._dropdown.close();
 	}
 	attachListeners(e) {
 		$(document).on(`click${e}`, ".vn-state-toggle", (e) => {
 			e.stopPropagation(), this._togglePicker();
 		}), $(document).on(`click${e}`, ".vn-state-add", (e) => {
 			e.stopPropagation(), this.addFromScene();
-		}), $(document).on(`click${e}`, ".vn-state-option", (e) => {
+		}), $(document).on(`click${e}`, ".vn-state-picker .vn-state-option", (e) => {
 			e.stopPropagation(), this.select(e.currentTarget.dataset.stateId || null);
 		});
 	}
 	static promptStart(t, n = "vn.sceneStates.startHint") {
-		let r, i = ut(t);
-		return _e({
+		let r, i = _t(t);
+		return _({
 			window: {
 				title: Z("vn.sceneStates.startTitle"),
 				icon: "fas fa-layer-group"
@@ -9531,7 +9838,7 @@ var Ds = class {
 			}
 		});
 	}
-}, Q = (e) => game.i18n.localize(e), Ms = class e {
+}, Q = (e) => game.i18n.localize(e), rc = class e {
 	_scene;
 	_preset;
 	_index;
@@ -9539,12 +9846,12 @@ var Ds = class {
 	_timer;
 	_clock;
 	_deadline = 0;
-	_pickerOutside;
+	_dropdown = new Es();
 	_pending = !1;
 	_layoutChanged = !1;
 	_undo = null;
 	constructor(e) {
-		this._scene = e, this._preset = null, this._index = 0, this._autoplay = !0, this._timer = null, this._pickerOutside = null;
+		this._scene = e, this._preset = null, this._index = 0, this._autoplay = !0, this._timer = null;
 	}
 	get active() {
 		return !!this._preset;
@@ -9555,21 +9862,21 @@ var Ds = class {
 	get index() {
 		return this._index;
 	}
-	static STAGE_FIELDS = h;
+	static STAGE_FIELDS = Ft;
 	static hasActors(e) {
-		return cn(e);
+		return fn(e);
 	}
 	static sameCast(e, t) {
-		return l(e, t);
+		return ut(e, t);
 	}
 	static clearStage(e) {
-		return et(e);
+		return Pe(e);
 	}
 	static resolveStep(e, t) {
-		return b(e, t);
+		return r(e, t);
 	}
 	static inheritedMusic(e, t) {
-		return ke(e, t);
+		return g(e, t);
 	}
 	snapshot() {
 		return this._preset ? {
@@ -9581,36 +9888,36 @@ var Ds = class {
 		} : null;
 	}
 	start(e, t = 0, n) {
-		game.user.isGM && (this._pending = this._layoutChanged = !1, this._undo = null, this._preset = e, this._index = Math.min(Math.max(t, 0), this.steps.length - 1), this._autoplay = !0, this._mountBar(), this._scene._sceneStates.start(b(this.steps, this._index), n), this._armTimer(), this.preload(), this._scene._persistState());
+		game.user.isGM && (this._pending = this._layoutChanged = !1, this._undo = null, this._preset = e, this._index = Math.min(Math.max(t, 0), this.steps.length - 1), this._autoplay = !0, this._mountBar(), this._scene._sceneStates.start(r(this.steps, this._index), n), this._armTimer(), this.preload(), this._scene._persistState());
 	}
 	async restore(e) {
-		if (!game.user.isGM || !Kn(e) || typeof e.presetId != "string" || !e.presetId) return;
+		if (!game.user.isGM || !sr(e) || typeof e.presetId != "string" || !e.presetId) return;
 		let t = this._scene._sceneLifetime, n = await C.load(e.presetId);
 		if (t === this._scene._sceneLifetime && this._scene.state.isActive && n && C.isSequence(n) && n.steps?.length) {
 			if (this._preset = n, this._index = e.stepId ? n.steps.findIndex((t) => t.id === e.stepId) : Math.min(Math.max(Number(e.index ?? 0), 0), n.steps.length - 1), this._index < 0) return this._detach();
-			this._autoplay = e.autoplay !== !1, this._mountBar(), this._scene._sceneStates.start(b(this.steps, this._index), typeof e.activeStateId == "string" ? e.activeStateId : null), this._armTimer(), this.preload(W.RESTORE);
+			this._autoplay = e.autoplay !== !1, this._mountBar(), this._scene._sceneStates.start(r(this.steps, this._index), typeof e.activeStateId == "string" ? e.activeStateId : null), this._armTimer(), this.preload(U.RESTORE);
 		}
 	}
 	stop() {
-		this._clearTimer(), this._undo = null, this._pending = this._layoutChanged = !1, this._closePicker(), this._scene._sceneStates.stop(), this._preset = null, this._index = 0, this._bar()?.remove();
+		this._clearTimer(), this._undo = null, this._pending = this._layoutChanged = !1, this.closePicker(), this._scene._sceneStates.stop(), this._preset = null, this._index = 0, this._bar()?.remove();
 	}
 	_detach() {
 		this.stop(), this._scene._persistStateDebounced(), ui.notifications.warn(Q("vn.sequence.detached"));
 	}
 	syncPreset(e, { local: t = !1 } = {}) {
 		if (!this._preset || e?.id !== this._preset.id) return;
-		let r = this.steps[this._index], i = e.steps?.findIndex((e) => e.id === r.id) ?? -1;
+		let n = this.steps[this._index], i = e.steps?.findIndex((e) => e.id === n.id) ?? -1;
 		if (!e.steps || i < 0) return this._detach();
-		let a = e.steps[i], o = r.autoAdvance !== a.autoAdvance || i === e.steps.length - 1 != (this._index === this.steps.length - 1);
+		let a = e.steps[i], o = n.autoAdvance !== a.autoAdvance || i === e.steps.length - 1 != (this._index === this.steps.length - 1);
 		if (!t) {
 			this._undo = null;
 			let t = (e, t) => {
-				let r = b(e.steps ?? [], t), i = ut(r, this._scene._sceneStates.activeId), { caption: a, captionStyle: o, ...s } = en(r, i);
-				return JSON.stringify([s, i ? n(s) : an(e.steps ?? [], t)]);
+				let n = r(e.steps ?? [], t), i = _t(n, this._scene._sceneStates.activeId), { caption: a, captionStyle: o, ...s } = mn(n, i);
+				return JSON.stringify([s, i ? S(s) : xe(e.steps ?? [], t)]);
 			};
-			this._layoutChanged ||= t(this._preset, this.index) !== t(e, i), this._pending ||= this._layoutChanged || r.caption !== a.caption || JSON.stringify(it(this._preset.captionStyle, r.captionStyle)) !== JSON.stringify(it(e.captionStyle, a.captionStyle));
+			this._layoutChanged ||= t(this._preset, this.index) !== t(e, i), this._pending ||= this._layoutChanged || n.caption !== a.caption || JSON.stringify(At(this._preset.captionStyle, n.captionStyle)) !== JSON.stringify(At(e.captionStyle, a.captionStyle));
 		}
-		this._closePicker(), this._preset = e, this._index = i, this._mountBar(), this._scene._sceneStates.start(b(this.steps, i), this._scene._sceneStates.activeId), o && this._armTimer(), this.preload(), this._scene._persistStateDebounced();
+		this.closePicker(), this._preset = e, this._index = i, this._mountBar(), this._scene._sceneStates.start(r(this.steps, i), this._scene._sceneStates.activeId), o && this._armTimer(), this.preload(), this._scene._persistStateDebounced();
 	}
 	async _write(e, t) {
 		if (!e?.steps) return !1;
@@ -9639,58 +9946,61 @@ var Ds = class {
 	preload(e = !0) {
 		if (!this._preset || this._preset.preload === !1) return;
 		let t = this.steps.flatMap((e, t) => {
-			let n = b(this.steps, t);
-			return [ae(n), ...(n.states ?? []).map((e) => ae({
+			let n = r(this.steps, t);
+			return [an(n), ...(n.states ?? []).map((e) => an({
 				...n,
 				...e
-			}))].map((e) => c(e));
+			}))].map((e) => Be(e));
 		});
 		this._scene._atmosphere.warmLights(t.flatMap((e) => e.lights ?? []));
-		let n = T.stepUrls(t, this._index);
-		n.length && (T.enqueue(n), this._scene._gmOnly || this._scene.emitSocketEvent("preload", { urls: n }, e));
+		let n = w.stepUrls(t, this._index);
+		n.length && (w.enqueue(n), this._scene._gmOnly || this._scene.emitSocketEvent("preload", { urls: n }, e));
 	}
-	async go(e, { apply: t = !1, stateId: r, chooseState: i = !1 } = {}) {
+	async go(e, { apply: t = !1, stateId: n, chooseState: i = !1 } = {}) {
 		if (!this._preset || !game.user.isGM) return;
 		let a = Math.min(Math.max(e, 0), this.steps.length - 1);
-		if (this._closePicker(), a === this._index && !t) return;
-		let o = this._preset, s = b(this.steps, a);
-		if (i && r === void 0 && s.states?.length && (this._clearTimer(), this._syncBar(), r = await js.promptStart(s, "vn.sceneStates.transitionHint"), r === void 0 || this._preset !== o)) {
+		if (this.closePicker(), a === this._index && !t) return;
+		let o = this._preset, s = r(this.steps, a);
+		if (i && n === void 0 && s.states?.length && (this._clearTimer(), this._syncBar(), n = await nc.promptStart(s, "vn.sceneStates.transitionHint"), n === void 0 || this._preset !== o)) {
 			this._preset && this._armTimer();
 			return;
 		}
 		this._pending = this._layoutChanged = !1, this._undo = null;
-		let l = a > this._index ? 1 : -1;
+		let c = a > this._index ? 1 : -1, l = a !== this._index && !!this._scene._sceneStates.activeId;
 		this._index = a;
 		let u = this._scene;
-		r = ut(s, r);
-		let d = en(s, r), f = {
+		n = _t(s, n);
+		let d = mn(s, n), f = {
 			...d,
-			frame: d.frame ?? yn,
-			...Object.fromEntries(Object.entries(ne).map(([e, t]) => [e, d[e] ?? t])),
-			captionStyle: it(this._preset.captionStyle, d.captionStyle),
+			frame: d.frame ?? An,
+			...Object.fromEntries(Object.entries(Qe).map(([e, t]) => [e, d[e] ?? t])),
+			captionStyle: At(this._preset.captionStyle, d.captionStyle),
 			charFx: d.charFx ?? {},
 			charFxSettings: d.charFxSettings ?? {},
 			overlays: d.overlays ?? [],
 			lights: d.lights ?? [],
 			musicUuid: null,
-			musicTracks: r ? n(d) : an(this.steps, a),
+			musicTracks: n ? S(d) : xe(this.steps, a),
 			portraitNameplates: d.portraitNameplates ?? {},
-			initialEntrance: w.resolveEntrance(d.initialEntrance),
-			characterEntrance: w.resolveEntrance(d.characterEntrance),
-			particleScale: d.particleScale ?? Et.particleScale,
-			particleOpacity: d.particleOpacity ?? Et.particleOpacity,
-			particleSolidTexture: d.particleSolidTexture ?? Et.particleSolidTexture,
-			particleTempo: d.particleTempo ?? Et.particleTempo,
+			initialEntrance: x.resolveEntrance(d.initialEntrance),
+			characterEntrance: x.resolveEntrance(d.characterEntrance),
+			particleScale: d.particleScale ?? ne.particleScale,
+			particleOpacity: d.particleOpacity ?? ne.particleOpacity,
+			particleSolidTexture: d.particleSolidTexture ?? ne.particleSolidTexture,
+			particleTempo: d.particleTempo ?? ne.particleTempo,
 			particleEffectSettings: d.particleEffectSettings ?? {},
-			particleTintColor: d.particleTintColor ?? Et.particleTintColor,
-			particleTintStrength: d.particleTintStrength ?? Et.particleTintStrength,
+			particleTintColor: d.particleTintColor ?? ne.particleTintColor,
+			particleTintStrength: d.particleTintStrength ?? ne.particleTintStrength,
 			transition: {
-				type: [s.transition, this._preset.transition].find((e) => e && w.TRANSITION_TYPES.includes(e)) ?? "dissolve",
+				type: [s.transition, this._preset.transition].find((e) => e && x.TRANSITION_TYPES.includes(e)) ?? "dissolve",
 				speed: this._preset.transitionSpeed || "normal",
-				direction: l
+				...l ? { wholeStage: !0 } : {},
+				direction: c
 			}
 		};
-		u._sceneStates.start(s, r), u.updateSceneLayout(c(f), !0, { replaySceneSounds: f.musicTracks.some((e) => !e.loop) }), d.portraitScale != null && d.portraitScale !== u.state.portraitScale && u.setPortraitScale(d.portraitScale, !0), this._armTimer();
+		u._sceneStates.start(s, n);
+		let p = Be(f);
+		u.updateSceneLayout(p, !0, { replaySceneSounds: S(p).some((e) => !e.loop) }), this._armTimer();
 	}
 	next(e = !0) {
 		return this.go(this._index + 1, { chooseState: e });
@@ -9704,37 +10014,38 @@ var Ds = class {
 			await this._scene._sceneStates.saveActive();
 			return;
 		}
-		let t = this._index, r = this._preset, i = this.steps[t];
+		let t = this._index, n = this._preset, r = this.steps[t];
 		if (!e && this._layoutChanged && (!await foundry.applications.api.DialogV2.confirm({
 			window: { title: Q("vn.sequence.overwriteTitle") },
 			classes: ["vn-confirm-dialog"],
 			content: `<p>${Q("vn.sequence.replacePending")}</p>`
-		}) || this._preset !== r || this.index !== t)) return;
-		let a = this._scene.state, o = await C.makeStep({
-			...a.toPayload(),
+		}) || this._preset !== n || this.index !== t)) return;
+		let i = this._scene.state, a = await C.makeStep({
+			...i.toPayload(),
 			...e ? {} : {
-				caption: i.caption,
-				captionStyle: i.captionStyle ?? {},
-				autoAdvance: i.autoAdvance,
-				transition: i.transition,
-				inheritActors: i.inheritActors,
-				title: i.title,
-				states: i.states,
-				defaultStateId: i.defaultStateId,
-				baseStateName: i.baseStateName
+				caption: r.caption,
+				captionStyle: r.captionStyle ?? {},
+				autoAdvance: r.autoAdvance,
+				transition: r.transition,
+				inheritActors: r.inheritActors,
+				title: r.title,
+				journalUuid: r.journalUuid,
+				states: r.states,
+				defaultStateId: r.defaultStateId,
+				baseStateName: r.baseStateName
 			},
-			thumbnailData: i.background === a.background ? i.thumbnailData : void 0
+			thumbnailData: r.background === i.background ? r.thumbnailData : void 0
 		});
-		if (this._preset !== r || this._index !== t) return;
+		if (this._preset !== n || this._index !== t) return;
 		if (e) {
 			let e = [...this.steps];
-			e.splice(t + 1, 0, o), await this._write(r, e) && (this._undo = null, ui.notifications.info(game.i18n.format("vn.sequence.stepSaved", { n: t + 2 })));
+			e.splice(t + 1, 0, a), await this._write(n, e) && (this._undo = null, ui.notifications.info(game.i18n.format("vn.sequence.stepSaved", { n: t + 2 })));
 			return;
 		}
-		i.id !== void 0 && (o.id = i.id), d(this.steps, t, o), i.musicTracks == null && !i.musicUuid && JSON.stringify(n(a)) === JSON.stringify(s(this.steps, t)) && (o.musicUuid = null, o.musicTracks = null);
-		let c = [...this.steps];
-		c[t] = o, await this._write(r, c) && (this._layoutChanged = !1, this._undo = {
-			previous: i,
+		r.id !== void 0 && (a.id = r.id), kt(this.steps, t, a), r.musicTracks == null && !r.musicUuid && JSON.stringify(S(i)) === JSON.stringify(p(this.steps, t)) && (a.musicUuid = null, a.musicTracks = null);
+		let o = [...this.steps];
+		o[t] = a, await this._write(n, o) && (this._layoutChanged = !1, this._undo = {
+			previous: r,
 			index: t
 		}, ui.notifications.info(game.i18n.format("vn.sequence.stepSaved", { n: t + 1 })));
 	}
@@ -9769,13 +10080,13 @@ var Ds = class {
 		e && (e.textContent = this._timer === null ? "" : `${Math.max(0, Math.ceil((this._deadline - Date.now()) / 1e3))}${Q("vn.sequence.secShort")}`);
 	}
 	_barHtml() {
-		let e = (e, t, n) => `<button type="button" class="vn-seq-btn ${e}" title="${x(Q(n))}" aria-label="${x(Q(n))}"><i class="fas ${t}"></i></button>`, t = this.steps.some((e) => Number(e.autoAdvance) > 0);
+		let e = (e, t, n) => `<button type="button" class="vn-seq-btn ${e}" title="${i(Q(n))}" aria-label="${i(Q(n))}"><i class="fas ${t}"></i></button>`, t = this.steps.some((e) => Number(e.autoAdvance) > 0);
 		return `<div class="vn-seq-bar">
-            ${As.nameHtml(this, "fa-film", e("vn-seq-more", "fa-ellipsis", "vn.sequence.stepMore"))}
+            ${tc.nameHtml(this, "fa-film", e("vn-seq-more", "fa-ellipsis", "vn.sequence.stepMore"))}
             <div class="vn-seq-row">
                 ${e("vn-seq-first", "fa-backward-step", "vn.sequence.first")}
                 ${e("vn-seq-prev", "fa-chevron-left", "vn.sequence.prev")}
-                <button type="button" class="vn-seq-counter" title="${x(this._preset?.name ?? "")}"></button>
+                <button type="button" class="vn-seq-counter" title="${i(this._preset?.name ?? "")}"></button>
                 ${e("vn-seq-next", "fa-chevron-right", "vn.sequence.next")}
                 ${e("vn-seq-last", "fa-forward-step", "vn.sequence.last")}
                 <span class="vn-seq-sep"></span>
@@ -9790,43 +10101,43 @@ var Ds = class {
 	}
 	_mountBar() {
 		let e = this._scene.$overlay?.[0];
-		e && this.active && (e.querySelector(".vn-seq-bar")?.remove(), e.insertAdjacentHTML("beforeend", this._barHtml()), As.wireName(this._bar(), this), this._syncBar());
+		e && this.active && (e.querySelector(".vn-seq-bar")?.remove(), e.insertAdjacentHTML("beforeend", this._barHtml()), tc.wireName(this._bar(), this), this._syncBar());
 	}
 	_syncBar() {
 		let e = this._bar();
 		if (!e || !this._preset) return;
 		let t = this.steps.length - 1;
-		As.syncName(e, this), e.querySelector(".vn-seq-pending").hidden = !this._pending, e.querySelector(".vn-seq-counter").title = this._preset.name, e.querySelector(".vn-seq-counter").textContent = `${this._index + 1} / ${this.steps.length}`, e.querySelector(".vn-seq-first").disabled = e.querySelector(".vn-seq-prev").disabled = this._index <= 0, e.querySelector(".vn-seq-next").disabled = e.querySelector(".vn-seq-last").disabled = this._index >= t;
+		tc.syncName(e, this), u(e, this._preset.journalUuid, this.steps[this._index]?.journalUuid), e.querySelector(".vn-seq-pending").hidden = !this._pending, e.querySelector(".vn-seq-counter").title = this._preset.name, e.querySelector(".vn-seq-counter").textContent = `${this._index + 1} / ${this.steps.length}`, e.querySelector(".vn-seq-first").disabled = e.querySelector(".vn-seq-prev").disabled = this._index <= 0, e.querySelector(".vn-seq-next").disabled = e.querySelector(".vn-seq-last").disabled = this._index >= t;
 		let n = e.querySelector(".vn-seq-autoplay");
 		n && (n.classList.toggle("active", this._autoplay), n.title = Q(this._autoplay ? "vn.sequence.autoplayOn" : "vn.sequence.autoplayOff"), n.firstElementChild.className = `fas ${this._autoplay ? "fa-pause" : "fa-play"}`), this._showSeconds();
 		let r = e.querySelector(".vn-seq-progress"), i = r.firstElementChild;
 		r.hidden = this._timer === null, i.style.animation = "none", this._timer !== null && (i.offsetWidth, i.style.animation = `vn-seq-progress ${Number(this.steps[this._index].autoAdvance)}s linear ${Math.min(0, this._deadline - Date.now() - Number(this.steps[this._index].autoAdvance) * 1e3)}ms forwards`);
 	}
 	static autoLabel(e, t) {
-		let n = b(e, t), r = [
+		let n = r(e, t), i = [
 			...n.leftIds ?? [],
 			...n.centerIds ?? [],
 			...n.rightIds ?? []
 		].map((e) => n.portraitNames?.[e]).filter(Boolean).join(", ");
-		return (n.caption || "").trim().split("\n")[0] || r || game.i18n.format("vn.sequence.stepTitle", { n: t + 1 });
+		return (n.caption || "").trim().split("\n")[0] || i || game.i18n.format("vn.sequence.stepTitle", { n: t + 1 });
 	}
 	static rowsHtml(t, n = -1) {
-		return t.map((r, i) => {
-			let a = b(t, i), o = [
-				...a.leftIds ?? [],
-				...a.centerIds ?? [],
-				...a.rightIds ?? []
-			].map((e) => a.portraitNames?.[e]).filter(Boolean).join(", "), s = (a.caption || "").trim(), c = (a.title || "").trim(), l = e.autoLabel(t, i), u = c || l, d = c ? s.split("\n")[0] || o : s ? o : "", f = a.thumbnailData || (a.background && a.background !== "none" ? a.background : null), p = x([
-				c,
-				s,
-				o
-			].filter(Boolean).join("\n") || u);
-			return `<button type="button" class="vn-seq-pick${i === n ? " active" : ""}" data-index="${i}" title="${p}">
-                <span class="vn-seq-pick-n">${i + 1}</span>
-                <span class="vn-seq-pick-thumb">${f ? `<img src="${x(f)}" alt="" loading="lazy" draggable="false">` : "<i class=\"fas fa-image\"></i>"}</span>
+		return t.map((a, o) => {
+			let s = r(t, o), c = [
+				...s.leftIds ?? [],
+				...s.centerIds ?? [],
+				...s.rightIds ?? []
+			].map((e) => s.portraitNames?.[e]).filter(Boolean).join(", "), l = (s.caption || "").trim(), u = (s.title || "").trim(), d = e.autoLabel(t, o), f = u || d, p = u ? l.split("\n")[0] || c : l ? c : "", m = s.thumbnailData || (s.background && s.background !== "none" ? s.background : null), h = i([
+				u,
+				l,
+				c
+			].filter(Boolean).join("\n") || f);
+			return `<button type="button" class="vn-seq-pick${o === n ? " active" : ""}" data-index="${o}" title="${h}">
+                <span class="vn-seq-pick-n">${o + 1}</span>
+                <span class="vn-seq-pick-thumb">${m ? `<img src="${i(m)}" alt="" loading="lazy" draggable="false">` : "<i class=\"fas fa-image\"></i>"}</span>
                 <span class="vn-seq-pick-text">
-                    <span class="vn-seq-pick-label">${x(u)}${Number(a.autoAdvance) > 0 ? ` · ${Number(a.autoAdvance)}${Q("vn.sequence.secShort")}` : ""}</span>
-                    ${d ? `<span class="vn-seq-pick-sub">${x(d)}</span>` : ""}
+                    <span class="vn-seq-pick-label">${i(f)}${Number(s.autoAdvance) > 0 ? ` · ${Number(s.autoAdvance)}${Q("vn.sequence.secShort")}` : ""}</span>
+                    ${p ? `<span class="vn-seq-pick-sub">${i(p)}</span>` : ""}
                 </span>
             </button>`;
 		}).join("");
@@ -9843,11 +10154,11 @@ var Ds = class {
 		].join("");
 	}
 	_pickerHtml() {
-		return `<div class="vn-seq-picker-header"><i class="fas fa-film"></i> ${x(this._preset?.name ?? "")}</div>${this.steps.length > 6 ? `<input type="search" class="vn-seq-search" placeholder="${Q("vn.sequence.searchSteps")}">` : ""}${e.rowsHtml(this.steps, this._index)}`;
+		return `<div class="vn-seq-picker-header"><i class="fas fa-film"></i> ${i(this._preset?.name ?? "")}</div>${this.steps.length > 6 ? `<input type="search" class="vn-seq-search" placeholder="${Q("vn.sequence.searchSteps")}">` : ""}${e.rowsHtml(this.steps, this._index)}`;
 	}
 	static promptStart(t) {
 		let n = null;
-		return _e({
+		return _({
 			window: {
 				title: game.i18n.format("vn.sequence.startTitle", { name: t.name }),
 				icon: "fas fa-film"
@@ -9875,30 +10186,20 @@ var Ds = class {
 		let t = this._bar(), n = t?.querySelector(".vn-seq-picker");
 		if (!t || !n) return;
 		let r = !n.hidden && n.classList.contains("vn-seq-commands") === e;
-		this._closePicker(), this._scene._sceneStates.closePicker(), r || (n.classList.toggle("vn-seq-commands", e), n.innerHTML = e ? this._menuHtml() : this._pickerHtml(), n.querySelector(".vn-seq-search")?.addEventListener("input", (e) => {
+		this.closePicker(), this._scene._sceneStates.closePicker(), r || (n.classList.toggle("vn-seq-commands", e), n.innerHTML = e ? this._menuHtml() : this._pickerHtml(), n.querySelector(".vn-seq-search")?.addEventListener("input", (e) => {
 			let t = e.target.value.trim().toLowerCase();
 			for (let e of n.querySelectorAll(".vn-seq-pick")) e.hidden = !e.title.toLowerCase().includes(t);
-		}), n.hidden = !1, n.querySelector(".vn-seq-pick.active")?.scrollIntoView({ block: "nearest" }), this._pickerOutside = (e) => {
-			e.target instanceof Node && !t.contains(e.target) && this._closePicker();
-		}, setTimeout(() => {
-			this._pickerOutside && document.addEventListener("click", this._pickerOutside, !0);
-		}, 0));
+		}), this._dropdown.toggle(t, n), n.querySelector(".vn-seq-pick.active")?.scrollIntoView({ block: "nearest" }));
 	}
 	closePicker() {
-		let e = this._bar()?.querySelector(".vn-seq-picker");
-		return !e || e.hidden ? !1 : (this._closePicker(), !0);
-	}
-	_closePicker() {
-		this._pickerOutside && document.removeEventListener("click", this._pickerOutside, !0), this._pickerOutside = null;
-		let e = this._bar()?.querySelector(".vn-seq-picker");
-		e && (e.hidden = !0);
+		return this._dropdown.close();
 	}
 	attachListeners(e) {
 		let t = (t, n) => $(document).on(`click${e}`, t, (e) => {
 			e.stopPropagation(), e.currentTarget.disabled || n(e);
 		});
 		t(".vn-seq-first", () => this.go(0, { chooseState: !0 })), t(".vn-seq-prev", () => this.prev()), t(".vn-seq-next", () => this.next()), t(".vn-seq-last", () => this.go(this.steps.length - 1, { chooseState: !0 })), t(".vn-seq-counter", () => this._togglePicker()), t(".vn-seq-autoplay", () => this.toggleAutoplay()), t(".vn-seq-more", () => this._togglePicker(!0)), t(".vn-seq-pending", () => this.go(this.index, { apply: !0 })), t("[data-sequence-command]", (e) => {
-			switch (this._closePicker(), e.currentTarget.dataset.sequenceCommand) {
+			switch (this.closePicker(), e.currentTarget.dataset.sequenceCommand) {
 				case "edit": return this.editCurrent(!1);
 				case "settings": return this.editCurrent(!0);
 				case "insert": return this.saveLiveToStep(!0);
@@ -9925,10 +10226,10 @@ var Ds = class {
 			n && (e.preventDefault(), e.stopPropagation(), this.go(this._index + n, { chooseState: !0 }));
 		});
 	}
-}, Ns = {
-	overlays: qn,
-	lights: Qn
-}, Ps = class {
+}, ic = {
+	overlays: cr,
+	lights: pr
+}, ac = class {
 	constructor(e) {
 		this._scene = e, this.active = !1, this._selectedId = null, this._down = (e) => this._onPointerDown(e), this._key = (e) => this._onKey(e), this._wheel = (e) => this._onWheel(e), this._pending = null, this._timer = 0;
 	}
@@ -9942,7 +10243,7 @@ var Ds = class {
 		};
 	}
 	_find(e) {
-		for (let t of Object.keys(Ns)) {
+		for (let t of Object.keys(ic)) {
 			let n = this._lists[t].find((t) => t.id === e);
 			if (n) return {
 				kind: t,
@@ -9976,7 +10277,7 @@ var Ds = class {
 		let e = this._overlay;
 		if (!e) return;
 		let t = this._lists;
-		this._find(this._selectedId) || (this._selectedId = null), _t(e, this.active ? t.lights : []), this._syncCoverPicker(e, this.active ? t.overlays.filter((e) => e.fit === "cover") : []), Ze(e, this.active ? this._find(this._selectedId)?.item : null);
+		this._find(this._selectedId) || (this._selectedId = null), Tt(e, this.active ? t.lights : []), this._syncCoverPicker(e, this.active ? t.overlays.filter((e) => e.fit === "cover") : []), nt(e, this.active ? this._find(this._selectedId)?.item : null);
 	}
 	_syncCoverPicker(e, t) {
 		let n = e.querySelector(".vn-overlay-cover-picker");
@@ -9991,20 +10292,20 @@ var Ds = class {
 		let r = new Map([...n.children].map((e) => [e.dataset.id, e]));
 		for (let e of t) {
 			let t = r.get(e.id);
-			r.delete(e.id), t || (t = document.createElement("button"), t.type = "button", t.dataset.id = e.id), t.textContent = e.name || It(e.src), t.classList.toggle("vn-overlay-hidden", !e.visible), t.setAttribute("aria-pressed", String(e.id === this._selectedId)), t.parentElement || n.append(t);
+			r.delete(e.id), t || (t = document.createElement("button"), t.type = "button", t.dataset.id = e.id), t.textContent = e.name || Jt(e.src), t.classList.toggle("vn-overlay-hidden", !e.visible), t.setAttribute("aria-pressed", String(e.id === this._selectedId)), t.parentElement || n.append(t);
 		}
 		for (let e of r.values()) e.remove();
 	}
 	_show(e) {
 		let t = this._overlay;
-		Xn(t, e.overlays, { fade: !1 }), this._scene._atmosphere.setLights(e.lights), _t(t, e.lights);
+		dr(t, e.overlays, { fade: !1 }), this._scene._atmosphere.setLights(e.lights), Tt(t, e.lights);
 		let n = [...e.overlays, ...e.lights].find((e) => e.id === this._selectedId);
-		Ze(t, n);
+		nt(t, n);
 	}
 	_onPointerDown(e) {
 		let t = this._overlay;
 		if (!t?.contains(e.target) || e.target.closest(".vn-overlay-cover-picker")) return;
-		let n = jt(e, this._selectedId);
+		let n = Vt(e, this._selectedId);
 		if (!n) return;
 		if (this._selectedId = n.id ?? null, !n.id) {
 			this.refresh();
@@ -10012,7 +10313,8 @@ var Ds = class {
 		}
 		e.preventDefault(), this.refresh();
 		let { kind: r } = this._find(n.id) ?? {};
-		r && Ht(t, e, {
+		r && en(t, e, {
+			snap: be(),
 			list: structuredClone(this._lists[r]),
 			id: n.id,
 			mode: n.mode,
@@ -10028,13 +10330,13 @@ var Ds = class {
 	_onWheel(e) {
 		let t = this._overlay;
 		if (!t?.contains(e.target) || t.classList.contains("is-dragging")) return;
-		let n = this._selectedId ?? e.target.closest(".vn-overlay-item")?.dataset.overlayId, { kind: r, item: i } = this._find(n) ?? {}, a = i && Pt(i, e);
+		let n = this._selectedId ?? e.target.closest(".vn-overlay-item")?.dataset.overlayId, { kind: r, item: i } = this._find(n) ?? {}, a = i && Gt(i, e);
 		if (!a || !r) return;
 		e.preventDefault(), e.stopImmediatePropagation(), this._selectedId = i.id;
 		let o = this._lists;
 		this._pending = {
 			...o,
-			[r]: Ns[r](o[r].map((e) => e.id === i.id ? {
+			[r]: ic[r](o[r].map((e) => e.id === i.id ? {
 				...e,
 				...a
 			} : e))
@@ -10047,28 +10349,31 @@ var Ds = class {
 	}
 	_onKey(e) {
 		if (!this._selectedId || e.defaultPrevented || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || this._overlay?.classList.contains("is-dragging") || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
-		let t = e.code === "KeyV" || e.key?.toLowerCase() === "v", n = e.code === "KeyD" || e.key?.toLowerCase() === "d";
-		if (!t && !n && !["Delete", "Backspace"].includes(e.key) || e.repeat) return;
-		let { kind: r, item: i } = this._find(this._selectedId) ?? {};
-		if (!i || !r) return;
+		let t = e.code === "KeyV" || e.key?.toLowerCase() === "v", n = e.code === "KeyL" || e.key?.toLowerCase() === "l", r = e.code === "KeyD" || e.key?.toLowerCase() === "d";
+		if (!n && !t && !r && !["Delete", "Backspace"].includes(e.key) || e.repeat) return;
+		let { kind: i, item: a } = this._find(this._selectedId) ?? {};
+		if (!a || !i) return;
 		e.preventDefault();
-		let a = { ...this._lists };
-		if (clearTimeout(this._timer), this._pending = null, n) {
-			let e = pt(a.overlays, a.lights, i.id, foundry.utils.randomID());
+		let o = { ...this._lists };
+		if (clearTimeout(this._timer), this._pending = null, r) {
+			let e = xt(o.overlays, o.lights, a.id, foundry.utils.randomID());
 			if (!e) return;
 			if ("full" in e) {
 				ui.notifications.warn(game.i18n.format(e.full === "lights" ? "vn.overlay.lights.limit" : "vn.overlay.limit", { max: e.full === "lights" ? 25 : 50 }));
 				return;
 			}
-			Object.assign(a, {
+			Object.assign(o, {
 				overlays: e.overlays,
 				lights: e.lights
 			}), this._selectedId = e.id;
-		} else t ? Object.assign(a, { [r]: a[r].map((e) => e.id === i.id ? {
-			...e,
-			visible: !i.visible
-		} : e) }) : (Object.assign(a, { [r]: a[r].filter((e) => e.id !== i.id) }), this._selectedId = null);
-		this._commit(a);
+		} else if (t || n) {
+			let e = n ? "locked" : "visible";
+			Object.assign(o, { [i]: o[i].map((t) => t.id === a.id ? {
+				...t,
+				[e]: !t[e]
+			} : t) });
+		} else Object.assign(o, { [i]: o[i].filter((e) => e.id !== a.id) }), this._selectedId = null;
+		this._commit(o);
 	}
 	_commit(e) {
 		let t = this._scene;
@@ -10082,19 +10387,21 @@ var Ds = class {
 	}
 };
 // scripts/visual-dialog/overlay/vn-scene-portraits.ts
-function Fs(e, t = "visible") {
+function oc(e, t = "visible") {
 	e.classList.toggle("vn-character-hidden", t === "hidden"), e.classList.toggle("vn-character-name-hidden", t === "name-hidden");
 	let n = t === "visible", r = e.dataset.name || "", i = e.querySelector(".vn-nameplate-text");
-	i && (i.textContent = n ? r : "???", we(i)), n ? e.title = r : e.removeAttribute("title");
+	i && (i.textContent = n ? r : "???", gn(i)), n ? e.title = r : e.removeAttribute("title");
 	let a = e.querySelector(".vn-character-img");
 	a && (a.alt = n ? r : "");
 }
-var Is = class {
+var sc = class {
 	constructor(e, t) {
 		this.state = e, this.getOverlay = t;
 	}
 	applyTransforms() {
 		document.documentElement.style.setProperty("--portrait-scale", String(this.state.portraitScale));
+		let e = this.getOverlay()?.querySelector("#reset-size");
+		e && (e.textContent = Math.round(this.state.portraitScale * 100) + "%");
 		for (let e of this.#e()) {
 			let t = e.dataset.tokenId;
 			if (!this.state.hasToken(t)) continue;
@@ -10112,22 +10419,22 @@ var Is = class {
 			let n = t.dataset.tokenId;
 			if (e !== void 0 && n !== e || !this.state.hasToken(n)) continue;
 			let r = this.state.charFx[n];
-			Me.apply(t, r, this.state.charFxSettings[n]), qt(t.querySelector(".vn-portrait-fx"), r);
+			ue.apply(t, r, this.state.charFxSettings[n]), a(t.querySelector(".vn-portrait-fx"), r);
 		}
 	}
 	applyNameplates() {
-		let e = un();
+		let e = En();
 		for (let t of this.#e()) {
 			let { tokenId: n, actorId: r } = t.dataset;
-			this.state.hasToken(n) && Ke(t, Qe(Ae(e, r), this.state.portraitNameplates[n]));
+			this.state.hasToken(n) && et(t, Fe(ie(e, r), this.state.portraitNameplates[n]));
 		}
 	}
 	applyVisibility(e) {
 		let t = this.#t(e);
-		t && Fs(t, this.state.visibility[e] ?? "visible");
+		t && oc(t, this.state.visibility[e] ?? "visible");
 	}
 	applyAllVisibility() {
-		for (let e of this.#e()) Fs(e, this.state.visibility[e.dataset.tokenId] ?? "visible");
+		for (let e of this.#e()) oc(e, this.state.visibility[e.dataset.tokenId] ?? "visible");
 	}
 	#e() {
 		return this.getOverlay()?.querySelectorAll(".vn-character") ?? [];
@@ -10135,7 +10442,7 @@ var Is = class {
 	#t(e) {
 		return this.getOverlay()?.querySelector(`.vn-character[data-token-id="${CSS.escape(e)}"]`);
 	}
-}, Ls = class {
+}, cc = class {
 	#e;
 	#t;
 	constructor(e) {
@@ -10152,7 +10459,7 @@ var Is = class {
 	setMinimized(e, t) {
 		if (e) {
 			if (e.classList.toggle("minimized", t), t) {
-				let t = Xe(this.positionKey);
+				let t = c(this.positionKey);
 				typeof t?.x == "number" && Number.isFinite(t.x) && typeof t.y == "number" && Number.isFinite(t.y) && this.#i(e, t.x, t.y);
 			} else {
 				this.#r();
@@ -10173,7 +10480,7 @@ var Is = class {
 			this.#i(e, a + t.clientX - r, o + t.clientY - i);
 		}, { signal: n }), document.addEventListener("mouseup", () => {
 			let { left: t, top: n } = e.getBoundingClientRect();
-			nn(this.positionKey, {
+			ze(this.positionKey, {
 				x: t,
 				y: n
 			}), this.#r();
@@ -10183,7 +10490,7 @@ var Is = class {
 		this.#t?.abort(), this.#t = null;
 	}
 	#i(e, t, n) {
-		let r = kn(t, 0, window.innerWidth - e.offsetWidth), i = kn(n, 0, window.innerHeight - e.offsetHeight);
+		let r = Wn(t, 0, window.innerWidth - e.offsetWidth), i = Wn(n, 0, window.innerHeight - e.offsetHeight);
 		Object.assign(e.style, {
 			left: `${r}px`,
 			top: `${i}px`,
@@ -10191,7 +10498,7 @@ var Is = class {
 			bottom: "auto"
 		});
 	}
-}, Rs = class {
+}, lc = class {
 	overlay;
 	active;
 	_abort;
@@ -10214,46 +10521,46 @@ var Is = class {
 		for (let [e, t] of this._tasks) clearTimeout(e), t();
 		this._tasks.clear();
 	}
-}, zs = (e) => "querySelector" in e ? e : e[0], Bs = (e) => e?.closest(".vn-frame-media") ?? e, Vs = class {
+}, uc = (e) => "querySelector" in e ? e : e[0], dc = (e) => e?.closest(".vn-frame-media") ?? e, fc = class {
 	applyBackground(e, t, n, r = null) {
-		let i = zs(e);
+		let i = uc(e);
 		if (!i) return;
 		let a = i.querySelector(".vn-bg-layer"), o = a?.querySelector(".vn-bg-video");
-		if (!r && o && !o.error && o.getAttribute("src") === t && mn(t)) this.setOverlay(i, t, n);
+		if (!r && o && !o.error && o.getAttribute("src") === t && kn(t)) this.setOverlay(i, t, n);
 		else {
-			if (w.releaseVideos(a), o?.remove(), t && t !== "none") {
-				if (mn(t)) {
+			if (x.releaseVideos(a), o?.remove(), t && t !== "none") {
+				if (kn(t)) {
 					if (a) {
 						a.style.backgroundImage = "";
-						let e = r ?? Tn(t);
+						let e = r ?? Vn(t);
 						a.appendChild(e), e.play().catch(() => {});
 					}
-				} else a && a.style.backgroundImage.replace(/\?t=\d+/, "").replace(/url\(["']?|["']?\)/g, "") !== t && (a.style.backgroundImage = Kt(t));
+				} else a && a.style.backgroundImage.replace(/\?t=\d+/, "").replace(/url\(["']?|["']?\)/g, "") !== t && (a.style.backgroundImage = m(t));
 			} else a && (a.style.backgroundImage = "");
 			this.setOverlay(i, t, n);
 		}
 	}
 	setOverlay(e, t, n) {
-		let r = zs(e);
+		let r = uc(e);
 		if (!r) return;
 		let i = r.querySelector(".vn-background-overlay");
-		n && t && t !== "none" ? i || Bs(r.querySelector(".vn-bg-layer"))?.insertAdjacentHTML("afterend", "<div class=\"vn-background-overlay\"></div>") : i?.remove();
+		n && t && t !== "none" ? i || dc(r.querySelector(".vn-bg-layer"))?.insertAdjacentHTML("afterend", "<div class=\"vn-background-overlay\"></div>") : i?.remove();
 	}
 	async switchWithTransition(e, t, n, r, i, a = () => !0, o = {}) {
 		if (!a()) return;
-		let s = zs(e);
-		if (await T.ready(t, null, o.signal), !a()) return;
+		let s = uc(e);
+		if (await w.ready(t, null, o.signal), !a()) return;
 		let c = s?.querySelector(".vn-bg-layer");
 		if (!(c?.style.backgroundImage || c?.querySelector(".vn-bg-video")) || !t || t === "none" || i.type === "cut") {
-			let r = t && T.isVideo(t) ? await w.prepareVideo(t, o.signal) : null;
+			let r = t && kn(t) ? await x.prepareVideo(t, o.signal) : null;
 			try {
 				if (!a()) return;
 				o.start?.(), this.applyBackgroundInstant(e, t, n, r);
 			} finally {
-				r && !r.isConnected && w.releaseVideos(r);
+				r && !r.isConnected && x.releaseVideos(r);
 			}
 		} else try {
-			await w.switchBackground(s, t, i.type, i.bg || null, a, {
+			await x.switchBackground(s, t, i.type, i.bg || null, a, {
 				...o,
 				direction: i.direction
 			}), a() && r?.resetZoom?.();
@@ -10263,19 +10570,19 @@ var Is = class {
 		}
 	}
 	applyBackgroundInstant(e, t, n, r = null) {
-		let i = zs(e)?.querySelector(".vn-bg-layer");
+		let i = uc(e)?.querySelector(".vn-bg-layer");
 		i && (i.style.transition = "none"), this.applyBackground(e, t, n, r), i && (i.offsetWidth, i.style.transition = "");
 	}
 	fadeOverlay(e, t, n) {
-		let r = zs(e);
+		let r = uc(e);
 		if (!r) return;
 		let i = r.querySelector(".vn-background-overlay"), a = !!n && n !== "none";
 		if (t && a && !i) {
 			let e = r.querySelectorAll(".vn-bg-layer"), t = document.createElement("div");
-			t.className = "vn-background-overlay vn-bo-in", t.addEventListener("animationend", () => t.classList.remove("vn-bo-in"), { once: !0 }), Bs(e[e.length - 1])?.insertAdjacentElement("afterend", t);
+			t.className = "vn-background-overlay vn-bo-in", t.addEventListener("animationend", () => t.classList.remove("vn-bo-in"), { once: !0 }), dc(e[e.length - 1])?.insertAdjacentElement("afterend", t);
 		} else t && a || !i || (i.classList.remove("vn-background-overlay", "vn-bo-in"), i.classList.add("vn-bo-leaving", "vn-bo-out"), i.addEventListener("animationend", () => i.remove(), { once: !0 }), setTimeout(() => i.remove(), 1e3));
 	}
-}, Hs = "vn.actor.unknown", Us = class e {
+}, pc = "vn.actor.unknown", mc = class e {
 	static _pendingSocket;
 	static ID = "player-queue";
 	static NS = ".vnScene";
@@ -10298,16 +10605,16 @@ var Is = class {
 		}
 	};
 	static DEFAULTS = {
-		PORTRAIT_SCALE: ge.portraitScale.value,
+		PORTRAIT_SCALE: Ye.portraitScale.value,
 		SCALE_LIMITS: {
-			...Ct,
+			...$t,
 			STEP: .1
 		},
 		ANIMATION_DELAY: 100
 	};
 	static SEL = {
 		OVERLAY: "#vn-scene-overlay",
-		CHARACTER: ".vn-character",
+		CHARACTER: Ei.selector,
 		QUEUE_ITEM: ".vn-queue-item.gm-clickable",
 		QUEUE_HAND: ".vn-queue-hand"
 	};
@@ -10318,13 +10625,15 @@ var Is = class {
 	_creating;
 	_closing;
 	_gmOnly;
-	_handPickerOpen = !1;
+	_queueUI;
+	get _handPickerOpen() {
+		return this._queueUI.pickerOpen;
+	}
 	_socketHandler;
 	_dialogBuilder;
 	_editorOptions;
 	_nameplatePreferencesHook;
-	_portraitExitPrompt = null;
-	_wheelListener = null;
+	_portraitInteractions = new Ei(this);
 	_sceneLifetime = null;
 	_closingLifetime = null;
 	_persistStateDebounced;
@@ -10348,7 +10657,7 @@ var Is = class {
 	_portraitControls;
 	_speakers;
 	constructor() {
-		this.state = new S(), this._setFavorites([]), this._$overlay = null, this._creating = !1, this._atmosphere = new Qo(), this._background = new Vs(), this._portraits = new Is(this.state, () => this.$overlay[0]), this._minimizedOverlay = new Ls(e.MINIMIZED_POS_KEY), this._editorOptions = {
+		this.state = new h(), this._setFavorites([]), this._$overlay = null, this._creating = !1, this._atmosphere = new bs(), this._background = new fc(), this._portraits = new sc(this.state, () => this.$overlay[0]), this._minimizedOverlay = new cc(e.MINIMIZED_POS_KEY), this._editorOptions = {
 			getState: () => this.state,
 			actions: {
 				createScene: (e) => this.createScene(e),
@@ -10357,7 +10666,9 @@ var Is = class {
 				isPrivate: () => this._gmOnly,
 				sceneLifetime: () => this._sceneLifetime,
 				bindPreset: (e) => this.bindPreset(e),
-				syncSequence: (e) => this._sequence.syncPreset(e),
+				syncSequence: (e) => {
+					this._presetLink._preset?.id === e.id ? this._presetLink.adopt(e) : this._sequence.syncPreset(e);
+				},
 				syncPresetActors: (e) => {
 					this.state.isActive && (this.state.presetActors = [...e]);
 				},
@@ -10369,7 +10680,7 @@ var Is = class {
 				add: (e) => this.addToFavorites(e),
 				remove: (e) => this.removeFromFavorites(e)
 			}
-		}, this._socketHandler = null, this._audio = new os(this), this._effectsUI = new _s(this), this._overlayEditor = new Ps(this), this._gmOnly = !1, this._closing = !1, this._sidebarDock = new ys(), this._clientStatus = new gs(this), this._statusPanel = new Ds(this, this._clientStatus), this._sequence = new Ms(this), this._presetLink = new As(this), this._sceneStates = new js(this), this._html = new Os(this, e.ROW_CONFIG), this._layout = new ci({
+		}, this._socketHandler = null, this._audio = new As(this), this._effectsUI = new Hs(this), this._overlayEditor = new ac(this), this._gmOnly = !1, this._closing = !1, this._sidebarDock = new Ws(), this._clientStatus = new Vs(this), this._statusPanel = new Qs(this, this._clientStatus), this._sequence = new rc(this), this._presetLink = new tc(this), this._sceneStates = new nc(this), this._html = new $s(this, e.ROW_CONFIG), this._queueUI = new Di(this._html), this._layout = new Ai({
 			state: this.state,
 			getOverlay: () => this.$overlay,
 			html: this._html,
@@ -10387,15 +10698,15 @@ var Is = class {
 			},
 			applyCaption: () => this._applyCaption(),
 			applyOverlays: (e) => this._applyOverlays(e)
-		}), this._changes = new es(this), this._atmosphereControls = new di(this), this._portraitControls = new fi(this), this._speakers = new pi(this), this._persistStateDebounced = Object.assign(() => this._changes.persist(!0, { defer: !0 }), { cancel: () => this._changes.cancelPending() });
+		}), this._changes = new Ss(this), this._atmosphereControls = new Mi(this), this._portraitControls = new Ni(this), this._speakers = new Ti(this), this._persistStateDebounced = Object.assign(() => this._changes.persist(!0, { defer: !0 }), { cancel: () => this._changes.cancelPending() });
 	}
 	async initialize() {
-		this._registerSettings(), C.register(), $t.register(), this._nameplatePreferencesHook ??= Hooks.on(tn, () => this._portraits.applyNameplates()), await this.loadFavoriteActors(), on.isHost && $t.repairReferences().catch((e) => {
+		this._registerSettings(), C.register(), wn.register(), this._nameplatePreferencesHook ??= Hooks.on(Ae, () => this._portraits.applyNameplates()), await this.loadFavoriteActors(), He.isHost && wn.repairReferences().catch((e) => {
 			console.error("VN: folder recovery failed", e), ui.notifications.error(game.i18n.localize("settingsApp.saveFailed"));
 		});
 	}
 	initSocket(e) {
-		this._socketHandler = new rs(this, e);
+		this._socketHandler = new Ts(this, e);
 	}
 	_registerSettings() {
 		for (let [t, n, r] of [
@@ -10417,7 +10728,7 @@ var Is = class {
 		]) try {
 			game.settings.register(e.ID, t, {
 				name: t,
-				scope: t === es.PRIVATE_KEY ? "client" : "world",
+				scope: t === Ss.PRIVATE_KEY ? "client" : "world",
 				config: !1,
 				type: n,
 				default: r,
@@ -10427,12 +10738,12 @@ var Is = class {
 			console.warn("VN: setting registration failed", t, e);
 		}
 	}
-	static clamp = kn;
+	static clamp = Wn;
 	static debounce(e, t = 50) {
-		return Jt(e, t);
+		return cn(e, t);
 	}
 	_cancelSceneWork() {
-		this._portraitExitPrompt?.abort(), this._portraitExitPrompt = null;
+		w.resetScene(), this._portraitInteractions.cancelExit();
 		let e = this._sceneLifetime?.overlay;
 		this._sceneLifetime?.dispose(), e?.querySelectorAll(".vn-character").forEach((e) => {
 			e.style.visibility = "";
@@ -10445,10 +10756,7 @@ var Is = class {
 		return this._portraitControls._scaleEmit;
 	}
 	_finishClosing(e = this._closingLifetime) {
-		e && (e.dispose(), w.releaseVideos(e.overlay), e.overlay?.remove(), this._atmosphere.destroyFor(e.overlay), this._closingLifetime === e && (this._closingLifetime = null, this._closing = !1));
-	}
-	static _sidePosition(e) {
-		return pi.sidePosition(e);
+		e && (e.dispose(), x.releaseVideos(e.overlay), e.overlay?.remove(), this._atmosphere.destroyFor(e.overlay), this._closingLifetime === e && (this._closingLifetime = null, this._closing = !1));
 	}
 	get $overlay() {
 		return this._$overlay?.length && document.contains(this._$overlay[0]) || (this._$overlay = $(e.SEL.OVERLAY)), this._$overlay;
@@ -10457,7 +10765,7 @@ var Is = class {
 		this._$overlay = null;
 	}
 	_cleanupListeners({ keepAtmosphere: t = !1 } = {}) {
-		$(document).off(e.NS), this._overlayEditor.reset(), this._minimizedOverlay.detach(), this._wheelListener &&= (document.removeEventListener("wheel", this._wheelListener), null), this._effectsUI.detachListeners(), this._audio.detachListeners(), this._statusPanel.detachListeners(), t || this._atmosphere.destroy();
+		$(document).off(e.NS), this._overlayEditor.reset(), this._minimizedOverlay.detach(), this._portraitInteractions.detachListeners(), this._sequence.closePicker(), this._sceneStates.closePicker(), this._effectsUI.detachListeners(), this._audio.detachListeners(), this._statusPanel.detachListeners(), t || this._atmosphere.destroy();
 	}
 	emitSocketEvent(e, t, n = !0) {
 		return this._changes.emit(e, t, n);
@@ -10516,13 +10824,13 @@ var Is = class {
 	}
 	static resolveTokens(e, t = {}, n = {}) {
 		return e.map((e) => {
-			let r = xn(e), i = vn(r);
+			let r = Ln(e), i = Pn(r);
 			if (i) {
 				let a = game.actors.get(i);
 				if (!a) {
 					let a = t[e] || t[r];
 					if (!a) return null;
-					let o = n[e] || n[r] || game.i18n.localize(Hs);
+					let o = n[e] || n[r] || game.i18n.localize(pc);
 					return {
 						id: e,
 						actor: {
@@ -10559,7 +10867,7 @@ var Is = class {
 			}
 			let o = t[e] || t[r];
 			if (o) {
-				let t = n[e] || n[r] || game.i18n.localize(Hs);
+				let t = n[e] || n[r] || game.i18n.localize(pc);
 				return {
 					id: e,
 					actor: {
@@ -10582,14 +10890,14 @@ var Is = class {
 			let e = this._changes.savedScene();
 			if (!e) return;
 			let { gmOnly: t, sequence: n, presetLink: r, ...i } = e;
-			if (!pn(i) || !i.leftIds?.length && !i.centerIds?.length && !i.rightIds?.length && !i.background) return;
+			if (!pt(i) || !fn(i) && !i.background) return;
 			this.createScene({
 				...i,
 				leftIds: i.leftIds ?? [],
 				centerIds: i.centerIds ?? [],
 				rightIds: i.rightIds ?? [],
 				gmOnly: !!t
-			}, W.RESTORE), n && game.user.isGM ? this._sequence.restore(n) : r && typeof r == "object" && "presetId" in r && typeof r.presetId == "string" && game.user.isGM && this._presetLink.restore({
+			}, U.RESTORE), n && game.user.isGM ? this._sequence.restore(n) : r && typeof r == "object" && "presetId" in r && typeof r.presetId == "string" && game.user.isGM && this._presetLink.restore({
 				presetId: r.presetId,
 				activeStateId: "activeStateId" in r && typeof r.activeStateId == "string" ? r.activeStateId : null
 			});
@@ -10611,7 +10919,7 @@ var Is = class {
 	}
 	async _editFavorites(e, t) {
 		try {
-			let { draft: n } = await on.mutate("favoriteActors", (n) => {
+			let { draft: n } = await He.mutate("favoriteActors", (n) => {
 				for (let e of t) {
 					let t = n.indexOf(e);
 					t >= 0 && n.splice(t, 1);
@@ -10653,13 +10961,15 @@ var Is = class {
 	playSoundCue(e) {
 		if (this._changes.canPlayAudio()) return this._audio.playCue(e);
 	}
-	_syncSceneMusic(t = !0, r = !1) {
-		if (this._audio.clearDraft(), this._changes.canPlayAudio(t)) this._audio.transition(n(this.state), { replayOnce: r });
-		else if (t === W.RESTORE || t === W.SOCKET) {
-			let i = this._gmOnly ? game.settings.get(e.ID, es.PUBLIC_KEY) : this.state.toPayload();
-			this._audio.observe(n(pn(i) ? i : {}), {
-				restore: t === W.RESTORE,
-				replayOnce: r
+	_syncSceneMusic(t = !0, n = !1) {
+		if (this._audio.clearDraft(), this._changes.canPlayAudio(t)) {
+			for (let e of this.state.musicTracks ?? []) (e.mode === "random" || e.gapMax) && (n || e.seed == null) && (e.seed = this._audio.nextSeed(e));
+			this._audio.transition(S(this.state), { replayOnce: n });
+		} else if (t === U.RESTORE || t === U.SOCKET) {
+			let r = this._gmOnly ? game.settings.get(e.ID, Ss.PUBLIC_KEY) : this.state.toPayload();
+			this._audio.observe(S(pt(r) ? r : {}), {
+				restore: t === U.RESTORE,
+				replayOnce: n
 			});
 		}
 	}
@@ -10682,18 +10992,18 @@ var Is = class {
 		this._changes.canApply(t) && (this.state.groundFog = e, this._applyVignetteUI(), this._changes.commit("setGroundFog", { enabled: e }, t));
 	}
 	setFrameSettings(e, t = !0) {
-		if (!this.state.isActive || !this._changes.canApply(t) || !ue(e)) return;
+		if (!this.state.isActive || !this._changes.canApply(t) || !ke(e)) return;
 		let { frame: n, ...r } = e;
-		Object.assign(this.state, r), Object.hasOwn(r, "backgroundOverlay") && this._background.setOverlay(this.$overlay, this.state.background, r.backgroundOverlay), n && (this.state.frame = ge.frame.normalize({
+		Object.assign(this.state, r), Object.hasOwn(r, "backgroundOverlay") && this._background.setOverlay(this.$overlay, this.state.background, r.backgroundOverlay), n && (this.state.frame = Ye.frame.normalize({
 			...this.state.frame,
 			...n
-		}), this._applyFrame()), this._applyVignetteUI(), this._changes.commit("setFrameSettings", { frameSettings: e }, t);
+		}), this._applyFrame(), this._syncOverlayFrame()), this._applyVignetteUI(), this._changes.commit("setFrameSettings", { frameSettings: e }, t);
 	}
 	shakeFrame(e = !0) {
-		this.state.isActive && this._changes.canApply(e) && (hn(this.$overlay?.[0]), this._changes.emit("shakeFrame", {}, e));
+		this.state.isActive && this._changes.canApply(e) && (jn(this.$overlay?.[0]), this._changes.emit("shakeFrame", {}, e));
 	}
 	_applyFrame() {
-		wn(this.$overlay?.[0], this.state.frame), this._atmosphere.setFrameMotion(this.state.frame);
+		Bn(this.$overlay?.[0], this.state.frame), this._atmosphere.setFrameMotion(this.state.frame);
 	}
 	_applyVignetteUI(e = !0) {
 		let t = this.$overlay?.[0];
@@ -10745,10 +11055,10 @@ var Is = class {
 		return this._atmosphereControls._initAtmosphere();
 	}
 	broadcastToPlayers() {
-		game.user.isGM && this.state.isActive && (this._changes.setPrivate(!1), this._dialogBuilder?.syncPrivacy(), this._changes.commit("open", this.state.toPayload()), this._sequence.preload(), this._syncSceneMusic(!0, !0), this._updateGmOnlyUI());
+		game.user.isGM && this.state.isActive && (this._changes.setPrivate(!1), this._dialogBuilder?.syncPrivacy(), this._syncSceneMusic(!0, !0), this._changes.commit("open", this.state.toPayload()), this._sequence.preload(), this._updateGmOnlyUI());
 	}
 	preloadImages(e) {
-		Array.isArray(e) && T.enqueue(e.filter((e) => typeof e == "string").slice(0, 300));
+		this.state.isActive && !this._closing && Array.isArray(e) && w.enqueue(e.filter((e) => typeof e == "string").slice(0, 300));
 	}
 	_updateGmOnlyUI() {
 		let e = this.$overlay?.[0];
@@ -10759,14 +11069,14 @@ var Is = class {
 	setMinimized(e, t = !0, n = !0, r = !1) {
 		if (n && !game.user.isGM && !r) return;
 		let i = this.$overlay[0];
-		e && (i?.querySelector(".vn-fx-menu:popover-open")?.hidePopover(), w.cancelStage(i), this._sidebarDock.close()), this.state.minimized = e, this._minimizedOverlay.setMinimized(i, e), n && this._changes.commit(e ? "minimize" : "maximize", {}, t, { persist: !1 }), U.refreshFloating();
+		e && (i?.querySelector(".vn-fx-menu:popover-open")?.hidePopover(), x.cancelStage(i), this._sidebarDock.close()), this.state.minimized = e, this._minimizedOverlay.setMinimized(i, e), n && this._changes.commit(e ? "minimize" : "maximize", {}, t, { persist: !1 }), F.refreshFloating();
 	}
 	_setMinimizedSelf(e) {
 		game.user.isGM && this.setMinimized(e, !1, !1);
 	}
 	async _loadEditor() {
 		if (!this._dialogBuilder) {
-			let { VNDialogBuilder: e } = await Rr();
+			let { VNDialogBuilder: e } = await Qr();
 			this._dialogBuilder ??= new e(this._editorOptions);
 		}
 		return this._dialogBuilder;
@@ -10784,143 +11094,99 @@ var Is = class {
 	}
 	createScene(e, t = !0) {
 		if (this._creating || !this._changes.canApply(t)) return !1;
-		if (!pn(e)) throw TypeError("Invalid VN scene payload");
+		let n = rt(e);
 		this._creating = !0, this._closing = !1;
 		try {
-			this._doCreateScene(e, t);
+			this._doCreateScene(n, e.gmOnly, t);
 		} finally {
 			this._creating = !1;
 		}
 		return !0;
 	}
-	async launchPreset(e, { gmOnly: t = !1, stepIndex: r = null, stateId: i } = {}) {
-		if (!C.isSequence(e)) return i === void 0 && e.states?.length && (i = await js.promptStart(e), i === void 0) || !this.createScene(c({
-			...en(e, i),
+	async launchPreset(e, { gmOnly: t = !1, stepIndex: n = null, stateId: i } = {}) {
+		if (!C.isSequence(e)) return i === void 0 && e.states?.length && (i = await nc.promptStart(e), i === void 0) || !this.createScene(Be({
+			...mn(e, i),
 			...t ? { gmOnly: t } : {}
 		})) ? !1 : (this._presetLink.start(e, i), !0);
 		let a = e.steps ?? [];
 		if (!a.length) return ui.notifications.warn(game.i18n.localize("vn.sequence.emptyWarn")), !1;
-		let o = r == null ? a.length > 1 ? await Ms.promptStart(e) : 0 : Number(r);
+		let o = n == null ? a.length > 1 ? await rc.promptStart(e) : 0 : Number(n);
 		if (o === null) return !1;
 		o = Math.min(Math.max(Math.trunc(o) || 0, 0), a.length - 1);
-		let s = b(a, o);
-		if (i === void 0 && s.states?.length && (i = await js.promptStart(s), i === void 0)) return !1;
-		i = ut(s, i);
-		let l = en(s, i), u = i ? n(l) : an(a, o), d = it(e.captionStyle, l.captionStyle);
-		return this.createScene(c({
-			...l,
-			captionStyle: d,
+		let s = r(a, o);
+		if (i === void 0 && s.states?.length && (i = await nc.promptStart(s), i === void 0)) return !1;
+		i = _t(s, i);
+		let c = mn(s, i), l = i ? S(c) : xe(a, o), u = At(e.captionStyle, c.captionStyle);
+		return this.createScene(Be({
+			...c,
+			captionStyle: u,
 			musicUuid: null,
-			musicTracks: u,
+			musicTracks: l,
 			gmOnly: t
 		})) ? (this._sequence.start(e, o, i), !0) : !1;
 	}
 	bindPreset(e) {
 		this.state.isActive && !this._sequence.active && this._presetLink.start(e);
 	}
-	_doCreateScene(n, r) {
-		n.gmOnly && this._changes.isLocal(r) && this._changes.flushPending(), this._cancelSceneWork(), this._finishClosing(), this._layout.invalidate(!0), this._sequence.stop(), this._presetLink.stop(), this._sceneStates.stop(), this._atmosphere.destroy(), this.state.reset(), this.state.fromPayload(n), T.resetFailures(), this.state.portraitScales = fi._normalizePortraitMap(this.state.portraitScales), this.state.flipped = fi._normalizePortraitMap(this.state.flipped), this._changes.setPrivate(n.gmOnly, r), this._syncSceneMusic(r, !0), this._sidebarDock.close();
+	_doCreateScene(t, n, r) {
+		n && this._changes.isLocal(r) && this._changes.flushPending(), this._cancelSceneWork(), this._finishClosing(), this._layout.invalidate(!0), this._sequence.stop(), this._presetLink.stop(), this._sceneStates.stop(), this._atmosphere.destroy(), this.state.activate(t), this.state.portraitScales = Ni._normalizePortraitMap(this.state.portraitScales), this.state.flipped = Ni._normalizePortraitMap(this.state.flipped), this._changes.setPrivate(n, r), this._syncSceneMusic(r, !0), this._sidebarDock.close();
 		let i = this.$overlay[0];
-		i && w.releaseVideos(i), $(e.SEL.OVERLAY).remove(), this._invalidateOverlayCache(), this._cleanupListeners();
-		let a = Object.fromEntries(S.POSITIONS.map((t) => [t, e.resolveTokens(this.state[`${t}Ids`], this.state.portraitImages, this.state.portraitNames)]));
+		i && x.releaseVideos(i), $(e.SEL.OVERLAY).remove(), this._invalidateOverlayCache(), this._cleanupListeners();
+		let a = Object.fromEntries(h.POSITIONS.map((t) => [t, e.resolveTokens(this.state[`${t}Ids`], this.state.portraitImages, this.state.portraitNames)]));
 		$("body").append(this._html.scene(a)), this._invalidateOverlayCache(), this._clientStatus.start();
-		let o = this._sceneLifetime = new Rs(this.$overlay[0]);
-		this._portraits.applyNameplates(), t(this.$overlay[0]), this._portraits.applyTransforms(), U.refreshFloating(), this.state.initialEntrance !== "none" && this.$overlay[0].querySelectorAll(".vn-character").forEach((e) => e.style.visibility = "hidden"), this._applyFrame(), this._applyOverlays(!1), this._background.applyBackground(this.$overlay, this.state.background, this.state.backgroundOverlay);
+		let o = this._sceneLifetime = new lc(this.$overlay[0]);
+		this._portraits.applyNameplates(), Cn(this.$overlay[0]), this._portraits.applyTransforms(), F.refreshFloating(), this.state.initialEntrance !== "none" && this.$overlay[0].querySelectorAll(".vn-character").forEach((e) => e.style.visibility = "hidden"), this._applyFrame(), this._background.applyBackground(this.$overlay, this.state.background, this.state.backgroundOverlay), this._applyOverlays(!1);
 		let s = () => o.timeout(() => {
 			this.activateSceneListeners(), this._portraits.applyTransforms(), this._initAtmosphere(), this._animateInitialCharacters(), this._restoreSpeakers({ ...this.state.speakers }), this._portraits.applyEffects(), this._applyCaption(), game.user.isGM && this._updateGmOnlyUI();
-		}, e.DEFAULTS.ANIMATION_DELAY), c = [T.readyOverlays(this.state.overlays, o.signal), this._atmosphere.prepareLights(this.$overlay[0], this.state.lights, o.signal)].filter(Boolean);
+		}, e.DEFAULTS.ANIMATION_DELAY), c = [w.readyOverlays(this.state.overlays, o.signal), this._atmosphere.prepareLights(this.$overlay[0], this.state.lights, o.signal)].filter(Boolean);
 		c.length ? (o.overlay.dataset.vnPreparingOverlays = "", Promise.all(c).then(() => {
 			o.active && (delete o.overlay.dataset.vnPreparingOverlays, s());
 		})) : s(), this._changes.commit("open", this.state.toPayload(), r);
 	}
-	updateSceneLayout(e, t = !0, { replaySceneSounds: r = !1 } = {}) {
+	updateSceneLayout(e, t = !0, { replaySceneSounds: n = !1 } = {}) {
 		if (!this.state.isActive || !this._changes.canApply(t)) return !1;
-		if (!pn(e)) throw TypeError("Invalid VN scene payload");
-		let i = e.transition ?? null, a = this._layout.invalidate(), o = this._layout.prepare(si(this.state, e, fi._normalizePortraitMap), i?.portraitExit), s = w.timing(i, this.state.characterEntrance), c = this._gmOnly;
+		let r = Et(e), i = e.transition ?? null, a = this._layout.invalidate(), o = this._layout.prepare(ki(this.state, r, Ni._normalizePortraitMap), i?.portraitExit), s = x.timing(i, this.state.characterEntrance), c = this._gmOnly;
 		"gmOnly" in e && this._changes.isLocal(t) && this._changes.setPrivate(e.gmOnly, t);
-		let l = JSON.stringify(n(this.state));
-		(Array.isArray(e.musicTracks) || e.musicUuid !== void 0) && (this.state.musicTracks = Array.isArray(e.musicTracks) ? qe(e.musicTracks) : null, this.state.musicUuid = e.musicUuid ?? null), e.soundCues != null && (this.state.soundCues = structuredClone(e.soundCues), this._gmOnly ? this._audio.syncCues(!1, this._audio.cues) : (t === W.SOCKET || this._changes.canPlayAudio(t)) && this._audio.syncCues());
+		let l = JSON.stringify(S(this.state));
+		(r.musicTracks != null || r.musicUuid !== void 0) && (this.state.musicTracks = r.musicTracks ?? null, this.state.musicUuid = r.musicUuid ?? null), r.soundCues != null && (this.state.soundCues = r.soundCues, this._gmOnly ? this._audio.syncCues(!1, this._audio.cues) : (t === U.SOCKET || this._changes.canPlayAudio(t)) && this._audio.syncCues());
 		let u = c && !this._gmOnly;
-		(u || r || l !== JSON.stringify(n(this.state))) && this._syncSceneMusic(t, u || r), this._audio.updatePanel(), this._updateGmOnlyUI();
+		(u || n || l !== JSON.stringify(S(this.state))) && this._syncSceneMusic(t, u || n), this._audio.updatePanel(), this._updateGmOnlyUI();
 		let d = u ? "open" : "updateScene";
 		this._changes.commit(d, {
 			...this.state.toPayload(),
 			transition: i,
-			...r ? { replaySceneSounds: r } : {}
+			...n ? { replaySceneSounds: n } : {}
 		}, t);
-		let f = U.getQueue();
+		let f = F.getQueue();
 		return requestAnimationFrame(() => this._layout.render(o, s, a, f)), !0;
 	}
-	async _promptPortraitExit(t) {
-		if (!game.user.isGM || !t || this._portraitExitPrompt) return;
-		let n = t.dataset.tokenId, r = e._sidePosition($(t));
-		if (!r || !n || !this.state.getIdsForPosition(r).includes(n)) return;
-		let i = this._portraitExitPrompt = new AbortController(), { signal: a } = i, o = (e) => game.i18n.localize(e), s = Object.entries(Tt).map(([e, { icon: t }]) => ({
-			action: e,
-			label: o(`vn.portraitExit.types.${e}`),
-			icon: `fas ${t}`
-		}));
-		s.push({
-			action: "cancel",
-			label: o("vn.dialog.btnCancel"),
-			icon: "fas fa-times",
-			default: !0
-		});
-		try {
-			let e = await _e({
-				classes: ["vn-confirm-dialog", "vn-portrait-exit-dialog"],
-				window: {
-					title: game.i18n.format("vn.portraitExit.title", { name: t.dataset.name }),
-					icon: "fas fa-person-walking-arrow-right"
-				},
-				position: { width: 440 },
-				modal: !0,
-				buttons: s
-			}, { onRender: (e) => {
-				let t = () => e.close();
-				a.aborted ? t() : (a.addEventListener("abort", t, { once: !0 }), e.addEventListener("close", () => a.removeEventListener("abort", t), { once: !0 }));
-			} });
-			if (a.aborted || typeof e != "string" || !t.isConnected || !Object.hasOwn(Tt, e) || !this.state.getIdsForPosition(r).includes(n)) return;
-			let { leftIds: i, centerIds: o, rightIds: c } = this.state, l = {
-				leftIds: i,
-				centerIds: o,
-				rightIds: c
-			};
-			l[`${r}Ids`] = l[`${r}Ids`].filter((e) => e !== n), l.speakers = { ...this.state.speakers }, l.speakers[r] === n && (l.speakers[r] = null), l.transition = {
-				type: "cut",
-				portraitExit: {
-					tokenId: n,
-					position: r,
-					type: e
-				}
-			}, this.updateSceneLayout(l);
-		} finally {
-			this._portraitExitPrompt === i && (this._portraitExitPrompt = null);
-		}
+	_syncOverlayFrame() {
+		let e = this.$overlay?.[0];
+		e && bt(e, this.state.overlays.length || this.state.lights.length ? this.state.background : null, this.state.frame);
 	}
 	_applyOverlays(e = !0) {
-		Xn(this.$overlay?.[0], this.state.overlays, { fade: e }), this._atmosphere.setLights(this.state.lights), this._overlayEditor.active && this._overlayEditor.refresh();
+		this._syncOverlayFrame(), dr(this.$overlay?.[0], this.state.overlays, { fade: e }), this._atmosphere.setLights(this.state.lights), this._overlayEditor.active && this._overlayEditor.refresh();
 	}
 	_applyCaption() {
 		let e = this.$overlay?.[0]?.querySelector(".vn-caption"), t = e?.querySelector(".vn-caption-text");
 		if (!e || !t) return;
-		nt(t, this.state.captionStyle);
+		Se(t, this.state.captionStyle);
 		let n = this.state.caption || "";
 		n ? (e.hidden || t.textContent !== n) && (t.textContent = n, e.hidden = !1, e.classList.remove("vn-caption--in"), e.offsetWidth, e.classList.add("vn-caption--in")) : (e.hidden = !0, t.textContent = "");
 	}
 	closeScene(e = !0) {
 		if (!this._changes.canApply(e) || this._closing) return;
-		this._cancelSceneWork(), this._layout.invalidate(!0), this._closing = !0, this._handPickerOpen = !1, this._audio.clearDraft(), this._changes.canPlayAudio(e) ? this.stopSceneMusic(!0) : e === W.SOCKET && this._audio.silence(), this._sequence.stop(), this._presetLink.stop(), this._sceneStates.stop(), this._sidebarDock.close(), this._clientStatus.stop();
+		this._cancelSceneWork(), this._layout.invalidate(!0), this._closing = !0, this._queueUI.pickerOpen = !1, this._audio.clearDraft(), this._changes.canPlayAudio(e) ? this.stopSceneMusic(!0) : e === U.SOCKET && this._audio.silence(), this._sequence.stop(), this._presetLink.stop(), this._sceneStates.stop(), this._sidebarDock.close(), this._clientStatus.stop();
 		let t = this.$overlay;
 		if (this._cleanupListeners({ keepAtmosphere: !!t.length }), t.length) {
-			let e = t[0], n = this._closingLifetime = new Rs(e), r = e.querySelectorAll(".vn-character");
-			r.forEach((e, t) => n.timeout(() => w.exitCharacter(e), t * 50));
+			let e = t[0], n = this._closingLifetime = new lc(e), r = e.querySelectorAll(".vn-character");
+			r.forEach((e, t) => n.timeout(() => x.exitCharacter(e), t * 50));
 			let i = Math.min(r.length * 50 + 600, 900);
 			n.timeout(() => {
 				t.addClass("vn-closing"), n.timeout(() => this._finishClosing(n), 600);
-			}, i), n.timeout(() => U.refreshFloating(), 200);
+			}, i), n.timeout(() => F.refreshFloating(), 200);
 		} else this._closing = !1;
-		this._invalidateOverlayCache(), this.state.reset(), this._dialogBuilder?.sceneClosed(), this._changes.commit("close", {}, e), t.length || U.refreshFloating();
+		this._invalidateOverlayCache(), this.state.reset(), this._dialogBuilder?.sceneClosed(), this._changes.commit("close", {}, e), t.length || F.refreshFloating();
 	}
 	_restoreSpeakers(e) {
 		return this._speakers._restoreSpeakers(e);
@@ -10938,21 +11204,7 @@ var Is = class {
 		return this._speakers.focusQueuedSpeaker(e);
 	}
 	updateQueueDisplay() {
-		if (!this.state.isActive) return;
-		let e = U.getQueue(), t = document.activeElement?.closest?.(".vn-queue-display") ? document.activeElement : null, n = t instanceof HTMLElement ? t.matches(".vn-queue-pick") ? `.vn-queue-pick[data-priority="${t.dataset.priority}"]` : t.matches(".vn-queue-lower") ? ".vn-queue-lower" : t.matches(".vn-queue-hand") ? ".vn-queue-hand" : null : null;
-		$(".vn-queue-display").html(this._html.queueDisplay(e)), n && document.querySelector(`.vn-queue-display ${n}`)?.focus(), this._updateCharacterBorders();
-	}
-	_updateCharacterBorders() {
-		if (!this.state.isActive || !U.available) return;
-		let e = U.buildActorIndex(U.getQueue());
-		document.querySelectorAll(".vn-character").forEach((t) => {
-			let n = xn(t.dataset.tokenId), r = vn(n), i = r ? game.actors.get(r) : canvas?.tokens?.get(n)?.actor;
-			t.classList.remove("queue-priority-0", "queue-priority-1", "queue-priority-2");
-			let a = U.resolveActorPriority(i, e);
-			a ? (t.style.setProperty("--queue-color", a.color), t.classList.add(`queue-priority-${a.priority}`)) : t.style.removeProperty("--queue-color");
-			let o = t.querySelector(":scope > .vn-queue-mark");
-			a ? o ? Number(o.dataset.priority) !== a.priority && (o.dataset.priority = String(a.priority), o.src = U.getPriorityIcon(a.priority)) : t.insertAdjacentHTML("beforeend", this._html.queueMark(a.priority)) : o?.remove();
-		});
+		this.state.isActive && this._queueUI.refresh();
 	}
 	_animateInitialCharacters(e = 120) {
 		let t = this.$overlay[0];
@@ -10962,7 +11214,7 @@ var Is = class {
 		let r = this._layout._revision;
 		t.querySelectorAll(".vn-character").forEach((t, i) => {
 			t.classList.contains("vn-exiting") || (t.style.visibility = "hidden", this._sceneLifetime?.timeout(() => {
-				this._layout.isCurrent(r) && t.isConnected && !t.classList.contains("vn-exiting") ? w.enterCharacter(t, n) : t.style.visibility = "";
+				this._layout.isCurrent(r) && t.isConnected && !t.classList.contains("vn-exiting") ? x.enterCharacter(t, n) : t.style.visibility = "";
 			}, i * e, () => {
 				t.style.visibility = "";
 			}));
@@ -10971,41 +11223,17 @@ var Is = class {
 	activateSceneListeners() {
 		this._cleanupListeners({ keepAtmosphere: !0 });
 		let t = e.NS;
-		$(document).on(`click${t}`, ".vn-close-button", () => this.closeScene(!0)), this._sidebarDock.attachListeners(t), this._setupHandListeners(t), this._minimizedOverlay.attach(this.$overlay[0]), $(document).on(`keydown${t}`, (e) => {
+		$(document).on(`click${t}`, ".vn-close-button", () => this.closeScene(!0)), this._sidebarDock.attachListeners(t), this._queueUI.attachListeners(t, e.SEL), this._minimizedOverlay.attach(this.$overlay[0]), $(document).on(`keydown${t}`, (e) => {
 			if (e.key === "Escape") {
 				if (document.querySelector(".vn-fx-menu:popover-open") || this._sidebarDock.close() || this._sequence.closePicker() || this._sceneStates.closePicker()) return;
 				if (this._overlayEditor.active) {
 					this._overlayEditor.set(!1);
 					return;
 				}
-				if (this._handPickerOpen) {
-					this._setHandPicker(!1, !0);
-					return;
-				}
-				let e = document.querySelector("#vn-scene-overlay .vn-atmosphere-picker:not([hidden])");
-				if (e) {
-					e.hidden = !0;
-					return;
-				}
+				if (this._queueUI.closePicker() || this._effectsUI.picker.close() || this._audio.picker.close() || this._statusPanel.picker.close()) return;
 				this.state.minimized || this.closeScene(!0);
 			}
-		}), game.user.isGM && this._setupGMListeners(t), this._setupCharacterListeners();
-	}
-	_setupHandListeners(t) {
-		let { QUEUE_HAND: n } = e.SEL;
-		$(document).on(`click${t}`, n, (e) => {
-			e.stopPropagation(), this._setHandPicker(!this._handPickerOpen, !this._handPickerOpen);
-		}), $(document).on(`click${t}`, ".vn-queue-pick", (e) => {
-			e.stopPropagation(), U.joinWithPriority(Number(e.currentTarget.dataset.priority)), this._setHandPicker(!1, !0);
-		}), $(document).on(`click${t}`, ".vn-queue-lower", (e) => {
-			e.stopPropagation(), U.leaveQueue(), this._setHandPicker(!1, !0);
-		}), $(document).on(`mousedown${t}`, (e) => {
-			let t = e.target;
-			this._handPickerOpen && t instanceof Element && !t.closest(".vn-queue-hand-wrap") && this._setHandPicker(!1);
-		});
-	}
-	_setHandPicker(e, t = !1) {
-		this._handPickerOpen !== e && (this._handPickerOpen = e, this.updateQueueDisplay(), t && (e ? document.querySelector(".vn-queue-pick.active") ?? document.querySelector(".vn-queue-pick") : document.querySelector(".vn-queue-hand"))?.focus());
+		}), game.user.isGM && this._setupGMListeners(t), this._portraitInteractions.attachListeners(t);
 	}
 	_setupGMListeners(t) {
 		this._effectsUI.attachListeners(t), this._audio.attachListeners(t), this._statusPanel.attachListeners(t);
@@ -11022,73 +11250,12 @@ var Is = class {
 			"#size-dialog": () => this.openPortraitSizeDialog()
 		};
 		for (let [e, n] of Object.entries(r)) $(document).on(`click${t}`, e, n);
-		$(document).on(`click${t}`, "#vn-scene-overlay .vn-portrait-fx", (t) => {
-			t.preventDefault(), t.stopPropagation();
-			let n = t.currentTarget, r = n.closest(e.SEL.CHARACTER), i = r?.dataset.tokenId;
-			r && i && this.state.hasToken(i) && $e(this.$overlay[0], n, this.state.charFx[i], (e) => this.setPortraitEffect(i, e), {
-				image: r.querySelector("img.vn-character-img"),
-				actions: [
-					[
-						"fa-arrows-left-right",
-						"vn.overlay.flip",
-						() => this.applyFlip(i, !this.state.flipped[i])
-					],
-					[
-						"fa-eye",
-						"vn.overlay.visibility",
-						() => {
-							let e = S.VISIBILITY_CYCLE;
-							this.applyVisibility(i, e[(e.indexOf(this.state.visibility[i] ?? "visible") + 1) % e.length]);
-						}
-					],
-					...[-1, 1].map((e) => [
-						e > 0 ? "fa-magnifying-glass-plus" : "fa-magnifying-glass-minus",
-						e > 0 ? "vn.dialog.larger" : "vn.dialog.smaller",
-						() => this.setCharacterScale(i, (this.state.portraitScales[i] ?? 1) + e * .05)
-					])
-				],
-				settings: this.state.charFxSettings[i],
-				onChange: (e) => this.setPortraitEffect(i, this.state.charFx[i] ?? "none", !0, e)
-			});
-		}), $(document).on(`click${t}`, "#vn-scene-overlay .vn-portrait-remove", (t) => (t.stopPropagation(), this._promptPortraitExit(t.currentTarget.closest(e.SEL.CHARACTER)))), $(document).on(`click${t}`, ".vn-broadcast-button", () => this.broadcastToPlayers()), this._sequence.attachListeners(t), this._presetLink.attachListeners(t), this._sceneStates.attachListeners(t), $(document).on(`click${t}`, e.SEL.QUEUE_ITEM, (e) => {
-			e.stopPropagation(), U.announceAndRemove($(e.currentTarget).data("user-id"));
-		}), $(document).on(`contextmenu${t}`, e.SEL.QUEUE_ITEM, (e) => {
-			e.preventDefault(), e.stopPropagation(), U.removeFromQueue($(e.currentTarget).data("user-id"));
-		});
-	}
-	_openActorSheet(e) {
-		let t = vn(e);
-		(t ? game.actors.get(t) : canvas?.tokens?.get(e)?.actor)?.sheet?.render(!0);
-	}
-	_setupCharacterListeners() {
-		let t = e.NS, n = e.SEL.CHARACTER;
-		$(document).on(`click${t}`, n, (e) => {
-			e.preventDefault(), e.stopPropagation();
-			let t = $(e.currentTarget).data("token-id");
-			game.user.isGM && e.shiftKey ? this._openActorSheet(t) : e.ctrlKey ? this.setExclusiveSpeaker(t, !0) : this.setActiveSpeaker(t, !0);
-		}), $(document).on(`mousedown${t}`, n, (e) => {
-			if (!game.user.isGM || e.button !== 1) return;
-			e.preventDefault(), e.stopImmediatePropagation();
-			let t = $(e.currentTarget).data("token-id"), n = !this.state.flipped[t];
-			this.applyFlip(t, n);
-		}), $(document).on(`contextmenu${t}`, n, (e) => {
-			if (!game.user.isGM) return;
-			e.preventDefault(), e.stopImmediatePropagation();
-			let t = $(e.currentTarget).data("token-id"), n = this.state.visibility[t] ?? "visible", r = S.VISIBILITY_CYCLE, i = r[(r.indexOf(n) + 1) % r.length];
-			this.applyVisibility(t, i, !0);
-		}), this._wheelListener = (e) => {
-			if (!game.user.isGM || !e.altKey) return;
-			let t = e.target instanceof Element && e.target.closest(n);
-			if (!t) return;
-			e.preventDefault(), e.stopImmediatePropagation();
-			let r = t.dataset.tokenId, i = this.state.portraitScales[r] ?? 1, a = e.deltaY > 0 ? -.05 : .05;
-			this.setCharacterScale(r, i + a);
-		}, document.addEventListener("wheel", this._wheelListener, { passive: !1 });
+		$(document).on(`click${t}`, ".vn-broadcast-button", () => this.broadcastToPlayers()), this._sequence.attachListeners(t), this._presetLink.attachListeners(t), this._sceneStates.attachListeners(t);
 	}
 };
-window.VisualNovelScene = Us, window.VNSceneState = S, window.QueueBridge = U, window.VNPresets = C;
+window.VisualNovelScene = mc, window.VNSceneState = h, window.QueueBridge = F, window.VNPresets = C;
 // scripts/main.ts
-function Ws(e, t, n, r, i) {
+function hc(e, t, n, r, i) {
 	let a = document.createElement("li");
 	a.innerHTML = `
         <button type="button"
@@ -11102,21 +11269,21 @@ function Ws(e, t, n, r, i) {
 		t.preventDefault(), i(), e.querySelectorAll("button").forEach((e) => e.setAttribute("aria-pressed", "false")), o.setAttribute("aria-pressed", "true");
 	}), e.appendChild(a));
 }
-function Gs() {
+function gc() {
 	let e = document.querySelector("#scene-controls-layers");
-	e && (e.querySelector("[data-control=\"queue\"]")?.closest("li")?.remove(), e.querySelector("[data-control=\"vn-scene\"]")?.closest("li")?.remove(), Ws(e, "queue", "fa-users", game.i18n.localize("playerQueue.control.queueLabel"), () => j.instance?.toggleQueue()), game.user?.isGM && Ws(e, "vn-scene", "fa-theater-masks", game.i18n.localize("playerQueue.control.vnSceneLabel"), () => window.visualNovelScene?.openSceneDialog()));
+	e && (e.querySelector("[data-control=\"queue\"]")?.closest("li")?.remove(), e.querySelector("[data-control=\"vn-scene\"]")?.closest("li")?.remove(), hc(e, "queue", "fa-users", game.i18n.localize("playerQueue.control.queueLabel"), () => j.instance?.toggleQueue()), game.user?.isGM && hc(e, "vn-scene", "fa-theater-masks", game.i18n.localize("playerQueue.control.vnSceneLabel"), () => window.visualNovelScene?.openSceneDialog()));
 }
-var Ks = null;
-function qs() {
-	if (Ks) return;
+var _c = null;
+function vc() {
+	if (_c) return;
 	let e = document.querySelector("#scene-controls");
-	e && (Ks = new MutationObserver(() => Gs()), Ks.observe(e, {
+	e && (_c = new MutationObserver(() => gc()), _c.observe(e, {
 		childList: !0,
 		subtree: !1
 	}));
 }
 Hooks.once("init", () => {
-	ai(), j.initialize(), game.keybindings.register(j.ID, "raiseHand", {
+	wi(), j.initialize(), game.keybindings.register(j.ID, "raiseHand", {
 		name: "playerQueue.keybindings.raiseHand.name",
 		hint: "playerQueue.keybindings.raiseHand.hint",
 		editable: [{ key: "KeyH" }],
@@ -11127,8 +11294,8 @@ Hooks.once("init", () => {
 	});
 }), Hooks.once("socketlib.ready", () => {
 	let e = socketlib.registerModule("player-queue");
-	j.socket = e, on.socket = e, e.register("vnStoreCommit", function(e) {
-		return on.handleRequest(e, this?.socketdata?.userId);
+	j.socket = e, He.socket = e, e.register("vnStoreCommit", function(e) {
+		return He.handleRequest(e, this?.socketdata?.userId);
 	}), e.register("playerQueueRequest", function(e) {
 		return j.instance?.network.handleRequest(e, this?.socketdata?.userId) ?? {
 			ok: !1,
@@ -11141,24 +11308,24 @@ Hooks.once("init", () => {
 			ok: !1,
 			reason: "not-ready"
 		};
-	}), Us._pendingSocket = e;
-}), Hooks.once("ready", async () => {
+	}), mc._pendingSocket = e;
+}), Hooks.once("ready", ei), Hooks.once("ready", async () => {
 	j.instance && !j.instance.isLoaded && await j.instance.loadQueue(), j.instance?.updateTheme(j.setting("darkTheme"));
 	let e = j.setting("nameplateImage");
-	game.user.isGM && typeof e == "string" && (e?.includes("dialog name lables") || e?.includes("name_lable_")) && (e = e.replace("dialog name lables", "dialog name labels").replace("name_lable_", "name_label_"), game.settings.set(j.ID, "nameplateImage", e).catch(() => {})), Be(e), Ue(j.setting("nameplateFont")), ie(j.setting("nameplateColor"));
-	let t = new Us();
-	await t.initialize(), Us._pendingSocket && (t.initSocket(Us._pendingSocket), delete Us._pendingSocket), window.visualNovelScene = t, await t.restoreStateIfNeeded();
+	game.user.isGM && typeof e == "string" && (e?.includes("dialog name lables") || e?.includes("name_lable_")) && (e = e.replace("dialog name lables", "dialog name labels").replace("name_lable_", "name_label_"), game.settings.set(j.ID, "nameplateImage", e).catch(() => {})), yt(e), Ct(j.setting("nameplateFont")), zt(j.setting("nameplateColor"));
+	let t = new mc();
+	await t.initialize(), mc._pendingSocket && (t.initSocket(mc._pendingSocket), delete mc._pendingSocket), window.visualNovelScene = t, await t.restoreStateIfNeeded();
 }), Hooks.on("renderSceneControls", () => {
-	Gs(), qs();
+	gc(), vc();
 }), Hooks.on("canvasReady", () => {
 	setTimeout(() => {
-		Gs(), qs();
+		gc(), vc();
 	}, 50);
 }), Hooks.on("playerQueueUpdated", () => {
 	window.visualNovelScene?.updateQueueDisplay();
 }), Hooks.on("playerQueueAnnounced", ({ entry: e, by: t }) => {
 	t === game.user.id && window.visualNovelScene?.focusQueuedSpeaker(e.id);
-}), window.openQueue = () => j.instance?.toggleQueue(), window.openPlayerQueueSettings = () => ii.open(), window.joinQueueLow = () => j.instance?.joinQueueWithPriority(0), window.joinQueueMedium = () => j.instance?.joinQueueWithPriority(1), window.joinQueueHigh = () => j.instance?.joinQueueWithPriority(2), window.syncQueue = async () => {
+}), window.openQueue = () => j.instance?.toggleQueue(), window.openPlayerQueueSettings = () => Ci.open(), window.joinQueueLow = () => j.instance?.joinQueueWithPriority(0), window.joinQueueMedium = () => j.instance?.joinQueueWithPriority(1), window.joinQueueHigh = () => j.instance?.joinQueueWithPriority(2), window.syncQueue = async () => {
 	j.instance && game.user.isGM && await j.instance.requestSync();
 }, window.clearQueueData = async () => {
 	game.user.isGM && (localStorage.removeItem(`${j.ID}-position`), await j.instance?.clearQueue());
@@ -11179,38 +11346,43 @@ Hooks.once("init", () => {
 		ui.notifications.warn(game.i18n.localize("vn.scenePresets.noScene"));
 		return;
 	}
-	let [n] = await Promise.all([C.getSorted(), Lr()]), r = n.filter((e) => gt(e).some((e) => e.id === t.id)), i = game.i18n.localize("vn.dialog.gmOnlyLabel"), a = game.i18n.localize("vn.dialog.gmOnlyToggleTitle"), o = game.i18n.localize("vn.scenePresets.unnamed"), s;
-	s = r.length === 0 ? `<p style="text-align:center;padding:32px 0;color:var(--vn-text-dim)">${game.i18n.localize("vn.scenePresets.empty")}</p>` : `<div class="vn-preset-cards">${r.map((e) => {
-		let t = e.thumbnailData ? `<img class="vn-preset-card-img" src="${x(e.thumbnailData)}" loading="lazy" alt="">` : "<div class=\"vn-preset-card-placeholder\"><i class=\"fas fa-film\"></i></div>", n = e.name ?? o, r = C.isSequence(e), i = r ? `<div class="vn-preset-card-seq" title="${game.i18n.format("vn.sequence.badgeTitle", { count: e.steps?.length ?? 0 })}"><i class="fas fa-film"></i> ${e.steps?.length ?? 0}</div>` : "";
+	let [n, { bindLibraryCards: r }] = await Promise.all([
+		C.getSorted(),
+		import("./vn-library-keyboard-BlBrg4Hs.js"),
+		Zr()
+	]), a = n.filter((e) => yn(e).some((e) => e.id === t.id)), o = game.i18n.localize("vn.dialog.gmOnlyLabel"), s = game.i18n.localize("vn.dialog.gmOnlyToggleTitle"), c = game.i18n.localize("vn.scenePresets.unnamed"), l;
+	l = a.length === 0 ? `<div class="vn-library-empty" role="status"><i class="fas fa-folder-open" aria-hidden="true"></i>
+            <strong>${i(game.i18n.localize("vn.scenePresets.empty"))}</strong></div>` : `<div class="vn-preset-cards">${a.map((e) => {
+		let t = e.thumbnailData ? `<img class="vn-preset-card-img" src="${i(e.thumbnailData)}" loading="lazy" alt="">` : "<div class=\"vn-preset-card-placeholder\"><i class=\"fas fa-film\"></i></div>", n = e.name ?? c, r = C.isSequence(e), a = r ? `<div class="vn-preset-card-seq" title="${game.i18n.format("vn.sequence.badgeTitle", { count: e.steps?.length ?? 0 })}"><i class="fas fa-film"></i> ${e.steps?.length ?? 0}</div>` : "";
 		return `
-                <div class="vn-preset-card vn-sp-card${r ? " vn-preset-card--seq" : ""}" data-preset-id="${x(e.id)}">
+                <div class="vn-preset-card vn-sp-card${r ? " vn-preset-card--seq" : ""}" data-preset-id="${i(e.id)}">
                     <div class="vn-preset-card-poster">
                         ${t}
-                        ${i}
+                        ${a}
                         <div class="vn-preset-card-footer">
-                            <div class="vn-preset-card-name" title="${x(n)}">${x(n)}</div>
+                            <div class="vn-preset-card-name" title="${i(n)}">${i(n)}</div>
                         </div>
                         <div class="vn-preset-card-overlay">
-                            <button type="button" class="vn-preset-card-launch" tabindex="-1">
+                            <button type="button" class="vn-preset-card-launch" aria-label="${i(game.i18n.localize("vn.dialog.presetActionLaunch"))} · ${i(n)}">
                                 <i class="fas fa-play"></i>
                             </button>
                         </div>
                     </div>
                 </div>`;
 	}).join("")}</div>`;
-	let c = `
+	let u = `
         <div class="vn-scene-dialog">
             <div style="display:flex;align-items:center;padding:10px 12px 8px;border-bottom:1px solid var(--vn-border);gap:8px;flex-shrink:0">
                 <i class="fas fa-map" style="color:var(--vn-text-dim);flex-shrink:0"></i>
-                <span style="font-weight:600;color:var(--vn-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">${x(t.name)}</span>
-                <label class="vn-gm-only-toggle" title="${a}">
+                <span style="font-weight:600;color:var(--vn-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">${i(t.name)}</span>
+                <label class="vn-gm-only-toggle" title="${s}">
                     <input type="checkbox" id="vn-sp-gm-only">
                     <span class="vn-toggle-track"></span>
-                    <i class="fas fa-eye-slash"></i> ${i}
+                    <i class="fas fa-eye-slash"></i> ${o}
                 </label>
             </div>
-            <div style="padding:10px">${s}</div>
-        </div>`, l = new foundry.applications.api.DialogV2({
+            <div style="padding:10px">${l}</div>
+        </div>`, d = new foundry.applications.api.DialogV2({
 		classes: ["vn-scene-window"],
 		window: {
 			title: game.i18n.format("vn.scenePresets.title", { scene: t.name }),
@@ -11221,26 +11393,26 @@ Hooks.once("init", () => {
 			width: 560,
 			height: 500
 		},
-		content: c,
+		content: u,
 		buttons: [{
 			label: game.i18n.localize("Cancel"),
 			action: "cancel",
 			icon: "fas fa-times"
 		}]
 	});
-	l.addEventListener("render", () => {
-		l.element.querySelectorAll(".vn-sp-card").forEach((t) => {
+	d.addEventListener("render", () => {
+		r(d.element), d.element.querySelectorAll(".vn-sp-card").forEach((t) => {
 			t.addEventListener("click", async () => {
 				let n = t.getAttribute("data-preset-id");
 				if (!n) return;
-				let r = !!l.element.querySelector("#vn-sp-gm-only:checked"), i = await C.load(n);
+				let r = !!d.element.querySelector("#vn-sp-gm-only:checked"), i = await C.load(n);
 				if (!i) ui.notifications.error(game.i18n.localize("vn.scenePresets.notFound"));
 				else if (await e.launchPreset(i, { gmOnly: r })) try {
-					l.close();
+					d.close();
 				} catch {}
 			});
 		});
-	}), l.render({ force: !0 });
+	}), d.render({ force: !0 });
 }, window.launchVNPreset = async (e, t = null) => {
 	let n = window.visualNovelScene;
 	if (!n) {

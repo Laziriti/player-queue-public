@@ -62,21 +62,22 @@
             <h4 class="pq-panel-title">{{localize "playerQueue.dialog.yourPriority"}}</h4>
             <div class="pq-choices" role="group" aria-label="{{localize "playerQueue.dialog.yourPriority"}}">
                 {{#each changeButtons}}
-                    <button type="button" class="pq-choice{{#if active}} active{{/if}}" style="--c: {{color}};"
+                    <button type="button" class="pq-choice" style="--c: {{color}};"
                             data-action="change" data-priority="{{value}}"
                             title="{{title}}" aria-pressed="{{active}}">
                         <img src="{{icon}}" alt="" aria-hidden="true" draggable="false">
                         <span>{{text}}</span>
+                        {{#if active}}<i class="fas fa-check" aria-hidden="true"></i>{{/if}}
                     </button>
                 {{/each}}
             </div>
             <div class="pq-panel-row">
-                <button type="button" class="pq-btn" data-action="leave">
+                <button type="button" class="vn-ui-button pq-btn" data-action="leave">
                     <i class="fas fa-right-from-bracket" aria-hidden="true"></i>
                     {{localize "playerQueue.dialog.leaveQueue"}}
                 </button>
                 {{#if isGM}}
-                    <button type="button" class="pq-btn danger" data-action="clear">
+                    <button type="button" class="vn-ui-button pq-btn danger" data-action="clear">
                         <i class="fas fa-trash" aria-hidden="true"></i>
                         {{localize "playerQueue.dialog.clearQueue"}}
                     </button>
@@ -96,7 +97,7 @@
             </div>
             {{#if isGM}}
                 <div class="pq-panel-row">
-                    <button type="button" class="pq-btn danger" data-action="clear"{{#unless rows.length}} disabled{{/unless}}>
+                    <button type="button" class="vn-ui-button pq-btn danger" data-action="clear"{{#unless rows.length}} disabled{{/unless}}>
                         <i class="fas fa-trash" aria-hidden="true"></i>
                         {{localize "playerQueue.dialog.clearQueue"}}
                     </button>

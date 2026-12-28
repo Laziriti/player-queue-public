@@ -1,8 +1,7 @@
-import { GlProgram as e, Mesh as t, Shader as n, UniformGroup as r } from "../assets/vendor/pixi-8.23.0/pixi.min.mjs";
-import { n as i, r as a } from "./pixi-background-quad-D86OKwCD.js";
-import { t as o } from "./shader-noise-DYzmbQDo.js";
+import { t as e } from "./timed-scene-mesh-D8XLlyLY.js";
+import { t } from "./shader-noise-DYzmbQDo.js";
 // scripts/visual-dialog/visual-effects/atmosphere/systems/effects/planes-mesh.ts
-var s = `#version 300 es
+var n = `#version 300 es
 precision highp float;
 in vec2 vPoint;
 uniform vec2 uSize;
@@ -10,7 +9,7 @@ uniform float uTime;
 uniform int uPlane;
 out vec4 outColor;
 
-${o}
+${t}
 
 float softLine(float distance, float width) {
     return exp(-abs(distance) / width);
@@ -133,46 +132,21 @@ void main() {
     else material = ethereal(uv, p);
     outColor = vec4(clamp(material.rgb, 0.0, 1.0) * material.a, material.a);
 }
-`, c = {
+`, r = {
 	deep_ethereal: 1,
 	shadow: 2,
 	fey: 3
-}, l = class {
-	uniforms;
-	shader;
-	mesh;
-	constructor(o, l) {
-		this.uniforms = new r({
-			uSize: {
-				value: /* @__PURE__ */ new Float32Array(2),
-				type: "vec2<f32>"
-			},
-			uTime: {
-				value: 0,
-				type: "f32"
-			},
-			uPlane: {
-				value: Object.hasOwn(c, l) ? c[l] : 0,
+}, i = class extends e {
+	constructor(e, t) {
+		let i = Object.hasOwn(r, t) ? r[t] : 0;
+		super(e, {
+			name: "vn-planes",
+			fragment: n,
+			uniforms: { uPlane: {
+				value: i,
 				type: "i32"
-			}
-		}), this.shader = new n({
-			glProgram: e.from({
-				vertex: a,
-				fragment: s,
-				name: "vn-planes"
-			}),
-			resources: { planes: this.uniforms }
-		}), this.mesh = new t({
-			geometry: i(),
-			shader: this.shader
-		}), o.addChild(this.mesh);
-	}
-	render(e, t) {
-		let { uniforms: n } = this.uniforms;
-		n.uSize[0] = e.renderer.width, n.uSize[1] = e.renderer.height, n.uTime = t, e.present();
-	}
-	destroy() {
-		this.mesh.geometry.destroy(!0), this.mesh.destroy(), this.shader.destroy();
+			} }
+		});
 	}
 };
-export { l as PlanesMesh };
+export { i as PlanesMesh };

@@ -1,0 +1,232 @@
+{
+  "ru": [
+    {
+      "title": "Редактор сцен",
+      "items": [
+        "На вкладке «Пресеты» нажмите «Из сцен» и выберите сцены или папки. Можно создать отдельные пресеты с привязкой к исходным сценам, один составной без привязки или оба варианта. Пресеты и шаги используют ваши настройки для новых сцен. Из Foundry переносятся фон, участники из токенов, музыка при активации и журнал с выбранной страницей.",
+        "К пресету и каждому шагу можно привязать журнал мира или отдельную страницу. Выберите их в настройках или перетащите на поле журнала либо на сам шаг. Открыть записи можно из редактора и с панели ГМ во время сцены.",
+        "В широком окне на вкладке «Пресеты» группы сцен занимают до трёх колонок в режиме карточек и до двух в режиме списка. Панель сведений стала шире, а миниатюры шагов составного пресета — крупнее. В окне 1000×700 кнопки шага помещаются рядом с названием, и без прокрутки видно два шага.",
+        "В широком окне на вкладке «Музыка» библиотека, автозапуск и кнопки ГМ прокручиваются отдельно. Перетащите разделитель между дорожками автозапуска и кнопками ГМ, чтобы изменить ширину колонок. Редактор запомнит её. Двойной щелчок вернёт равную ширину.",
+        "При выборе и переносе треков кнопки и области добавления подсвечиваются сразу, без анимации, которая могла вызывать мигание и задержки. Редактор нумерует треки только в группах с последовательным воспроизведением.",
+        "На вкладке «Эффекты» при расширении окна увеличиваются миниатюры и число колонок. В широком окне настройки открываются справа от обеих библиотек. Панель переключается при выборе эффекта и запоминает открытый раздел отдельно для частиц и визуальных эффектов.",
+        "В настройках модуля («Камера и редактор» → «Редактор сцены») можно отключить миниатюры эффектов сцены, частиц и эффектов портретов на этом компьютере. По умолчанию миниатюры включены. Крупный предпросмотр портрета остаётся доступен.",
+        "В широком окне на вкладке «Фон» галерея открывается слева, а справа видны выбранный фон, разрешение и формат файла. Переключайтесь между «Оригиналом» и «Как в кадре», чтобы сравнить фон до и после обработки. Видео можно просмотреть без звука.",
+        "В широком окне на вкладке «Персонажи» токены и избранное видны рядом. Поиск и ползунок размера работают для обеих панелей. Если хватает высоты, портреты становятся крупнее.",
+        "На вкладке «Кадр» предпросмотр растёт вместе с окном. Если хватает высоты, настройки выстраиваются в одну колонку справа.",
+        "Стрелки перемещают фокус по карточкам фонов, папок и пресетов без движения камеры. Enter или пробел выбирает карточку."
+      ]
+    },
+    {
+      "title": "Персонажи",
+      "items": [
+        "В редакторе и на живой сцене рядом со списком эффектов портрета открываются предпросмотр и настройки. Можно искать эффекты и варианты по названию. При смене эффекта выбранная вкладка настроек остаётся открытой. Если места мало, меню сохраняет три вкладки.",
+        "На вкладке «Персонажи» портреты теперь целиком помещаются в карточки и сохраняют исходные пропорции.",
+        "Нажмите «…» на портрете в редакторе, чтобы выбрать видимость, изменить эффект или оформить имя. Выбранная карточка подсвечивается, пока открыто меню.",
+        "На живой сцене у ведущего подсвечивается кнопка портрета, для которого открыты настройки эффекта."
+      ]
+    },
+    {
+      "title": "Фоны и кадр",
+      "items": [
+        "Пять последних фонов доступны в отдельной полосе миниатюр. Выбранный фон отмечен рамкой.",
+        "В узком окне настройки кадра выстраиваются в одну колонку. На панели ГМ они занимают меньше места.",
+        "Для наложения и подложки можно выбрать один из восьми цветов или открыть системную палитру. Рядом с образцом виден HEX-код выбранного цвета.",
+        "Число рядом с ползунком можно изменить вручную. Нажмите Enter или перейдите в другое поле, чтобы применить значение. Escape отменяет ввод.",
+        "Счётчик в заголовке показывает, сколько параметров отличаются от стандартных. Стрелкой сброса можно вернуть исходное значение одного параметра или всей группы.",
+        "Группы настроек сворачиваются по нажатию на заголовок. До перезагрузки страницы редактор и панель ГМ отдельно запоминают, какие группы вы свернули.",
+        "В редакторе и на панели ГМ миниатюры показывают, как изменится кадр при выборе «Заполнить» или «Показать целиком». Для видео и недоступных изображений показаны значки. Выберите вариант мышью или стрелками на клавиатуре.",
+        "Обновили переключатели, поля и кнопки сброса. При переходе клавишей Tab активный элемент выделяется рамкой."
+      ]
+    },
+    {
+      "title": "Эффекты и частицы",
+      "items": [
+        "В редакторе и на панели ГМ появились миниатюры эффектов и их вариантов. Выбранный пример остаётся в заголовке при прокрутке списка.",
+        "В редакторе можно сразу открыть индивидуальные настройки выбранного эффекта. На панели ГМ точка отмечает доступную вкладку «Для эффекта».",
+        "В редакторе и на панели ГМ раскройте плитку «Сущность», чтобы выбрать глаз или пасть по миниатюре. Название выбранного варианта остаётся на плитке."
+      ]
+    },
+    {
+      "title": "Наложения и свет",
+      "items": [
+        "В редакторе свойства объектов разделены на сворачиваемые группы «Внешний вид», «Форма» и «Движение». Все три режима света помещаются в панели даже в узком окне.",
+        "В редакторе и на сцене элементы по умолчанию перемещаются свободно. Удерживайте Alt, чтобы выровнять их по центру или краям кадра и других элементов. Если включить «Привязку наложений по умолчанию» в настройках модуля, Alt временно отключит привязку.",
+        "Чтобы закрепить изображение, текст или источник света, нажмите на замок в списке или выберите элемент на сцене и нажмите L. Это защитит от случайного перемещения, поворота и изменения размера мышью.",
+        "В разделе «Мои файлы» можно выбрать свою папку с изображениями и просматривать все её подпапки.",
+        "Для каждого изображения можно задать направление и скорость прокрутки, а также скорость вращения.",
+        "Обновили интерфейс вкладки «Наложения» и оптимизировали работу с изображениями."
+      ]
+    },
+    {
+      "title": "Музыка и звуки",
+      "items": [
+        "Ползунки громкости слоя и приглушения музыки можно тянуть за пределами полосы. При отпускании кнопки мыши или потере фокуса окна значение фиксируется.",
+        "Слои и кнопки ГМ открываются в компактном виде. В каждой строке видны число звуков и параметры воспроизведения. Прослушивание и громкость доступны без раскрытия настроек.",
+        "Добавляйте звуки из плейлистов и файлы из Data в автоматические слои и на кнопки ГМ. Настраивайте звук прямо на дорожках и прослушивайте микс у себя, пока игроки его не слышат.",
+        "Библиотека плейлистов теперь закреплена рядом с дорожками. Выберите несколько звуков и перетащите их на дорожку, чтобы создать группу. Порядок звуков в группе тоже можно менять перетаскиванием.",
+        "Перетащите ручку слева, чтобы поменять порядок дорожек. Щелчок по ней переносит дорожку между автозапуском и кнопками ГМ. Дорожки можно переименовывать, а во время прослушивания — перематывать щелчком по клипу.",
+        "Звуки в группе можно воспроизводить одновременно, по порядку или случайно без повторов подряд. Настройте задержку старта и задайте постоянную паузу или диапазон для случайных пауз.",
+        "Для каждого слоя и кнопки можно выбрать канал, настроить громкость и указать, насколько приглушать музыку сцены, пока звучит группа.",
+        "На дорожках автозапуска и кнопках ГМ можно настроить громкость каждого клипа от 0 до 200% относительно общей громкости дорожки. По умолчанию стоит 100%. Потяните число влево или вправо либо дважды щёлкните по нему и введите значение.",
+        "В микшере можно отменять и повторять правки. В библиотеке стало проще искать и выбирать звуки.",
+        "Панель ГМ показывает, какие звуки играют, а какие ещё загружаются. Все звуки, запущенные кнопками ГМ, можно остановить одним нажатием.",
+        "На живой сцене нажмите название слоя, чтобы увидеть его источники, канал и параметры воспроизведения."
+      ]
+    },
+    {
+      "title": "Пресеты",
+      "items": [
+        "Папки и пресеты теперь расположены в общей сетке, как на вкладке «Фон». В широком окне слева видно дерево всей библиотеки. В нём можно сворачивать ветки, открывать пресеты, создавать подпапки и перетаскивать пресеты и папки между разделами.",
+        "Крестик и Esc в поле поиска очищают запрос. Если пресеты не найдены, можно сбросить все фильтры и вернуться в текущую папку. Выбранные теги сохраняются при поиске без совпадений.",
+        "Можно проверить доступность изображений, музыки, звуков и актёров для одного пресета, папки со всеми подпапками или всей библиотеки. Проверка охватывает все шаги и состояния сцен."
+      ]
+    },
+    {
+      "title": "Настройки и очередь игроков",
+      "items": [
+        "При входе в мир окно обновлений автоматически открывается только у ГМ. Все пользователи могут открыть его в настройках модуля.",
+        "Кнопки, переключатели и поля настроек теперь выглядят так же, как в редакторе сцен.",
+        "В окне очереди галочка отмечает ваш текущий приоритет. При переходе с клавиатуры рамка показывает, на какой кнопке находится фокус."
+      ]
+    },
+    {
+      "title": "Исправления",
+      "items": [
+        "На вкладке «Пресеты» рамка избранных папок теперь использует акцентный цвет темы.",
+        "При быстрой смене эффектов осколки стекла и землетрясение больше не продолжают работать после отключения.",
+        "При отрисовке частиц в основном потоке изображения карт из колоды мира освобождаются после отключения эффекта.",
+        "При закрытии или смене сцены предзагрузка её изображений прекращается. Панель статуса игроков больше не учитывает загрузки и ошибки предыдущей сцены.",
+        "Когда открыта панель звука или статуса игроков, Escape закрывает только эту панель. Сцена остаётся открытой.",
+        "Если у двух соседних шагов составного пресета есть варианты, при выборе варианта следующего шага больше не мелькает базовый вариант текущего.",
+        "Теперь другие окна Foundry можно вывести поверх настроек диалога, в том числе во время активной сцены.",
+        "Наложения больше не смещаются при смене соотношения сторон экрана, включении или отключении параллакса.",
+        "Исправили ещё одну ошибку при запуске музыки в сцене диалога.",
+        "Общая остановка звуков ГМ теперь срабатывает и у игроков с задержкой загрузки. Если запись недоступна, группа пропускает её и пробует оставшиеся звуки.",
+        "Быстрая остановка и повторный запуск слоя сохраняют последнюю настройку громкости. После замены разовой цепочки её прежние звуки больше не запускаются с задержкой.",
+        "При разворачивании окна настроек на весь экран его правый край больше не выходит за пределы экрана.",
+        "Убрали отдельную кнопку «Встряхнуть сейчас» из панели активной сцены."
+      ]
+    },
+    {
+      "title": "Если у вас уже есть сцены",
+      "items": [
+        "Проверьте положение наложений в старых сценах. Если элементы сдвинулись, достаточно один раз поправить их вручную. В сценах, созданных на экране 16:9, это, скорее всего, не понадобится."
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "Scene editor",
+      "items": [
+        "On the Presets tab, click From scenes and select scenes or folders. Create individual presets linked to their source scenes, one unlinked sequence, or both. Presets and steps use your new scene defaults. Each scene supplies its background, participants from tokens, activation music and linked journal or page.",
+        "Link a world journal or a specific page to a preset and to each step. Choose it in the settings or drag it onto the journal field or the step itself. Open linked notes from the editor or the GM bar during a scene.",
+        "In wide windows, the Presets tab arranges scene groups in up to three columns in card view and two in list view. The details panel is wider, with larger step thumbnails for composite presets. In a 1000×700 window, step controls fit beside the title so you can see two steps without scrolling.",
+        "In wide windows, the Music tab shows the library, autoplay tracks and GM cues in three independently scrolling columns. Drag the divider between tracks and cues to resize the columns. The editor remembers the split. Double-click to restore equal widths.",
+        "When you select or drag tracks, buttons and drop areas now highlight instantly to reduce flicker and lag. The editor numbers tracks only in groups that play in sequence.",
+        "Widening the Effects tab enlarges thumbnails and fits more columns. In wide windows, settings appear to the right of both libraries. The panel follows your selection and remembers the last settings tab separately for particles and visual effects.",
+        "In module settings (Camera and editor → Scene editor), you can turn off thumbnails for scene effects, particles, and portrait effects on this computer. Thumbnails are on by default. The large portrait preview remains available.",
+        "In wide windows, the Background tab shows the gallery on the left and a large preview with the file format and dimensions on the right. Switch between Original and With frame settings to compare the results. Videos play muted.",
+        "In wide windows, the Characters tab shows scene tokens and favorites side by side. Search and card size controls apply to both panels. Portraits grow when there is enough height.",
+        "On the Frame tab, the preview grows as you widen the window. When there is enough height, the controls stack in a single column on the right.",
+        "Arrow keys move focus between backgrounds, folders and presets without moving the camera. Use Enter or Space to activate the focused card."
+      ]
+    },
+    {
+      "title": "Characters",
+      "items": [
+        "In the editor and on the live scene, the portrait effect list opens alongside the preview and settings. Search by effect or variant name and switch effects without leaving the selected settings tab. When space is tight, the menu keeps its three tabs.",
+        "Cards on the Characters tab now show the entire portrait at its original aspect ratio.",
+        "Click the ellipsis on a portrait in the editor to choose visibility, change the effect or style the nameplate. The selected card stays highlighted while the menu is open.",
+        "On the live scene, the GM sees a highlight on the portrait button while its effect settings are open."
+      ]
+    },
+    {
+      "title": "Backgrounds and framing",
+      "items": [
+        "The five most recent backgrounds appear in a thumbnail strip. A border marks the current selection.",
+        "Frame settings stack in one column in narrow windows and take up less space on the GM panel.",
+        "Pick one of eight swatches for the tint or matte, or open the system color picker. The selected color’s hex code appears next to the sample.",
+        "Type a number next to a slider. Press Enter or leave the field to apply the value. Escape cancels the edit.",
+        "Each heading shows how many settings differ from the module defaults. Use the reset arrow to restore one setting or an entire group.",
+        "Click a heading to collapse a group. The editor and GM panel remember their collapsed groups separately until the page reloads.",
+        "The editor and GM panel now show thumbnails for both background fit options. Videos and unavailable images use icons. Click a card or use the arrow keys to switch.",
+        "Updated switches, fields and reset buttons. A focus ring highlights the current control as you tab through the form."
+      ]
+    },
+    {
+      "title": "Effects and particles",
+      "items": [
+        "The editor and GM panel now show thumbnails for effects and variants. The selected sample stays in the header as you scroll.",
+        "Open effect-specific settings directly in the editor. On the GM panel, a dot marks the effect tab when settings are available.",
+        "Expand the Entity tile in the editor or GM panel to choose an eye or mouth by thumbnail. The tile keeps the selected name visible when closed."
+      ]
+    },
+    {
+      "title": "Overlays and lights",
+      "items": [
+        "Object properties in the editor are grouped into collapsible Appearance, Shape and Motion sections. All three light modes fit in the panel even in narrow windows.",
+        "Items move freely by default in the editor and on the live scene. Hold Alt to snap to guides at the center and edges of the frame and other items. Enable “Snap overlays by default” in module settings to make Alt temporarily disable snapping.",
+        "Click the lock in the list or select an item on the scene and press L to lock an image, text or light. This prevents accidental moves, rotations and resizing with the mouse.",
+        "Choose your own image folder in My files and browse all its subfolders.",
+        "Set the scroll direction, scroll speed and rotation speed for each image.",
+        "We updated the Overlays tab and optimized image handling."
+      ]
+    },
+    {
+      "title": "Music and sound",
+      "items": [
+        "Layer volume and music ducking sliders keep tracking the mouse outside the bar and stop when you release the button or the window loses focus.",
+        "Layers and GM cues open in compact rows with a clip count and playback summary. Preview and volume controls remain accessible with settings collapsed.",
+        "Add playlist sounds and files from Data to automatic layers and GM buttons. Adjust settings directly on each track and audition the mix locally without playing it for anyone else.",
+        "The playlist library now sits alongside the tracks. Select several sounds and drag them onto a track to create a group. Drag sounds within the group to reorder them.",
+        "Drag the left handle to reorder tracks or click it to switch between autoplay and a GM button. Rename tracks inline and click a playing clip to seek during preview.",
+        "Play grouped sounds together, in order or at random without immediate repeats. Set a start delay and choose a fixed pause or a range for random pauses.",
+        "For each layer or button, choose a channel, adjust the volume and set how much to lower the scene music while the group plays.",
+        "Adjust each clip on an autoplay track or GM button from 0 to 200% of the track volume. The default is 100%. Drag the percentage left or right, or double-click it and type a value.",
+        "You can undo and redo mixer edits. It’s also easier to find and select sounds in the library.",
+        "The GM panel shows which sounds are playing or loading and lets you stop all manual cues at once.",
+        "On the live scene, click a layer name to inspect its sources, channel and playback settings."
+      ]
+    },
+    {
+      "title": "Presets",
+      "items": [
+        "Folders and presets now share a grid, as on the Background tab. In wide windows, the library tree on the left lets you collapse branches, open presets, create subfolders and drag presets and folders between branches.",
+        "Use the clear button or Escape in the search field to clear the query. A search with no matches keeps selected tags. Clear all filters from the empty results to return to the current folder.",
+        "Check whether images, music, sounds and actors are available for one preset, a folder and its subfolders, or the entire library. The check covers every step and scene state."
+      ]
+    },
+    {
+      "title": "Settings and player queue",
+      "items": [
+        "Release notes now open automatically only for GMs when they join a world. Everyone can open them from module settings.",
+        "Buttons, switches and fields in module settings now match the scene editor.",
+        "A checkmark shows your current priority in the queue. An outline shows which button has keyboard focus."
+      ]
+    },
+    {
+      "title": "Fixes",
+      "items": [
+        "Favorite folder borders on the Presets tab now use the theme’s accent color.",
+        "Switching effects quickly no longer leaves glass shards or earthquake debris running after you turn them off.",
+        "When particles render on the main thread, turning off the effect now releases the images from the world deck.",
+        "Closing or replacing a scene cancels its pending image preloads. The player status panel no longer counts loads or errors from the previous scene.",
+        "When the audio or player status panel is open, Escape closes just that panel and keeps the scene open.",
+        "When both sequence steps have variants, choosing a variant for the next step no longer briefly shows the current step’s base scene.",
+        "You can now bring other Foundry windows in front of the dialog settings, even while a scene is running.",
+        "Overlays now stay in place when the screen aspect ratio changes or you turn parallax on or off.",
+        "We fixed another issue with starting music in dialog scenes.",
+        "Stop all cues now reaches players whose sounds are still loading. Groups skip unavailable recordings and try the remaining sounds.",
+        "Rapidly stopping and restarting a layer preserves the latest volume setting. Replacing a one-shot sequence cancels its pending sounds.",
+        "The right edge of the settings window now stays on screen when you maximize it.",
+        "Removed the separate Shake now button from the active scene toolbar."
+      ]
+    },
+    {
+      "title": "If you have existing scenes",
+      "items": [
+        "Check overlay positions in older scenes. If anything shifted, you only need to adjust it once by hand. Scenes created on a 16:9 screen are unlikely to need adjustments."
+      ]
+    }
+  ]
+}

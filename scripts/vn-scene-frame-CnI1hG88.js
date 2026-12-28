@@ -1,5 +1,5 @@
-import { _ as e, g as t, p as n } from "./vn-overlays-Fu-B66WH.js";
-import { t as r } from "./math-gmytRFiT.js";
+import { t as e } from "./math-gmytRFiT.js";
+import { _ as t, g as n, p as r } from "./vn-overlays-CGDsCjV-.js";
 import { n as i } from "./animation-readiness-lBpNrbgR.js";
 import { t as a } from "./scene-intro-DsShXq6H.js";
 // scripts/visual-dialog/media/vn-media-utils.ts
@@ -157,36 +157,39 @@ var p = {
 	...m.framing,
 	...m.camera,
 	...m.focus
-}, _ = h(g), v = h(m.framing), y = {
+}, _ = h(g), v = {
 	backgroundOverlay: "vn.bg.overlay",
 	vignette: "vn.bg.vignette",
 	groundFog: "vn.bg.groundFog"
 };
-function b(n) {
-	return e(n) && Object.entries(n).every(([e, n]) => {
+function y(e) {
+	return t(e) && Object.entries(e).every(([e, t]) => {
 		if (!Object.hasOwn(g, e)) return !1;
 		let { choices: r, color: i } = g[e];
-		return r ? typeof n == "string" && r.includes(n) : i ? typeof n == "string" && /^#[\da-f]{6}$/i.test(n) : t(n);
+		return r ? typeof t == "string" && r.includes(t) : i ? typeof t == "string" && /^#[\da-f]{6}$/i.test(t) : n(t);
 	});
 }
-function x(e) {
-	return Object.fromEntries(Object.entries(g).map(([t, { min: n, max: i, initial: a }]) => {
-		let o = e?.[t] ?? a;
-		return [t, n == null ? o : r(Math.round(Number(o)), n, i)];
+function b(t) {
+	return Object.fromEntries(Object.entries(g).map(([n, { min: r, max: i, initial: a }]) => {
+		let o = t?.[n] ?? a;
+		return [n, r == null ? o : e(Math.round(Number(o)), r, i)];
 	}));
 }
 // scripts/visual-dialog/scene/vn-id-utils.ts
-var S = "icons/svg/mystery-man.svg";
-function C(e) {
+var x = "icons/svg/mystery-man.svg";
+function S(e) {
 	let t = e.indexOf("#");
 	return t === -1 ? e : e.slice(0, t);
 }
-function w(e) {
+function C(e) {
 	return e.startsWith("actor-") ? e.slice(6) : null;
+}
+function w(e) {
+	return `actor-${e}`;
 }
 function T(e, t = {}) {
 	try {
-		let n = w(e);
+		let n = C(e);
 		if (n) {
 			let r = game.actors.get(n);
 			return r ? r.img || r.prototypeToken?.texture?.src || "icons/svg/mystery-man.svg" : t[e] || "icons/svg/mystery-man.svg";
@@ -199,78 +202,79 @@ function T(e, t = {}) {
 // scripts/visual-dialog/media/vn-preload.ts
 var E = 80, D = 2, O = class {
 	static _cache = /* @__PURE__ */ new Map();
+	static _pending = /* @__PURE__ */ new Map();
 	static _queue = [];
 	static _running = !1;
-	static _inflight = 0;
 	static _failed = /* @__PURE__ */ new Set();
 	static progress() {
 		return {
-			pending: this._inflight + this._queue.length,
+			pending: this._pending.size + this._queue.length,
 			failed: this._failed.size
 		};
 	}
-	static resetFailures() {
+	static resetScene() {
+		this._queue.length = 0;
+		for (let e of this._pending.values()) e.cancel();
 		this._failed.clear();
-	}
-	static isVideo(e) {
-		return l(e);
 	}
 	static isPreloadable(e) {
 		return typeof e == "string" && !!e && e !== "none" && e !== "icons/svg/mystery-man.svg" && !l(e);
 	}
 	static stepUrls(e, t = 0) {
-		let r = [...e.keys()], i = [...r.slice(t), ...r.slice(0, t)], a = /* @__PURE__ */ new Set();
+		let n = [...e.keys()], i = [...n.slice(t), ...n.slice(0, t)], a = /* @__PURE__ */ new Set();
 		for (let t of i) {
-			let r = e[t];
-			r.background && a.add(r.background);
-			for (let e of n(r.overlays)) a.add(e);
+			let n = e[t];
+			n.background && a.add(n.background);
+			for (let e of r(n.overlays)) a.add(e);
 			for (let e of [
-				...r.leftIds ?? [],
-				...r.centerIds ?? [],
-				...r.rightIds ?? []
+				...n.leftIds ?? [],
+				...n.centerIds ?? [],
+				...n.rightIds ?? []
 			]) {
-				let t = T(C(e), r.portraitImages ?? {});
-				t === "icons/svg/mystery-man.svg" && (t = r.portraitImages?.[e]), a.add(t);
+				let t = T(S(e), n.portraitImages ?? {});
+				t === "icons/svg/mystery-man.svg" && (t = n.portraitImages?.[e]), a.add(t);
 			}
 		}
 		return [...a].filter((e) => this.isPreloadable(e));
 	}
 	static load(e) {
-		let t = this._cache.get(e);
+		if (this._cache.has(e)) return Promise.resolve();
+		let t = this._pending.get(e);
 		if (t) return t.promise;
 		let n = new Image();
-		n.decoding = "async", this._inflight++;
-		let r = new Promise((t) => {
-			let r = () => {
-				this._inflight--, t();
-			};
-			n.onload = () => {
-				this._failed.delete(e), (n.decode ? n.decode().catch(() => {}) : Promise.resolve()).then(r);
-			}, n.onerror = () => {
-				this._cache.delete(e), this._failed.add(e), r();
-			};
-		});
-		return n.src = e, this._cache.set(e, {
+		n.decoding = "async";
+		let r, i = new Promise((e) => {
+			r = e;
+		}), a = (t) => {
+			this._pending.get(e)?.img === n && (this._pending.delete(e), n.onload = n.onerror = null, t === "loaded" ? (this._failed.delete(e), this._cache.set(e, n), this._cache.size > E && this._cache.delete(this._cache.keys().next().value)) : t === "failed" ? this._failed.add(e) : n.removeAttribute("src"), r());
+		};
+		return this._pending.set(e, {
 			img: n,
-			promise: r
-		}), this._cache.size > E && this._cache.delete(this._cache.keys().next().value), r;
+			promise: i,
+			cancel: () => a("cancelled")
+		}), n.onload = async () => {
+			try {
+				await n.decode?.();
+			} catch {}
+			a("loaded");
+		}, n.onerror = () => a("failed"), n.src = e, i;
 	}
 	static ready(e, t = 1500, n) {
-		return this.isPreloadable(e) ? i(this.load(e), {
+		return n?.aborted || !this.isPreloadable(e) ? Promise.resolve() : i(this.load(e), {
 			signal: n,
 			timeout: t
-		}) : Promise.resolve();
+		});
 	}
 	static readyOverlays(e, t) {
-		let r = new Set(n(e).filter((e) => this.isPreloadable(e)));
-		return r.size ? Promise.all([...r].map((e) => this.ready(e, void 0, t))) : null;
+		let n = new Set(r(e).filter((e) => this.isPreloadable(e)));
+		return n.size ? Promise.all([...n].map((e) => this.ready(e, void 0, t))) : null;
 	}
 	static decodedImage(e) {
-		let t = this._cache.get(e)?.img;
+		let t = this._cache.get(e) ?? this._pending.get(e)?.img;
 		return t?.complete && t.naturalWidth > 0 ? t : null;
 	}
 	static enqueue(e) {
-		for (let t of e) this.isPreloadable(t) && !this._cache.has(t) && !this._queue.includes(t) && this._queue.push(t);
+		for (let t of e) this.isPreloadable(t) && !this._cache.has(t) && !this._pending.has(t) && !this._queue.includes(t) && this._queue.push(t);
 		this._pump();
 	}
 	static async _pump() {
@@ -482,4 +486,4 @@ function H(e) {
 	], 450);
 	t.id = "vn-frame-impact", t.onfinish = () => e.classList.remove("vn-frame-impact");
 }
-export { s as C, f as D, c as E, d as O, o as S, l as T, m as _, H as a, b, N as c, S as d, w as f, _ as g, p as h, B as i, j as l, C as m, R as n, P as o, T as p, z as r, I as s, V as t, O as u, y as v, u as w, x, v as y };
+export { s as C, f as D, c as E, d as O, o as S, l as T, _, H as a, y as b, N as c, x as d, C as f, p as g, w as h, B as i, j as l, S as m, R as n, P as o, T as p, z as r, I as s, V as t, O as u, m as v, u as w, b as x, v as y };

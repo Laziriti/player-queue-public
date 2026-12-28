@@ -35,6 +35,11 @@
 }
 
 #vn-scene-overlay .vn-portrait-fx { inset-inline-start: 5%; }
+#vn-scene-overlay .vn-portrait-fx[aria-expanded="true"] {
+    background: var(--vn-ui-card);
+    color: var(--vn-ui-emphasis);
+    outline: var(--vn-ui-focus);
+}
 #vn-scene-overlay .vn-portrait-remove { inset-inline-end: 5%; }
 
 .vn-portrait-exit-dialog .form-footer {
